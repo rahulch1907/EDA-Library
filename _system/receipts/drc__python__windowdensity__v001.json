@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__WindowDensity__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "WindowDensity",
+  "version": "v001",
+  "path": "02_DRC/Python/WindowDensity/DRC__Python__WindowDensity__v001.zip",
+  "bytes": 2797,
+  "sha256": "9bad3adcf32dd9545e1fca579ed2c5819f3b91a176d891b4ed0d6d0526af503a",
+  "added": "2026-12-16",
+  "description": "Compare clipped union area to window area with an integer percentage threshold.",
+  "source": "EDA Library v3"
+}

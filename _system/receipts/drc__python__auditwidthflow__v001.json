@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__AuditWidthFlow__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "AuditWidthFlow",
+  "version": "v001",
+  "path": "02_DRC/Python/AuditWidthFlow/DRC__Python__AuditWidthFlow__v001.zip",
+  "bytes": 3935,
+  "sha256": "a3ac10c51614654b6440011de37a5e8ae51f4e932bfa205d75a0e93fd96075a6",
+  "added": "2026-12-18",
+  "description": "Rows contain width, height and minimum in nm. Count rectangles with a short side strictly below the minimum.",
+  "source": "EDA Library v14"
+}

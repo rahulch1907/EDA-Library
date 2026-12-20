@@ -1,0 +1,13 @@
+{
+  "key": "PDK__Python__ModelRanges__v001",
+  "area": "PDK",
+  "tool": "Python",
+  "name": "ModelRanges",
+  "version": "v001",
+  "path": "05_PDK/Python/ModelRanges/PDK__Python__ModelRanges__v001.zip",
+  "bytes": 2717,
+  "sha256": "11ea5aea9acb83bc4681aae922a22e246e9a61476ce410260d9bf3533bfd49f9",
+  "added": "2026-12-16",
+  "description": "Check device, length, minimum and maximum rows against inclusive nm limits.",
+  "source": "EDA Library v3"
+}

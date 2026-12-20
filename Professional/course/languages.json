@@ -1,0 +1,622 @@
+{
+  "sources": [
+    {
+      "title": "Siemens · Calibre Writing DRC/LVS Rules",
+      "url": "https://training.plm.automation.siemens.com/ilt/iltdescription.cfm?pID=239707-CN_____EDA__2026.2_1200"
+    },
+    {
+      "title": "A. Bosacoma Sesma · Calibre and SVRF operations, pp. 18–22 · Universitat Politècnica de Catalunya",
+      "url": "https://upcommons.upc.edu/server/api/core/bitstreams/08215bc8-e9f4-4d60-894b-5ea95beff902/content#page=19"
+    },
+    {
+      "title": "Siemens · Calibre TVF course outline, compile-time TVF",
+      "url": "https://s3.amazonaws.com/s3.mentor.com/training/toc/calibre-tvf_234638.pdf#page=4"
+    },
+    {
+      "title": "Tcl 8.6 · foreach command",
+      "url": "https://www.tcl-lang.org/man/tcl8.6.11/TclCmd/foreach.htm"
+    },
+    {
+      "title": "Tcl 8.6 · format command",
+      "url": "https://www.tcl-lang.org/man/tcl8.6.13/TclCmd/format.htm"
+    },
+    {
+      "title": "Siemens · Simplify your life with Calibre RVE filters!",
+      "url": "https://blogs.sw.siemens.com/calibre/2019/01/14/simplify-your-life-with-calibre-rve-filters/"
+    },
+    {
+      "title": "KLayout manual · DRC layer operations and projection metrics",
+      "url": "https://www.klayout.de/doc-qt5/klayout.pdf#page=297"
+    },
+    {
+      "title": "Cadence · Writing Physical Verification Language Rules",
+      "url": "https://community.cadence.com/cadence_blogs_8/b/cic/posts/physical-verification-language-rules-writer-new-online-course-is-out-now"
+    },
+    {
+      "title": "Cadence · What are PVL Layer Definition Rules?",
+      "url": "https://support1.cadence.com/public/docs/content/20515982.html"
+    },
+    {
+      "title": "Cadence · What are the PVL Rule Commands for Boolean Operations?",
+      "url": "https://support1.cadence.com/public/docs/content/20515951.html"
+    },
+    {
+      "title": "Cadence · How to Measure External Distance with PVL Rule – exte?",
+      "url": "https://support1.cadence.com/public/docs/content/20516169.html"
+    },
+    {
+      "title": "Cadence · How to Check Density in PVL?",
+      "url": "https://support1.cadence.com/public/docs/content/20515971.html"
+    },
+    {
+      "title": "Cadence · Get Your Wings – Pegasus Results Viewer",
+      "url": "https://community.cadence.com/cadence_blogs_8/b/di/posts/pegasus-get-your-wings-pegasus-results-viewer"
+    },
+    {
+      "title": "V. Tripathi et al. · In Design DFM Rule Scoring and Fixing Method using ICV, figures 3 and 19–21",
+      "url": "https://arxiv.org/abs/1805.10016"
+    },
+    {
+      "title": "Synopsys · Accelerating 20nm Double Patterning Verification with IC Validator",
+      "url": "https://www.synopsys.com/content/dam/synopsys/implementation%26signoff/white-papers/ic_validator_wp.pdf"
+    },
+    {
+      "title": "KLayout manual · DRC runsets, shielding",
+      "url": "https://www.klayout.de/doc/manual/drc_runsets.html"
+    },
+    {
+      "title": "Synopsys · IC Validator WorkBench",
+      "url": "https://www.synopsys.com/implementation-and-signoff/physical-verification/icv-workbench.html"
+    },
+    {
+      "title": "Synopsys · Design Rule Checks Using IC Validator VUE",
+      "url": "https://www.synopsys.com/implementation-and-signoff/resources/videos/drc-three.html"
+    },
+    {
+      "title": "Siemens · Rule Deck Comparison Doesn't Have to be Difficult",
+      "url": "https://blogs.sw.siemens.com/calibre/2015/05/19/rule-deck-comparison-doesnt-have-to-be-difficult/"
+    },
+    {
+      "title": "Synopsys · Select/Unselect DRC Rule Checks for IC Validator Run",
+      "url": "https://www.synopsys.com/videos/drc-four.html"
+    },
+    {
+      "title": "Cadence · How to Create Link Layers from Edge Pairs File in Advanced Node Color Designs?",
+      "url": "https://support1.cadence.com/public/docs/content/20516004.html"
+    },
+    {
+      "title": "Cadence · How to Divide a Layer with PVL Rules – docolor, tricolor, and quadcolor?",
+      "url": "https://support1.cadence.com/public/docs/content/20516205.html"
+    }
+  ],
+  "modules": [
+    {
+      "title": "Calibre SVRF · Separate cut coverage from enclosure",
+      "lesson": "Read the operand order before measuring a via. Subtracting metal from a cut exposes every uncovered fragment, including an isolated cut with no nearby metal. A separate enclosure test measures the margin around a covered cut. With axis-aligned rectangles, subtract like coordinates in the outward direction and take the smallest of the four margins. Keep both rule names visible during debug. The synthetic SVRF fragment uses micrometres, while the drawing records integer nanometres.",
+      "evidence": "Unvalidated SVRF fragment · V1 and M2 already mapped\nV1_MISS { V1 NOT M2 }\nV1_RIM  { ENCLOSURE V1 M2 < 0.012 }\nSynthetic rectangles in nm   xlo  ylo  xhi  yhi\nM2                            10   10  110   90\nV1 a                          22   22   42   42\nV1 b                          80   60  103   78\nV1 c                         104   28  124   48\nV1 d                         180   30  200   50\nScore RIM only on fully covered cuts in this exercise.",
+      "refs": [
+        0,
+        1
+      ],
+      "tasks": [
+        {
+          "ask": "Which two-token operand suffix follows V1 to emit the uncovered part in V1_MISS? Enter the operator and layer separated by one space.",
+          "answer": [
+            "NOT M2"
+          ],
+          "why": "Set difference preserves the portion of V1 outside M2. Reversing operands exposes unused metal instead.",
+          "deliverable": "Sketch both ordered differences for cut c and mark the output a reviewer needs."
+        },
+        {
+          "ask": "Which fully covered cut triggers the strict V1_RIM check? Enter one cut ID.",
+          "answer": [
+            "b"
+          ],
+          "why": "The threshold is 12 nm. Cut a has 12 nm minimum enclosure, while b has only 7 nm on the right.",
+          "deliverable": "Write an SVRF test block for a second metal layer and draw the two threshold cases."
+        },
+        {
+          "ask": "With all other boundaries fixed, how far must the right boundary of M2 move outward to clear V1_RIM for b? Enter integer nm.",
+          "answer": [
+            "5"
+          ],
+          "why": "The right margin must grow from 110 − 103 = 7 to 12 nm. The top margin already equals 12 nm.",
+          "deliverable": "Record the modified rectangle and recompute the uncovered area of c after the edit."
+        },
+        {
+          "ask": "How much total area does V1_MISS expose before edits? Enter integer nm².",
+          "answer": [
+            "680"
+          ],
+          "why": "Cut c contributes (124 − 110) × 20 = 280 nm² and d contributes 400 nm². Cuts a and b contribute zero.",
+          "deliverable": "Create a three-row coverage test table for full overlap, partial overlap and disjoint rectangles."
+        },
+        {
+          "ask": "An engineer clips V1 to M2 with AND before V1_MISS. How many nonempty fragments can that modified check return? Enter an integer.",
+          "answer": [
+            "0"
+          ],
+          "why": "Every point of the intersection lies in M2. Subtracting M2 from it empties the result.",
+          "deliverable": "Draw a dependency diagram with separate branches for raw-cut coverage and enclosed-cut margin. Mark the faulty connection."
+        }
+      ]
+    },
+    {
+      "title": "Calibre TVF · Audit generated SVRF before running DRC",
+      "lesson": "Compile-time TVF lets a Tcl loop generate a family of SVRF checks. Review the text it emits before investigating missing markers. A table can contain duplicate identifiers, and a format conversion can erase a meaningful fraction of a nanometre. This exercise assumes a 0.1 nm layout grid and matching rule precision. Check each identifier against an independent specification, then convert each emitted limit back to the table units. Retain boundary probes for every layer.",
+      "evidence": "Unvalidated TVF fragment · synthetic spacing table in nm\nset rows {M2 44.0 M3 46.2 M3 50.0 M5 60.0}\nforeach {ly nm} $rows {\n    set limit [format %.3f [expr {$nm / 1000.0}]]\n    tvf::VERBATIM [format {SP_%s { EXTERNAL %s < %s }} $ly $ly $limit]\n}\nSpec, in order     M2 44.0   M3 46.2   M4 50.0   M5 60.0\nProbe gaps on M3   G1 45.9   G2 46.1   G3 46.2   G4 46.4",
+      "refs": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "tasks": [
+        {
+          "ask": "Which SVRF rule identifier would appear twice in the generated text? Enter the complete identifier.",
+          "answer": [
+            "SP_M3"
+          ],
+          "why": "The second and third pairs supply M3 to the SP_%s template. Duplicate definitions need correction before compilation.",
+          "deliverable": "Draft a Tcl duplicate-name guard that stops generation and displays both row indices."
+        },
+        {
+          "ask": "Which token should replace the layer field paired with 50.0 to restore the specification? Enter the layer name.",
+          "answer": [
+            "M4"
+          ],
+          "why": "Only the third row differs in layer identity. The 50.0 nm requirement belongs to M4.",
+          "deliverable": "Prepare an ordered diff of expected and emitted identifiers with both operand and rule name columns."
+        },
+        {
+          "ask": "What limit does the current format emit for the 46.2 nm row? Enter µm to three decimals.",
+          "answer": [
+            "0.046"
+          ],
+          "why": "46.2 ÷ 1000 = 0.0462 µm. Formatting to three decimals drops 0.0002 µm.",
+          "deliverable": "Show how the formatted value affects all four gap decisions for the corrected layer table."
+        },
+        {
+          "ask": "Which Tcl floating-point format token preserves every 0.1 nm grid point in micrometres with the fewest fixed decimal places? Enter a token starting with %.",
+          "answer": [
+            "%.4f"
+          ],
+          "why": "A grid step is 0.0001 µm. Fixed-point output therefore needs four digits after the decimal point.",
+          "deliverable": "Generate three adjacent limits on the grid and verify the round trip from nm to µm and back."
+        },
+        {
+          "ask": "After fixing only the duplicated layer, which M3 probe escapes detection solely because of formatting? Enter one probe ID.",
+          "answer": [
+            "G2"
+          ],
+          "why": "The strict comparison should report 45.9 and 46.1 nm. A 46.0 nm limit catches only 45.9 nm.",
+          "deliverable": "Save the corrected generated SP_M3 block alongside assertions for gaps one grid step below, at and above the limit."
+        }
+      ]
+    },
+    {
+      "title": "Calibre RVE · Trace an edge through a projection filter",
+      "lesson": "An edge may intersect a window without being contained by it. Clipping retains the common interval, while whole-edge selection accepts only an edge whose two endpoints lie inside the closed window. For parallel facing edges with spans [a,b] and [c,d], the projected length is max(0, min(b,d) − max(a,c)). Trace a suspect RVE result back through those choices. A check filter changes the displayed list, so preserve the full results database when comparing candidate pairs with final violations.",
+      "evidence": "Synthetic RVE audit · isolated pairs, coordinates in nm\nUnvalidated SVRF candidate check   NEAR { EXTERNAL M4 < 0.040 }\nPolicy in pseudocode   clip A to W, keep gap < 40 and projection >= 30\nPair    A span   W span    B span   gap\np1      0..90    10..80    50..92    38\np2     15..75    10..80    46..88    37\np3     10..80    10..80    10..55    40\np4     12..70    10..80    15..54    36\np5      0..70    10..80    70..95    18\nRVE database   NEAR p1 p2 p4 p5    LONG p4\nVisible rule   LONG",
+      "refs": [
+        0,
+        1,
+        5,
+        6
+      ],
+      "tasks": [
+        {
+          "ask": "How long is p1's retained A segment after the policy clip? Enter integer nm.",
+          "answer": [
+            "70"
+          ],
+          "why": "The common interval runs from 10 through 80. Its length is 80 − 10 nm.",
+          "deliverable": "Draw p1 with the original edge, the clipped edge and the portion facing B in three colors."
+        },
+        {
+          "ask": "Which pair has positive gap below the limit and only an endpoint in common along the projection axis? Enter one pair ID.",
+          "answer": [
+            "p5"
+          ],
+          "why": "The clipped A ends at 70 and B starts at 70. They share a coordinate with zero projected length.",
+          "deliverable": "Perturb the start of B by ±1 nm and tabulate how the interval intersection changes."
+        },
+        {
+          "ask": "Which required LONG pair is missing if an author used whole-edge containment in place of clipping? Enter one pair ID.",
+          "answer": [
+            "p1"
+          ],
+          "why": "p1 extends beyond W but retains exactly 30 nm of projection at a gap of 38 nm. Whole-edge containment rejects it before measurement.",
+          "deliverable": "Write two pseudocode derivations for the competing policies and attach the smallest distinguishing layout."
+        },
+        {
+          "ask": "Keeping every other coordinate fixed, by how many nm must the lower endpoint of p2's B decrease to meet LONG? Enter a positive integer.",
+          "answer": [
+            "1"
+          ],
+          "why": "Current projection is 75 − 46 = 29 nm. A start at 45 gives exactly 30 nm with a passing candidate gap.",
+          "deliverable": "Specify a regression sweep for both the 30 nm projection boundary and the 40 nm gap boundary."
+        },
+        {
+          "ask": "Which hidden rule should be included in RVE to prove p1 survived the initial distance test? Enter its rule name.",
+          "answer": [
+            "NEAR"
+          ],
+          "why": "The full database lists p1 under NEAR. The active filter hides that intermediate result.",
+          "deliverable": "Draft an RVE debug record with the visible check list, candidate pair IDs, measured gaps and first differing derivation."
+        }
+      ]
+    },
+    {
+      "title": "Pegasus PVL · Follow a datatype into a derived width check",
+      "lesson": "Read PVL from the command at the left to any output at the right. A layer_map entry associates an input layer and datatype with an internal number, and layer_def gives that number a working name. The Boolean AND operation clips overlapping polygon area. Width on this derived geometry can expose a narrow intersection even when both original rectangles are wide enough. Audit the mapping and inspect the intermediate polygon before weakening a limit or changing the metal.",
+      "evidence": "Unvalidated PVL fragment · dimensions in µm\nlayer_def STRIPE 501\nlayer_map 30 -datatype 1 501\nlayer_def ZONE 502\nlayer_map 75 -datatype 0 502\nand STRIPE ZONE -output LOCAL\nrule LOCAL_W {\n    width LOCAL -lt 0.040\n}\nSynthetic x spans in nm, all y spans 0..200\n30/0 drawing 0..90     30/1 annotation 60..110\n75/0 zone   30..95     intent uses drawing only",
+      "refs": [
+        7,
+        8,
+        9
+      ],
+      "tasks": [
+        {
+          "ask": "Which numeric token directly after -datatype in the STRIPE map should replace the current value? Enter a single digit.",
+          "answer": [
+            "0"
+          ],
+          "why": "The intended drawing is 30/0. The current value 1 selects annotation geometry.",
+          "deliverable": "Draft the corrected pair of layer_def and layer_map statements and add one test polygon on each datatype."
+        },
+        {
+          "ask": "What is the width of the LOCAL polygon under the current map? Enter integer nm.",
+          "answer": [
+            "35"
+          ],
+          "why": "The selected annotation intersects the zone over x = 60 to 95. The 200 nm y span makes 35 nm the narrow dimension.",
+          "deliverable": "Record the four vertices of LOCAL under the current map and identify the edges responsible for LOCAL_W."
+        },
+        {
+          "ask": "Under the intended mapping, what is the signed width margin above the minimum? Enter integer nm, using a minus sign for a deficit.",
+          "answer": [
+            "20"
+          ],
+          "why": "The drawing and zone overlap from 30 to 90 nm. Subtract the 40 nm minimum from this 60 nm width.",
+          "deliverable": "Compare the two derived polygons with an overlay and list which original boundaries define each side."
+        },
+        {
+          "ask": "Which two-token suffix on the Boolean line names the layer consumed by width? Enter the flag followed by the layer.",
+          "answer": [
+            "-output LOCAL"
+          ],
+          "why": "The output option assigns the shared area to LOCAL, the input immediately following width.",
+          "deliverable": "Write a second PVL derivation for the part of STRIPE outside ZONE and give it a distinct output name."
+        },
+        {
+          "ask": "If a revised policy flags widths strictly below 45 nm, what constraint should follow width LOCAL? Enter the flag and the µm value to three decimals separated by a space.",
+          "answer": [
+            "-lt 0.045"
+          ],
+          "why": "The strict less-than flag stays unchanged. Dividing 45 nm by 1000 gives 0.045 µm.",
+          "deliverable": "Author a separate named rule block and a compact expected-results table for 44, 45 and 46 nm strips."
+        }
+      ]
+    },
+    {
+      "title": "Pegasus PVL · Convert spacing pairs into mask conflicts",
+      "lesson": "PVL exte measures separations between outward-facing edges. For this synthetic double-patterning rule, each qualifying pair forces its two shapes onto opposite masks. A link file preserves the endpoints of each relation. The create_color_link command builds the link layer from edge pairs, and docolor partitions the nodes into two outputs subject to these links. To debug a conflict, alternate colors along each path. Traversing an odd cycle would force the starting node to have both colors.",
+      "evidence": "Unvalidated PVL fragment · isolated pair measurements in µm\nrule MASK_GAP {\n    exte ROUTE -lt 0.060\n}\nSynthetic pair export · gaps in nm, no other candidates\npair     AB  BC  AC  CD  AD  BD  DE\ngap      47  54  58  51  57  60  46\nPseudocode   write qualifying pairs to links.ep\n             create_color_link from links.ep\n             docolor with ROUTE nodes and imported links\nNo stitches allowed. A is fixed to RED. Other mask is BLUE.",
+      "refs": [
+        7,
+        10,
+        20,
+        21,
+        14
+      ],
+      "tasks": [
+        {
+          "ask": "Which candidate exactly meets the threshold and must be excluded from links.ep? Enter the two-letter pair ID.",
+          "answer": [
+            "BD"
+          ],
+          "why": "0.060 µm equals 60 nm. The strict comparison omits BD.",
+          "deliverable": "Write the edge-pair export as a sorted adjacency list and include the gap beside every link."
+        },
+        {
+          "ask": "What single PVL command converts the exported edge-pair file into the layer that docolor needs? Enter the command token.",
+          "answer": [
+            "create_color_link"
+          ],
+          "why": "The edge-pair file is input to create_color_link. The resulting link layer carries the constraint between node shapes.",
+          "deliverable": "Specify a file-to-layer audit with expected endpoint IDs, duplicate handling and the number of imported links."
+        },
+        {
+          "ask": "Which one link must disappear to break both triangles in a single edit? Enter its pair ID as printed.",
+          "answer": [
+            "AC"
+          ],
+          "why": "ABC and ACD share only AC. Removing it leaves an even four-node cycle plus a leaf.",
+          "deliverable": "Draw both odd cycles, mark their shared link and demonstrate why removing AB alone leaves a conflict."
+        },
+        {
+          "ask": "Assuming a change can increase only the AC gap, what is the least increase that permits two masks? Enter integer nm.",
+          "answer": [
+            "2"
+          ],
+          "why": "At 58 + 2 = 60 nm, AC leaves the link set. All remaining cycles have even length.",
+          "deliverable": "Make a two-row ECO test comparing 59 and 60 nm and list the links that change membership."
+        },
+        {
+          "ask": "If AC alone is removed, what color must E take? Enter the mask name.",
+          "answer": [
+            "RED"
+          ],
+          "why": "A is red, so D is blue via AD. The DE link forces E to be red.",
+          "deliverable": "Record a complete assignment of all five nodes and check every remaining link for opposite colors."
+        }
+      ]
+    },
+    {
+      "title": "Pegasus Results Viewer · Reconcile overlapping density windows",
+      "lesson": "A density value depends on the area being sampled. In this exercise the denominator is the window area inside the die after removing exclusions, and the numerator is the union of allowed metal inside that region. Compare the boundary policy with the rule before proposing fill. In Pegasus Results Viewer, review each run separately, inspect window properties and use the density heatmap to locate adjacent failures. One fill rectangle can change several overlapping windows, so keep a per-window area ledger.",
+      "evidence": "Synthetic PVL density policy in pseudocode · areas in µm²\nDIE x=0..100 y=0..20    window 40×20 µm    x step 20 µm\nRetain clipped windows. Report 100 × allowed_metal / usable_area < 30\nID    start_x(µm)   excluded   allowed_metal\nw0           0            0            248\nw1          20          100            196\nw2          40          100            207\nw3          60            0            260\nw4          80            0            124\nRV notes    run A flags w1 w2    run B flags w1 w2 w4\nRun B uses 800 minus exclusions for every denominator.\nNew clear fill patch x=46..51 y=2..5 µm, legal in both windows",
+      "refs": [
+        11,
+        12
+      ],
+      "tasks": [
+        {
+          "ask": "What density should the clipped boundary window w4 show under the stated policy? Enter percent to one decimal, without the percent sign.",
+          "answer": [
+            "31.0"
+          ],
+          "why": "Only 20 × 20 = 400 µm² lies inside the die. The metal covers 124 ÷ 400 = 31%.",
+          "deliverable": "Outline the boundary window and label the clipped area and the outside-die region on a coordinate sketch."
+        },
+        {
+          "ask": "By how many percentage points does run B understate w4 density? Enter a positive number to one decimal.",
+          "answer": [
+            "15.5"
+          ],
+          "why": "Run B computes 100 × 124 ÷ 800 = 15.5%. The correct density is 31%, a difference of 15.5 points.",
+          "deliverable": "Write a short discrepancy report naming the two runs, the window coordinate and the differing denominator expressions."
+        },
+        {
+          "ask": "How much extra allowed metal does w1 need to reach the threshold exactly? Enter integer µm².",
+          "answer": [
+            "14"
+          ],
+          "why": "The usable area is 800 − 100 = 700 µm². At 30% the target is 210 µm², leaving 210 − 196 = 14 µm².",
+          "deliverable": "Reconstruct the low-density rows from the input and rank each by required additional area."
+        },
+        {
+          "ask": "How much new area does the proposed patch contribute to the sum of all window numerators? Enter integer µm².",
+          "answer": [
+            "30"
+          ],
+          "why": "The physical patch has area 5 × 3 = 15 µm². It lies entirely in both w1 and w2 and contributes once to each.",
+          "deliverable": "Create a patch-to-window incidence matrix showing the physical area once and every window contribution separately."
+        },
+        {
+          "ask": "After adding the patch, what is the lowest density among all five windows using the intended policy? Enter percent to two decimals without a percent sign.",
+          "answer": [
+            "30.14"
+          ],
+          "why": "Window w1 reaches 100 × 211 ÷ 700 ≈ 30.14%. Window w2 reaches 31.71% and every other window is at least 31%.",
+          "deliverable": "Prepare a before-and-after heatmap legend with a distinct bin for values within 0.2 percentage points of the minimum."
+        }
+      ]
+    },
+    {
+      "title": "IC Validator PXL · Return the edge that needs repair",
+      "lesson": "A PXL enclosure workflow can preserve both the violation and the edge responsible for it. Use enclose_error for a violation result and enclose_edge when a later operation needs boundary geometry. With a cut as the first operand and a pad as the second, requesting LAYER2 directs the edge output to the pad. Compute a candidate outward growth as max(0, target − measured). For a shared straight edge, take the largest required movement across its cuts, then recheck nearby spacing.",
+      "evidence": "Unvalidated PXL fragments · target E = 0.018 µm\nmiss = enclose_error(CUT, PAD, < E, extension = RADIAL);\nfix = enclose_edge(CUT, PAD, < E, extension = RADIAL,\n                   output_layer = LAYER2);\nSynthetic straight-edge measurements in nm\npad edge    cut    margin    neighbor gap\nright       a        11           51\nright       b        15           51\nleft        c        18           62\ntop         d        14           49\nMove the full edge. Growth reduces its gap one-for-one.\nNeighbor gap must remain at least 45 nm.",
+      "refs": [
+        13,
+        14
+      ],
+      "tasks": [
+        {
+          "ask": "Which PXL function in the fragment produces the boundary geometry used for a proposed edit? Enter the function name.",
+          "answer": [
+            "enclose_edge"
+          ],
+          "why": "The fix assignment requests edge geometry. The miss assignment preserves the violation result.",
+          "deliverable": "Draw a two-branch PXL dataflow that keeps a reportable error alongside candidate growth geometry."
+        },
+        {
+          "ask": "What value must output_layer take to retain the PAD edge with this operand order? Enter the enum token.",
+          "answer": [
+            "LAYER2"
+          ],
+          "why": "PAD is the second operand. The requested output follows that position.",
+          "deliverable": "Annotate the argument list with input roles and show which geometry a cut-side edge marker would highlight instead."
+        },
+        {
+          "ask": "What single outward movement of the right edge would satisfy both a and b before considering its neighbor? Enter integer nm.",
+          "answer": [
+            "7"
+          ],
+          "why": "The 18 nm target leaves deficits of 7 and 3 nm. The same edge moves for both cuts, so the larger deficit controls.",
+          "deliverable": "Tabulate both post-growth margins and explain the excess movement caused by adding the deficits."
+        },
+        {
+          "ask": "If only the right edge moves as far as neighboring spacing permits, what enclosure deficit remains at a? Enter integer nm.",
+          "answer": [
+            "1"
+          ],
+          "why": "The gap permits 51 − 45 = 6 nm of growth. Cut a would reach 17 nm against an 18 nm requirement.",
+          "deliverable": "Propose a coordinated edit of the neighboring shape and compute the resulting legal gap."
+        },
+        {
+          "ask": "Which currently failing edge can reach the required enclosure exactly by growth alone while respecting its gap? Enter the edge name.",
+          "answer": [
+            "top"
+          ],
+          "why": "The top needs 4 nm, leaving exactly 49 − 4 = 45 nm of separation. The right edge needs more than its available space.",
+          "deliverable": "Prepare a per-edge decision table showing required growth, available space and the reason for holding any repair."
+        }
+      ]
+    },
+    {
+      "title": "IC Validator PXL · Isolate radial, intersecting and look_thru effects",
+      "lesson": "Separate the distance metric from the conditions that admit a measurement. An endpoint with offsets dx and dy has radial distance √(dx² + dy²), even when parallel projection is zero. Intersections and intervening geometry need their own probes. The PXL option names below appear in a published enclosure example. The synthetic matrix illustrates controlled experiments only. Establish actual option behavior for a given release by changing one setting per run and retaining a simple control that should always fire.",
+      "evidence": "Unvalidated PXL option fragment inside enclose_error\nextension = RADIAL, extension_look_past = POINT_TO_POINT,\nintersecting = { ACUTE }, look_thru = NOT_CONTAINED\nSynthetic comparison · distance < 25 nm, 1 means reported\nRun     change from base        control  corner  crossing  blocked\nB       none                       1       1       1        0\nP       projection only            1       0       1        0\nI       omit acute crossings       1       1       0        0\nL       vary look_thru only        1       1       1        1\nCorner dx=12 nm dy=16 nm projection=0 nm\nControl parallel gap=19 nm   crossing angle=35 degrees\nBlocked probe has an intervening feature. Run labels are local.",
+      "refs": [
+        13,
+        14,
+        6,
+        15
+      ],
+      "tasks": [
+        {
+          "ask": "What radial endpoint distance does the corner probe present? Enter integer nm.",
+          "answer": [
+            "20"
+          ],
+          "why": "The distance is √(12² + 16²) = √400 = 20 nm, below the strict 25 nm threshold.",
+          "deliverable": "Draw the radial search boundary and the zero-projection corner on the same scaled diagram."
+        },
+        {
+          "ask": "Holding dy fixed at 16 nm, what is the smallest whole-nanometre dx at or above the current value that escapes a strict radial check? Enter integer nm.",
+          "answer": [
+            "20"
+          ],
+          "why": "The boundary is √(25² − 16²) = √369 ≈ 19.21 nm. A 19 nm offset still fails, while 20 nm clears.",
+          "deliverable": "Build two corner cases bracketing the radial boundary and retain their squared distances to avoid display rounding."
+        },
+        {
+          "ask": "Which named option in the fragment selects the angle class isolated by comparing B and I? Enter the parameter name.",
+          "answer": [
+            "intersecting"
+          ],
+          "why": "Only the crossing result changes and 35° lies in the acute class. The fragment places ACUTE in the intersecting set.",
+          "deliverable": "Add a right-angle control and an obtuse crossing to the experiment, keeping the intersection point fixed."
+        },
+        {
+          "ask": "Which additional run should be compared with B to isolate the intervening feature's sensitivity to look_thru? Enter one run ID.",
+          "answer": [
+            "L"
+          ],
+          "why": "Run L changes only look_thru and flips only the blocked probe. This observation applies to the supplied experiment.",
+          "deliverable": "Design a matched pair of layouts differing only by the intervening feature. Specify the option values and tool release fields to capture."
+        },
+        {
+          "ask": "Which two runs have equal total marker counts but disagree on whether the crossing is reported? Enter their IDs alphabetically separated by one space.",
+          "answer": [
+            "I P"
+          ],
+          "why": "Both I and P report two probes. I drops the crossing and P drops the corner, so equal totals conceal different decisions.",
+          "deliverable": "Record a per-probe comparison between these runs and identify the two differing geometries in a review note."
+        }
+      ]
+    },
+    {
+      "title": "ICV VUE and ICVWB · Locate a marker across revisions",
+      "lesson": "Use IC Validator VUE to identify a reported check and IC Validator WorkBench to inspect its layout context. Match the original layout revision, hierarchy path and database units before measuring anything. For a 90° counterclockwise instance rotation, a local point (x,y) becomes (−y,x) before adding the placement origin. Normals rotate by the same matrix without translation. Overlay an edited layout as a separate revision to distinguish an expected boundary shift from a misplaced marker.",
+      "evidence": "Synthetic VUE and ICVWB investigation\nCheck PAD_RIM   run R7   layout rev7   path TOP/U9\nLayout rev7 and rev8   2000 database units per µm\nLocal PAD right edge midpoint (160,80) database units\nLocal outward unit normal (+1,0)\nU9 rotation +90° CCW   origin (2100,3100) nm\nU8 rotation   0°       origin (2100,3100) nm\nR7 measured enclosure 13 nm   target 18 nm\nrev8 only change   PAD right edge moved +10 local database units\nCurrent viewer tab rev8   overlay available rev7",
+      "refs": [
+        13,
+        16,
+        17,
+        19
+      ],
+      "tasks": [
+        {
+          "ask": "Which layout revision should be selected to reproduce the original R7 measurement? Enter the revision token.",
+          "answer": [
+            "rev7"
+          ],
+          "why": "R7 identifies rev7 as its layout. The active tab contains a later pad edit.",
+          "deliverable": "Write a reproducibility header with run ID, layout revision, top cell, hierarchy path and coordinate units."
+        },
+        {
+          "ask": "What is the global x coordinate of the original edge midpoint in U9? Enter integer nm.",
+          "answer": [
+            "2060"
+          ],
+          "why": "Each database unit is 0.5 nm. After rotation the x offset is −80 × 0.5 = −40 nm, giving 2100 − 40 = 2060 nm.",
+          "deliverable": "Annotate a scaled U9 sketch with local axes, placement origin and the transformed edge midpoint."
+        },
+        {
+          "ask": "What is the original global y coordinate of that same midpoint in U9? Enter integer nm.",
+          "answer": [
+            "3180"
+          ],
+          "why": "The rotated y offset is the original x coordinate, 160 × 0.5 = 80 nm. Adding the origin gives 3180 nm.",
+          "deliverable": "Compute the corresponding point for U8 and write a diagnostic for selecting the wrong instance."
+        },
+        {
+          "ask": "In which signed top-level axis direction should the edited edge move in U9? Enter a plus or minus sign followed by the axis letter.",
+          "answer": [
+            "+Y"
+          ],
+          "why": "The rotation maps the local outward normal (+1,0) to (0,+1). The origin leaves a direction vector unchanged.",
+          "deliverable": "Overlay old and new edge segments and label the normal and predicted offset in both coordinate systems."
+        },
+        {
+          "ask": "If the cut stays fixed, what enclosure should a fresh rev8 measurement return at this edge? Enter integer nm.",
+          "answer": [
+            "18"
+          ],
+          "why": "Ten database units correspond to 5 nm. Outward growth adds 5 nm to the original 13 nm.",
+          "deliverable": "Plan a PAD_RIM rerun and a separate spacing regression. Record the evidence needed to retire the old marker."
+        }
+      ]
+    },
+    {
+      "title": "Cross-tool qualification · Compare physical decisions by case ID",
+      "lesson": "A migration between SVRF, PVL and PXL needs an independent reference calculation. Export the same synthetic cells with stable pair identifiers, normalize coordinates, and collapse duplicate markers for each pair. Compute missed pairs as expected minus observed and extra pairs as observed minus expected. Compare membership before comparing marker shapes. For a mismatch, inspect the earliest intermediate layer or predicate that differs. Keep the test selection, enabled switches, layout revision and numerical precision with each result set.",
+      "evidence": "Synthetic contract in pseudocode · one grid step is 1 nm\nReport if covered AND gap < 40 nm AND projection >= 20 nm\nPair ID             A   B   C   D   E   F   G   H\ncovered             1   1   1   1   0   1   1   1\ngap nm             39  40  35  33  20  39  41  37\nprojection nm      20  25  19  35  38  21  50   0\nRaw marker exports, identical layout and candidate IDs\nCalibre RVE         A D F F\nPegasus RV          A B D F\nICV VUE             D F H\nCandidate switch log   Pegasus gap <= 40   ICV projection > 20\nICV also added a corner branch accepting H independently.",
+      "refs": [
+        0,
+        5,
+        7,
+        12,
+        13,
+        17,
+        18
+      ],
+      "tasks": [
+        {
+          "ask": "Which pairs should appear in the reference output? Enter their IDs alphabetically, separated by single spaces.",
+          "answer": [
+            "A D F"
+          ],
+          "why": "A meets the projection boundary, and D and F satisfy all three predicates. B and G miss the gap, C and H miss projection, and E lacks coverage.",
+          "deliverable": "Build a truth table with one column per predicate and keep the first rejection reason for each pair."
+        },
+        {
+          "ask": "After collapsing repeated pair IDs, how many Calibre pairs disagree with the contract? Enter an integer.",
+          "answer": [
+            "0"
+          ],
+          "why": "The two F records reduce to one. The remaining set is exactly A, D and F.",
+          "deliverable": "Specify a marker key that also distinguishes separate instances of the same local edge pair."
+        },
+        {
+          "ask": "Which extra Pegasus pair isolates use of an inclusive gap threshold? Enter one ID.",
+          "answer": [
+            "B"
+          ],
+          "why": "Only B has a gap of exactly 40 nm with both remaining predicates satisfied. The inclusive comparison admits it.",
+          "deliverable": "Draft the corrected PVL exte comparison in µm and retain three fixtures that bracket 40 nm."
+        },
+        {
+          "ask": "What fraction of required pairs does ICV detect before any corrections? Enter recall as a percent to two decimals without the percent sign.",
+          "answer": [
+            "66.67"
+          ],
+          "why": "D and F are correct detections out of three required pairs. H is extra, so recall is 100 × 2 ÷ 3.",
+          "deliverable": "Prepare a comparison of recall and precision after removing the independent corner branch while keeping the current projection test."
+        },
+        {
+          "ask": "If the ICV corner branch is disabled and nothing else changes, which required pair still fails to appear? Enter one ID.",
+          "answer": [
+            "A"
+          ],
+          "why": "A has projection exactly 20 nm. The strict greater-than predicate still excludes this boundary case after H is removed.",
+          "deliverable": "Write a release decision for all three implementations. Attach a rerun plan with each corrected predicate and an expected pair-set diff."
+        }
+      ]
+    }
+  ]
+}

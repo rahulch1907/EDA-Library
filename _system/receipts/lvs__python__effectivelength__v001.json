@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__EffectiveLength__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "EffectiveLength",
+  "version": "v001",
+  "path": "01_LVS/Python/EffectiveLength/LVS__Python__EffectiveLength__v001.zip",
+  "bytes": 4091,
+  "sha256": "5c724bdf351e4098755608fbe5b0d4bcaae64ab3318f95a31bd7d29695a36c83",
+  "added": "2026-12-18",
+  "description": "In this teaching convention effective L equals drawn L minus two end corrections. Return effective minus reference.",
+  "source": "EDA Library v12"
+}

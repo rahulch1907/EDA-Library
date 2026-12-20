@@ -1,0 +1,9 @@
+RELEASE
+
+B0 → clear
+B1 → clear
+B2 → clear
+B3 → clear
+B4 → clear
+B5 → clear
+Full case PV01 uses 500 cells. Check the failing controls after repair.

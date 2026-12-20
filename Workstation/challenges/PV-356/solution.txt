@@ -1,0 +1,4 @@
+SPACE_0003, SPACE_0001
+
+SPACE_0003 · 79 nm should pass
+SPACE_0001 · 37 nm should flag

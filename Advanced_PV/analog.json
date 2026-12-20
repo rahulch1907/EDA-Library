@@ -1,0 +1,696 @@
+{
+  "sources": [
+    {
+      "title": "University of Toronto · ECE1371, Mismatch",
+      "url": "https://www.eecg.toronto.edu/~johns/ece1371/slides/ECE1371_Mismatch-2.pdf"
+    },
+    {
+      "title": "Iowa State University · EE 505, Lecture 27, common-centroid layouts",
+      "url": "https://class.ece.iastate.edu/rlgeiger/Randy505/lectures/EE%20505%20Lect%2027%20Spring%202025.pdf"
+    },
+    {
+      "title": "Cadence · Automated Custom Physical Design Flow Guide, capacitor layout and noise prevention",
+      "url": "https://web.eecs.utk.edu/~dbouldin/courses/651/acpdflow.pdf"
+    },
+    {
+      "title": "UC Berkeley · BSIM4 4.7 manual, chapters 14–15 and appendices A.14–A.15",
+      "url": "https://class.ece.iastate.edu/djchen/ee501/BSIM470_Manual.pdf"
+    },
+    {
+      "title": "Siemens · Automated constraint checks enhance analog design reliability",
+      "url": "https://static.sw.cdn.siemens.com/siemens-disw-assets/public/3X1T00l2bJRaLxUEyXRNIS/en-US/81841-Siemens-SW-Automated-constraint-checks-analog-reliability-C1-06-21.pdf"
+    },
+    {
+      "title": "Analog Devices · MT-038, Op Amp Input Bias Current",
+      "url": "https://www.analog.com/media/en/training-seminars/tutorials/MT-038.pdf"
+    },
+    {
+      "title": "Texas Instruments · OPA835 Op Amp Applications, section 16",
+      "url": "https://www.ti.com/lit/an/sloa162b/sloa162b.pdf"
+    },
+    {
+      "title": "Analog Devices · MT-087, Voltage References",
+      "url": "https://www.analog.com/media/en/training-seminars/tutorials/MT-087.pdf"
+    },
+    {
+      "title": "E. Salman, University of Rochester · Switching Noise and Timing Characteristics in Nanoscale Integrated Circuits",
+      "url": "https://www.hajim.rochester.edu/ece/sites/friedman/papers/Emre_Salman_PhD.pdf"
+    },
+    {
+      "title": "UC Berkeley · BSIM-CMG 111.0.0 Multi-Gate MOSFET Compact Model Technical Manual",
+      "url": "https://www.simetrix.co.uk/supplementary/Docs/BSIM-CMG/BSIM-CMG_111.0.0_Technical_Manual.pdf"
+    },
+    {
+      "title": "H. Qin et al. · The Impact of Width Granularity on FinFET Latch Operation and Optimization",
+      "url": "https://www2.eecs.berkeley.edu/bears/2004/STARS/qin-FINFET.pdf"
+    },
+    {
+      "title": "Electronics · NS-GAAFET Compact Modeling, Technological Challenges in Sub-3-nm Circuit Performance",
+      "url": "https://www.mdpi.com/2079-9292/12/6/1487"
+    },
+    {
+      "title": "IBM Research · Stacked nanosheet gate-all-around transistor to enable scaling beyond FinFET",
+      "url": "https://research.ibm.com/publications/stacked-nanosheet-gate-all-around-transistor-to-enable-scaling-beyond-finfet"
+    },
+    {
+      "title": "UC Berkeley BSIM Group · BSIM-CMG Model",
+      "url": "https://bsim.berkeley.edu/models/bsimcmg/"
+    },
+    {
+      "title": "Nanomaterials · The Impact of Ambient Temperature on Electrothermal Characteristics in Stacked Nanosheet Transistors with Multiple Lateral Stacks",
+      "url": "https://www.mdpi.com/2079-4991/13/22/2971"
+    },
+    {
+      "title": "imec · Backside power delivery and processing",
+      "url": "https://www.imec-int.com/en/articles/how-power-chips-backside"
+    },
+    {
+      "title": "imec · Comparing three power delivery options",
+      "url": "https://www.imec-int.com/en/articles/backside-power-delivery-options-dtco-study"
+    },
+    {
+      "title": "imec · Nano-through-silicon vias and buried rails",
+      "url": "https://www.imec-int.com/en/press/imec-demonstrates-backside-power-delivery-buried-power-rails-back-and-frontside-routing"
+    }
+  ],
+  "lessons": [
+    {
+      "n": 211,
+      "title": "Does alternating the fingers cancel the gradient?",
+      "concept": "A finger is a parallel strip of a transistor. If equal fingers contribute equally, the average threshold shift from a linear gradient equals the shift at their mean position. Alternating the fingers can reduce the separation of the two means while leaving a residual error.",
+      "evidence": "Finger centres x (µm)    0    2    4    6\nDevice                   A    B    A    B\nAssume one row, identical ends and no random error.\nThreshold rises by 0.15 mV per µm along +x.",
+      "ask": "What is the predicted mean threshold of A minus that of B?",
+      "choices": [
+        "0 mV",
+        "−0.30 mV",
+        "+0.30 mV",
+        "−0.60 mV"
+      ],
+      "answer": 1,
+      "why": "A averages (0 + 4)/2 = 2 µm and B averages (2 + 6)/2 = 4 µm. The signed separation is −2 µm, so the predicted shift is −2 × 0.15 = −0.30 mV.",
+      "trap": "Counting two fingers on each side verifies equal size. Position sets the systematic shift.",
+      "deliverable": "Reassign the four positions to cancel the shift and tabulate both means.",
+      "refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "n": 212,
+      "title": "Find the centroid of a split capacitor",
+      "concept": "A capacitor bank may contain several unit plates inside one layout instance. For a small linear change in capacitance per area, weight each centre by its nominal capacitance. This tests relative mismatch even when the two banks have different totals.",
+      "evidence": "Instance   centre (µm)   units\nA1         (0,0)           3\nA2         (8,4)           1\nB1         (0,2)           1\nB2         (?,?)           1\nAssume identical units and ignore wiring.",
+      "ask": "Where should B2 be centred to cancel every linear gradient in the A/B ratio?",
+      "choices": [
+        "(8,2) µm",
+        "(2,1) µm",
+        "(4,2) µm",
+        "(4,0) µm"
+      ],
+      "answer": 3,
+      "why": "A has centre ((3 × 0 + 8)/4, (3 × 0 + 4)/4) = (2,1). The two B centres must sum to (4,2). Subtracting (0,2) leaves (4,0).",
+      "trap": "Giving A1 and A2 equal weight puts A at (4,2), even though A1 carries three times as much capacitance.",
+      "deliverable": "Change A1 to five units and solve for the new B2 centre before snapping it to a grid.",
+      "refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "n": 213,
+      "title": "Check a curved variation across a matched row",
+      "concept": "A shared centre cancels a linear spatial term. If the local shift also depends on x², the mean of x² measures the exposure to curvature. Devices at opposite ends of a row can shift in the same direction.",
+      "evidence": "Equal units, x in µm\nA at −3 and +3     B at −1 and +1\nAssume shift (ppm) = 12x + 5x² for each unit.\nMaximum relative difference = 30 parts per million (ppm).",
+      "ask": "How does the mean shift of A minus B compare with the limit?",
+      "choices": [
+        "+40 ppm, fails",
+        "0 ppm, passes",
+        "+20 ppm, passes",
+        "+45 ppm, fails"
+      ],
+      "answer": 0,
+      "why": "Both means of x are zero. The means of x² are 9 and 1, so the residual is 5 × (9 − 1) = 40 ppm. That exceeds the limit by 10 ppm.",
+      "trap": "Squaring the mean position discards the spread of unit positions. The model requires squaring each position first.",
+      "deliverable": "Build a three-column table of x, x² and shift for each unit, then halve the pitch and recompute the error.",
+      "refs": [
+        1
+      ]
+    },
+    {
+      "n": 214,
+      "title": "Size a pair for a residual offset budget",
+      "concept": "Local random threshold differences remain after careful placement. A common empirical model makes the standard deviation of a pair difference inversely proportional to the square root of each device area. A repeatable shift moves the centre of that distribution.",
+      "evidence": "Assume identical device areas S in µm².\nPair standard deviation σ = 3 mV·µm / √S\nFixed offset = +0.5 mV, independent of S\nDesign test |fixed offset| + 3σ ≤ 3.5 mV",
+      "ask": "What is the smallest allowed area per device among the candidates?",
+      "choices": [
+        "4 µm²",
+        "6.25 µm²",
+        "9 µm²",
+        "18 µm²"
+      ],
+      "answer": 2,
+      "why": "The three-standard-deviation allowance is 3.5 − 0.5 = 3 mV, giving σ ≤ 1 mV. Thus √S must be at least 3 µm and S must be at least 9 µm².",
+      "trap": "The coefficient already describes a pair difference. Applying another factor of √2 would count the same variation twice.",
+      "deliverable": "Plot the design test against area for two different fixed offsets and mark both minimum areas.",
+      "refs": [
+        0
+      ]
+    },
+    {
+      "n": 215,
+      "title": "Restore a capacitor ratio after routing",
+      "concept": "Matched unit plates can still acquire unequal wiring capacitance. A parasitic that connects the same two nodes as a bank adds in parallel. Preserving a ratio requires the fractional additions to match across banks.",
+      "evidence": "Extracted bank     plate     added wire\nA                  800 fF    12 fF\nB                  400 fF     4 fF\nAssume both routes terminate on the same quiet reference as the plates.\nOnly positive trim capacitance can be added.",
+      "ask": "Which single trim restores an exact A/B ratio of 2?",
+      "choices": [
+        "Add 4 fF to A",
+        "Add 2 fF to B",
+        "Add 4 fF to B",
+        "Add 8 fF to A"
+      ],
+      "answer": 1,
+      "why": "Extraction gives 812 fF and 404 fF. Holding A fixed requires B = 812/2 = 406 fF, a 2 fF increase. The trim makes both additions 1.5% of their plate values.",
+      "trap": "Balancing the added capacitances in absolute units changes the smaller bank by a larger fraction.",
+      "deliverable": "Add a switched neighbour to the sketch and identify which coupling term would need a switching waveform to evaluate.",
+      "refs": [
+        2,
+        0
+      ]
+    },
+    {
+      "n": 216,
+      "title": "Trace an offset to a nearby well edge",
+      "concept": "The well proximity effect (WPE) arises when dopant scattering near a well mask edge changes the local channel environment. Distance to that edge can affect threshold even when two devices have identical drawn dimensions.",
+      "evidence": "Pair passes the layout versus schematic check.\nDistance (µm)                   A      B\nChannel to only nearby well edge 0.4    1.2\nGate to active ends, both sides  0.3    0.3\nAssume a test layout with independently movable well edges.",
+      "ask": "Which controlled edit tests the WPE hypothesis most directly?",
+      "choices": [
+        "Extend both active ends of A by 0.8 µm",
+        "Move A’s well edge 0.8 µm farther from A",
+        "Move A’s well contact 0.8 µm toward A",
+        "Extend A’s metal route by 0.8 µm"
+      ],
+      "answer": 1,
+      "why": "The well edge would then be 0.4 + 0.8 = 1.2 µm from A, equal to B. Re-extract the geometry and compare the simulated pair offset with identical bias and wiring.",
+      "trap": "A well contact sets a local electrical connection. Moving it can change resistance while leaving the implant boundary fixed.",
+      "deliverable": "Sketch the two well outlines and mark the unchanged active ends and contacts.",
+      "refs": [
+        3,
+        4
+      ]
+    },
+    {
+      "n": 217,
+      "title": "Compare isolation stress at both gate ends",
+      "concept": "Shallow trench isolation (STI) separates active silicon regions and can stress a nearby transistor. Models may weight a near boundary more heavily than a distant one. A simple reciprocal-distance check illustrates why total active length can be misleading.",
+      "evidence": "Single gates, length L = 0.2 µm\nGate-edge to active-end gaps SA and SB (µm)\nA   0.1   0.7\nB   0.3   0.5\nTeaching score S = 1/(SA + L/2) + 1/(SB + L/2)",
+      "ask": "Which comparison follows from this geometry score?",
+      "choices": [
+        "A and B tie at 5.00 µm⁻¹",
+        "B exceeds A by 2.08 µm⁻¹",
+        "A exceeds B by 2.08 µm⁻¹",
+        "A exceeds B by 5.00 µm⁻¹"
+      ],
+      "answer": 2,
+      "why": "A gives 1/0.2 + 1/0.8 = 6.25 µm⁻¹. B gives 1/0.4 + 1/0.6 ≈ 4.17 µm⁻¹. The score difference is about 2.08 µm⁻¹. A process model is needed to predict the electrical sign.",
+      "trap": "Both pairs of gaps sum to 0.8 µm. Averaging the gaps before taking reciprocals hides the closest boundary.",
+      "deliverable": "Sweep SA from 0.1 to 0.7 µm at fixed total gap and identify the minimum score.",
+      "refs": [
+        3
+      ]
+    },
+    {
+      "n": 218,
+      "title": "Audit missing stress data after finger merging",
+      "concept": "A compact model converts extracted dimensions into electrical corrections. In the BSIM4 4.7 stress model, a multi-finger device requires a positive space between neighbouring fingers as well as the two outer active gaps. A default zero can disable a correction.",
+      "evidence": "Assume the documented BSIM4 4.7 defaults.\nNF = finger count, SD = gap between adjacent gates.\nMerged device   NF 4   SA 240 nm   SB 240 nm   SD absent\nDrawing         gate pitch 200 nm   gate length 60 nm\nGates are identical and equally spaced.",
+      "ask": "What SD should the extractor report for this merged device?",
+      "choices": [
+        "140 nm",
+        "200 nm",
+        "240 nm",
+        "600 nm"
+      ],
+      "answer": 0,
+      "why": "Pitch measures centre to centre. Subtract the two half lengths, giving 200 − 30 − 30 = 140 nm. After correcting extraction, verify that the simulator receives this value and applies the stress model.",
+      "trap": "The first-to-last centre span of 600 nm covers three pitches. SD describes one edge-to-edge gap.",
+      "deliverable": "Draw the four gate intervals to scale and mark the distances used by the merged model.",
+      "refs": [
+        3
+      ]
+    },
+    {
+      "n": 219,
+      "title": "Compare two well proximity annotations",
+      "concept": "Some models use several integrals to capture how well boundaries affect the channel. BSIM4 combines three of them with model coefficients before calculating a threshold correction. Comparing just one integral can reverse the inferred ordering.",
+      "evidence": "Assume identical baseline thresholds and WPE enabled.\nIntegrals     SCA    SCB    SCC\nA             0.30   0.02   0.04\nB             0.24   0.08   0.04\nExample correction = 10 mV × (SCA + 2 × SCB + 0.5 × SCC)",
+      "ask": "How much does the correction shift A relative to B?",
+      "choices": [
+        "+0.60 mV",
+        "0 mV",
+        "−1.20 mV",
+        "−0.60 mV"
+      ],
+      "answer": 3,
+      "why": "The weighted values are 0.30 + 0.04 + 0.02 = 0.36 and 0.24 + 0.16 + 0.02 = 0.42. The A minus B correction is 10 × (−0.06) = −0.60 mV.",
+      "trap": "A has the larger SCA. The larger SCB of B contributes twice as strongly here, so the ranking changes.",
+      "deliverable": "Solve for the SCB weight that gives zero differential correction, holding the extracted integrals fixed.",
+      "refs": [
+        3
+      ]
+    },
+    {
+      "n": 220,
+      "title": "Separate well and isolation contributions",
+      "concept": "A circuit can respond nonlinearly when two layout effects change together. Four simulations at a fixed bias allow you to estimate an interaction by checking how much the effect of one change depends on the other. The comparison uses a common baseline.",
+      "evidence": "Input offset (µV) for one extracted pair\n                         STI off    STI on\nWell proximity off          20         50\nWell proximity on           80        140\nOnly these model corrections vary. Random variation is off.",
+      "ask": "How far above the additive prediction is the combined offset?",
+      "choices": [
+        "10 µV",
+        "30 µV",
+        "50 µV",
+        "60 µV"
+      ],
+      "answer": 1,
+      "why": "The isolated increments are 80 − 20 = 60 µV and 50 − 20 = 30 µV. The additive prediction is 20 + 60 + 30 = 110 µV. The combined result is 30 µV higher.",
+      "trap": "Adding 80 and 50 µV directly includes the original 20 µV twice. The residual alone cannot identify a particular physical coupling.",
+      "deliverable": "Repeat the four-run comparison at a second bias and report whether the interaction changes sign.",
+      "refs": [
+        3,
+        4
+      ]
+    },
+    {
+      "n": 221,
+      "title": "Budget the voltage drop on op-amp input routes",
+      "concept": "An operational amplifier can draw a small direct current at each input. In a test with equal ideal source voltages, the voltage at each input falls by its own current times its path resistance. The difference appears as an input error.",
+      "evidence": "Both sources held at 0.8 V, feedback disconnected.\nInput    Current into pin    Extracted series resistance\n +           20 nA                 1.5 kΩ\n −           25 nA                 1.0 kΩ\nAssume fixed currents and no other loads.",
+      "ask": "What input error V+ minus V− does the wiring produce?",
+      "choices": [
+        "+5 µV",
+        "−10 µV",
+        "−5 µV",
+        "−55 µV"
+      ],
+      "answer": 2,
+      "why": "The plus input loses 20 × 1.5 = 30 µV and the minus input loses 25 × 1.0 = 25 µV. The plus pin sits 5 µV lower, giving a signed error of −5 µV.",
+      "trap": "A larger current can produce a smaller drop if its path resistance is lower. Using only the difference between the two currents loses that information.",
+      "deliverable": "Calculate the plus-path resistance that cancels the error at this bias and retest it with both currents equal.",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "n": 222,
+      "title": "Read the phase margin after output extraction",
+      "concept": "An op-amp output resistance and added load capacitance can introduce a pole that delays the feedback signal. For a conventional negative feedback loop with one unity crossing, phase margin is 180° plus the loop phase where the gain reaches 0 dB. That frequency can move after extraction.",
+      "evidence": "Assume one crossing and a required margin of 50°.\nCase                 MHz    Gain (dB)   Phase\nSchematic             12        0       −118°\nExtracted, extra 3 pF  9        0       −136°\nExtracted, extra 3 pF 12       −4       −149°",
+      "ask": "Which result belongs in the extracted stability review?",
+      "choices": [
+        "44°, short by 6°",
+        "31°, short by 19°",
+        "62°, clears by 12°",
+        "56°, clears by 6°"
+      ],
+      "answer": 0,
+      "why": "The extracted loop reaches 0 dB at 9 MHz, giving 180° − 136° = 44°. This misses the target by 6°. The next check is a load sweep to see how much margin the output route consumes.",
+      "trap": "Reading the new phase at the old crossing gives 31°, even though the gain there is already below unity.",
+      "deliverable": "Prepare a three-load sweep table with a separate crossing frequency and phase margin for every load.",
+      "refs": [
+        6
+      ]
+    },
+    {
+      "n": 223,
+      "title": "Count connected emitters in a bandgap reference",
+      "concept": "A bandgap reference uses a difference in bipolar base-emitter voltages to generate a voltage that rises with absolute temperature. For ideal devices carrying equal total currents, this difference is the thermal voltage times the natural logarithm of the larger-to-smaller connected emitter area ratio.",
+      "evidence": "Small device    1 unit connected\nLarge device    8 units drawn, 2 have open emitter contacts\nAssume disconnected units carry no current.\nThermal voltage = 26 mV. Use ln(6) ≈ 1.792 and ln(8) ≈ 2.079.",
+      "ask": "How does the positive voltage difference change from the intended value?",
+      "choices": [
+        "It rises by 7.5 mV",
+        "It falls by 13.5 mV",
+        "It stays at 54.1 mV",
+        "It falls by 7.5 mV"
+      ],
+      "answer": 3,
+      "why": "The effective area ratio falls from 8 to 6. The change is 26 × (1.792 − 2.079) ≈ −7.5 mV. A connectivity trace on each emitter can locate the two lost units.",
+      "trap": "Losing a quarter of the area does not imply losing a quarter of the voltage. The area enters a logarithm.",
+      "deliverable": "Draw an eight-unit emitter table and calculate the voltage change if only one contact is open.",
+      "refs": [
+        7
+      ]
+    },
+    {
+      "n": 224,
+      "title": "Find the drift left by a resistor ratio",
+      "concept": "A bandgap adds a decreasing base-emitter voltage to a scaled voltage difference that rises with temperature. If routing changes the temperature dependence of the resistor ratio, the scale factor itself contributes to drift. Differentiating a product requires a term from each factor.",
+      "evidence": "Local model Vref = VBE + K × ΔVBE\nAt 25 °C, K = 10 and ΔVBE = 54 mV.\nSlopes per kelvin\nVBE −1.80 mV     ΔVBE +0.180 mV     K +0.0004\nAssume no other drift terms.",
+      "ask": "What first-order slope remains at 25 °C?",
+      "choices": [
+        "0 µV/K",
+        "+21.6 µV/K",
+        "+2.16 µV/K",
+        "+216 µV/K"
+      ],
+      "answer": 1,
+      "why": "The slopes at fixed K cancel because −1.80 + 10 × 0.180 = 0 mV/K. The additional term is 54 mV × 0.0004/K = 0.0216 mV/K, or +21.6 µV/K.",
+      "trap": "The given K slope is its absolute change per kelvin. Scaling that change by K again introduces a factor of ten.",
+      "deliverable": "Use linear approximations for all three quantities at 24 °C and 26 °C and estimate the slope by a centred difference.",
+      "refs": [
+        7
+      ]
+    },
+    {
+      "n": 225,
+      "title": "Trace a guard ring back to its reference",
+      "concept": "A substrate guard ring collects current and returns it to a bias node. A shared conductor can move that node when another circuit switches. A continuity check alone cannot bound this voltage because the return path has finite impedance.",
+      "evidence": "Resistive snapshot, currents flow toward ideal ground.\nRing collects 0.4 mA through a private 2 Ω segment.\nIt then shares 0.5 Ω with a 6 mA digital return.\nAlternative route is a private 4 Ω total to ground.\nAssume fixed currents and a ring voltage limit of 2 mV.",
+      "ask": "Which routing assessment follows from the extracted paths?",
+      "choices": [
+        "Shared reaches 4.0 mV and private reaches 1.6 mV, so only private passes",
+        "Shared reaches 1.0 mV and private reaches 1.6 mV, so both pass",
+        "Shared reaches 3.2 mV and private reaches 2.4 mV, so both fail",
+        "Shared reaches 0.8 mV and private reaches 1.6 mV, so both pass"
+      ],
+      "answer": 0,
+      "why": "The first drop is 0.4 × 2 = 0.8 mV. The shared segment adds (6 + 0.4) × 0.5 = 3.2 mV. The private alternative gives 0.4 × 4 = 1.6 mV.",
+      "trap": "Ranking routes by resistance alone misses the current carried by the common segment.",
+      "deliverable": "Find the maximum digital current the shared route can tolerate and identify where to probe the ring voltage.",
+      "refs": [
+        2,
+        8
+      ]
+    },
+    {
+      "n": 226,
+      "title": "Translate a width target into whole fins",
+      "concept": "A fin field-effect transistor (FinFET) uses a narrow vertical silicon body. A rectangular tri-gate wraps the top and both sidewalls, so the ideal gated width per fin is the top width plus twice the height. Adding fins changes this width in discrete steps.",
+      "evidence": "Assume one gate finger and no electrical width corrections.\nFin height 35 nm     top width 6 nm     fin pitch 32 nm\nRequired gated width ≥ 250 nm\nLegal counts are 2, 3, 4 and 5.",
+      "ask": "Which smallest legal choice meets the target?",
+      "choices": [
+        "3 fins giving 228 nm",
+        "5 fins giving 380 nm",
+        "2 fins giving 152 nm",
+        "4 fins giving 304 nm"
+      ],
+      "answer": 3,
+      "why": "Each fin contributes 2 × 35 + 6 = 76 nm. The target divided by 76 is about 3.29, so four fins are needed. Three fall short by 22 nm.",
+      "trap": "Pitch sets the lateral spacing of neighbouring fins. Substituting pitch for gated width confuses footprint with channel geometry.",
+      "deliverable": "Make a sizing table for the four counts and add the distance between the first and last fin centres.",
+      "refs": [
+        9,
+        10
+      ]
+    },
+    {
+      "n": 227,
+      "title": "Recover the count from split FinFET instances",
+      "concept": "In the BSIM-CMG multi-gate model, NFIN counts fins per finger and NF counts parallel gate fingers. Their product counts active gate crossings. Sum those products over parallel instances after confirming the terminals match.",
+      "evidence": "Intended device     NFIN 3    NF 4\nExtracted X         NFIN 3    NF 2\nExtracted Y         NFIN 3    NF 1\nX and Y have identical terminal nets and unit multiplicity.\nOne additional three-fin dummy gate is tied off.",
+      "ask": "What discrepancy should the reviewer investigate?",
+      "choices": [
+        "One missing active fin crossing",
+        "Three missing active fin crossings",
+        "No missing active crossings",
+        "Six missing active fin crossings"
+      ],
+      "answer": 1,
+      "why": "The intended device has 3 × 4 = 12 active crossings. The two extracted instances contribute 3 × 2 + 3 × 1 = 9. A missing active finger would explain the deficit of three.",
+      "trap": "Including the tied-off gate restores the drawn count while leaving the intended signal with only nine crossings.",
+      "deliverable": "Mark each active gate net on a four-finger sketch and reconcile the count before and after adding a dummy.",
+      "refs": [
+        9,
+        4
+      ]
+    },
+    {
+      "n": 228,
+      "title": "Fit a mirror ratio into the allowed fin counts",
+      "concept": "A current mirror compares a reference branch with an output branch. With identical bias and equal current per active fin crossing, the nominal current ratio is a ratio of integers. Layout restrictions can eliminate an otherwise exact solution.",
+      "evidence": "Each branch consists of identical two-fin fingers.\nDesired output/reference current ratio = 1.5\nReference requires at least 6 crossings.\nThe two branches together may use at most 22 crossings.\nAssume identical currents per crossing.",
+      "ask": "Which pair of reference and output counts satisfies all three constraints?",
+      "choices": [
+        "8 and 12",
+        "6 and 9",
+        "10 and 12",
+        "10 and 15"
+      ],
+      "answer": 0,
+      "why": "The exact ratio requires counts 2k and 3k. Both must be even, so k must be even. The reference minimum rules out k = 2. With k = 4, the pair uses 8 + 12 = 20 crossings.",
+      "trap": "The pair 6 and 9 meets the ratio and area budget, but nine crossings cannot be made from two-fin fingers.",
+      "deliverable": "Find the smallest total count for the same ratio if the reference minimum rises to ten crossings.",
+      "refs": [
+        9,
+        10
+      ]
+    },
+    {
+      "n": 229,
+      "title": "Check whether equal fin totals give equal current",
+      "concept": "An extraction rule may combine gates that share terminals. A compact model can also depend on how many fins each individual finger carries. A controlled current comparison can test whether the grouping is accurate enough for a particular use.",
+      "evidence": "Same length, bias, temperature and ideal wiring\nOriginal   4 fingers × 3 fins    calibrated 30.0 µA per finger\nMerged     2 fingers × 6 fins    calibrated 58.8 µA per finger\nAcceptance requires current within 1% of original.",
+      "ask": "What should the verification report say about the merge?",
+      "choices": [
+        "Accept, no shift",
+        "Accept, 0.5% low",
+        "Reject, 2.0% low",
+        "Reject, 4.0% low"
+      ],
+      "answer": 2,
+      "why": "The original gives 4 × 30.0 = 120 µA. The merged device gives 2 × 58.8 = 117.6 µA. The change relative to the original is −2.4/120 = −2%, outside the tolerance.",
+      "trap": "Counting twelve crossings in each case omits the dependence on fins per finger. The supplied calibration already includes that dependence.",
+      "deliverable": "Calculate the acceptable current range for a six-fin finger and repeat the merge test at another bias.",
+      "refs": [
+        9
+      ]
+    },
+    {
+      "n": 230,
+      "title": "Choose a quantized mirror layout that survives extraction",
+      "concept": "A mirror can meet a nominal fin ratio and still lose accuracy when current flows through its source wiring. Source voltage rise reduces the effective gate drive. A local linear approximation uses transconductance, the change in drain current per volt of gate drive, to estimate that loss.",
+      "evidence": "Fixed reference current 100 µA, target output 150 ± 1 µA.\nUse output I ≈ I₀ − gm × ΔVs. Ignore higher-order terms.\nCandidate   Fins   I₀ (µA)   gm (mS)   ΔVs (mV)\nA             7      140       0.7       0\nB             8      160       0.8      10\nC             8      160       0.8      12\nD             9      180       0.9      20",
+      "ask": "Which candidate should advance to full simulation?",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": 2,
+      "why": "The estimated output currents are 140, 152, 150.4 and 162 µA. Only C lies in the 149–151 µA interval. Its 12 mV source rise costs 0.8 × 12 = 9.6 µA.",
+      "trap": "Choosing the lowest resistance for a fixed fin count maximizes current here, but the output must also stay below the upper limit.",
+      "deliverable": "Derive the acceptable source voltage rise for eight fins and test both endpoints in a circuit simulator.",
+      "refs": [
+        9,
+        10
+      ]
+    },
+    {
+      "n": 231,
+      "title": "Audit the perimeter of a nanosheet stack",
+      "concept": "A gate-all-around (GAA) transistor surrounds each conducting sheet with a gate. For rectangular sheets, the sum of the gated perimeters provides a geometric check on model inputs. Spaces between sheets add to the height of the stack without adding silicon perimeter.",
+      "evidence": "One stack of three identical sheets\nSheet width 24 nm    thickness 5 nm    vertical gap 10 nm\nReported total gated width 159 nm\nAssume sharp corners and no electrical corrections.",
+      "ask": "Which model mapping explains the reported width exactly?",
+      "choices": [
+        "One broad face and both narrow faces per sheet",
+        "Both broad faces and one narrow face per sheet",
+        "Both broad faces alone per sheet",
+        "All four faces per sheet"
+      ],
+      "answer": 1,
+      "why": "The report implies 159/3 = 53 nm per sheet, or 24 + 24 + 5. A fully wrapped rectangle gives 2 × (24 + 5) = 58 nm per sheet, totalling 174 nm. One narrow face per sheet is missing.",
+      "trap": "The outer bounding box includes the gaps and hides the internal faces. Each sheet has its own perimeter.",
+      "deliverable": "Repeat the perimeter audit for two stacks with different sheet widths and equal sheet counts.",
+      "refs": [
+        11,
+        12
+      ]
+    },
+    {
+      "n": 232,
+      "title": "Separate shared and per-sheet resistance",
+      "concept": "Stacked nanosheets can share a contact while offering parallel conduction paths. In a linear resistance approximation, the shared contact carries the total current. Its contribution survives when more sheets are added.",
+      "evidence": "Small drain voltage, identical sheets and ideal gate\nEach sheet branch, including its private extensions   360 Ω\nCombined source and drain contact resistance          30 Ω\nThe 30 Ω is shared by the entire stack.\nTest both three and four active sheets.",
+      "ask": "Which pair of terminal resistances should the model predict, in that order?",
+      "choices": [
+        "150 Ω and 120 Ω",
+        "130 Ω and 97.5 Ω",
+        "120 Ω and 90 Ω",
+        "150 Ω and 112.5 Ω"
+      ],
+      "answer": 0,
+      "why": "With three sheets, 360/3 + 30 = 150 Ω. With four, 360/4 + 30 = 120 Ω. Increasing the sheet count removes 30 Ω from the parallel part alone.",
+      "trap": "Dividing 390 Ω by the sheet count assigns each branch its own independent contact and understates the shared drop.",
+      "deliverable": "Plot measured resistance against inverse sheet count and identify the physical meaning of the intercept.",
+      "refs": [
+        11,
+        12
+      ]
+    },
+    {
+      "n": 233,
+      "title": "Resolve overlap between device and wiring models",
+      "concept": "A transistor model may include the capacitance between the gate and a nearby contact. A field solver can include the same region during wiring extraction. An audit must identify the two terminals and physical region covered by each contribution before adding values.",
+      "evidence": "Gate to drain at a single bias, all values in fF\nDevice total 0.82 includes local fringe 0.12\nField solver total 0.35 includes that same fringe 0.12\nAssume all other contributions are distinct and additive.\nThe device model is fixed.",
+      "ask": "How much extracted capacitance should remain, and what is the combined total?",
+      "choices": [
+        "0.35 fF remaining, 1.17 fF total",
+        "0.11 fF remaining, 0.93 fF total",
+        "0.12 fF remaining, 0.94 fF total",
+        "0.23 fF remaining, 1.05 fF total"
+      ],
+      "answer": 3,
+      "why": "Remove the duplicate 0.12 fF once from the solver contribution, giving 0.35 − 0.12 = 0.23 fF. Adding the fixed model gives 0.82 + 0.23 = 1.05 fF.",
+      "trap": "Subtracting twice removes the physical fringe entirely. The goal is to represent it once at the agreed boundary.",
+      "deliverable": "Sketch the gate, contact and route, then assign each capacitance region to a single model.",
+      "refs": [
+        9,
+        11
+      ]
+    },
+    {
+      "n": 234,
+      "title": "Test a model at a sheet width left out of the fit",
+      "concept": "A compact model approximates a transistor for circuit simulation. A useful check tests a geometry withheld from calibration, with current and capacitance evaluated separately. Similar current can coexist with a different charge response and therefore a different switching delay.",
+      "evidence": "Calibrated widths 16 and 24 nm. Test width 20 nm.\nSame terminal voltages and temperature in both sets.\nQuantity              Reference    Model\nDrain current (µA)       200         204\nGate capacitance (fF)    0.50        0.46\nMaximum absolute error relative to reference = 5% per quantity.",
+      "ask": "What is the correct acceptance decision at 20 nm?",
+      "choices": [
+        "Accept both because the mean absolute error is 5%",
+        "Reject current only because its error is 4%",
+        "Reject capacitance only because its error is 8%",
+        "Reject both because the errors have opposite signs"
+      ],
+      "answer": 2,
+      "why": "The current error is 4/200 = 2%. The capacitance error is −0.04/0.50 = −8%. Check the charge and parasitic capacitance models at this geometry before accepting the fit.",
+      "trap": "Averaging the two error magnitudes gives 5%, which masks the failed capacitance limit.",
+      "deliverable": "Add a second withheld width and design a table that flags the largest error for each quantity across bias points.",
+      "refs": [
+        9,
+        11,
+        13
+      ]
+    },
+    {
+      "n": 235,
+      "title": "Check a repeated thermal pulse in a sheet stack",
+      "concept": "Heat from one switching pulse can remain when the next pulse starts. A first-order thermal model tracks the rise above ambient as the device heats and cools. For a repeating waveform, the temperature at each cycle boundary eventually repeats.",
+      "evidence": "Illustrative nanosheet thermal model\nAmbient 70 °C, continuous on-state rise 30 K\nEach on interval closes half the gap to the hot steady state.\nEach off interval halves the rise above ambient.\nAssume constant on-state power and a peak limit of 88 °C.",
+      "ask": "What peak temperature does the periodic model predict?",
+      "choices": [
+        "85 °C, passes",
+        "100 °C, fails",
+        "80 °C, passes",
+        "90 °C, fails"
+      ],
+      "answer": 3,
+      "why": "Let p be the peak rise. Cooling leaves p/2. The next heating interval takes that halfway toward 30 K, giving p = p/4 + 15. Hence p = 20 K and the peak is 70 + 20 = 90 °C.",
+      "trap": "The first pulse from ambient peaks at 85 °C. Using that value for every cycle discards the stored heat.",
+      "deliverable": "Tabulate five cycles from a cold start and compare the fifth peak with the periodic limit.",
+      "refs": [
+        9,
+        14
+      ]
+    },
+    {
+      "n": 236,
+      "title": "Locate an open across the wafer",
+      "concept": "Treat a backside feed, a nano-through-silicon via (nTSV), a buried rail and a source contact as separate conductors. Only explicitly recognized cuts join adjacent conductors.",
+      "evidence": "Expected path   B1 → nTSV → BPR → CA → S\nIsland 4   B1 nTSV\nIsland 9   BPR CA S\nBoth islands carry the label VDD.",
+      "ask": "Which interface should you isolate first?",
+      "choices": [
+        "B1 to nTSV",
+        "nTSV to buried rail",
+        "CA to source",
+        "Supply label to global net"
+      ],
+      "answer": 1,
+      "why": "Only the nTSV to buried power rail (BPR) edge crosses the two connectivity components. Plot their common footprint and check the derived landing mask.",
+      "trap": "Forcing global VDD connectivity can hide an open feed.",
+      "deliverable": "Build three cut-deletion tests and predict the two components of each graph.",
+      "refs": [
+        15,
+        17
+      ]
+    },
+    {
+      "n": 237,
+      "title": "Budget the via landing margin",
+      "concept": "A worst-case overlay budget must leave the required enclosure on the narrower side. Analyze each axis separately for a rectangular landing.",
+      "evidence": "All dimensions in nm. Centered 20 × 22 via on a 38 × 46 landing.\nOverlay bound ±5 in x and ±4 in y.\nMinimum enclosure 5 on all sides.",
+      "ask": "What is the smallest centered landing change that passes?",
+      "choices": [
+        "No change",
+        "Add 1 nm in x",
+        "Add 2 nm in y",
+        "Add 2 nm in x"
+      ],
+      "answer": 3,
+      "why": "The remaining x margin is (38−20)/2−5 = 4 nm. The y margin is 8 nm. Adding 2 nm to the full width restores one nanometer on each side.",
+      "trap": "A nominally centered via can lose its enclosure after registration.",
+      "deliverable": "Draw four extreme offsets and export signed clearances for all edges.",
+      "refs": [
+        15
+      ]
+    },
+    {
+      "n": 238,
+      "title": "Register a flipped backside map",
+      "concept": "A coordinate map must state its origin, reflection axis and alignment offset. Validate it with an asymmetric landmark before checking overlays.",
+      "evidence": "Coordinates in µm. Front frame width 800.\nFixture transform x′ = 800 − x + 3 and y′ = y − 2.\nBackside fiducial (146, 52). Measured front center (656, 51).",
+      "ask": "What is measured minus predicted in the front frame?",
+      "choices": [
+        "(−1, +1) µm",
+        "(+1, −1) µm",
+        "(+2, −1) µm",
+        "(+510, −1) µm"
+      ],
+      "answer": 0,
+      "why": "The prediction is (657, 50). Subtract it from (656, 51). Record the signs so that the overlay team can reproduce the offset.",
+      "trap": "A second mirror can appear correct on a symmetric die.",
+      "deliverable": "Choose three non-collinear fiducials and implement a forward and inverse transform test.",
+      "refs": [
+        15
+      ]
+    },
+    {
+      "n": 239,
+      "title": "Trade a shorter rail for extra access resistance",
+      "concept": "Separating supply routing from signal routing can shorten the power path. Include vertical contacts and shared segments when comparing the two options.",
+      "evidence": "Front route 2 Ω. Back route 0.4 Ω shared rail + two 2.4 Ω accesses in parallel.\nLoad 20 mA. All other resistances identical.",
+      "ask": "What happens to resistive drop on the modeled section?",
+      "choices": [
+        "It falls by 32 mV",
+        "It rises by 16 mV",
+        "It falls by 8 mV",
+        "It stays at 40 mV"
+      ],
+      "answer": 2,
+      "why": "The two equal accesses combine to 1.2 Ω. The rail brings that to 1.6 Ω, giving 32 mV against the original 40 mV.",
+      "trap": "The shared rail carries the full current. Including it in both branches would halve its resistance by mistake.",
+      "deliverable": "Repeat the calculation with one missing access and propose a connectivity monitor.",
+      "refs": [
+        16,
+        17
+      ]
+    },
+    {
+      "n": 240,
+      "title": "Separate routing relief from a power claim",
+      "concept": "A design and technology comparison needs a controlled baseline. Isolate buried rails first, then change the supply side while holding utilization, activity, corners and package assumptions fixed.",
+      "evidence": "Experiment     Rail       Power    Load    Drop\nA              surface    front    40 mA   60 mV\nB              buried     front    40 mA   52 mV\nC              buried     back     32 mA   42 mV\nA and B use the same activity map. C uses a different map.",
+      "ask": "Which additional run isolates the supply-side change from B?",
+      "choices": [
+        "Run A with slower clocks",
+        "Run C with B’s activity map, placement and 40 mA total load",
+        "Compare the reported drops directly",
+        "Repeat B with half its bumps"
+      ],
+      "answer": 1,
+      "why": "B and the controlled rerun both use buried rails. Reusing the load distribution makes the routing change interpretable. Document corresponding source locations and resistances as well.",
+      "trap": "A changed load map can move the worst node even when total current is fixed.",
+      "deliverable": "Specify a three-way comparison with voltage maps, congestion, worst path and a check for disconnected rails.",
+      "refs": [
+        16
+      ]
+    }
+  ]
+}

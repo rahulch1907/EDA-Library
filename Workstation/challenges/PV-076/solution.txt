@@ -1,0 +1,7 @@
+cGA, spine, vGA, vTN
+
+vTN = Substrate via
+cGA = Gate contact
+vGA = Gate input via
+spine = Output trunk
+Restore the recorded rectangles and rerun extraction. Candidate Review · control Match.

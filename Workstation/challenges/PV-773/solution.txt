@@ -1,0 +1,11 @@
+B331, B332, B333, B334, B336
+
+B330 → clear
+B331 → hold
+B332 → hold
+B333 → hold
+B334 → hold
+B335 → clear
+B336 → hold
+B337 → clear
+Full case PV23 uses 600 cells. Check the failing controls after repair.

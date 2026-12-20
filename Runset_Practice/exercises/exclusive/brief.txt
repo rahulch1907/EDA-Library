@@ -1,0 +1,8 @@
+Keep exactly one implant
+
+Keep gates with exactly one polarity tag at each point. Drop both the overlap and the unclassified gap.
+
+Hint
+Subtract the shared band from the union. Clip the result to gate area.
+
+One test removes two failure classes. Check both gap and overlap cells. Abutting implant boundaries have no shared area in this model.

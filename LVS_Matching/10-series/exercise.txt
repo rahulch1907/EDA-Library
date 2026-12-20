@@ -1,0 +1,11 @@
+Collapse a private junction
+
+A 2 kΩ and a 3 kΩ resistor share one internal node. Check whether that node can disappear.
+
+W convention · total
+
+Hint
+Check the pin list and count the endpoints on mid.
+
+Explanation
+Only two resistor ends touch mid. It is internal and the outer nets are distinct. The series sum of 2 kΩ and 3 kΩ is 5 kΩ.

@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Tcl__RunRegression__v001",
+  "area": "LVS",
+  "tool": "Tcl",
+  "name": "RunRegression",
+  "version": "v001",
+  "path": "01_LVS/Tcl/RunRegression/LVS__Tcl__RunRegression__v001.zip",
+  "bytes": 1852,
+  "sha256": "a53dbdd60e19a94deb0aafe41d2811bf129581a750ed9c2a43e043ee92ee75fc",
+  "added": "2026-12-16",
+  "description": "Compare reference and trial outcomes and separate regressions from recovered and missing runs.",
+  "source": "EDA Library v2"
+}

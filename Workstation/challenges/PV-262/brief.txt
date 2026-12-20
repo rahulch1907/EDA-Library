@@ -1,0 +1,5 @@
+Compare effective dimensions
+Which properties exceed tolerance? Enter W, L, both separated by a comma, or NONE.
+
+Hint
+For this deck, sum parallel widths as W × NF × M. Equality at tolerance passes.

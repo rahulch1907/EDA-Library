@@ -1,0 +1,15 @@
+B600, B603, B604, B611
+
+B600 → hold
+B601 → clear
+B602 → clear
+B603 → hold
+B604 → hold
+B605 → clear
+B606 → clear
+B607 → clear
+B608 → clear
+B609 → clear
+B610 → clear
+B611 → hold
+Full case PV41 uses 700 cells. Check the failing controls after repair.

@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__FirstDivergence__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "FirstDivergence",
+  "version": "v001",
+  "path": "01_LVS/Python/FirstDivergence/LVS__Python__FirstDivergence__v001.zip",
+  "bytes": 2809,
+  "sha256": "bd1d4cc11e8096a6763ba768c9aa7dece701e48668a95a56d9a17973692fe2c9",
+  "added": "2026-12-17",
+  "description": "Read [instance path, expected net, actual net] rows in root-to-leaf order. Return the first differing path or CLEAR.",
+  "source": "EDA Library v10"
+}

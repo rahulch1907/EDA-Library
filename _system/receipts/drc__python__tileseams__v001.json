@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__TileSeams__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "TileSeams",
+  "version": "v001",
+  "path": "02_DRC/Python/TileSeams/DRC__Python__TileSeams__v001.zip",
+  "bytes": 4171,
+  "sha256": "058940966572d34a4c1c371d9b9bc2b6a0540294dd572a20b5c189c81780bf98",
+  "added": "2026-12-18",
+  "description": "Double and triple counts are disjoint groups of unique markers seen exactly twice or three times. Find deduplicated count minus target.",
+  "source": "EDA Library v12"
+}

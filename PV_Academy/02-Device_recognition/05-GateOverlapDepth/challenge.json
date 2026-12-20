@@ -1,0 +1,7 @@
+{
+  "active_low": 200,
+  "active_high": 650,
+  "gate_low": 193,
+  "gate_high": 670,
+  "required": 10
+}

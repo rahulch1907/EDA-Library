@@ -1,0 +1,11 @@
+Count repeated copies
+
+Compare three copies with two explicit branches. The width on each card is for one copy.
+
+W convention · total
+
+Hint
+Watch the multiplicity step in the reduction log.
+
+Explanation
+M multiplies the card width. The reference is 300 × 3 and the extracted side is 300 + 300 × 2. Each side covers 900 nm.

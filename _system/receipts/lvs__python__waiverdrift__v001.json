@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__WaiverDrift__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "WaiverDrift",
+  "version": "v001",
+  "path": "01_LVS/Python/WaiverDrift/LVS__Python__WaiverDrift__v001.zip",
+  "bytes": 2828,
+  "sha256": "600dc72599fa577485fc9e36e4f3ae79f61913839644ac6a2837d65969eb976a",
+  "added": "2026-12-16",
+  "description": "Find active mismatches with expired waivers. Use inclusive integer YYYYMMDD dates.",
+  "source": "EDA Library v3"
+}

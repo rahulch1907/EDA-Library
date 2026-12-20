@@ -1,0 +1,13 @@
+{
+  "key": "UTIL__Bash__LogTriage__v001",
+  "area": "UTIL",
+  "tool": "Bash",
+  "name": "LogTriage",
+  "version": "v001",
+  "path": "10_Utilities/Bash/LogTriage/UTIL__Bash__LogTriage__v001.zip",
+  "bytes": 1695,
+  "sha256": "a61f74b0bfd3750f16c0ac5b6d81455df10ca55b3bf3696bb51198489055ac41",
+  "added": "2026-12-16",
+  "description": "Locate the first explicit fatal or error line and count severity labels across a run.",
+  "source": "EDA Library v2"
+}

@@ -1,0 +1,11 @@
+B255, B256, B259, B260, B261
+
+B255 → hold
+B256 → hold
+B257 → clear
+B258 → clear
+B259 → hold
+B260 → hold
+B261 → hold
+B262 → clear
+Full case PV18 uses 550 cells. Check the failing controls after repair.

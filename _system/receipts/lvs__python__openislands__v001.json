@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__OpenIslands__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "OpenIslands",
+  "version": "v001",
+  "path": "01_LVS/Python/OpenIslands/LVS__Python__OpenIslands__v001.zip",
+  "bytes": 2787,
+  "sha256": "45eba5bae5859449324e0a01c1271b34e75d3e492dea0e1f2433e6bdef4929ec",
+  "added": "2026-12-16",
+  "description": "Find terminals outside the driver island on one intended net.",
+  "source": "EDA Library v3"
+}

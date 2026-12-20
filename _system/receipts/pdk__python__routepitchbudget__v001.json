@@ -1,0 +1,13 @@
+{
+  "key": "PDK__Python__RoutePitchBudget__v001",
+  "area": "PDK",
+  "tool": "Python",
+  "name": "RoutePitchBudget",
+  "version": "v001",
+  "path": "05_PDK/Python/RoutePitchBudget/PDK__Python__RoutePitchBudget__v001.zip",
+  "bytes": 2832,
+  "sha256": "598dbca5a32b7ce65f8468b5b1a20ede18fa8b2ea9952be08a5f8d403bb46ed8",
+  "added": "2026-12-16",
+  "description": "Compute pitch minus minimum width and spacing for a simple uniform track grid. All distances in nm.",
+  "source": "EDA Library v5"
+}

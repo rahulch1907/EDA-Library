@@ -1,0 +1,13 @@
+{
+  "key": "PD__OpenROAD__ALUSweep__v001",
+  "area": "PD",
+  "tool": "OpenROAD",
+  "name": "ALUSweep",
+  "version": "v001",
+  "path": "08_Physical_Design/OpenROAD/ALUSweep/PD__OpenROAD__ALUSweep__v001.zip",
+  "bytes": 7386,
+  "sha256": "c9a2bd80ea62b29f7f03bf60597869e22153d6ad17736cd7be11614f127ba27c",
+  "added": "2026-12-16",
+  "description": "Full ALU16 experiment runner, plan, metric extraction, plotting and original instructions.",
+  "source": "alu_automation.zip"
+}

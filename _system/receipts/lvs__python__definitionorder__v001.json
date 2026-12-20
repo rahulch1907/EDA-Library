@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__DefinitionOrder__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "DefinitionOrder",
+  "version": "v001",
+  "path": "01_LVS/Python/DefinitionOrder/LVS__Python__DefinitionOrder__v001.zip",
+  "bytes": 2839,
+  "sha256": "8b9bb622c34effa5d6da7f4cb2ac31f80a7b05fdb4f57b8da008bf7d7790cf46",
+  "added": "2026-12-17",
+  "description": "List operands read before their definition. Each row names one output followed by two inputs.",
+  "source": "EDA Library v8"
+}

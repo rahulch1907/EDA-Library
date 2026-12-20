@@ -1,0 +1,11 @@
+Reject width outside the band
+
+Apply the same 1% tolerance to a different reference width. Keep the requirement fixed.
+
+W convention · total
+
+Hint
+Calculate 1% of 800 nm.
+
+Explanation
+The new denominator is 800 nm. The same 10 nm change is now 1.25%. The corrected copy restores 800 nm.

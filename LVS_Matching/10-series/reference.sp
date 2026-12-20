@@ -1,0 +1,3 @@
+.SUBCKT DUT P N
+R1 P N 5k
+.ENDS DUT

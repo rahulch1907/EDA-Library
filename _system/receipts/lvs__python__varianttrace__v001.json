@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__VariantTrace__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "VariantTrace",
+  "version": "v001",
+  "path": "01_LVS/Python/VariantTrace/LVS__Python__VariantTrace__v001.zip",
+  "bytes": 2757,
+  "sha256": "abb12c93aea2cac924e64838902be1f73692315432d665befa96351651f5c34a",
+  "added": "2026-12-17",
+  "description": "For each [path, requested cell, instantiated cell], return paths with the wrong cell, preserving order.",
+  "source": "EDA Library v10"
+}

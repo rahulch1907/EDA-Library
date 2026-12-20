@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__WidthTable__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "WidthTable",
+  "version": "v001",
+  "path": "02_DRC/Python/WidthTable/DRC__Python__WidthTable__v001.zip",
+  "bytes": 2826,
+  "sha256": "6d727d126cbd8d6361ae0575f3f065c73129205ac0062bda2fe0850b29e45155",
+  "added": "2026-12-16",
+  "description": "Use the greatest applicable width threshold from a table of width and gap in nm.",
+  "source": "EDA Library v3"
+}

@@ -1,0 +1,11 @@
+One device or two?
+
+Try combining devices with identical terminals, model and length. Check what changes on the extracted side.
+
+W convention · total
+
+Hint
+Compare all four nets before adding the two widths.
+
+Explanation
+Both channels share Y, A, VSS and VSS. Adding 320 nm and 480 nm gives 800 nm. The number of raw device cards alone cannot decide this case.

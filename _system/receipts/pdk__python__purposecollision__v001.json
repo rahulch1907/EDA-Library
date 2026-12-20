@@ -1,0 +1,13 @@
+{
+  "key": "PDK__Python__PurposeCollision__v001",
+  "area": "PDK",
+  "tool": "Python",
+  "name": "PurposeCollision",
+  "version": "v001",
+  "path": "05_PDK/Python/PurposeCollision/PDK__Python__PurposeCollision__v001.zip",
+  "bytes": 2692,
+  "sha256": "13e7ef8cb02d25da7f7f54c52dbdaab6ed906e0dd8b2098540858f6dadd0be21",
+  "added": "2026-12-16",
+  "description": "Count duplicate layer and datatype pairs across purposes requiring one-to-one export.",
+  "source": "EDA Library v3"
+}

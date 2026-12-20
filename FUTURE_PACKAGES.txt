@@ -1,0 +1,43 @@
+FUTURE AUTOMATION DELIVERIES FOR RAHUL
+
+Use this short instruction in a new chat when requesting another automation.
+
+Please deliver each independent automation as a single versioned ZIP named
+AREA__Tool__ShortName__v001.zip for my Rahul_Automation archive. For an update,
+keep AREA, Tool and ShortName unchanged and increment the version. Use letters,
+digits and hyphens inside fields. Start each field with a letter or digit.
+Use at most 26 characters for Tool and 49 for ShortName. Use a complete ZIP
+with source, README, offline sample inputs, expected output, dependencies,
+run command, tested scope, limitations and change history. Keep internal
+filenames intact. If a single standalone script is sufficient, use its real
+extension instead of .zip. Tell me its destination folder. Never include
+company data, credentials, proprietary software or restricted decks.
+
+Choose the category by purpose. Use the implementation language as the tool
+only for scripts that are independent of a particular tool. Use Multi for
+a package spanning several tools. Example names below are illustrative.
+
+  LVS__Calibre__ReportParser__v001.zip
+  DRC__ICV__MarkerSummary__v001.py
+  PEX__Multi__SPEFCompare__v001.zip
+  REL__Pegasus__ESDReport__v001.zip
+  PD__OpenROAD__FlowAudit__v001.zip
+  MINE__Calibre__ReportParser__v002.zip
+
+AREA CODES
+  LVS    01_LVS                   Layout vs schematic
+  DRC    02_DRC                   Design rules
+  PEX    03_PEX                   Parasitic extraction
+  REL    04_ESD_EMIR              ESD and EM/IR
+  PDK    05_PDK                   PDK development
+  SIM    06_SPICE                 Circuit simulation
+  RTL    07_RTL_DV                RTL and verification
+  PD     08_Physical_Design       Physical design
+  STA    09_STA_PPA               Timing and PPA
+  UTIL   10_Utilities             Shared utilities
+  ENV    11_Infrastructure        EDA infrastructure
+  ML     12_AI_ML                 ML for EDA
+  DATA   13_Test_Data             Test data
+  DOC    14_References            References
+  MINE   90_My_Versions           My changes
+  RUN    91_Run_Results           Selected results

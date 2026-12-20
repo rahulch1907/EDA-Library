@@ -1,0 +1,7 @@
+Restore inverter drive width
+
+Keep connectivity and match device dimensions to the schematic.
+
+Measure the height of the lower active region. Compare W in both SPICE cards.
+
+The vertical gate spans the ACTIVE height. Restoring that height corrects W without changing L.

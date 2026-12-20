@@ -1,0 +1,17 @@
+{
+  "project": "changes",
+  "summary": "0 new · 1 retained · 1 removed",
+  "flags": 0,
+  "evidence": [
+    [
+      "OK",
+      "BUF / W1 / M1",
+      "Existing · 0,0,20,20"
+    ],
+    [
+      "OK",
+      "BUF / W1 / M1",
+      "Removed · 60,0,80,20"
+    ]
+  ]
+}

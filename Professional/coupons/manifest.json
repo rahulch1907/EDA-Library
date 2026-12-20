@@ -1,0 +1,278 @@
+{
+  "boundary179": {
+    "config": {
+      "kind": "NMOS",
+      "fingers": 4,
+      "width": 1200,
+      "length": 179,
+      "land": 80,
+      "gap": 740,
+      "rev": "A",
+      "fault": "None"
+    },
+    "checks": [
+      "GATE_L",
+      "GATE_L",
+      "GATE_L",
+      "GATE_L"
+    ],
+    "lvs": []
+  },
+  "boundary180": {
+    "config": {
+      "kind": "NMOS",
+      "fingers": 4,
+      "width": 1200,
+      "length": 180,
+      "land": 80,
+      "gap": 740,
+      "rev": "A",
+      "fault": "None"
+    },
+    "checks": [],
+    "lvs": []
+  },
+  "boundary181": {
+    "config": {
+      "kind": "NMOS",
+      "fingers": 4,
+      "width": 1200,
+      "length": 181,
+      "land": 80,
+      "gap": 740,
+      "rev": "A",
+      "fault": "None"
+    },
+    "checks": [],
+    "lvs": []
+  },
+  "controlP": {
+    "config": {
+      "kind": "PMOS",
+      "fingers": 4,
+      "width": 1200,
+      "length": 180,
+      "land": 80,
+      "gap": 740,
+      "rev": "A",
+      "fault": "None"
+    },
+    "checks": [],
+    "lvs": []
+  },
+  "controlNHV": {
+    "config": {
+      "kind": "NHV",
+      "fingers": 4,
+      "width": 1200,
+      "length": 320,
+      "land": 80,
+      "gap": 740,
+      "rev": "A",
+      "fault": "None"
+    },
+    "checks": [],
+    "lvs": []
+  },
+  "controlPHV": {
+    "config": {
+      "kind": "PHV",
+      "fingers": 4,
+      "width": 1200,
+      "length": 320,
+      "land": 80,
+      "gap": 740,
+      "rev": "A",
+      "fault": "None"
+    },
+    "checks": [],
+    "lvs": []
+  },
+  "revisionB": {
+    "config": {
+      "kind": "NMOS",
+      "fingers": 4,
+      "width": 1200,
+      "length": 180,
+      "land": 80,
+      "gap": 740,
+      "rev": "B",
+      "fault": "None"
+    },
+    "checks": [
+      "CA_M1",
+      "CA_M1",
+      "CA_M1",
+      "CA_M1",
+      "CA_M1"
+    ],
+    "lvs": []
+  },
+  "repairedB": {
+    "config": {
+      "kind": "NMOS",
+      "fingers": 4,
+      "width": 1200,
+      "length": 180,
+      "land": 90,
+      "gap": 740,
+      "rev": "B",
+      "fault": "None"
+    },
+    "checks": [],
+    "lvs": []
+  },
+  "defect1": {
+    "config": {
+      "kind": "NMOS",
+      "fingers": 4,
+      "width": 1200,
+      "length": 180,
+      "land": 80,
+      "gap": 740,
+      "rev": "A",
+      "fault": "Open first contact"
+    },
+    "checks": [],
+    "lvs": [
+      "M1 diffusion nets N1 / D expected S and D."
+    ]
+  },
+  "defect2": {
+    "config": {
+      "kind": "NMOS",
+      "fingers": 4,
+      "width": 1200,
+      "length": 180,
+      "land": 80,
+      "gap": 740,
+      "rev": "A",
+      "fault": "Bridge source to drain"
+    },
+    "checks": [],
+    "lvs": [
+      "Short between S and D",
+      "M1 diffusion nets S / S expected S and D.",
+      "M2 diffusion nets S / S expected S and D.",
+      "M3 diffusion nets S / S expected S and D.",
+      "M4 diffusion nets S / S expected S and D."
+    ]
+  },
+  "defect3": {
+    "config": {
+      "kind": "NMOS",
+      "fingers": 4,
+      "width": 1200,
+      "length": 180,
+      "land": 80,
+      "gap": 740,
+      "rev": "A",
+      "fault": "Split gate"
+    },
+    "checks": [],
+    "lvs": [
+      "M1 gate resolves to N1."
+    ]
+  },
+  "defect4": {
+    "config": {
+      "kind": "NMOS",
+      "fingers": 4,
+      "width": 1200,
+      "length": 180,
+      "land": 80,
+      "gap": 740,
+      "rev": "A",
+      "fault": "Wrong implant"
+    },
+    "checks": [
+      "BODY",
+      "WELL_ENC"
+    ],
+    "lvs": [
+      "M1 type or dimensions disagree with the reference.",
+      "M2 type or dimensions disagree with the reference.",
+      "M3 type or dimensions disagree with the reference.",
+      "M4 type or dimensions disagree with the reference."
+    ]
+  },
+  "defect5": {
+    "config": {
+      "kind": "PMOS",
+      "fingers": 4,
+      "width": 1200,
+      "length": 180,
+      "land": 80,
+      "gap": 740,
+      "rev": "A",
+      "fault": "Missing well"
+    },
+    "checks": [
+      "BODY",
+      "WELL_ENC"
+    ],
+    "lvs": [
+      "M1 type or dimensions disagree with the reference.",
+      "M2 type or dimensions disagree with the reference.",
+      "M3 type or dimensions disagree with the reference.",
+      "M4 type or dimensions disagree with the reference."
+    ]
+  },
+  "defect6": {
+    "config": {
+      "kind": "NMOS",
+      "fingers": 4,
+      "width": 1200,
+      "length": 180,
+      "land": 80,
+      "gap": 740,
+      "rev": "A",
+      "fault": "Partial HV marker"
+    },
+    "checks": [
+      "GATE_L",
+      "HV_ENC"
+    ],
+    "lvs": [
+      "M1 type or dimensions disagree with the reference."
+    ]
+  },
+  "defect7": {
+    "config": {
+      "kind": "NMOS",
+      "fingers": 4,
+      "width": 1200,
+      "length": 180,
+      "land": 80,
+      "gap": 740,
+      "rev": "A",
+      "fault": "Length bias"
+    },
+    "checks": [],
+    "lvs": [
+      "M1 type or dimensions disagree with the reference.",
+      "M2 type or dimensions disagree with the reference.",
+      "M3 type or dimensions disagree with the reference.",
+      "M4 type or dimensions disagree with the reference."
+    ]
+  },
+  "defect8": {
+    "config": {
+      "kind": "NMOS",
+      "fingers": 4,
+      "width": 1200,
+      "length": 180,
+      "land": 80,
+      "gap": 740,
+      "rev": "A",
+      "fault": "Via open"
+    },
+    "checks": [],
+    "lvs": [
+      "M1 diffusion nets S / N1 expected S and D.",
+      "M2 diffusion nets N1 / S expected S and D.",
+      "M3 diffusion nets S / N1 expected S and D.",
+      "M4 diffusion nets N1 / S expected S and D."
+    ]
+  }
+}

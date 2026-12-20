@@ -1,0 +1,22 @@
+{
+  "project": "publish",
+  "summary": "Ready for review · 3 declared jobs",
+  "flags": 0,
+  "evidence": [
+    [
+      "OK",
+      "INV",
+      "PASS · r4"
+    ],
+    [
+      "OK",
+      "BUF",
+      "PASS · r4"
+    ],
+    [
+      "OK",
+      "MUX",
+      "PASS · r4"
+    ]
+  ]
+}

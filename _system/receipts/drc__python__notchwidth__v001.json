@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__NotchWidth__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "NotchWidth",
+  "version": "v001",
+  "path": "02_DRC/Python/NotchWidth/DRC__Python__NotchWidth__v001.zip",
+  "bytes": 2734,
+  "sha256": "92e2d0c8ce7233f8a10e1d2b0bacc6d473534318bf7c3fb68fa52327a29ed36d",
+  "added": "2026-12-16",
+  "description": "Check paired inward-facing edges of one polygon. Pairs are ordered in nm.",
+  "source": "EDA Library v3"
+}

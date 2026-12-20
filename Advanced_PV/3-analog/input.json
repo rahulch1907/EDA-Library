@@ -1,0 +1,518 @@
+{
+  "schema": "pv-project/1",
+  "project": 3,
+  "set": 1,
+  "title": "Audit precision arrays",
+  "task": "Each letter A or B is one active finger. X is a dummy and a dot is empty. Pitch is one. x increases to the right, y upward. Each finger sees gx·x + gy·y + well/(column+1)² + stress·exposedSides ppm. Column numbers start at zero. Count the left and right edges adjacent to a dot or outside the row. Average separately within A and B. Return signed A minus B offset and centroid distance. Report four decimal places.",
+  "format": {
+    "deltaPpm": "number",
+    "gapPitch": "number"
+  },
+  "deliverable": "Submit one layout that cancels a linear gradient but retains an edge-dependent offset. Explain the result.",
+  "cases": [
+    {
+      "id": "RUN_01",
+      "input": {
+        "grid": "XBAABX\nXBAABX",
+        "gx": -11,
+        "gy": -1,
+        "well": 391,
+        "stress": 148,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_02",
+      "input": {
+        "grid": ".BAAB.\nXBAAB.",
+        "gx": 32,
+        "gy": -11,
+        "well": 411,
+        "stress": 235,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_03",
+      "input": {
+        "grid": "XBBAAX\nXABBA.",
+        "gx": -32,
+        "gy": -22,
+        "well": 282,
+        "stress": 243,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_04",
+      "input": {
+        "grid": "XBBAAX\n.ABBAX",
+        "gx": -24,
+        "gy": -3,
+        "well": 377,
+        "stress": 95,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_05",
+      "input": {
+        "grid": "XBBAA.\n.AABB.",
+        "gx": 77,
+        "gy": -6,
+        "well": 113,
+        "stress": 247,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_06",
+      "input": {
+        "grid": "XABBA.\nXBABAX",
+        "gx": 42,
+        "gy": 0,
+        "well": 250,
+        "stress": 137,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_07",
+      "input": {
+        "grid": ".ABAB.\nXAABB.",
+        "gx": -42,
+        "gy": 42,
+        "well": 247,
+        "stress": 164,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_08",
+      "input": {
+        "grid": ".BAABX\nXABAB.",
+        "gx": -63,
+        "gy": -4,
+        "well": 360,
+        "stress": 216,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_09",
+      "input": {
+        "grid": ".BAABX\n.AABB.",
+        "gx": 20,
+        "gy": -18,
+        "well": 212,
+        "stress": 255,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_10",
+      "input": {
+        "grid": "XABABX\nXBABAX",
+        "gx": -47,
+        "gy": -23,
+        "well": 299,
+        "stress": 152,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_11",
+      "input": {
+        "grid": "XABAB.\n.ABAB.",
+        "gx": -5,
+        "gy": -41,
+        "well": 192,
+        "stress": 112,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_12",
+      "input": {
+        "grid": ".ABABX\nXBBAAX",
+        "gx": 81,
+        "gy": -42,
+        "well": 278,
+        "stress": 233,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_13",
+      "input": {
+        "grid": ".AABBX\nXABBAX",
+        "gx": 33,
+        "gy": 38,
+        "well": 466,
+        "stress": 203,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_14",
+      "input": {
+        "grid": "XBAAB.\nXABABX",
+        "gx": 81,
+        "gy": -42,
+        "well": 109,
+        "stress": 118,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_15",
+      "input": {
+        "grid": "XBABA.\nXBAAB.",
+        "gx": -36,
+        "gy": -29,
+        "well": 223,
+        "stress": 219,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_16",
+      "input": {
+        "grid": ".ABBA.\nXABBA.",
+        "gx": -63,
+        "gy": -36,
+        "well": 467,
+        "stress": 130,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_17",
+      "input": {
+        "grid": ".ABAB.\nXAABB.",
+        "gx": -4,
+        "gy": 28,
+        "well": 296,
+        "stress": 253,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_18",
+      "input": {
+        "grid": "XABBAX\nXAABB.",
+        "gx": 51,
+        "gy": -6,
+        "well": 346,
+        "stress": 163,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_19",
+      "input": {
+        "grid": "XBBAA.\nXABBA.",
+        "gx": 43,
+        "gy": -17,
+        "well": 172,
+        "stress": 246,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_20",
+      "input": {
+        "grid": ".BABAX\nXAABB.",
+        "gx": -62,
+        "gy": -2,
+        "well": 415,
+        "stress": 81,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_21",
+      "input": {
+        "grid": "XBBAA.\nXBAAB.",
+        "gx": -2,
+        "gy": 22,
+        "well": 392,
+        "stress": 211,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_22",
+      "input": {
+        "grid": "XABABX\nXAABB.",
+        "gx": -57,
+        "gy": 23,
+        "well": 372,
+        "stress": 145,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_23",
+      "input": {
+        "grid": ".BAABX\nXBBAA.",
+        "gx": 7,
+        "gy": -8,
+        "well": 118,
+        "stress": 185,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_24",
+      "input": {
+        "grid": "XABABX\n.BAABX",
+        "gx": 24,
+        "gy": -45,
+        "well": 201,
+        "stress": 229,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_25",
+      "input": {
+        "grid": "XBBAAX\nXBBAA.",
+        "gx": -16,
+        "gy": -19,
+        "well": 439,
+        "stress": 113,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_26",
+      "input": {
+        "grid": "XBAAB.\nXABBAX",
+        "gx": 33,
+        "gy": -33,
+        "well": 354,
+        "stress": 69,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_27",
+      "input": {
+        "grid": ".BABAX\nXAABBX",
+        "gx": 48,
+        "gy": -33,
+        "well": 368,
+        "stress": 121,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_28",
+      "input": {
+        "grid": ".BAAB.\nXABBA.",
+        "gx": -16,
+        "gy": 31,
+        "well": 459,
+        "stress": 223,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_29",
+      "input": {
+        "grid": ".ABAB.\nXABBA.",
+        "gx": 8,
+        "gy": -45,
+        "well": 417,
+        "stress": 70,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_30",
+      "input": {
+        "grid": "XAABB.\n.BBAA.",
+        "gx": 4,
+        "gy": 20,
+        "well": 392,
+        "stress": 253,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_31",
+      "input": {
+        "grid": ".BAABX\n.ABBAX",
+        "gx": -59,
+        "gy": -23,
+        "well": 146,
+        "stress": 159,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_32",
+      "input": {
+        "grid": "XBABAX\n.BABAX",
+        "gx": 26,
+        "gy": -22,
+        "well": 113,
+        "stress": 129,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_33",
+      "input": {
+        "grid": "XBABAX\nXBBAA.",
+        "gx": 55,
+        "gy": 8,
+        "well": 244,
+        "stress": 169,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_34",
+      "input": {
+        "grid": ".BBAA.\nXABABX",
+        "gx": 56,
+        "gy": -19,
+        "well": 427,
+        "stress": 67,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_35",
+      "input": {
+        "grid": "XABAB.\nXABAB.",
+        "gx": 34,
+        "gy": 25,
+        "well": 247,
+        "stress": 208,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    },
+    {
+      "id": "RUN_36",
+      "input": {
+        "grid": "XBAAB.\nXBBAA.",
+        "gx": -60,
+        "gy": 2,
+        "well": 135,
+        "stress": 88,
+        "width": 12,
+        "height": 40,
+        "thick": 6,
+        "count": 3
+      }
+    }
+  ]
+}

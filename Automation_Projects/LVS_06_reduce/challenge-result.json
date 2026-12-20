@@ -1,0 +1,12 @@
+{
+  "project": "reduce",
+  "summary": "Strict Mismatch · reduced Mismatch",
+  "flags": 1,
+  "evidence": [
+    [
+      "Review",
+      "After reduction",
+      "Mismatch · R1 → R1 · R 100 → 150 R2 has no same-path counterpart. Ctap has no same-path counterpart. R3 has no same-path counterpart. Extracted B joins B (PORT B) · N (R1.2) No one-to-one mapping preserves the device connections. Witnesses use matching instance paths. Confirm them in the extraction viewer."
+    ]
+  ]
+}

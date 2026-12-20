@@ -1,0 +1,11 @@
+Separate the two outputs
+
+Find the call that drives both lanes onto one output. Keep Q0 and Q1 separate.
+
+Start at XU.
+
+Hint
+Trace Y0 and Y1 on XU. Both have distinct formal names. Compare the actual nets.
+
+Explanation
+Two formals may bind to the same net. Here both outputs landed on Q0. Fixing the enclosing call also corrects the inherited connections below it.

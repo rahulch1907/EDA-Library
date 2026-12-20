@@ -1,0 +1,5 @@
+Debug the summary script
+The goal is to count data rows after the header was already removed. Enter the corrected numeric output.
+
+Hint
+Rows is a list of (cell, state, integer milliseconds). Count repeated rows unless the goal specifies unique cells.

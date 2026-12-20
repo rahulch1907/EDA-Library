@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__EndFace__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "EndFace",
+  "version": "v001",
+  "path": "02_DRC/Python/EndFace/DRC__Python__EndFace__v001.zip",
+  "bytes": 4145,
+  "sha256": "a6a825276d9992a118e320c930878658288a0bf2fac64b62c89fbc1129de9d22",
+  "added": "2026-12-18",
+  "description": "A route tip grows toward a perpendicular obstruction inside the check window. Compute the final clearance deficit.",
+  "source": "EDA Library v12"
+}

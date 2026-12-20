@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__WaiverExpiry__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "WaiverExpiry",
+  "version": "v001",
+  "path": "01_LVS/Python/WaiverExpiry/LVS__Python__WaiverExpiry__v001.zip",
+  "bytes": 4153,
+  "sha256": "3adb0f75537cf18bd55dc86f6f6730f1b2dfe84573eb3347f80ad6d60fcfb6ba",
+  "added": "2026-12-18",
+  "description": "All invalid waivers are expired or out of scope. Return invalid covered findings minus already reopened findings.",
+  "source": "EDA Library v12"
+}

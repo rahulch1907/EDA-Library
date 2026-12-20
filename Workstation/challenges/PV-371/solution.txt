@@ -1,0 +1,4 @@
+WIDTH_0002, WIDTH_0005
+
+WIDTH_0002 · 102 nm should pass
+WIDTH_0005 · 103 nm should pass

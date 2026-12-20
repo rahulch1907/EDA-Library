@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__GateFragments__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "GateFragments",
+  "version": "v001",
+  "path": "01_LVS/Python/GateFragments/LVS__Python__GateFragments__v001.zip",
+  "bytes": 4083,
+  "sha256": "c9217114cfc7c80b7ea30f8b7c691afbbd69abaea86c56ff04c3902957a3d594",
+  "added": "2026-12-18",
+  "description": "Each accepted join connects two previously separate components. Calculate final components minus the intended gate count.",
+  "source": "EDA Library v12"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__InverterCheck__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "InverterCheck",
+  "version": "v001",
+  "path": "01_LVS/Python/InverterCheck/LVS__Python__InverterCheck__v001.py",
+  "bytes": 8341,
+  "sha256": "eb3bd81de62bf0ebd499c6233a5515d0db390b5457244786d597054dc66f8dae",
+  "added": "2026-12-16",
+  "description": "Inverter connectivity checks and six synthetic regression cases. Python standard library.",
+  "source": "Earlier LVS lab"
+}

@@ -1,0 +1,8 @@
+Trace a two-metal net
+
+Follow SEED on M1 through VIA1 to M2 and back. Return all reachable M1 rectangles.
+
+Hint
+The middle argument after M1 must be the cut. M2 is the upper metal.
+
+Same-layer metal connects through a shared edge or overlap. Each cut needs area on both metals. An absent upper cut leaves the second M1 island open.

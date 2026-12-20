@@ -1,0 +1,10 @@
+{
+  "kind": "NHV",
+  "fingers": 4,
+  "width": 1200,
+  "length": 320,
+  "land": 80,
+  "gap": 740,
+  "rev": "A",
+  "fault": "None"
+}

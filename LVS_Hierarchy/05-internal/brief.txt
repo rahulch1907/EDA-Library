@@ -1,0 +1,11 @@
+Trace a private net
+
+A buffer’s second stage reads the input directly. Reconnect it to the private output of stage one.
+
+Start at XU/XR/X2.
+
+Hint
+X1 drives mid. Compare the first net of X2 with the second net of X1 inside BUF.
+
+Explanation
+The two mid nodes share a spelling and have separate instance paths. Repairing the local X2 call restores the connection in both copies.

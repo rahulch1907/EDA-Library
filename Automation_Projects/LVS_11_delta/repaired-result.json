@@ -1,0 +1,27 @@
+{
+  "project": "delta",
+  "summary": "Baseline 4 · candidate 4 jobs",
+  "flags": 0,
+  "evidence": [
+    [
+      "OK",
+      "INV",
+      "PASS → PASS"
+    ],
+    [
+      "OK",
+      "BUF",
+      "FAIL → PASS"
+    ],
+    [
+      "OK",
+      "MUX",
+      "PASS → PASS"
+    ],
+    [
+      "OK",
+      "NOR",
+      "PASS → PASS"
+    ]
+  ]
+}

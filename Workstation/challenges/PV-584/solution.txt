@@ -1,0 +1,14 @@
+U595, U597, U598, U599, U603, U604, U605
+
+U595,Pass,Fail,Fail,Disagree
+U596,Fail,Fail,Fail,Agree
+U597,Fail,Fail,Pass,Disagree
+U598,Pass,Fail,Fail,Disagree
+U599,Fail,Pass,Pass,Disagree
+U600,Pass,Pass,Pass,Agree
+U601,Pass,Pass,Pass,Agree
+U602,Pass,Pass,Pass,Agree
+U603,Pass,Pass,Fail,Disagree
+U604,Pass,Fail,Pass,Disagree
+U605,Fail,Pass,Fail,Disagree
+

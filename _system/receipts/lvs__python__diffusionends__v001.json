@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__DiffusionEnds__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "DiffusionEnds",
+  "version": "v001",
+  "path": "01_LVS/Python/DiffusionEnds/LVS__Python__DiffusionEnds__v001.zip",
+  "bytes": 2764,
+  "sha256": "933cf67bbd857fc1167774575f263b7c9de33ba33c21d1bac06e9ff369197275",
+  "added": "2026-12-17",
+  "description": "List unlabelled nets with one device terminal. Each row has net ID, pin count and terminal count.",
+  "source": "EDA Library v9"
+}

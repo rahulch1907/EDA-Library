@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__ModelBin__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "ModelBin",
+  "version": "v001",
+  "path": "01_LVS/Python/ModelBin/LVS__Python__ModelBin__v001.zip",
+  "bytes": 2817,
+  "sha256": "c468bac2f358d5172cd1a39dba8606c15daef4e18916896bb5d59d180615d459",
+  "added": "2026-12-16",
+  "description": "Find bins including a length in nm. Low is inclusive and high is exclusive.",
+  "source": "EDA Library v3"
+}

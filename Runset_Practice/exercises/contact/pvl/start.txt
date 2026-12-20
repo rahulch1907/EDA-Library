@@ -1,0 +1,8 @@
+layer_map 1 -datatype 0 100;
+layer_def ACTIVE 100;
+layer_map 2 -datatype 0 102;
+layer_def POLY 102;
+layer_map 6 -datatype 0 104;
+layer_def CONT 104;
+and ACTIVE POLY LAND;
+not CONT LAND OUT;

@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__EnclosureMargins__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "EnclosureMargins",
+  "version": "v001",
+  "path": "02_DRC/Python/EnclosureMargins/DRC__Python__EnclosureMargins__v001.zip",
+  "bytes": 2723,
+  "sha256": "7e84f29274406363926ed48766325e1d8fed57db4272f89db4849f6b0c7eb2cd",
+  "added": "2026-12-17",
+  "description": "List the side indices below the required left, bottom, right and top margin. Use zero-based positions.",
+  "source": "EDA Library v8"
+}

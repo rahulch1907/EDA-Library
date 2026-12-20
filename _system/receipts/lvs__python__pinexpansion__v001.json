@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__PinExpansion__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "PinExpansion",
+  "version": "v001",
+  "path": "01_LVS/Python/PinExpansion/LVS__Python__PinExpansion__v001.zip",
+  "bytes": 4040,
+  "sha256": "f6151396ef473d06cd54c962a01b6d6a2243af7aeb78d2677183e6cb1ba67713",
+  "added": "2026-12-18",
+  "description": "Each equal-width bus expands into individual pins. Calculate expected pins minus exported pins.",
+  "source": "EDA Library v12"
+}

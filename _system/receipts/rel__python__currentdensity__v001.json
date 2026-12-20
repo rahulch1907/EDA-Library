@@ -1,0 +1,13 @@
+{
+  "key": "REL__Python__CurrentDensity__v001",
+  "area": "REL",
+  "tool": "Python",
+  "name": "CurrentDensity",
+  "version": "v001",
+  "path": "04_ESD_EMIR/Python/CurrentDensity/REL__Python__CurrentDensity__v001.zip",
+  "bytes": 2183,
+  "sha256": "3f6b1eca57c56696b5159577ac5aa4c2392435073901db0468aee632811708de",
+  "added": "2026-12-16",
+  "description": "Check DC current magnitude against the cross-section and limit provided for each segment.",
+  "source": "EDA Library v2"
+}

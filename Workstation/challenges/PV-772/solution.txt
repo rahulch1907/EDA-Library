@@ -1,0 +1,11 @@
+B317, B321, B322
+
+B315 → clear
+B316 → clear
+B317 → hold
+B318 → clear
+B319 → clear
+B320 → clear
+B321 → hold
+B322 → hold
+Full case PV22 uses 600 cells. Check the failing controls after repair.

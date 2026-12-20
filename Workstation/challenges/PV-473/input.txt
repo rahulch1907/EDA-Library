@@ -1,0 +1,4 @@
+M1 = 10/0
+VIA1 = 11/0
+Target enclose < 110 nm
+Use the training syntax // @enclose VIA1 M1 < number

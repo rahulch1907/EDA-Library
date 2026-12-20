@@ -1,0 +1,11 @@
+Check output loading
+
+Each buffer should have a 5 fF load and a 20 kΩ resistor. Correct both element values.
+
+Start at XU/XL.
+
+Hint
+Select XL. Compare the C and R entries on the Devices tab. Numeric values use base SI units.
+
+Explanation
+Each BUF instantiates one R and one C. Fixing the two literals corrects both lanes. Equivalent literals such as 5000a are outside this parser. Use 5f or 5e-15.

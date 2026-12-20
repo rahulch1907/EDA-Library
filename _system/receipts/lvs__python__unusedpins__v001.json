@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__UnusedPins__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "UnusedPins",
+  "version": "v001",
+  "path": "01_LVS/Python/UnusedPins/LVS__Python__UnusedPins__v001.zip",
+  "bytes": 2785,
+  "sha256": "854c1a446c8807cbccaddf6d2becebc5b42170488b5f0d0551178134e854ab17",
+  "added": "2026-12-16",
+  "description": "Compare required ports against connected ports and approved optional pins.",
+  "source": "EDA Library v3"
+}

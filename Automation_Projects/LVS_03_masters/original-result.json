@@ -1,0 +1,17 @@
+{
+  "project": "masters",
+  "summary": "2 calls · 2 local definitions",
+  "flags": 2,
+  "evidence": [
+    [
+      "Missing",
+      "BUF/X1 · L6",
+      "INV_X2 · 4 nodes · definition unavailable"
+    ],
+    [
+      "Missing",
+      "BUF/X2 · L7",
+      "INV_X2 · 4 nodes · definition unavailable"
+    ]
+  ]
+}

@@ -1,0 +1,6 @@
+CELL_105
+NOR3
+Match -> Review
+Bulk  MN1.B has no labelled body tie.
+Bulk  MN2.B has no labelled body tie.
+Bulk  MN3.B has no labelled body tie.

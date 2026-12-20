@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__AuditHotspotsFlow__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "AuditHotspotsFlow",
+  "version": "v001",
+  "path": "02_DRC/Python/AuditHotspotsFlow/DRC__Python__AuditHotspotsFlow__v001.zip",
+  "bytes": 3944,
+  "sha256": "a5e2df2f22c213bab5a9813e61a1061ef84a54c157dcf7a5b64b6a4317a3a04b",
+  "added": "2026-12-18",
+  "description": "Each row has a cell and rule. Count distinct groups with at least three occurrences, ignoring spatial distance.",
+  "source": "EDA Library v14"
+}

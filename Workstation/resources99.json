@@ -1,0 +1,98 @@
+[
+  [
+    "KLayout",
+    "KLayout/klayout",
+    "View GDS, build region checks and inspect layouts",
+    "https://www.klayout.de/doc.html"
+  ],
+  [
+    "Magic",
+    "RTimothyEdwards/magic",
+    "Edit layouts and inspect extraction",
+    "http://opencircuitdesign.com/magic/"
+  ],
+  [
+    "Netgen",
+    "RTimothyEdwards/netgen",
+    "Compare extracted and reference netlists",
+    "http://opencircuitdesign.com/netgen/"
+  ],
+  [
+    "Xschem",
+    "StefanSchippers/xschem",
+    "Capture schematics and export SPICE",
+    "https://xschem.sourceforge.io/"
+  ],
+  [
+    "SKY130",
+    "google/skywater-pdk",
+    "Study open process layers and primitive cells",
+    "https://skywater-pdk.readthedocs.io/"
+  ],
+  [
+    "GF180MCU",
+    "google/gf180mcu-pdk",
+    "Review process references and model libraries",
+    "https://gf180mcu-pdk.readthedocs.io/"
+  ],
+  [
+    "IHP SG13G2",
+    "IHP-GmbH/IHP-Open-PDK",
+    "Explore open mixed-signal process examples",
+    "https://ihp-open-pdk-docs.readthedocs.io/"
+  ],
+  [
+    "Open PDKs",
+    "RTimothyEdwards/open_pdks",
+    "Inspect PDK build recipes",
+    "http://opencircuitdesign.com/open_pdks/"
+  ],
+  [
+    "Yosys",
+    "YosysHQ/yosys",
+    "Generate a synthesis netlist for inspection",
+    "https://yosyshq.readthedocs.io/projects/yosys/"
+  ],
+  [
+    "Icarus Verilog",
+    "steveicarus/iverilog",
+    "Run small RTL regressions",
+    "https://steveicarus.github.io/iverilog/"
+  ],
+  [
+    "Verilator",
+    "verilator/verilator",
+    "Check RTL and compile simulations",
+    "https://verilator.org/guide/latest/"
+  ],
+  [
+    "OpenROAD",
+    "The-OpenROAD-Project/OpenROAD",
+    "Inspect open physical design implementation",
+    "https://openroad.readthedocs.io/"
+  ],
+  [
+    "OpenROAD Flow",
+    "The-OpenROAD-Project/OpenROAD-flow-scripts",
+    "Locate platform files and sample flows",
+    "https://openroad-flow-scripts.readthedocs.io/"
+  ],
+  [
+    "cocotb",
+    "cocotb/cocotb",
+    "Run Python-driven verification fixtures",
+    "https://docs.cocotb.org/"
+  ],
+  [
+    "GDSFactory",
+    "gdsfactory/gdsfactory",
+    "Generate parametric layout examples",
+    "https://gdsfactory.github.io/gdsfactory/"
+  ],
+  [
+    "Gdstk",
+    "heitzmann/gdstk",
+    "Read and write GDS and OASIS",
+    "https://heitzmann.github.io/gdstk/"
+  ]
+]

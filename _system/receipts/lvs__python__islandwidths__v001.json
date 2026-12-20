@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__IslandWidths__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "IslandWidths",
+  "version": "v001",
+  "path": "01_LVS/Python/IslandWidths/LVS__Python__IslandWidths__v001.zip",
+  "bytes": 2812,
+  "sha256": "46920e376ff39f4e046dd9651d64ee1a6b00e37f276d6a2f269fea11964733e2",
+  "added": "2026-12-17",
+  "description": "For sorted, disjoint vertical channels, return the widths of diffusion regions from left to right in nm.",
+  "source": "EDA Library v9"
+}

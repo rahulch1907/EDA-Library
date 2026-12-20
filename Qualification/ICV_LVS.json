@@ -1,0 +1,47 @@
+{
+  "schema": "pvflow/1",
+  "profiles": {
+    "ICV_LVS": {
+      "tool": "ICV",
+      "argv": [
+        "icv",
+        "-i",
+        "{layout}",
+        "-f",
+        "GDSII",
+        "-c",
+        "{top}",
+        "-s",
+        "{source}",
+        "-sf",
+        "SPICE",
+        "{deck}"
+      ],
+      "slots": 1,
+      "timeout": 1800,
+      "release": "REPLACE",
+      "report": "summary.rpt",
+      "patterns": {
+        "complete": "REPLACE_complete",
+        "clean": "REPLACE_clean",
+        "dirty": "REPLACE_dirty",
+        "fatal": "REPLACE_fatal"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "ICV_LVS_AMP",
+      "mode": "LVS",
+      "profile": "ICV_LVS",
+      "expect": "CLEAN",
+      "files": {
+        "deck": "inputs/lvs.rs",
+        "layout": "inputs/amp.gds",
+        "source": "inputs/amp.sp"
+      },
+      "top": "AMP",
+      "source_top": "AMP"
+    }
+  ]
+}

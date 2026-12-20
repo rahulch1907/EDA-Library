@@ -1,0 +1,5 @@
+A hierarchical schematic was compared against a renamed, flattened extraction. Identify the width discrepancy.
+
+M31 maps to X1/MP. At zero tolerance restore its width to 2000n. The 0.15u length is already equivalent to 150n.
+
+Options {}

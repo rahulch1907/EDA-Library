@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__AuditBoundaryFlow__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "AuditBoundaryFlow",
+  "version": "v001",
+  "path": "02_DRC/Python/AuditBoundaryFlow/DRC__Python__AuditBoundaryFlow__v001.zip",
+  "bytes": 3956,
+  "sha256": "6dbde0e355d7a0227f2db1e71456d3a49716ccdc7fe8c7fd874c79b35f8d51cd",
+  "added": "2026-12-18",
+  "description": "Each row contains measured nm, minimum nm and observed flag (1 for violation). Count disagreements with the strict minimum rule.",
+  "source": "EDA Library v14"
+}

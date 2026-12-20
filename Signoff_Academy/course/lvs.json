@@ -1,0 +1,1149 @@
+{
+  "sources": [
+    {
+      "title": "GF180MCU 10.12.1 — LDNMOS identification and rules",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_10_12_1.html"
+    },
+    {
+      "title": "GF180MCU 10.12.2 — LDPMOS identification and rules",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_10_12_2.html"
+    },
+    {
+      "title": "SKY130 — Device details, accumulation varactors and bipolar devices",
+      "url": "https://skywater-pdk.readthedocs.io/en/main/rules/device-details.html"
+    },
+    {
+      "title": "GF180MCU 5.0 — Vertical BJT model geometries",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/analog/model_parameters/LV/LV_5.html"
+    },
+    {
+      "title": "GF180MCU 7.2 — Deep n-well",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_07_03.html"
+    },
+    {
+      "title": "GF180MCU 7.3 — Low-voltage p-well",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_07_04.html"
+    },
+    {
+      "title": "GF180MCU 7.10 — Salicide block",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_07_11.html"
+    },
+    {
+      "title": "GF180MCU 10.1 — P+ poly resistor",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_10_01.html"
+    },
+    {
+      "title": "GF180MCU 10.3 — High sheet resistance poly resistor",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_10_03.html"
+    },
+    {
+      "title": "GF180MCU 10.4.1 — MIM option A",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_10_4_1.html"
+    },
+    {
+      "title": "GF180MCU 14.3.1 — Core latch-up guidance",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_14_3_1.html"
+    },
+    {
+      "title": "KLayout — LVS device classes",
+      "url": "https://www.klayout.de/doc/manual/lvs_device_classes.html"
+    },
+    {
+      "title": "KLayout — Connectivity and soft connections",
+      "url": "https://www.klayout.de/doc/manual/lvs_connect.html"
+    },
+    {
+      "title": "KLayout — LVS comparison and parameter checks",
+      "url": "https://www.klayout.de/doc/manual/lvs_compare.html"
+    },
+    {
+      "title": "KLayout — Netlist alignment and reduction",
+      "url": "https://www.klayout.de/doc/manual/lvs_tweaks.html"
+    },
+    {
+      "title": "KLayout — Netlist and cross-reference databases",
+      "url": "https://www.klayout.de/doc/manual/lvs_io.html"
+    },
+    {
+      "title": "Netgen — LVS setup and netlist comparison",
+      "url": "https://github.com/RTimothyEdwards/netgen"
+    },
+    {
+      "title": "Netgen — LVS procedure and report options",
+      "url": "https://github.com/RTimothyEdwards/netgen/blob/master/tcltk/netgen.tcl.in"
+    },
+    {
+      "title": "UC Berkeley EE 105 — MOSFET body effect",
+      "url": "https://www-inst.cs.berkeley.edu/~ee105/fa18/lectures/Lec15w.MOSFETsIII.ee105.f18.ctn.pdf#page=3"
+    },
+    {
+      "title": "Keithley — Four-wire Kelvin measurements",
+      "url": "https://download.tek.com/document/2110_2Wire4WireKelvinResistanceAppNote.pdf#page=1"
+    },
+    {
+      "title": "Analog Devices — Junction temperature sensing",
+      "url": "https://www.analog.com/en/resources/design-notes/2022/07/16/07/11/ic-temperature-sensors-find-the-hot-spots.html"
+    },
+    {
+      "title": "ngspice — BJT capacitances and substrate model",
+      "url": "https://ngspice.sourceforge.io/docs/ngspice-46-manual.pdf#page=145"
+    },
+    {
+      "title": "GF180MCU 10.7 — DRC_BJT marker scope",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_10_07.html"
+    },
+    {
+      "title": "ngspice — Subcircuit parameters and ordered node lists",
+      "url": "https://nmg.gitlab.io/ngspice-manual/circuitdescription/paramparametricnetlists/subcircuitparameters.html"
+    },
+    {
+      "title": "ngspice — Junction area and perimeter scaling",
+      "url": "https://ngspice.sourceforge.io/docs/ngspice-46-manual.pdf#page=132"
+    },
+    {
+      "title": "GF180MCU 10.5 — Native threshold NMOS",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_10_05.html"
+    },
+    {
+      "title": "KLayout — Hierarchical processing and cell variants",
+      "url": "https://klayout.de/doc/about/drc_ref_global.html"
+    }
+  ],
+  "modules": [
+    {
+      "title": "Derive LDNMOS polarity from a mirrored drift region",
+      "lesson": "A laterally diffused MOSFET uses a drain extension to spread the electric field. The drain identity survives a mirror operation even when the left and right contacts trade places. In the GF180MCU LDNMOS definition, MVSD identifies the drain and its separation from the relevant poly edge sets channel length. Compare those physical roles before applying any source and drain permutation. A symmetric MOS class could conceal a reversed high-voltage switch.",
+      "evidence": "Synthetic mask audit | U7 local x in µm, top X = 48 − x\nGate over active spans x = 3.0 to 5.2, active width 8\nMVSD begins at x = 3.8 within the gate, extends right\nChannel runs from source-side gate edge to MVSD start\nContact x = 2.0 is source, x = 6.4 lies in MVSD\nTop metal | X < 44 routes RET, X > 44 routes SW\nG = EN, body = SUB, schematic D G S B = SW EN RET SUB\nReference L = 0.75 µm, allowed absolute difference 0.02 µm",
+      "refs": [
+        0,
+        11
+      ],
+      "tasks": [
+        {
+          "ask": "Which top X coordinate locates the drain contact in µm? Give the exact number.",
+          "answer": [
+            "41.6"
+          ],
+          "why": "The MVSD contact is at 6.4 locally. Mirroring puts it at 48 − 6.4 = 41.6.",
+          "deliverable": "Sketch the gate and both contacts before and after the mirror, preserving device roles."
+        },
+        {
+          "ask": "Give the extracted D,G,S,B net tuple in order, separated by commas without spaces.",
+          "answer": [
+            "RET,EN,SW,SUB"
+          ],
+          "why": "The drain reaches X = 41.6 on RET. The source reaches 46 on SW. Gate and body keep their assigned nets.",
+          "deliverable": "Write the reference and extracted four-terminal calls and mark the two crossing routes."
+        },
+        {
+          "ask": "What channel length does the mask geometry imply in µm? Enter the exact number.",
+          "answer": [
+            "0.8"
+          ],
+          "why": "The source-side gate edge is at 3.0. The drift marker starts at 3.8, leaving 0.8 of channel.",
+          "deliverable": "Dimension both the channel and the gate overlap on a one-dimensional cut."
+        },
+        {
+          "ask": "How far beyond the allowed length error is this device in nm? Give an integer.",
+          "answer": [
+            "30"
+          ],
+          "why": "The absolute error is 0.05 µm. Subtract 0.02 µm of tolerance and convert the residual to 30 nm.",
+          "deliverable": "Create boundary tests for lengths exactly at and just outside each tolerance limit."
+        },
+        {
+          "ask": "Keeping the gate fixed, what top X in µm should the MVSD start reach for exact nominal length? Give the exact number.",
+          "answer": [
+            "44.25"
+          ],
+          "why": "Target the local edge at 3.0 + 0.75 = 3.75. Its top coordinate is 44.25. Routing still needs correction.",
+          "deliverable": "Propose independent geometry and wiring edits and predict which comparison each edit fixes."
+        }
+      ]
+    },
+    {
+      "title": "Size an LDPMOS bank and audit both guard rings",
+      "lesson": "An LDPMOS array can have the requested total gate width while using an illegal finger sequence or an incorrectly biased deep well. Alternating source and drain regions with a source on both ends forces an even finger count. Check the inner n-type ring against the highest rail and the outer p-type ring against the substrate. Treat diffusion continuity, metal coverage and electrical bias as separate checks when reviewing an apparently matched bank.",
+      "evidence": "Teaching layout | equal fingers, target W = 226 µm\nLimit W per finger = 50 µm, require S D S ... D S\nOne gate per adjacent region pair, D identified by MVPSD\nRails | BAT 9 V, AUX 5 V, OUT 2 V, SUB 0 V\nContinuous inner N+ in DNWELL | taps → AUX\nContinuous outer P+ in substrate | taps → SUB\nInner ring metal gaps in µm | north 8.5, west 12.4\nFor this review require each metal gap ≤ 10 µm",
+      "refs": [
+        1,
+        4
+      ],
+      "tasks": [
+        {
+          "ask": "What is the smallest legal number of fingers for this width and end sequence? Give an integer.",
+          "answer": [
+            "6"
+          ],
+          "why": "Ceiling of 226/50 gives five. Alternation between two source ends requires the next even count, six.",
+          "deliverable": "Lay out a stripe schedule with region labels and a uniform width per gate."
+        },
+        {
+          "ask": "For the minimum bank, how many distinct drain diffusion stripes need contacts? Enter an integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "Seven stripes alternate S D S D S D S. Each central drain serves two adjacent gates.",
+          "deliverable": "Attach contact groups to the shared drains and show how an open affects two fingers."
+        },
+        {
+          "ask": "Which rail must replace AUX on the inner ring? Give its net name.",
+          "answer": [
+            "BAT"
+          ],
+          "why": "BAT is the highest rail at 9 V and supplies the required n-type well tie. SUB serves the outside ring.",
+          "deliverable": "Draw a cross section from the inner ring through the deep well to the external substrate guard."
+        },
+        {
+          "ask": "By how many volts does the present well bias fall below its intended potential? Give a positive integer.",
+          "answer": [
+            "4"
+          ],
+          "why": "The n-type guard sets the well to 5 V instead of the intended 9 V, a 4 V deficit.",
+          "deliverable": "Mark the p-type source to n-well junction and assess its bias if the source reaches BAT."
+        },
+        {
+          "ask": "How much total metal length in µm must be added at minimum to meet the stated gap rule on both sides? Give one decimal place.",
+          "answer": [
+            "2.4"
+          ],
+          "why": "Only the west side exceeds the limit. Extending one edge by 12.4 − 10 = 2.4 µm closes that excess.",
+          "deliverable": "Prepare separate review entries for the metal repair and the bias-net change."
+        }
+      ]
+    },
+    {
+      "title": "Read a reversed accumulation varactor from its tuning curve",
+      "lesson": "An accumulation varactor has an oxide gate and a semiconductor plate. Its capacitance depends on their signed voltage difference and on the selected implant option. A symmetric capacitor abstraction loses this direction. Use at least two bias points to distinguish a reversed port map from a changed device option. Keep the substrate reference fixed during the experiment so that well junction effects do not confound the comparison.",
+      "evidence": "Synthetic de-embedded C–V table | V = gate − well\nV in volts         −1.0    0.0   +1.0\nL option C in fF     18     34     58\nH option C in fF     12     22     43\nReference L | gate TUNE, well RF, substrate VSS\nTest | RF = 0 V, TUNE scans −1 V to +1 V\nObserved C in fF     58     34     18\nOnly plate reversal and option change are candidates\nInterpolate linearly within each interval",
+      "refs": [
+        2,
+        13
+      ],
+      "tasks": [
+        {
+          "ask": "Which single-letter option matches the measured zero-bias capacitance?",
+          "answer": [
+            "L"
+          ],
+          "why": "Both polarities yield V = 0 at the middle sample. Only L gives 34 fF there.",
+          "deliverable": "Build a four-row hypothesis table for the two options and two possible orientations."
+        },
+        {
+          "ask": "Which extracted net is the semiconductor plate? Give the net name.",
+          "answer": [
+            "TUNE"
+          ],
+          "why": "At TUNE = −1 the high reading requires V = +1. RF must be the gate and TUNE the well.",
+          "deliverable": "Map the physical well contact and gate landing to their subcircuit ports."
+        },
+        {
+          "ask": "What is the observed full-sweep secant slope in fF/V? Include the sign as needed and give an integer.",
+          "answer": [
+            "-20"
+          ],
+          "why": "The measured change is −40 fF over a 2 V increase in TUNE, hence −20 fF/V.",
+          "deliverable": "Overlay both tuning curves and annotate their distinct secant slopes."
+        },
+        {
+          "ask": "For TUNE = +0.25 V, what capacitance in fF does the reversed cell predict? Give an integer.",
+          "answer": [
+            "30"
+          ],
+          "why": "Its signed voltage is −0.25 V. Interpolation gives 34 − 0.25 × 16 = 30 fF.",
+          "deliverable": "Derive a piecewise expression for the reversed sweep using the table."
+        },
+        {
+          "ask": "At that same +0.25 V setting, what is corrected minus reversed capacitance in fF for six identical parallel cells? Enter an integer.",
+          "answer": [
+            "60"
+          ],
+          "why": "The correct plate order gives 40 fF per cell. Six cells each recover 10 fF, for a total of 60 fF.",
+          "deliverable": "Specify a two-bias regression that detects a single reversed unit within this bank."
+        }
+      ]
+    },
+    {
+      "title": "Locate a duplicated varactor junction across model boundaries",
+      "lesson": "Some varactor subcircuits include the junction from n-well to substrate. An extractor can also emit an explicit diode for the same physical island. Match the junction footprint, polarity and model ownership before filtering any primitive. Retain unrelated well diodes even if they share a substrate terminal. A capacitance budget at fixed bias provides an independent check when flattened device counts disagree between simulation and structural views.",
+      "evidence": "Synthetic model audit | one owned junction per island\nX1 core T1 W1 SUB | internal J1 on I1 = 11 fF\nX2 core T2 W2 SUB | internal J2 on I2 = 14 fF\nExtracted diodes | ID island anode cathode C at bias\nD7 I2 SUB W2 14 fF\nD8 I3 SUB W2  6 fF | independent guard island\nD9 I4 SUB W1  5 fF | independent monitor\nCount parallel capacitances once per physical island\nFor the transient estimate use constant C and Q = C × ΔV",
+      "refs": [
+        2,
+        14
+      ],
+      "tasks": [
+        {
+          "ask": "Which extracted diode ID duplicates an internal junction by island and polarity?",
+          "answer": [
+            "D7"
+          ],
+          "why": "J2 and D7 both cover I2 between SUB and W2. The other two footprints are independent.",
+          "deliverable": "Create an ownership register keyed by footprint, anode, cathode and model instance."
+        },
+        {
+          "ask": "Which diode ID on W2 survives deduplication when the wrappers stay intact?",
+          "answer": [
+            "D8"
+          ],
+          "why": "D8 occupies I3, outside the coverage of either wrapper, even though it shares W2 with J2.",
+          "deliverable": "Show how a net-pair filter would accidentally remove the guard junction."
+        },
+        {
+          "ask": "What W2-to-SUB capacitance in fF would the unfiltered combined view report? Give an integer.",
+          "answer": [
+            "34"
+          ],
+          "why": "J2, D7 and D8 contribute 14 + 14 + 6 = 34 fF on W2.",
+          "deliverable": "Draw the combined small-signal circuit and tag the redundant branch."
+        },
+        {
+          "ask": "By what percentage does the unfiltered view overstate the correct W2 junction capacitance? Enter an integer without the percent sign.",
+          "answer": [
+            "70"
+          ],
+          "why": "I2 and I3 provide 20 fF together. The excess 14 fF is 70% of that physical total.",
+          "deliverable": "Compute the separate percentage errors for W1 and the whole two-well network."
+        },
+        {
+          "ask": "For a 0.6 V rise of W2 at fixed SUB, how much excess charge in fC does the duplicate predict? Give one decimal place.",
+          "answer": [
+            "8.4"
+          ],
+          "why": "The redundant 14 fF contributes 14 × 0.6 = 8.4 fC to the predicted step response.",
+          "deliverable": "Design a charge-integration check that holds all unrelated plates fixed."
+        }
+      ]
+    },
+    {
+      "title": "Distinguish vertical NPN emitter bins with equal total area",
+      "lesson": "A vertical NPN model may be characterized at discrete emitter dimensions. Equal total emitter area can hide different sidewall lengths and a different count of base contacts. Preserve the emitter bin, individual perimeters and any explicit substrate connection through extraction. A DRC marker can scope a geometric rule exception. Its presence alone cannot establish which bipolar model and terminal mapping the electrical deck used.",
+      "evidence": "Synthetic NPN library | emitter dimensions in µm\nBin N4 = 0.54 × 4, N8 = 0.54 × 8, N16 = 0.54 × 16\nReference 2 × N8 | order C B E SUB = COL BIAS TAIL QUIET\nPhysical Q1 to Q4 each 0.54 × 4, DRC_BJT covers all\nExport Q1 to Q3 | COL BIAS TAIL QUIET\nExport Q4       | COL BIAS TAIL COL\nIndependent rectangles | A = w × l, P = 2(w + l)\nTeaching edge term = 0.5 fF/µm × total emitter perimeter",
+      "refs": [
+        3,
+        11,
+        21,
+        22
+      ],
+      "tasks": [
+        {
+          "ask": "What combined emitter area in µm² would a geometry-only check assign to all four layout stripes? Give two decimals.",
+          "answer": [
+            "8.64"
+          ],
+          "why": "Four stripes at 2.16 µm² each give 8.64 µm². Two N8 emitters have the same total.",
+          "deliverable": "Build an area-preserving substitution table for the three available bins."
+        },
+        {
+          "ask": "Which extracted instance ID introduces a collector-to-substrate tie absent from the reference?",
+          "answer": [
+            "Q4"
+          ],
+          "why": "Q4 repeats COL in its fourth position, where the reference requires QUIET. This changes the electrical role of the substrate.",
+          "deliverable": "Trace the fourth terminal from its contact to the enclosing block pin."
+        },
+        {
+          "ask": "Before repairing that tie, how many N4s satisfy the complete reference terminal tuple? Give an integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "Q1 through Q3 have all four nets in order. Q4 fails the substrate comparison even though C, B and E match.",
+          "deliverable": "Group the instances by bin and ordered terminals, showing where a three-pin reduction loses information."
+        },
+        {
+          "ask": "After correcting only the substrate, what is layout minus reference emitter perimeter in µm? Give two decimals.",
+          "answer": [
+            "2.16"
+          ],
+          "why": "Four N4 perimeters total 36.32 µm. Two N8 perimeters total 34.16 µm. The extra ends contribute 2.16 µm.",
+          "deliverable": "Draw the individual emitter boundaries and highlight the sidewalls introduced by subdivision."
+        },
+        {
+          "ask": "Under the teaching edge model, what excess edge capacitance in fF survives the wiring repair? Give two decimals.",
+          "answer": [
+            "1.08"
+          ],
+          "why": "Multiplying the 2.16 µm perimeter excess by 0.5 fF/µm yields 1.08 fF. The discrete bin discrepancy remains.",
+          "deliverable": "Specify a test that compares the two legal emitter implementations at fixed bias and current."
+        }
+      ]
+    },
+    {
+      "title": "Trace a substrate PNP array into a PTAT error",
+      "lesson": "A substrate PNP uses the common substrate as collector. Separate emitter routes create independent branches only when the base and emitter connections support that intent. In a proportional-to-absolute-temperature circuit, the voltage difference depends logarithmically on the ratio of current densities. Trace every active emitter, including units beside the dummy ring, before accepting a multiplicity match. Use a first-order voltage estimate to prioritize the discrepancy for simulation.",
+      "evidence": "Synthetic PTAT core | all collectors SUB and bases B\nAll emitters 0.68 × 0.68 µm, branch currents equal\nIdeal small branch | one unit on ES\nIdeal large branch | eight units on EL\nPhysical | Q0 → ES, Q1 through Q7 → EL, Q8 → B\nQ8 emitter shorted to its base, ignore leakage\nRatio r = Jsmall/Jlarge = active large count / small count\nΔV = 25.85 mV × ln(r), natural log, ignore base current\nOutput term = 9 × ΔV, use full precision until rounding",
+      "refs": [
+        2,
+        20
+      ],
+      "tasks": [
+        {
+          "ask": "Which emitter instance is electrically excluded from the large branch? Return its ID.",
+          "answer": [
+            "Q8"
+          ],
+          "why": "Its emitter and base both reach B. It has zero emitter-base voltage and carries no intended EL branch current.",
+          "deliverable": "Flag active and inactive sites on a nine-unit placement sketch."
+        },
+        {
+          "ask": "What physical terminal must connect to SUB on every PNP? Give the full terminal name.",
+          "answer": [
+            "collector"
+          ],
+          "why": "The substrate is the collector region in this PNP structure. An independent collector pin would misrepresent this implementation.",
+          "deliverable": "Illustrate the shared substrate in a cross section through Q0 and Q8."
+        },
+        {
+          "ask": "What is the extracted active current-density ratio r? Give an integer.",
+          "answer": [
+            "7"
+          ],
+          "why": "Equal currents divide over seven large-branch emitters versus a single small-branch emitter, so Jsmall/Jlarge = 7.",
+          "deliverable": "Calculate both current densities for 2 µA per branch and record the area assumption."
+        },
+        {
+          "ask": "What ΔV in mV follows from the extracted ratio? Round to two decimals.",
+          "answer": [
+            "50.30"
+          ],
+          "why": "The large branch contains seven active units. Evaluating 25.85 × ln(7) gives 50.30 mV.",
+          "deliverable": "Tabulate ideal ΔV for six, seven and eight active units at the same temperature."
+        },
+        {
+          "ask": "What is the signed output term error, extracted minus intended, in mV? Round to two decimals.",
+          "answer": [
+            "-31.07"
+          ],
+          "why": "The gain multiplies the difference of logarithms. Compute 9 × 25.85 × ln(7/8) before rounding. Losing one unit lowers the output term.",
+          "deliverable": "Write a regression check on branch membership and a separate bound on PTAT output error."
+        }
+      ]
+    },
+    {
+      "title": "Diagnose a lost isolation mask at a hierarchy seam",
+      "lesson": "A local p-well inside a deep n-well can support an independently biased NMOS body. In the GF180MCU convention a p-well outside the deep implant shares the p-substrate potential. Review the resolved mask polygons at the parent level, then trace each tap through metal. A stream map that omits one implant may convert a valid local bias rail into a substrate conflict even though every wire survives export.",
+      "evidence": "Synthetic stream audit | x intervals in µm, y fully enclosed\nDNW-A [0,20] at VA, DNW-B [24,43] at VB, VA ≠ VB\nLocal PA [3,17] → BA, PB [27,40] → BB, exterior PC → SUB\nPA, PB, PC each have one distinct hard-connected metal tap\nExport map | DNW-A on d1 retained, DNW-B on d2 dropped\nAll p-wells and taps retained, bare p-wells join substrate\nReference BB and SUB must remain separate\nAfter restoring d2 require DNW gap ≥ 5.42 for unequal bias",
+      "refs": [
+        4,
+        5,
+        12
+      ],
+      "tasks": [
+        {
+          "ask": "Which p-well ID loses its intended isolation in the stream?",
+          "answer": [
+            "PB"
+          ],
+          "why": "PB lies in [24,43], whose d2 polygon disappears. PA still has its enclosing deep implant and PC was always external.",
+          "deliverable": "Overlay pre-export and reimported mask extents on a common cut line."
+        },
+        {
+          "ask": "Which metal tap net now conflicts with the external substrate assignment? Give its net name.",
+          "answer": [
+            "BB"
+          ],
+          "why": "PB now shares substrate with PC. Its tap drives BB while PC drives SUB, creating conflicting contacts on one conductive region.",
+          "deliverable": "Trace both tap paths on a graph that distinguishes metal continuity from well continuity."
+        },
+        {
+          "ask": "How many distinct p-type body regions remain immediately after the export error? Give an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "PA stays isolated. PB and PC share the exterior substrate, giving two body regions in total.",
+          "deliverable": "Prepare a before-and-after table of body regions, devices and hard tap components."
+        },
+        {
+          "ask": "Once d2 returns, how much extra spacing in µm is required between the two deep wells? Give two decimals.",
+          "answer": [
+            "1.42"
+          ],
+          "why": "The gap is 24 − 20 = 4 µm. Unequal potentials require another 1.42 µm.",
+          "deliverable": "Place the same two wells at equal bias and identify which rule branch needs review."
+        },
+        {
+          "ask": "If DNW-A stays fixed and the entire B block translates right by the minimum amount, what is the new right edge of PB in µm? Give two decimals.",
+          "answer": [
+            "41.42"
+          ],
+          "why": "The p-well moves with its block, so the original right edge at 40 advances to 41.42. Local enclosure remains unchanged.",
+          "deliverable": "Specify the geometry, hierarchy and connectivity checks needed after the block translation."
+        }
+      ]
+    },
+    {
+      "title": "Quantify an NMOS body tie lost in a three-pin view",
+      "lesson": "A MOS wrapper that hides the body assumes a specific relationship between the source and the surrounding silicon. Verify that assumption for every instance using the extracted four-terminal view. With a fixed positive source potential, moving the p-well to a lower rail increases the threshold through the body effect. Estimate the resulting overdrive and current shift to explain why a seemingly small mapping change matters for a matched pair.",
+      "evidence": "Synthetic matched NMOS pair | volts, both in saturation\nReference M1 and M2 | independent p-wells tied to source S\nExtracted M1 body → S, M2 body → SUB\nS = 0.36, SUB = 0, common gate G = 1.26\nCollapsed view hardcodes B = S for every instance\nVSB = VS − VB, VGS = VG − VS\nVT = 0.40 + 0.5 × (sqrt(0.64 + VSB) − sqrt(0.64))\nI in µA = 200 × (VGS − VT)², ignore output conductance",
+      "refs": [
+        5,
+        11,
+        18
+      ],
+      "tasks": [
+        {
+          "ask": "Which transistor ID loses an actual bias disagreement in the collapsed view?",
+          "answer": [
+            "M2"
+          ],
+          "why": "M2 has its physical body on SUB. Substituting S for the hidden terminal removes the discrepancy during comparison.",
+          "deliverable": "Write explicit four-terminal rows for both devices before and after the collapse."
+        },
+        {
+          "ask": "What extracted VSB in volts drives the M2 body-effect term? Give two decimals.",
+          "answer": [
+            "0.36"
+          ],
+          "why": "Its source is at 0.36 V and its body is at zero, giving 0.36 V of reverse source-body bias.",
+          "deliverable": "Annotate source, gate and well potentials on an isolated-device section."
+        },
+        {
+          "ask": "How much higher is M2 threshold than M1 threshold in mV? Give an integer.",
+          "answer": [
+            "100"
+          ],
+          "why": "M1 has no threshold shift. For M2 the square-root terms are 1.0 and 0.8. Half their difference is 0.10 V.",
+          "deliverable": "Plot the threshold shift at three source biases using the given expression."
+        },
+        {
+          "ask": "What current in µA is predicted for the physical M2? Give an integer.",
+          "answer": [
+            "32"
+          ],
+          "why": "VGS is 0.90 V and VT is 0.50 V. The square law gives 200 × 0.40² = 32 µA.",
+          "deliverable": "Calculate M2 overdrive for a restored body tie and compare the two operating points."
+        },
+        {
+          "ask": "What percentage current loss relative to M1 does this model predict for M2? Give a positive integer without the percent sign.",
+          "answer": [
+            "36"
+          ],
+          "why": "M1 carries 200 × 0.50² = 50 µA. The 18 µA deficit equals 36% of M1 current.",
+          "deliverable": "Define a comparison guard that rejects body collapse when any extracted source and body differ."
+        }
+      ]
+    },
+    {
+      "title": "Reconstruct a substrate return after a missing contact",
+      "lesson": "An LVS substrate connection summarizes material continuity. To assess the consequence of a missing contact, restore a resistive model with separate collection paths to nearby taps and a guard. Solve the network for local bounce and the current reaching the sensitive region. A soft-connect diagnostic helps identify an incomplete low-resistance route. The resistor estimate is a screening calculation and requires a calibrated substrate extraction for quantitative signoff.",
+      "evidence": "Synthetic substrate network | injection into X = 3 mA\nX to tap A = 120 Ω, A solidly tied to ground\nX to quiet site Y = 60 Ω, Y to grounded tap B = 60 Ω\nX to guard G = 30 Ω, G to ground through contact C9\nStream defect | C9 absent, no other G metal path\nHealthy C9 ideal short, treat all grounds as 0 V\nSeries resistances add, parallel conductances 1/R add\nV in mV = I in mA × R in Ω, quiet-site budget 40 mV",
+      "refs": [
+        10,
+        12
+      ],
+      "tasks": [
+        {
+          "ask": "With C9 missing, what equivalent resistance in Ω does the injector see? Give an integer.",
+          "answer": [
+            "60"
+          ],
+          "why": "The guard branch is open at its far end. The remaining 120 Ω routes through A and B are parallel, giving 60 Ω.",
+          "deliverable": "Redraw the two surviving paths and mark which parts a global substrate net would collapse."
+        },
+        {
+          "ask": "How much current in mA reaches tap B in the defective network? Give one decimal place.",
+          "answer": [
+            "1.5"
+          ],
+          "why": "The two equal return resistances split the 3 mA equally, so 1.5 mA flows through the quiet site.",
+          "deliverable": "Write the current balance at X and identify the injection direction at Y."
+        },
+        {
+          "ask": "By how much does the defective Y voltage exceed its budget in mV? Give an integer.",
+          "answer": [
+            "50"
+          ],
+          "why": "The final 60 Ω section raises Y to 1.5 × 60 = 90 mV. The excess over 40 mV is 50 mV.",
+          "deliverable": "Compute the allowable injection current if the missing contact stays open."
+        },
+        {
+          "ask": "After restoring C9, what fraction of the injection reaches the guard as a percentage? Round to two decimals without the percent sign.",
+          "answer": [
+            "66.67"
+          ],
+          "why": "The guard conductance is four times each tap conductance. It takes four of six equal shares, or 66.67%.",
+          "deliverable": "Compare predicted currents in A, B and G after restoring the low-resistance collection path."
+        },
+        {
+          "ask": "For the repaired network, what is the remaining quiet-site voltage margin in mV, defined as budget minus Y? Give an integer.",
+          "answer": [
+            "10"
+          ],
+          "why": "The three parallel returns give 20 Ω. X rises to 60 mV and Y sits halfway down its branch at 30 mV, leaving 10 mV.",
+          "deliverable": "Plan an extracted transient check with an explicit guard-contact resistance and a nonideal ground rail."
+        }
+      ]
+    },
+    {
+      "title": "Separate salicide-block eligibility from contact legality",
+      "lesson": "Salicide lowers the resistance of exposed silicon and polysilicon. A blocking mask preserves a more resistive segment where the process permits it. Some marked devices have a specific exception to the usual restriction on blocking transistor active or gate regions. Check the marker's scope before using that exception. Contacts and clearances still require independent inspection, and a low-resistance extraction can hide the intended ballast even when the connectivity graph agrees.",
+      "evidence": "Synthetic SAB audit | conventional CMOS active regions\nClass eligibility requires LVS_IO, OTP_MK or ESD_MK\nEvery contact must be outside SAB with gap ≥ 0.15 µm\nID   marker   nearest signed contact gap in µm\nM1   none       0.29\nM2   ESD_MK    −0.03   negative means overlap\nM3   OTP_MK     0.11\nM4   LVS_IO     0.18\nM4 path = 4 blocked squares + 2 exposed squares\nTeaching sheet values in Ω/square | blocked 88, exposed 4",
+      "refs": [
+        6
+      ],
+      "tasks": [
+        {
+          "ask": "Which device ID fails solely because it lacks a qualifying marker?",
+          "answer": [
+            "M1"
+          ],
+          "why": "M1 clears the contact distance but has no eligible exception. A valid exception depends on circuit function and authorized marking.",
+          "deliverable": "Prepare a review note distinguishing removal of unintended SAB from approval of a genuine exception."
+        },
+        {
+          "ask": "Which eligible device has direct contact overlap with the blocking mask? Enter its ID.",
+          "answer": [
+            "M2"
+          ],
+          "why": "The negative gap on M2 indicates 0.03 µm of overlap. Its ESD marker only covers the device-class restriction.",
+          "deliverable": "Draw the contact and block edges for M2 and identify the forbidden part of the contact."
+        },
+        {
+          "ask": "If the M2 contact moves directly away from a fixed SAB edge, how far must it move in µm to reach the minimum gap? Give two decimals.",
+          "answer": [
+            "0.18"
+          ],
+          "why": "Clear the existing 0.03 µm overlap first, then open the required 0.15 µm gap, for 0.18 µm total.",
+          "deliverable": "List the enclosure and routing checks that could limit this one-dimensional repair."
+        },
+        {
+          "ask": "What M4 path resistance in Ω is expected when both sheet regions are recognized and series terms add? Give an integer.",
+          "answer": [
+            "360"
+          ],
+          "why": "Four blocked squares contribute 352 Ω. Two exposed squares add 8 Ω for a total of 360 Ω.",
+          "deliverable": "Partition the M4 strip into physical sheet regions and label its resistance extraction boundaries."
+        },
+        {
+          "ask": "If all six M4 squares are read as exposed, by what factor does the intended path resistance exceed the reported value? Give an integer.",
+          "answer": [
+            "15"
+          ],
+          "why": "An exposed-only model gives 24 Ω. The intended 360 Ω is 15 times that value.",
+          "deliverable": "Predict the voltage drop under a fixed test current for both models and define a diagnostic cutoff."
+        }
+      ]
+    },
+    {
+      "title": "Identify the wrong length operator in a poly resistor extractor",
+      "lesson": "Poly resistors with similar outlines may use different edges to define electrical length. In GF180MCU the ordinary unsalicided P+ resistor uses the salicide-block span. The high sheet resistance option uses the gap between P+ end implants. Apply the correct operator before computing squares. Across multiple widths a length error scales as inverse width, which helps separate it from a constant error in the lumped end term.",
+      "evidence": "Synthetic strip sections | all x coordinates in µm\nP1 ordinary | width 1.2, SAB [1.0,9.4]\nH1 high-R   | width 1.2, SAB [1.0,9.4], P+ gap [1.1,9.3]\nH2 high-R   | width 2.4, SAB [1.0,9.4], P+ gap [1.1,9.3]\nRES_MK must match the electrical span on each strip\nSheet values | ordinary 120 Ω/sq, high-R 1800 Ω/sq\nR = sheet × electrical length / width + 24 Ω total ends\nSuspect report in Ω | P1 864, H1 12624, H2 6324",
+      "refs": [
+        7,
+        8
+      ],
+      "tasks": [
+        {
+          "ask": "For P1, how many electrical squares enter the sheet term? Give an integer.",
+          "answer": [
+            "7"
+          ],
+          "why": "The ordinary length spans 9.4 − 1.0 = 8.4 µm. Divide by 1.2 µm to obtain seven squares.",
+          "deliverable": "Draw the ordinary marker and block edges with a separate legend for the electrical endpoints."
+        },
+        {
+          "ask": "For H1, what should the RES_MK length be in µm? Give one decimal place.",
+          "answer": [
+            "8.2"
+          ],
+          "why": "The high-R electrical endpoints are the facing P+ edges at 1.1 and 9.3. Their difference is 8.2 µm.",
+          "deliverable": "Compare both strip sections in a single overlay and label the implant overlap at each end."
+        },
+        {
+          "ask": "What corrected resistance in Ω should H1 report including its end term? Give an integer.",
+          "answer": [
+            "12324"
+          ],
+          "why": "Use the P+ gap. The sheet term is 1800 × 8.2 / 1.2 = 12300 Ω. The total becomes 12324 Ω.",
+          "deliverable": "Write a calculation that preserves fractional squares until the end of each strip evaluation."
+        },
+        {
+          "ask": "Invert the suspect H2 result to recover its assumed electrical length in µm. Give one decimal place.",
+          "answer": [
+            "8.4"
+          ],
+          "why": "Removing 24 Ω, dividing by 1800 and multiplying by 2.4 gives 8.4 µm, exactly the SAB span.",
+          "deliverable": "Specify a regression shape whose P+ gap changes while the outer sheet geometry stays fixed for a diagnostic experiment."
+        },
+        {
+          "ask": "What is the ratio of H1 to H2 absolute report errors after using the correct high-R operator? Give an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "The common length excess is 0.2 µm. Multiplying by 1800 and dividing by each width gives 300 Ω and 150 Ω, a ratio of two.",
+          "deliverable": "Fit separate constant and inverse-width error terms to both observations and explain which coefficient vanishes."
+        }
+      ]
+    },
+    {
+      "title": "Preserve Kelvin sense points through resistor reduction",
+      "lesson": "A four-wire measurement forces current through outer leads and senses voltage at inner junctions. A comparison that reduces the chain to its end-to-end resistance may accept a misplaced sense landing. Protect the sense nets as externally observable nodes and preserve the resistor body during reduction. Estimate the measured voltage using only segments between the actual sense points, assuming negligible input current at the voltmeter.",
+      "evidence": "Synthetic Kelvin structure | resistor rows A B BODY ohms\nR1 FH U  WA 0.8\nR2 U  V  WA 4.0\nR3 V  W  WB 6.0\nR4 W  FL WB 1.2\nReference SH = U, SL = W, physical SH = FH, SL = W\nForce FH → FL = 2 mA, both sense inputs ideal\nSeries merge requires equal bodies and a private midpoint\nExternal terminals FH, FL, SH, SL remain visible\nFor any segment V in mV = I in mA × R in Ω",
+      "refs": [
+        11,
+        14,
+        19
+      ],
+      "tasks": [
+        {
+          "ask": "What resistance in Ω does an outer-terminal-only comparison see on either side? Give an integer.",
+          "answer": [
+            "12"
+          ],
+          "why": "The chain from FH to FL totals 12 Ω regardless of where the sensing branch attaches.",
+          "deliverable": "Write a two-terminal reduction and identify the external information it discards."
+        },
+        {
+          "ask": "Which single internal reference net is protected from series merge solely by unequal body assignments? Give its net name.",
+          "answer": [
+            "V"
+          ],
+          "why": "V is private but joins WA on R2 to WB on R3. U and W are externally observable sense nodes.",
+          "deliverable": "Build a merge-eligibility table for all three internal reference junctions."
+        },
+        {
+          "ask": "In the physical view, which newly private midpoint allows a legal merge under the listed conditions? Give its net name.",
+          "answer": [
+            "U"
+          ],
+          "why": "SH has moved to FH. U now joins only R1 and R2, both on WA, so it qualifies for reduction.",
+          "deliverable": "Show the reduced physical netlist and keep a mapping from each reduced element to its contributing strips."
+        },
+        {
+          "ask": "What physical SH-to-SL voltage in mV does the meter read? Give one decimal place.",
+          "answer": [
+            "21.6"
+          ],
+          "why": "The sensed span includes R1, R2 and R3. Their 10.8 Ω at 2 mA produces 21.6 mV.",
+          "deliverable": "Mark the portion of each force lead included in the measured differential voltage."
+        },
+        {
+          "ask": "By what percentage does the misplaced landing inflate the inferred resistance relative to the intended sense span? Enter an integer without the percent sign.",
+          "answer": [
+            "8"
+          ],
+          "why": "The intended span is 10 Ω. An additional 0.8 Ω appears inside the physical sense pair, giving an 8% overestimate.",
+          "deliverable": "Create a pin-aware acceptance test that fails this wiring even when the outer resistance matches."
+        }
+      ]
+    },
+    {
+      "title": "Find a switched MIM unit hidden by a common bottom plate",
+      "lesson": "Under GF180MCU MIM option A the top shape defines capacitor area and several units can share a bottom plate subject to area limits. Count the top terminals by the actual switch net after routing. Summing the whole array misses a reassigned unit because the geometry is unchanged. A charge-sharing test exposes the error by driving only the affected bit and observing the common floating node.",
+      "evidence": "Synthetic array | eight 6 × 8 µm top plates on common DAC\nTeaching density 1.5 fF/µm², ignore fringe\nDesign top groups | B2 U1–U4, B1 U5–U6, B0 U7, FIX U8\nPhysical groups | B2 U1–U3, B1 U4–U6, B0 U7, FIX U8\nAdditional load on DAC to ground = 144 fF\nDrive only B2 from 0 to 1.2 V, other tops fixed\nFloating DAC step = 1.2 × C(B2) / (C(array) + load)",
+      "refs": [
+        9,
+        11,
+        14
+      ],
+      "tasks": [
+        {
+          "ask": "What active area in µm² belongs to the complete array? Give an integer.",
+          "answer": [
+            "384"
+          ],
+          "why": "The eight top shapes each contribute 48 µm², giving 384 µm². Extra bottom enclosure does not add active area.",
+          "deliverable": "Outline the active top shapes and show the extra shared bottom area excluded from this calculation."
+        },
+        {
+          "ask": "Which unit ID must change top-net membership to restore the binary weighting?",
+          "answer": [
+            "U4"
+          ],
+          "why": "U4 is assigned to B1 in the extraction and B2 in the design. All other memberships agree.",
+          "deliverable": "Prepare a unit-to-bit incidence matrix and mark the two matrix entries affected by one reroute."
+        },
+        {
+          "ask": "What physical B1-to-DAC capacitance in fF should survive parallel combination? Give an integer.",
+          "answer": [
+            "216"
+          ],
+          "why": "Physical B1 drives U4, U5 and U6. Three 72 fF cells combine to 216 fF.",
+          "deliverable": "Write a reduced capacitor list grouped by both top and bottom nets, keeping FIX visible."
+        },
+        {
+          "ask": "For the physical B2 step, what voltage increment in mV appears on DAC? Give an integer.",
+          "answer": [
+            "360"
+          ],
+          "why": "The driven group contains 216 fF. The denominator includes every unit and the load, so 1200 × 216 / 720 = 360 mV.",
+          "deliverable": "Derive the floating-node expression by conserving charge before and after the switch."
+        },
+        {
+          "ask": "For a B1-only step of the same size, what signed error in mV appears on DAC relative to intended B1 behavior? Give an integer.",
+          "answer": [
+            "120"
+          ],
+          "why": "One additional 72 fF plate follows B1, adding 1200 × 72 / 720 = 120 mV. The lost B2 contribution has moved to B1.",
+          "deliverable": "Show why a simultaneous equal B1 and B2 step would miss this specific defect."
+        }
+      ]
+    },
+    {
+      "title": "Recover diode sidewalls lost to diffusion abutment",
+      "lesson": "Joining adjacent junction polygons can preserve area while removing sidewall length. Calculate the perimeter of the physical union before combining parallel diode records. A later netlist merge can add the perimeters of electrically parallel but physically separate junctions. It cannot reconstruct a shared edge that was counted twice during geometric extraction. Keep diode orientation explicit because an opposite-facing clamp serves a different conduction path.",
+      "evidence": "Synthetic pad cell | rectangle bounds [x0,x1] × [y0,y1] µm\nJ1 PAD → RAIL [0,4] × [0,3]\nJ2 PAD → RAIL [4,8] × [0,3]\nJ3 PAD → RAIL [10,12] × [0,3]\nJ4 RAIL → PAD [15,17] × [0,3]\nArrow = anode to cathode, same implant for J1–J3\nAbutting junctions form one region, detached regions add\nA = w × h, P = 2(w + h), shared edges drop twice\nAt fixed bias C in fF = 0.8 × A in µm² + 0.2 × P in µm",
+      "refs": [
+        11,
+        24
+      ],
+      "tasks": [
+        {
+          "ask": "Which junction ID requires a separate electrical class by polarity even though its endpoints use the same two net names?",
+          "answer": [
+            "J4"
+          ],
+          "why": "J4 places its anode on RAIL. The other anodes are on PAD, so it cannot join the PAD-anode group.",
+          "deliverable": "Sketch the antiparallel clamp pair after grouping and mark the high-going current path."
+        },
+        {
+          "ask": "Before electrical parallel reduction, how many distinct PAD-anode physical junctions remain after polygon union? Give an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "J1 touches J2 over their full height and forms one region. The gap to J3 preserves a second region.",
+          "deliverable": "Draw the two connected components and assign each an extraction identifier."
+        },
+        {
+          "ask": "What total sidewall perimeter in µm belongs to the reduced PAD-anode diode? Give an integer.",
+          "answer": [
+            "32"
+          ],
+          "why": "The combined 8 × 3 rectangle contributes 22 µm. The separate 2 × 3 junction adds 10 µm.",
+          "deliverable": "Annotate every exterior segment and distinguish the former common edge."
+        },
+        {
+          "ask": "What fixed-bias capacitance in fF should this reduced diode have? Give one decimal place.",
+          "answer": [
+            "30.4"
+          ],
+          "why": "The PAD-anode area is 24 + 6 = 30 µm². The area and perimeter terms give 24 + 6.4 = 30.4 fF.",
+          "deliverable": "Write a physical-union reference record with area, perimeter, polarity and capacitance fields."
+        },
+        {
+          "ask": "What capacitance excess in fF results from summing the three original rectangular perimeters? Give one decimal place.",
+          "answer": [
+            "1.2"
+          ],
+          "why": "The common 3 µm edge appears once for each rectangle. Two extra edges contribute 6 × 0.2 = 1.2 fF.",
+          "deliverable": "Create separated and abutted layout variants with equal area for a perimeter regression."
+        }
+      ]
+    },
+    {
+      "title": "Expand a mixed MOS wrapper without multiplying width twice",
+      "lesson": "A model subcircuit may receive a bank width and divide it among primitive fingers. A second adapter might already supply per-finger width. Expand the actual parameter expressions and substitute ports by position before transforming both views to a common primitive representation. Keep any source ballast in the comparison because its private node separates the channel source from the external return. Scaling mistakes and wiring mistakes can occur together.",
+      "evidence": "Teaching SPICE fragment | wtot in metres, nf unitless\n.subckt BANK G D B S wtot=1u nf=1\nMcore D G SX B NISO W={wtot/nf} L=0.5u M={nf}\nRball SX S 3\n.ends BANK\nX9 CTRL OUT BIAS RET BANK wtot=36u nf=6\nExtracted primitive group | six × NISO W=6 µm L=0.5 µm\nLayout D G S B = OUT CTRL SX RET, Rball SX RET 3 Ω\nFaulty adapter emits W=wtot on each of nf primitives\nAssume M replicates the transistor only, u means 10⁻⁶",
+      "refs": [
+        11,
+        14,
+        23
+      ],
+      "tasks": [
+        {
+          "ask": "After expanding X9, what ordered D,G,S,B tuple should Mcore have? Use local SX and comma-separated net names without spaces.",
+          "answer": [
+            "OUT,CTRL,SX,BIAS"
+          ],
+          "why": "The call maps G to CTRL, D to OUT, B to BIAS and S to RET. The channel source remains on SX above the ballast.",
+          "deliverable": "Record the mapping at both wrapper and primitive levels, including the private node."
+        },
+        {
+          "ask": "What width in µm should each reference primitive receive? Give an integer.",
+          "answer": [
+            "6"
+          ],
+          "why": "The wrapper divides 36 µm among six fingers before applying M. Each primitive is 6 µm wide.",
+          "deliverable": "Derive the normalized width for an equivalent call that uses metres in scientific notation."
+        },
+        {
+          "ask": "What summed channel width in µm does the faulty adapter create? Give an integer.",
+          "answer": [
+            "216"
+          ],
+          "why": "The adapter stamps 36 µm onto each of six devices, creating 216 µm in aggregate.",
+          "deliverable": "Design a two-case width regression with constant total width and different finger counts."
+        },
+        {
+          "ask": "Which single-letter physical terminal role remains mismatched after correcting width normalization?",
+          "answer": [
+            "B",
+            "body",
+            "bulk"
+          ],
+          "why": "The extracted bodies reach RET, while X9 requires BIAS. The source and ballast connections agree on both sides.",
+          "deliverable": "Trace the well contact independently from the source-return strap and identify the suspect connection."
+        },
+        {
+          "ask": "If the six channels together draw 8 mA through the shared ballast, what is SX minus RET in mV? Give an integer.",
+          "answer": [
+            "24"
+          ],
+          "why": "The one 3 Ω resistor carries the combined 8 mA. Its voltage drop is 24 mV, which an SX-to-RET alias would erase.",
+          "deliverable": "Compare the shared ballast with six per-finger 3 Ω resistors and calculate the altered source drop."
+        }
+      ]
+    },
+    {
+      "title": "Constrain exception filters around electrically active dummies",
+      "lesson": "A dummy classification usually depends on connectivity and ownership as well as a marker. An aggressive removal rule can erase a bias defect, especially when a resistor cutoff is applied first and makes two terminals appear shorted. Evaluate exclusions on the original graph and keep an audit trail of each removed instance. Test a permitted dummy and a nearby functional device in the same regression so a broad filter cannot silently pass.",
+      "evidence": "Synthetic waiver policy | evaluate raw nets first\nExempt only EDGE units tagged FILL with D = G = S = B = VSS\nID    region tag    D     G     S     B\nM11   EDGE   FILL   VSS   VSS   VSS   VSS\nM12   EDGE   FILL   VSS   VBX   VSS   VSS\nM13   CORE   FILL   VSS   VSS   VSS   VSS\nM14   EDGE   LIVE   VSS   VSS   VSS   VSS\nRfix VBX VSS 0.6 Ω | explicit functional element\nSuspect flow shorts R < 1 Ω, then applies exemption\nDiagnostic drive injects 20 mA into VBX, other currents zero",
+      "refs": [
+        11,
+        13,
+        14
+      ],
+      "tasks": [
+        {
+          "ask": "Which instance ID is eligible under every raw-graph requirement?",
+          "answer": [
+            "M11"
+          ],
+          "why": "Only M11 has both required metadata fields and the prescribed four VSS connections.",
+          "deliverable": "Build an exemption ledger recording marker, region, raw terminal tuple and disposition."
+        },
+        {
+          "ask": "Which instance ID becomes falsely eligible after the resistor shortcut?",
+          "answer": [
+            "M12"
+          ],
+          "why": "Shorting Rfix merges VBX with VSS. The previously distinct gate on M12 then looks tied to the other terminals.",
+          "deliverable": "Capture the two gate-net signatures before and after the faulty transformation."
+        },
+        {
+          "ask": "How many unauthorized removals would a tag-only FILL filter make on the raw graph? Give an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "The filter drops M11, M12 and M13. Only M11 is authorized, so M12 and M13 are unintended removals.",
+          "deliverable": "Create independent negative controls for location, tag and electrical connectivity."
+        },
+        {
+          "ask": "What gate-to-source voltage in mV does the shortcut hide on M12 under the diagnostic drive? Give an integer.",
+          "answer": [
+            "12"
+          ],
+          "why": "The 20 mA current across Rfix produces 12 mV on VBX while the M12 source remains at VSS.",
+          "deliverable": "Draw the diagnostic drive circuit and identify why a zero-resistance assumption erases the observable."
+        },
+        {
+          "ask": "For a strict R < cutoff rule, what is the largest cutoff in Ω that preserves Rfix? Give one decimal place.",
+          "answer": [
+            "0.6"
+          ],
+          "why": "A threshold of 0.6 Ω excludes equality from the shortcut. Any larger threshold would absorb Rfix. Explicit protection is more robust to future value changes.",
+          "deliverable": "Specify three synthetic resistor values bracketing the cutoff and the expected retention decisions."
+        }
+      ]
+    },
+    {
+      "title": "Detect context-dependent device recognition in a reused leaf",
+      "lesson": "A repeated leaf can inherit recognition masks from its parent. A device cache keyed only by leaf name will then confuse distinct transistors. In the GF180MCU native NMOS family, the native marker and Dualgate coverage distinguish device options. Resolve those layers in each placed context and inspect the edge margins separately. Restrict flattening to the offending region where possible so that the rest of the hierarchy remains available for diagnosis.",
+      "evidence": "Synthetic parent mask audit | top x intervals in µm\nAll instances use leaf NSTRIP, NCOMP crosses poly outside n-well\nLocal COMP [2,8], channel length 2, y margins sufficient\nU0 X = x       | no NAT, no Dualgate\nU1 X = 20 + x  | NAT [20,30], no Dualgate\nU2 X = 60 − x  | NAT [50,60], Dualgate [50,60]\nU3 X = 70 + x  | NAT [70,79.7], no Dualgate\nClassify covered COMP as N33 with NAT, N60 with both, else STD\nSeparately require NAT extension ≥ 2 µm on each side\nSuspect cache reuses the first instance U0 for all four",
+      "refs": [
+        25,
+        26
+      ],
+      "tasks": [
+        {
+          "ask": "What is the top-level COMP interval of U2 in µm? Enter lower,upper as integers with a comma.",
+          "answer": [
+            "52,58"
+          ],
+          "why": "The mirror sends 2 to 58 and 8 to 52. Sorting the transformed endpoints gives [52,58].",
+          "deliverable": "Show the transformed COMP, NAT and Dualgate boundaries in one coordinate frame."
+        },
+        {
+          "ask": "Which exact class code must U2 receive when the parent layers are resolved?",
+          "answer": [
+            "N60"
+          ],
+          "why": "Both NAT and Dualgate fully cover its COMP. Their conjunction selects the higher voltage native option in this example.",
+          "deliverable": "Write a recognition truth table including the missing-Dualgate case."
+        },
+        {
+          "ask": "How many placements have the wrong class under the stated cache behavior? Enter an integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "U0 is STD. U1 and U3 resolve to N33 and U2 to N60, so the cached STD result corrupts three placements.",
+          "deliverable": "Compare a flat-window class histogram to the cache-derived histogram, preserving instance paths."
+        },
+        {
+          "ask": "What is the minimum number of class variants required if caching only recognition results and keeping geometric checks per placement? Give an integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "The distinct class set is STD, N33 and N60. U1 and U3 share recognition but have different enclosure margins.",
+          "deliverable": "Design a context key for class reuse and list measurements that must stay outside that key."
+        },
+        {
+          "ask": "How much must the right edge of U3 NAT extend in nm to clear the independent margin check? Give an integer.",
+          "answer": [
+            "300"
+          ],
+          "why": "U3 COMP ends at 78. Reaching a 2 µm extension requires 80.0. The edge is short by 0.3 µm or 300 nm.",
+          "deliverable": "Construct a validly recognized device that still fails enclosure and predict its separate LVS and DRC outcomes."
+        }
+      ]
+    },
+    {
+      "title": "Cross-probe an on-disk disagreement without mixing runs",
+      "lesson": "A KLayout layout-to-netlist database preserves extracted connectivity with layout geometry. Its LVS result database adds the reference and pairing information. A plain exported circuit helps reproduce a comparator input, while a text comparison log records a particular invocation. Join files by run identity and selected top before following any cross-reference. A coordinate from a different hierarchy revision can send the repair to the wrong instance even when device names look familiar.",
+      "evidence": "Synthetic directory index and decoded annotations | top RX\nr41/check.lvsdb  layout G7 ref S5 deck D3 | matched\nr42/check.lvsdb  layout G8 ref S5 deck D3 | mismatch\nr42/layout.l2n   layout G8 | extracted geometry\nr42/layout.cir   layout G8 | exported electrical netlist\nr42/comp.out     layout G7 ref S5 | copied legacy comparison\nTarget layout G8 ref S5 deck D3, paths relative to job root\nr42 pairing | schematic XQ6 ↔ layout RX/A2/Q19, error on SUB\nQ19.SUB at local (1200,450) database units, 1000 units per µm\nA2 placement | top (X,Y) = (75 − y, 10 + x) in µm\nCandidate contacts | C17 (74.55,11.20), C18 (75.45,11.20)",
+      "refs": [
+        15,
+        17
+      ],
+      "tasks": [
+        {
+          "ask": "Which relative file path supplies the target run’s schematic-to-layout device pairing?",
+          "answer": [
+            "r42/check.lvsdb"
+          ],
+          "why": "The r42 LVS database identifies G8, S5 and D3 together and includes the comparison cross-reference.",
+          "deliverable": "List the minimum metadata needed to reopen the comparison with its exact input revisions."
+        },
+        {
+          "ask": "Which relative path under r42 must be quarantined as a stale comparison despite its directory name?",
+          "answer": [
+            "r42/comp.out"
+          ],
+          "why": "Its recorded layout is G7, so its result belongs to an earlier geometry revision.",
+          "deliverable": "Write a manifest check that rejects stale file contents even when timestamps appear current."
+        },
+        {
+          "ask": "Which geometry-only extraction database could independently confirm the G8 terminal shape if the comparison database were lost? Give its relative path.",
+          "answer": [
+            "r42/layout.l2n"
+          ],
+          "why": "The L2N file stores extracted nets alongside their geometry. The exported circuit alone lacks the full geometric cross-probe data.",
+          "deliverable": "Explain how to reconstruct the SUB island from extracted shapes while keeping the reference comparison separate."
+        },
+        {
+          "ask": "What top X coordinate in µm should the reviewer probe for the failing terminal? Give two decimals.",
+          "answer": [
+            "74.55"
+          ],
+          "why": "Convert the local y offset to 0.45 µm before the rotated placement. Subtracting it from 75 yields 74.55 µm.",
+          "deliverable": "Compute both coordinates using a rotation matrix and verify the translation order."
+        },
+        {
+          "ask": "Which candidate contact ID is coincident with the transformed terminal location?",
+          "answer": [
+            "C17"
+          ],
+          "why": "The y coordinate is 10 + 1200/1000 = 11.20. Together with X = 74.55 this selects C17. Proximity alone still requires a connectivity check.",
+          "deliverable": "Trace the selected contact through metal, implant and substrate layers and record any missing overlap."
+        }
+      ]
+    },
+    {
+      "title": "Reconcile a KLayout and Netgen verdict with controlled replays",
+      "lesson": "Two comparison engines may read the same topology and apply different permissions. First compare normalized primitive records with fixed terminal roles. Then replay one change at a time using the same reference, setup revision and top. An asymmetric device needs directional treatment even if a generic MOS model accepts interchange. For dimensional checks, document the absolute and relative tolerance terms and the unit conversion before interpreting a pass.",
+      "evidence": "Synthetic normalized comparison | same cells and fixed boundary nets\nReference LDN D G S B = HV EN RT SUB, L = 0.800 µm\nBoth imports D G S B = RT EN HV SUB, L = 823 nm\nKLayout exercise profile K | fixed D/S, bound 0.005 µm + 2% of reference\nNetgen exercise profile N | D/S exchange enabled, bound 25 nm\nBoth accept absolute length error ≤ bound, 1000 nm per µm\nReplay summary | ID   orientation   bound      observed issues\n                 A    fixed         K          polarity,length\n                 B    exchange      K          length\n                 C    fixed         N          polarity\n                 D    exchange      N          none\nThese are selected exercise policies, independent of tool defaults",
+      "refs": [
+        0,
+        13,
+        16,
+        17
+      ],
+      "tasks": [
+        {
+          "ask": "What is the absolute normalized channel length error in nm? Give an integer.",
+          "answer": [
+            "23"
+          ],
+          "why": "The reference is 800 nm after unit conversion. Both imports contain 823 nm, so their shared deviation is 23 nm.",
+          "deliverable": "Prepare a canonical record with explicit unit metadata, fixed roles and original model names."
+        },
+        {
+          "ask": "What combined K tolerance in nm follows from the specified rule? Enter an integer.",
+          "answer": [
+            "21"
+          ],
+          "why": "The absolute allowance contributes 5 nm and 2% of 800 nm adds 16 nm. Their sum is 21 nm.",
+          "deliverable": "Create three length fixtures at 20, 21 and 22 nm deviation and predict K outcomes."
+        },
+        {
+          "ask": "Starting at replay D, which replay ID changes only the permutation policy to expose the incorrect drift terminal?",
+          "answer": [
+            "C"
+          ],
+          "why": "C keeps the N length bound but fixes terminal orientation. Only the polarity discrepancy reappears.",
+          "deliverable": "Derive an asymmetric negative control by swapping the physical drain and source while preserving all lengths."
+        },
+        {
+          "ask": "Starting at replay D, which replay ID isolates the effect of the dimensional policy?",
+          "answer": [
+            "B"
+          ],
+          "why": "B retains source and drain exchange and changes only the error bound to K, so the length issue becomes visible.",
+          "deliverable": "Show the outcome matrix for both engines after assigning identical thresholds and role maps."
+        },
+        {
+          "ask": "With routing fixed and K retained, by how many nm must the extracted length decrease at minimum to become acceptable? Give an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "The largest acceptable length is 821 nm. Reducing 823 nm by 2 nm reaches the inclusive limit. Targeting nominal would give more margin.",
+          "deliverable": "Propose a rerun bundle that preserves the raw imports, both setup files and the comparison logs."
+        }
+      ]
+    },
+    {
+      "title": "Untangle a mixed-model regression after a stream change",
+      "lesson": "A single integration regression can combine a mask translation defect, a wrapper mapping error and an extra model-owned junction. Use independent controls to identify which stage creates each discrepancy. Count terminal mismatches separately from component-count errors. Keep a fixed port contract and immutable inputs through replays, then check that the final correction preserves independent devices on shared nets. A black-box result covers only its exposed interface and can conceal internal wiring faults.",
+      "evidence": "Synthetic RF bank | four slices S0–S3, one isolated NMOS each\nS0 and S1 use wrapper OLD(G,W,B), S2 and S3 use NEW(G,B,W)\nEvery call supplies TUNE RF SUB in that order for the varactor\nCorrect varactor maps gate TUNE, well RF, body SUB\nEach wrapper owns one substrate junction, plus one external guard per bank\nG8 stream loses S1 deep well, forcing its NMOS body from B1 to SUB\nG8 export also adds a duplicate junction per wrapper on its own footprint\nReplay counts | NMOS body errors / wrong varactor terminals / extra diodes\nR0 raw G8                                 1 / 4 / 4\nR1 restore deep well only                 0 / 4 / 4\nR2 R1 plus fixed NEW calls                0 / 0 / 4\nR3 R2 plus footprint ownership filter     0 / 0 / 0",
+      "refs": [
+        2,
+        5,
+        13,
+        14,
+        15,
+        23
+      ],
+      "tasks": [
+        {
+          "ask": "Which slice ID needs a physical mask restoration even though its varactor uses the original wrapper?",
+          "answer": [
+            "S1"
+          ],
+          "why": "S1 uses OLD and receives the correct varactor order. Its missing deep well forces the independently biased NMOS onto SUB.",
+          "deliverable": "Specify a mask-difference check that confirms the S1 repair without touching the other three slices."
+        },
+        {
+          "ask": "Under the faulty NEW call, which net reaches the body formal B? Give a net name.",
+          "answer": [
+            "RF"
+          ],
+          "why": "In NEW the second argument is B. Passing the OLD tuple places RF on B and SUB on W in two slices.",
+          "deliverable": "Derive a slice-level table of expected and actual well and body nets using both wrapper versions."
+        },
+        {
+          "ask": "Give the corrected actual argument list for NEW as three comma-separated net names without spaces.",
+          "answer": [
+            "TUNE,SUB,RF"
+          ],
+          "why": "Substituting G = TUNE, B = SUB and W = RF in the new formal order restores both terminal roles per affected instance.",
+          "deliverable": "Write an adapter test with distinct sentinels on every port so an accidental exchange remains visible."
+        },
+        {
+          "ask": "How many physical junctions should remain across the bank after wrapper expansion and footprint deduplication, counting the guard? Give an integer.",
+          "answer": [
+            "5"
+          ],
+          "why": "Four owned junctions and the independent bank guard give five. Suppressing all explicit diodes would also drop the guard.",
+          "deliverable": "Prepare a coverage ledger pairing each retained junction with a unique physical footprint and owner."
+        },
+        {
+          "ask": "Suppose a top-only replay preserves all wrapper port checks but hides every internal and external diode. How many excess diode records from R2 would escape detection? Give an integer.",
+          "answer": [
+            "4"
+          ],
+          "why": "R2 still includes one extra diode per slice. A port-only view discards the evidence for all four excess records despite the corrected connectivity.",
+          "deliverable": "Design a deliberate reintroduction test for each of the three fault classes and document the expected failure signature."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__AuditSyntaxFlow__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "AuditSyntaxFlow",
+  "version": "v001",
+  "path": "01_LVS/Python/AuditSyntaxFlow/LVS__Python__AuditSyntaxFlow__v001.zip",
+  "bytes": 3936,
+  "sha256": "e62591b08e62b2125c457edd36035dd66e1f62ed754c5cc11ab284a09bbda650",
+  "added": "2026-12-18",
+  "description": "Rows hold parameter names for a single MOS. Count rows with repeated names, ignoring ASCII case.",
+  "source": "EDA Library v13"
+}

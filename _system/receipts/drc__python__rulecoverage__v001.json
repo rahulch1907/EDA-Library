@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__RuleCoverage__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "RuleCoverage",
+  "version": "v001",
+  "path": "02_DRC/Python/RuleCoverage/DRC__Python__RuleCoverage__v001.zip",
+  "bytes": 2855,
+  "sha256": "54f7b28e9496ae5381b777f7670b51bd60b878630ac9e90c9f9f8ff43e07119a",
+  "added": "2026-12-16",
+  "description": "Check for both legal and illegal fixtures per rule.",
+  "source": "EDA Library v3"
+}

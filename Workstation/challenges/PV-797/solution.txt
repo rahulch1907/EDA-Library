@@ -1,0 +1,15 @@
+B690, B691, B692, B694, B697, B701
+
+B690 → hold
+B691 → hold
+B692 → hold
+B693 → clear
+B694 → hold
+B695 → clear
+B696 → clear
+B697 → hold
+B698 → clear
+B699 → clear
+B700 → clear
+B701 → hold
+Full case PV47 uses 700 cells. Check the failing controls after repair.

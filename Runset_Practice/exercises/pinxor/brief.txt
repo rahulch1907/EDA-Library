@@ -1,0 +1,8 @@
+Build a mask difference
+
+Mark areas present on exactly one of M1 and PIN, excluding their common region. Use ordinary Boolean operations.
+
+Hint
+Compute two directional differences, then combine them.
+
+Subtracting only PIN from M1 misses pin overhang. A symmetric difference helps debug stream-purpose changes even if the two areas have equal totals.

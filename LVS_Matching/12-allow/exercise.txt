@@ -1,0 +1,11 @@
+Test the tolerance boundary
+
+The permitted schematic-relative tolerance is 1%. Test the inclusive boundary on W.
+
+W convention · total
+
+Hint
+Apply the 1% band without changing any terminals.
+
+Explanation
+The absolute change is 10 nm. Dividing by the 1000 nm reference yields 1%. The comparison accepts equality at the stated limit.

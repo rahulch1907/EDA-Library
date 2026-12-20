@@ -1,0 +1,10 @@
+cell,state,ms
+U160,FAIL,11
+U161,PASS,0
+U162,PASS,11
+U163,FAIL,9
+U164,PASS,1
+U160,FAIL,11
+
+Faulty Python expression
+sum(r[2] > 7 for r in rows)

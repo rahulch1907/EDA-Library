@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__AuditDensityFlow__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "AuditDensityFlow",
+  "version": "v001",
+  "path": "02_DRC/Python/AuditDensityFlow/DRC__Python__AuditDensityFlow__v001.zip",
+  "bytes": 4056,
+  "sha256": "3578175295dee6932e79fd8476b47fba3d79fa599227e69726f4a0b7414b246b",
+  "added": "2026-12-18",
+  "description": "Rows contain window area, excluded area, clipped union metal and percentage floor. Use a positive eligible area. Count windows below the minimum without rounding.",
+  "source": "EDA Library v14"
+}

@@ -1,0 +1,9 @@
+B165, B166, B167
+
+B165 → hold
+B166 → hold
+B167 → hold
+B168 → clear
+B169 → clear
+B170 → clear
+Full case PV12 uses 550 cells. Check the failing controls after repair.

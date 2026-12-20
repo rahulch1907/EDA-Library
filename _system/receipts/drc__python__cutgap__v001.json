@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__CutGap__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "CutGap",
+  "version": "v001",
+  "path": "02_DRC/Python/CutGap/DRC__Python__CutGap__v001.zip",
+  "bytes": 4078,
+  "sha256": "b0c426728c3653077861cda66ab9d93e0df7fbd41876868a2ec2afd4f85e0254",
+  "added": "2026-12-18",
+  "description": "Aligned neighboring cuts have different half widths. Calculate the gap deficit from center distance.",
+  "source": "EDA Library v12"
+}

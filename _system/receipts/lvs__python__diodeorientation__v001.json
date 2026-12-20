@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__DiodeOrientation__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "DiodeOrientation",
+  "version": "v001",
+  "path": "01_LVS/Python/DiodeOrientation/LVS__Python__DiodeOrientation__v001.zip",
+  "bytes": 2752,
+  "sha256": "7ea8937961a7cd42b909f49e261394d715fa4e0de1a34b5b502dfbe83f69f7c6",
+  "added": "2026-12-16",
+  "description": "Compare ordered anode and cathode pairs. Distinguish reversal from rewiring.",
+  "source": "EDA Library v3"
+}

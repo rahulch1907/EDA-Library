@@ -1,0 +1,13 @@
+{
+  "key": "PDK__Python__ArcCoverage__v001",
+  "area": "PDK",
+  "tool": "Python",
+  "name": "ArcCoverage",
+  "version": "v001",
+  "path": "05_PDK/Python/ArcCoverage/PDK__Python__ArcCoverage__v001.zip",
+  "bytes": 2789,
+  "sha256": "7ff87f3b2245dece1d3f8f7f3902a6eb4aab81d0733530e27478dec5f410c381",
+  "added": "2026-12-16",
+  "description": "Check required related-pin and destination pairs in one characterized cell. Ignore conditional arc expressions.",
+  "source": "EDA Library v5"
+}

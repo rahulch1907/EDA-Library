@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__JobMatrix__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "JobMatrix",
+  "version": "v001",
+  "path": "01_LVS/Python/JobMatrix/LVS__Python__JobMatrix__v001.zip",
+  "bytes": 4166,
+  "sha256": "44ae5634465408e339533b05e16608da338cfef70a72df316febc4095f43c393",
+  "added": "2026-12-18",
+  "description": "Compute outstanding jobs for a complete cell, corner and mode matrix after unique exclusions.",
+  "source": "EDA Library v12"
+}

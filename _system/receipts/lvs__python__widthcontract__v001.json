@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__WidthContract__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "WidthContract",
+  "version": "v001",
+  "path": "01_LVS/Python/WidthContract/LVS__Python__WidthContract__v001.zip",
+  "bytes": 2780,
+  "sha256": "179bbbd7f9b4911dbbbadf88ee86ec840d88ec98744752e830cc69d319a504a9",
+  "added": "2026-12-17",
+  "description": "Rows hold W in nm, NF, M and a per-finger flag (1 or 0). Return total width minus target in nm.",
+  "source": "EDA Library v11"
+}

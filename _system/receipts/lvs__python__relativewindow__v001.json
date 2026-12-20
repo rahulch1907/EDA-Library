@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__RelativeWindow__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "RelativeWindow",
+  "version": "v001",
+  "path": "01_LVS/Python/RelativeWindow/LVS__Python__RelativeWindow__v001.zip",
+  "bytes": 4204,
+  "sha256": "339873c37f8abacccb842f8f1a25378daf6464b3b351cc7dc10dd814cecee91d",
+  "added": "2026-12-18",
+  "description": "Return positive distance outside the allowed width interval. The upper and lower margins differ.",
+  "source": "EDA Library v12"
+}

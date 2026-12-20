@@ -1,0 +1,8 @@
+Select fully landed cuts
+
+Select entire VIA1 rectangles whose area is fully supported by both M1 and M2, with zero required margin. Use @inside.
+
+Hint
+Build a common plate before selecting whole cuts.
+
+The cut crossing the upper plate boundary is partially supported. Clipping leaves a misleading fragment. This selector accepts a complete cut or rejects it in full.

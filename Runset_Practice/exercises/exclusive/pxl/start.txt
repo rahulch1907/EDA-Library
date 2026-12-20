@@ -1,0 +1,7 @@
+ACTIVE = assign({{1, 0}});
+POLY = assign({{2, 0}});
+NIMP = assign({{4, 0}});
+PIMP = assign({{5, 0}});
+G = and(ACTIVE, POLY);
+ALLTAG = or(NIMP, PIMP);
+OUT = and(G, ALLTAG);

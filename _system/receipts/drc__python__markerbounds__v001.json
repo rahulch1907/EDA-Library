@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__MarkerBounds__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "MarkerBounds",
+  "version": "v001",
+  "path": "02_DRC/Python/MarkerBounds/DRC__Python__MarkerBounds__v001.zip",
+  "bytes": 2752,
+  "sha256": "27c05eb34f021a702b1cf132e73be292e5910317e3e277dbcdbb5b7e3d8d29d3",
+  "added": "2026-12-17",
+  "description": "Identify bounding boxes with reversed X or Y endpoints. Accept a zero-width or zero-height edge.",
+  "source": "EDA Library v7"
+}

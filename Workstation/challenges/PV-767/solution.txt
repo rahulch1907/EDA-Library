@@ -1,0 +1,11 @@
+B240, B242, B246
+
+B240 → hold
+B241 → clear
+B242 → hold
+B243 → clear
+B244 → clear
+B245 → clear
+B246 → hold
+B247 → clear
+Full case PV17 uses 550 cells. Check the failing controls after repair.

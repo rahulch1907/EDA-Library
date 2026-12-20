@@ -1,0 +1,7 @@
+Reconnect the inverter output
+
+Trace both drains. Restore the path that should join them to Y.
+
+Compare the M1 landing above MN1.D with the crossing of the lower output stripe. Look for a cut at (950, 850).
+
+The missing VIA1 isolated the NMOS drain. An overlap of two metals alone cannot carry Y.

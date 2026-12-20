@@ -1,0 +1,3 @@
+9 cores · 3 tool tokens · 18 GiB RAM
+Reserve 4 GiB · 3 GiB per job
+61 jobs × 28 s each · one token and core per job

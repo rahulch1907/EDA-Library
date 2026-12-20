@@ -1,0 +1,2132 @@
+{
+  "schema": "pv-project/1",
+  "project": 5,
+  "set": 1,
+  "title": "Approve or hold a PDK migration",
+  "task": "Check the release map for stream collisions and unapproved remaps. An approval must be a nonempty change ID other than PENDING. Apply the same policy to changed rule thresholds and require that every layer resolves. For each rule, require one result per tool (Calibre, Pegasus, ICV) at newNm minus 1, newNm and newNm plus 1, on the specified revision only. Minimum rules flag values below the threshold, maximum rules flag values above. Classify map, deck and evidence independently as PASS or HOLD. Reject duplicates, missing entries, unexpected probes, stale reports and wrong verdicts.",
+  "format": {
+    "map": "PASS or HOLD",
+    "deck": "PASS or HOLD",
+    "evidence": "PASS or HOLD"
+  },
+  "deliverable": "Archive a manifest diff, a change ticket, and the smallest retest matrix that can resolve a hold.",
+  "cases": [
+    {
+      "id": "RUN_01",
+      "input": {
+        "spec": {
+          "release": "D20",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D20 Calibre MET_W 89 DIRTY\nD20 Calibre MET_W 90 CLEAN\nD20 Calibre MET_W 91 CLEAN\nD20 Calibre VIA_ENC 39 DIRTY\nD20 Calibre VIA_ENC 40 CLEAN\nD20 Calibre VIA_ENC 41 CLEAN\nD20 Calibre SLOT_MAX 499 CLEAN\nD20 Calibre SLOT_MAX 500 CLEAN\nD20 Calibre SLOT_MAX 501 DIRTY\nD20 Pegasus MET_W 89 DIRTY\nD20 Pegasus MET_W 90 CLEAN\nD20 Pegasus MET_W 91 CLEAN\nD20 Pegasus VIA_ENC 39 DIRTY\nD20 Pegasus VIA_ENC 40 CLEAN\nD20 Pegasus VIA_ENC 41 CLEAN\nD20 Pegasus SLOT_MAX 499 CLEAN\nD20 Pegasus SLOT_MAX 500 CLEAN\nD20 Pegasus SLOT_MAX 501 DIRTY\nD20 ICV MET_W 89 DIRTY\nD20 ICV MET_W 90 CLEAN\nD20 ICV MET_W 91 CLEAN\nD20 ICV VIA_ENC 39 DIRTY\nD20 ICV VIA_ENC 40 CLEAN\nD20 ICV SLOT_MAX 499 CLEAN\nD20 ICV SLOT_MAX 500 CLEAN\nD20 ICV SLOT_MAX 501 DIRTY\nD20 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_02",
+      "input": {
+        "spec": {
+          "release": "D48",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "20/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D48 Calibre MET_W 89 DIRTY\nD48 Calibre MET_W 90 CLEAN\nD48 Calibre MET_W 91 CLEAN\nD48 Calibre VIA_ENC 39 DIRTY\nD48 Calibre VIA_ENC 40 CLEAN\nD48 Calibre VIA_ENC 41 CLEAN\nD48 Calibre SLOT_MAX 499 CLEAN\nD48 Calibre SLOT_MAX 500 CLEAN\nD48 Calibre SLOT_MAX 501 DIRTY\nD48 Pegasus MET_W 89 DIRTY\nD48 Pegasus MET_W 91 CLEAN\nD48 Pegasus VIA_ENC 39 DIRTY\nD48 Pegasus VIA_ENC 40 CLEAN\nD48 Pegasus VIA_ENC 41 CLEAN\nD48 Pegasus SLOT_MAX 499 CLEAN\nD48 Pegasus SLOT_MAX 500 CLEAN\nD48 Pegasus SLOT_MAX 501 DIRTY\nD48 ICV MET_W 89 DIRTY\nD48 ICV MET_W 90 CLEAN\nD48 ICV MET_W 91 CLEAN\nD48 ICV VIA_ENC 39 DIRTY\nD48 ICV VIA_ENC 40 CLEAN\nD48 ICV SLOT_MAX 499 CLEAN\nD48 ICV SLOT_MAX 500 CLEAN\nD48 ICV SLOT_MAX 501 DIRTY\nD48 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_03",
+      "input": {
+        "spec": {
+          "release": "D22",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D22 Calibre MET_W 89 DIRTY\nD22 Calibre MET_W 90 CLEAN\nD22 Calibre MET_W 91 CLEAN\nD22 Calibre VIA_ENC 39 DIRTY\nD22 Calibre VIA_ENC 40 CLEAN\nD22 Calibre VIA_ENC 41 CLEAN\nD22 Calibre SLOT_MAX 499 CLEAN\nD22 Calibre SLOT_MAX 500 CLEAN\nD22 Calibre SLOT_MAX 501 DIRTY\nD22 Pegasus MET_W 89 DIRTY\nD22 Pegasus MET_W 90 CLEAN\nD22 Pegasus MET_W 91 CLEAN\nD22 Pegasus VIA_ENC 39 DIRTY\nD22 Pegasus VIA_ENC 40 CLEAN\nD22 Pegasus VIA_ENC 41 CLEAN\nD22 Pegasus SLOT_MAX 499 CLEAN\nD22 Pegasus SLOT_MAX 500 CLEAN\nD22 Pegasus SLOT_MAX 501 DIRTY\nD22 ICV MET_W 89 DIRTY\nD22 ICV MET_W 90 CLEAN\nD22 ICV MET_W 91 CLEAN\nD22 ICV VIA_ENC 39 DIRTY\nD22 ICV VIA_ENC 40 CLEAN\nD22 ICV SLOT_MAX 499 CLEAN\nD22 ICV SLOT_MAX 500 CLEAN\nD22 ICV SLOT_MAX 501 DIRTY\nD22 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_04",
+      "input": {
+        "spec": {
+          "release": "D36",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D36 Calibre MET_W 89 DIRTY\nD36 Calibre MET_W 90 CLEAN\nD36 Calibre MET_W 91 CLEAN\nD36 Calibre VIA_ENC 39 DIRTY\nD36 Calibre VIA_ENC 40 CLEAN\nD36 Calibre VIA_ENC 41 CLEAN\nD36 Calibre SLOT_MAX 499 CLEAN\nD36 Calibre SLOT_MAX 500 CLEAN\nD36 Calibre SLOT_MAX 501 DIRTY\nD36 Pegasus MET_W 89 DIRTY\nD36 Pegasus MET_W 90 CLEAN\nD36 Pegasus MET_W 91 CLEAN\nD36 Pegasus VIA_ENC 39 DIRTY\nD36 Pegasus VIA_ENC 40 CLEAN\nD36 Pegasus VIA_ENC 41 CLEAN\nD36 Pegasus SLOT_MAX 499 CLEAN\nD36 Pegasus SLOT_MAX 500 CLEAN\nD36 Pegasus SLOT_MAX 501 DIRTY\nD36 ICV MET_W 89 DIRTY\nD36 ICV MET_W 90 CLEAN\nD36 ICV MET_W 91 CLEAN\nD36 ICV VIA_ENC 39 DIRTY\nD36 ICV VIA_ENC 40 CLEAN\nD36 ICV SLOT_MAX 499 CLEAN\nD36 ICV SLOT_MAX 500 CLEAN\nD36 ICV SLOT_MAX 501 DIRTY\nD36 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_05",
+      "input": {
+        "spec": {
+          "release": "D43",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "20/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D43 Calibre MET_W 89 DIRTY\nD43 Calibre MET_W 90 CLEAN\nD43 Calibre MET_W 91 CLEAN\nD43 Calibre VIA_ENC 39 DIRTY\nD43 Calibre VIA_ENC 40 CLEAN\nD43 Calibre VIA_ENC 41 CLEAN\nD43 Calibre SLOT_MAX 499 CLEAN\nD43 Calibre SLOT_MAX 500 CLEAN\nD43 Calibre SLOT_MAX 501 DIRTY\nD43 Pegasus MET_W 89 DIRTY\nD43 Pegasus MET_W 90 CLEAN\nD43 Pegasus MET_W 91 CLEAN\nD43 Pegasus VIA_ENC 39 DIRTY\nD43 Pegasus VIA_ENC 40 CLEAN\nD43 Pegasus VIA_ENC 41 CLEAN\nD43 Pegasus SLOT_MAX 499 CLEAN\nD43 Pegasus SLOT_MAX 500 CLEAN\nD43 Pegasus SLOT_MAX 501 DIRTY\nD43 ICV MET_W 89 DIRTY\nD43 ICV MET_W 90 CLEAN\nD43 ICV MET_W 91 CLEAN\nD43 ICV VIA_ENC 39 DIRTY\nD43 ICV VIA_ENC 40 CLEAN\nD43 ICV SLOT_MAX 499 CLEAN\nD43 ICV SLOT_MAX 500 CLEAN\nD43 ICV SLOT_MAX 501 DIRTY\nOLD ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_06",
+      "input": {
+        "spec": {
+          "release": "D41",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "CUT1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D41 Calibre MET_W 89 DIRTY\nD41 Calibre MET_W 90 CLEAN\nD41 Calibre MET_W 91 CLEAN\nD41 Calibre VIA_ENC 39 DIRTY\nD41 Calibre VIA_ENC 40 CLEAN\nD41 Calibre VIA_ENC 41 CLEAN\nD41 Calibre SLOT_MAX 499 CLEAN\nD41 Calibre SLOT_MAX 500 CLEAN\nD41 Calibre SLOT_MAX 501 DIRTY\nD41 Pegasus MET_W 89 DIRTY\nD41 Pegasus MET_W 90 CLEAN\nD41 Pegasus MET_W 91 CLEAN\nD41 Pegasus VIA_ENC 39 DIRTY\nD41 Pegasus VIA_ENC 40 CLEAN\nD41 Pegasus VIA_ENC 41 CLEAN\nD41 Pegasus SLOT_MAX 499 CLEAN\nD41 Pegasus SLOT_MAX 500 CLEAN\nD41 Pegasus SLOT_MAX 501 DIRTY\nD41 ICV MET_W 89 DIRTY\nD41 ICV MET_W 90 CLEAN\nD41 ICV MET_W 91 CLEAN\nD41 ICV VIA_ENC 39 DIRTY\nD41 ICV VIA_ENC 40 CLEAN\nD41 ICV SLOT_MAX 499 CLEAN\nD41 ICV SLOT_MAX 501 DIRTY\nD41 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_07",
+      "input": {
+        "spec": {
+          "release": "D14",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "20/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D14 Calibre MET_W 89 DIRTY\nD14 Calibre MET_W 90 CLEAN\nD14 Calibre MET_W 91 CLEAN\nD14 Calibre VIA_ENC 39 DIRTY\nD14 Calibre VIA_ENC 40 CLEAN\nD14 Calibre VIA_ENC 41 CLEAN\nD14 Calibre SLOT_MAX 499 CLEAN\nD14 Calibre SLOT_MAX 500 CLEAN\nD14 Calibre SLOT_MAX 501 DIRTY\nD14 Pegasus MET_W 89 DIRTY\nD14 Pegasus MET_W 90 CLEAN\nD14 Pegasus MET_W 91 CLEAN\nD14 Pegasus VIA_ENC 39 DIRTY\nD14 Pegasus VIA_ENC 40 CLEAN\nD14 Pegasus VIA_ENC 41 CLEAN\nOLD Pegasus SLOT_MAX 499 CLEAN\nD14 Pegasus SLOT_MAX 500 CLEAN\nD14 Pegasus SLOT_MAX 501 DIRTY\nD14 ICV MET_W 89 DIRTY\nD14 ICV MET_W 90 CLEAN\nD14 ICV MET_W 91 CLEAN\nD14 ICV VIA_ENC 39 DIRTY\nD14 ICV VIA_ENC 40 CLEAN\nD14 ICV SLOT_MAX 499 CLEAN\nD14 ICV SLOT_MAX 500 CLEAN\nD14 ICV SLOT_MAX 501 DIRTY\nD14 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_08",
+      "input": {
+        "spec": {
+          "release": "D29",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "CUT1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D29 Calibre MET_W 89 DIRTY\nD29 Calibre MET_W 90 CLEAN\nD29 Calibre MET_W 91 CLEAN\nD29 Calibre VIA_ENC 39 DIRTY\nD29 Calibre VIA_ENC 40 SKIPPED\nD29 Calibre VIA_ENC 41 CLEAN\nD29 Calibre SLOT_MAX 499 CLEAN\nD29 Calibre SLOT_MAX 500 CLEAN\nD29 Calibre SLOT_MAX 501 DIRTY\nD29 Pegasus MET_W 89 DIRTY\nD29 Pegasus MET_W 90 CLEAN\nD29 Pegasus MET_W 91 CLEAN\nD29 Pegasus VIA_ENC 39 DIRTY\nD29 Pegasus VIA_ENC 40 CLEAN\nD29 Pegasus VIA_ENC 41 CLEAN\nD29 Pegasus SLOT_MAX 499 CLEAN\nD29 Pegasus SLOT_MAX 500 CLEAN\nD29 Pegasus SLOT_MAX 501 DIRTY\nD29 ICV MET_W 89 DIRTY\nD29 ICV MET_W 90 CLEAN\nD29 ICV MET_W 91 CLEAN\nD29 ICV VIA_ENC 39 DIRTY\nD29 ICV VIA_ENC 40 CLEAN\nD29 ICV SLOT_MAX 499 CLEAN\nD29 ICV SLOT_MAX 500 CLEAN\nD29 ICV SLOT_MAX 501 DIRTY\nD29 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_09",
+      "input": {
+        "spec": {
+          "release": "D24",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "20/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "PENDING"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D24 Calibre MET_W 89 DIRTY\nD24 Calibre MET_W 90 CLEAN\nD24 Calibre MET_W 91 CLEAN\nD24 Calibre VIA_ENC 39 DIRTY\nD24 Calibre VIA_ENC 40 CLEAN\nD24 Calibre VIA_ENC 41 CLEAN\nD24 Calibre SLOT_MAX 499 CLEAN\nD24 Calibre SLOT_MAX 500 CLEAN\nD24 Calibre SLOT_MAX 501 DIRTY\nD24 Pegasus MET_W 89 DIRTY\nD24 Pegasus MET_W 90 CLEAN\nD24 Pegasus MET_W 91 CLEAN\nD24 Pegasus VIA_ENC 39 DIRTY\nD24 Pegasus VIA_ENC 40 CLEAN\nD24 Pegasus VIA_ENC 41 CLEAN\nD24 Pegasus SLOT_MAX 499 CLEAN\nD24 Pegasus SLOT_MAX 500 CLEAN\nD24 Pegasus SLOT_MAX 501 DIRTY\nD24 ICV MET_W 89 DIRTY\nD24 ICV MET_W 90 CLEAN\nD24 ICV MET_W 91 CLEAN\nD24 ICV VIA_ENC 39 DIRTY\nD24 ICV VIA_ENC 40 CLEAN\nD24 ICV SLOT_MAX 499 CLEAN\nD24 ICV SLOT_MAX 500 CLEAN\nD24 ICV SLOT_MAX 501 DIRTY\nD24 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_10",
+      "input": {
+        "spec": {
+          "release": "D38",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D38 Calibre MET_W 89 DIRTY\nD38 Calibre MET_W 90 CLEAN\nD38 Calibre MET_W 91 CLEAN\nD38 Calibre VIA_ENC 39 DIRTY\nD38 Calibre VIA_ENC 40 CLEAN\nD38 Calibre VIA_ENC 41 CLEAN\nD38 Calibre SLOT_MAX 499 CLEAN\nD38 Calibre SLOT_MAX 500 CLEAN\nD38 Calibre SLOT_MAX 501 DIRTY\nD38 Pegasus MET_W 89 DIRTY\nD38 Pegasus MET_W 90 CLEAN\nD38 Pegasus MET_W 91 CLEAN\nD38 Pegasus VIA_ENC 39 DIRTY\nD38 Pegasus VIA_ENC 40 CLEAN\nD38 Pegasus VIA_ENC 41 CLEAN\nD38 Pegasus SLOT_MAX 499 CLEAN\nD38 Pegasus SLOT_MAX 500 CLEAN\nD38 Pegasus SLOT_MAX 501 DIRTY\nD38 ICV MET_W 89 DIRTY\nD38 ICV MET_W 90 CLEAN\nD38 ICV MET_W 91 CLEAN\nD38 ICV VIA_ENC 39 DIRTY\nD38 ICV VIA_ENC 40 CLEAN\nD38 ICV SLOT_MAX 499 CLEAN\nD38 ICV SLOT_MAX 500 CLEAN\nD38 ICV SLOT_MAX 501 DIRTY"
+      }
+    },
+    {
+      "id": "RUN_11",
+      "input": {
+        "spec": {
+          "release": "D40",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "CUT1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D40 Calibre MET_W 89 DIRTY\nD40 Calibre MET_W 90 CLEAN\nD40 Calibre MET_W 91 CLEAN\nD40 Calibre VIA_ENC 39 DIRTY\nD40 Calibre VIA_ENC 40 CLEAN\nD40 Calibre VIA_ENC 41 CLEAN\nD40 Calibre SLOT_MAX 499 CLEAN\nD40 Calibre SLOT_MAX 500 CLEAN\nD40 Calibre SLOT_MAX 501 DIRTY\nD40 Pegasus MET_W 89 DIRTY\nD40 Pegasus MET_W 90 CLEAN\nD40 Pegasus MET_W 91 CLEAN\nOLD Pegasus VIA_ENC 39 DIRTY\nD40 Pegasus VIA_ENC 40 CLEAN\nD40 Pegasus VIA_ENC 41 CLEAN\nD40 Pegasus SLOT_MAX 499 CLEAN\nD40 Pegasus SLOT_MAX 500 CLEAN\nD40 Pegasus SLOT_MAX 501 DIRTY\nD40 ICV MET_W 89 DIRTY\nD40 ICV MET_W 90 CLEAN\nD40 ICV MET_W 91 CLEAN\nD40 ICV VIA_ENC 39 DIRTY\nD40 ICV VIA_ENC 40 CLEAN\nD40 ICV SLOT_MAX 499 CLEAN\nD40 ICV SLOT_MAX 500 CLEAN\nD40 ICV SLOT_MAX 501 DIRTY\nD40 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_12",
+      "input": {
+        "spec": {
+          "release": "D27",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D27 Calibre MET_W 89 DIRTY\nD27 Calibre MET_W 90 CLEAN\nD27 Calibre MET_W 91 CLEAN\nD27 Calibre VIA_ENC 39 DIRTY\nD27 Calibre VIA_ENC 40 CLEAN\nD27 Calibre VIA_ENC 41 CLEAN\nD27 Calibre SLOT_MAX 499 CLEAN\nD27 Calibre SLOT_MAX 500 CLEAN\nD27 Calibre SLOT_MAX 501 DIRTY\nD27 Pegasus MET_W 89 DIRTY\nD27 Pegasus MET_W 90 CLEAN\nD27 Pegasus MET_W 91 CLEAN\nD27 Pegasus VIA_ENC 39 DIRTY\nD27 Pegasus VIA_ENC 40 CLEAN\nD27 Pegasus VIA_ENC 41 CLEAN\nD27 Pegasus SLOT_MAX 499 CLEAN\nD27 Pegasus SLOT_MAX 500 CLEAN\nD27 Pegasus SLOT_MAX 501 DIRTY\nD27 ICV MET_W 89 DIRTY\nD27 ICV MET_W 90 CLEAN\nD27 ICV MET_W 91 CLEAN\nD27 ICV VIA_ENC 39 DIRTY\nD27 ICV VIA_ENC 40 CLEAN\nD27 ICV SLOT_MAX 499 CLEAN\nD27 ICV SLOT_MAX 500 CLEAN\nD27 ICV SLOT_MAX 501 DIRTY\nD27 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_13",
+      "input": {
+        "spec": {
+          "release": "D55",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D55 Calibre MET_W 89 DIRTY\nD55 Calibre MET_W 90 CLEAN\nD55 Calibre MET_W 91 CLEAN\nD55 Calibre VIA_ENC 39 DIRTY\nD55 Calibre VIA_ENC 40 CLEAN\nD55 Calibre VIA_ENC 41 CLEAN\nD55 Calibre SLOT_MAX 499 CLEAN\nD55 Calibre SLOT_MAX 500 CLEAN\nD55 Calibre SLOT_MAX 501 DIRTY\nD55 Pegasus MET_W 89 DIRTY\nD55 Pegasus MET_W 90 CLEAN\nD55 Pegasus MET_W 91 CLEAN\nD55 Pegasus VIA_ENC 39 DIRTY\nD55 Pegasus VIA_ENC 40 CLEAN\nD55 Pegasus VIA_ENC 41 CLEAN\nD55 Pegasus SLOT_MAX 499 CLEAN\nD55 Pegasus SLOT_MAX 500 CLEAN\nD55 Pegasus SLOT_MAX 501 DIRTY\nD55 ICV MET_W 89 DIRTY\nD55 ICV MET_W 90 CLEAN\nD55 ICV MET_W 91 CLEAN\nD55 ICV VIA_ENC 39 DIRTY\nD55 ICV VIA_ENC 40 CLEAN\nD55 ICV SLOT_MAX 499 CLEAN\nD55 ICV SLOT_MAX 500 CLEAN\nD55 ICV SLOT_MAX 501 DIRTY\nD55 ICV VIA_ENC 41 CLEAN\nD55 ICV VIA_ENC 40 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_14",
+      "input": {
+        "spec": {
+          "release": "D55",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D55 Calibre MET_W 89 DIRTY\nD55 Calibre MET_W 90 CLEAN\nD55 Calibre MET_W 91 CLEAN\nD55 Calibre VIA_ENC 39 DIRTY\nD55 Calibre VIA_ENC 40 CLEAN\nD55 Calibre VIA_ENC 41 CLEAN\nD55 Calibre SLOT_MAX 499 CLEAN\nD55 Calibre SLOT_MAX 500 CLEAN\nD55 Calibre SLOT_MAX 501 DIRTY\nD55 Pegasus MET_W 89 DIRTY\nD55 Pegasus MET_W 90 CLEAN\nD55 Pegasus MET_W 91 CLEAN\nD55 Pegasus VIA_ENC 39 DIRTY\nD55 Pegasus VIA_ENC 40 CLEAN\nD55 Pegasus VIA_ENC 41 CLEAN\nD55 Pegasus SLOT_MAX 499 CLEAN\nD55 Pegasus SLOT_MAX 500 CLEAN\nD55 Pegasus SLOT_MAX 501 DIRTY\nD55 ICV MET_W 89 DIRTY\nD55 ICV MET_W 90 CLEAN\nD55 ICV MET_W 91 CLEAN\nD55 ICV VIA_ENC 39 DIRTY\nD55 ICV VIA_ENC 40 CLEAN\nD55 ICV SLOT_MAX 499 CLEAN\nD55 ICV SLOT_MAX 500 CLEAN\nD55 ICV SLOT_MAX 501 DIRTY\nD55 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_15",
+      "input": {
+        "spec": {
+          "release": "D43",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "PENDING"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D43 Calibre MET_W 89 DIRTY\nD43 Calibre MET_W 90 CLEAN\nD43 Calibre MET_W 91 CLEAN\nD43 Calibre VIA_ENC 39 DIRTY\nD43 Calibre VIA_ENC 40 CLEAN\nD43 Calibre VIA_ENC 41 CLEAN\nD43 Calibre SLOT_MAX 499 CLEAN\nD43 Calibre SLOT_MAX 500 CLEAN\nD43 Calibre SLOT_MAX 501 DIRTY\nD43 Pegasus MET_W 89 DIRTY\nD43 Pegasus MET_W 90 CLEAN\nD43 Pegasus MET_W 91 CLEAN\nD43 Pegasus VIA_ENC 39 DIRTY\nD43 Pegasus VIA_ENC 40 CLEAN\nD43 Pegasus VIA_ENC 41 CLEAN\nD43 Pegasus SLOT_MAX 499 CLEAN\nD43 Pegasus SLOT_MAX 500 CLEAN\nD43 Pegasus SLOT_MAX 501 DIRTY\nD43 ICV MET_W 89 DIRTY\nD43 ICV MET_W 90 CLEAN\nD43 ICV MET_W 91 CLEAN\nD43 ICV VIA_ENC 39 DIRTY\nD43 ICV VIA_ENC 40 CLEAN\nD43 ICV SLOT_MAX 499 CLEAN\nD43 ICV SLOT_MAX 500 CLEAN\nD43 ICV SLOT_MAX 501 DIRTY\nD43 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_16",
+      "input": {
+        "spec": {
+          "release": "D56",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D56 Calibre MET_W 89 DIRTY\nD56 Calibre MET_W 90 CLEAN\nD56 Calibre MET_W 91 CLEAN\nD56 Calibre VIA_ENC 39 DIRTY\nD56 Calibre VIA_ENC 40 CLEAN\nD56 Calibre VIA_ENC 41 CLEAN\nD56 Calibre SLOT_MAX 499 CLEAN\nD56 Calibre SLOT_MAX 500 CLEAN\nD56 Calibre SLOT_MAX 501 DIRTY\nD56 Pegasus MET_W 89 DIRTY\nD56 Pegasus MET_W 90 CLEAN\nD56 Pegasus MET_W 91 CLEAN\nD56 Pegasus VIA_ENC 39 DIRTY\nD56 Pegasus VIA_ENC 40 CLEAN\nD56 Pegasus VIA_ENC 41 CLEAN\nD56 Pegasus SLOT_MAX 499 CLEAN\nD56 Pegasus SLOT_MAX 500 CLEAN\nD56 Pegasus SLOT_MAX 501 DIRTY\nD56 ICV MET_W 89 DIRTY\nD56 ICV MET_W 90 CLEAN\nD56 ICV MET_W 91 CLEAN\nD56 ICV VIA_ENC 39 DIRTY\nD56 ICV VIA_ENC 40 CLEAN\nD56 ICV SLOT_MAX 499 CLEAN\nD56 ICV SLOT_MAX 500 CLEAN\nD56 ICV SLOT_MAX 501 DIRTY\nD56 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_17",
+      "input": {
+        "spec": {
+          "release": "D48",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "20/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D48 Calibre MET_W 89 DIRTY\nD48 Calibre MET_W 90 CLEAN\nD48 Calibre MET_W 91 CLEAN\nD48 Calibre VIA_ENC 39 DIRTY\nD48 Calibre VIA_ENC 40 CLEAN\nD48 Calibre VIA_ENC 41 CLEAN\nD48 Calibre SLOT_MAX 499 CLEAN\nD48 Calibre SLOT_MAX 500 CLEAN\nD48 Calibre SLOT_MAX 501 DIRTY\nD48 Pegasus MET_W 89 DIRTY\nD48 Pegasus MET_W 90 CLEAN\nD48 Pegasus MET_W 91 CLEAN\nD48 Pegasus VIA_ENC 39 DIRTY\nD48 Pegasus VIA_ENC 40 CLEAN\nD48 Pegasus VIA_ENC 41 CLEAN\nD48 Pegasus SLOT_MAX 499 CLEAN\nD48 Pegasus SLOT_MAX 500 CLEAN\nD48 Pegasus SLOT_MAX 501 DIRTY\nD48 ICV MET_W 89 DIRTY\nD48 ICV MET_W 90 CLEAN\nD48 ICV MET_W 91 CLEAN\nD48 ICV VIA_ENC 39 DIRTY\nD48 ICV VIA_ENC 40 CLEAN\nD48 ICV SLOT_MAX 499 CLEAN\nD48 ICV SLOT_MAX 500 CLEAN\nD48 ICV SLOT_MAX 501 SKIPPED\nD48 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_18",
+      "input": {
+        "spec": {
+          "release": "D48",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "CUT1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D48 Calibre MET_W 89 DIRTY\nD48 Calibre MET_W 90 CLEAN\nD48 Calibre MET_W 91 CLEAN\nD48 Calibre VIA_ENC 39 DIRTY\nD48 Calibre VIA_ENC 40 CLEAN\nD48 Calibre VIA_ENC 41 CLEAN\nD48 Calibre SLOT_MAX 499 CLEAN\nD48 Calibre SLOT_MAX 500 CLEAN\nD48 Calibre SLOT_MAX 501 DIRTY\nD48 Pegasus MET_W 89 DIRTY\nD48 Pegasus MET_W 90 CLEAN\nD48 Pegasus MET_W 91 CLEAN\nD48 Pegasus VIA_ENC 39 DIRTY\nD48 Pegasus VIA_ENC 40 CLEAN\nD48 Pegasus VIA_ENC 41 CLEAN\nD48 Pegasus SLOT_MAX 499 CLEAN\nD48 Pegasus SLOT_MAX 500 CLEAN\nD48 Pegasus SLOT_MAX 501 DIRTY\nD48 ICV MET_W 89 DIRTY\nD48 ICV MET_W 90 CLEAN\nD48 ICV MET_W 91 CLEAN\nD48 ICV VIA_ENC 39 DIRTY\nD48 ICV VIA_ENC 40 CLEAN\nD48 ICV SLOT_MAX 499 CLEAN\nD48 ICV SLOT_MAX 500 CLEAN\nD48 ICV SLOT_MAX 501 DIRTY\nD48 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_19",
+      "input": {
+        "spec": {
+          "release": "D53",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D53 Calibre MET_W 89 DIRTY\nD53 Calibre MET_W 90 CLEAN\nD53 Calibre MET_W 91 CLEAN\nD53 Calibre VIA_ENC 39 DIRTY\nD53 Calibre VIA_ENC 40 CLEAN\nD53 Calibre VIA_ENC 41 CLEAN\nD53 Calibre SLOT_MAX 499 CLEAN\nD53 Calibre SLOT_MAX 500 CLEAN\nD53 Calibre SLOT_MAX 501 DIRTY\nD53 Pegasus MET_W 89 DIRTY\nD53 Pegasus MET_W 90 CLEAN\nD53 Pegasus MET_W 91 CLEAN\nOLD Pegasus VIA_ENC 39 DIRTY\nD53 Pegasus VIA_ENC 40 CLEAN\nD53 Pegasus VIA_ENC 41 CLEAN\nD53 Pegasus SLOT_MAX 499 CLEAN\nD53 Pegasus SLOT_MAX 500 CLEAN\nD53 Pegasus SLOT_MAX 501 DIRTY\nD53 ICV MET_W 89 DIRTY\nD53 ICV MET_W 90 CLEAN\nD53 ICV MET_W 91 CLEAN\nD53 ICV VIA_ENC 39 DIRTY\nD53 ICV VIA_ENC 40 CLEAN\nD53 ICV SLOT_MAX 499 CLEAN\nD53 ICV SLOT_MAX 500 CLEAN\nD53 ICV SLOT_MAX 501 DIRTY\nD53 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_20",
+      "input": {
+        "spec": {
+          "release": "D22",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "PENDING"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D22 Calibre MET_W 89 DIRTY\nD22 Calibre MET_W 90 CLEAN\nD22 Calibre MET_W 91 CLEAN\nD22 Calibre VIA_ENC 39 DIRTY\nD22 Calibre VIA_ENC 40 CLEAN\nD22 Calibre VIA_ENC 41 CLEAN\nD22 Calibre SLOT_MAX 499 CLEAN\nD22 Calibre SLOT_MAX 500 CLEAN\nD22 Calibre SLOT_MAX 501 DIRTY\nD22 Pegasus MET_W 89 DIRTY\nD22 Pegasus MET_W 90 CLEAN\nD22 Pegasus MET_W 91 CLEAN\nD22 Pegasus VIA_ENC 39 DIRTY\nD22 Pegasus VIA_ENC 40 CLEAN\nD22 Pegasus VIA_ENC 41 SKIPPED\nD22 Pegasus SLOT_MAX 499 CLEAN\nD22 Pegasus SLOT_MAX 500 CLEAN\nD22 Pegasus SLOT_MAX 501 DIRTY\nD22 ICV MET_W 89 DIRTY\nD22 ICV MET_W 90 CLEAN\nD22 ICV MET_W 91 CLEAN\nD22 ICV VIA_ENC 39 DIRTY\nD22 ICV VIA_ENC 40 CLEAN\nD22 ICV SLOT_MAX 499 CLEAN\nD22 ICV SLOT_MAX 500 CLEAN\nD22 ICV SLOT_MAX 501 DIRTY\nD22 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_21",
+      "input": {
+        "spec": {
+          "release": "D56",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D56 Calibre MET_W 89 DIRTY\nD56 Calibre MET_W 90 CLEAN\nD56 Calibre MET_W 91 CLEAN\nD56 Calibre VIA_ENC 39 DIRTY\nD56 Calibre VIA_ENC 40 CLEAN\nD56 Calibre VIA_ENC 41 CLEAN\nD56 Calibre SLOT_MAX 499 CLEAN\nD56 Calibre SLOT_MAX 500 CLEAN\nD56 Calibre SLOT_MAX 501 DIRTY\nD56 Pegasus MET_W 89 DIRTY\nD56 Pegasus MET_W 90 CLEAN\nD56 Pegasus MET_W 91 CLEAN\nD56 Pegasus VIA_ENC 39 DIRTY\nD56 Pegasus VIA_ENC 40 CLEAN\nD56 Pegasus VIA_ENC 41 CLEAN\nD56 Pegasus SLOT_MAX 499 CLEAN\nD56 Pegasus SLOT_MAX 500 CLEAN\nD56 Pegasus SLOT_MAX 501 DIRTY\nD56 ICV MET_W 89 DIRTY\nD56 ICV MET_W 90 CLEAN\nD56 ICV MET_W 91 CLEAN\nD56 ICV VIA_ENC 39 DIRTY\nD56 ICV VIA_ENC 40 CLEAN\nD56 ICV SLOT_MAX 499 CLEAN\nD56 ICV SLOT_MAX 500 CLEAN\nD56 ICV SLOT_MAX 501 DIRTY\nD56 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_22",
+      "input": {
+        "spec": {
+          "release": "D35",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "CUT1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D35 Calibre MET_W 89 DIRTY\nD35 Calibre MET_W 90 CLEAN\nD35 Calibre MET_W 91 CLEAN\nD35 Calibre VIA_ENC 39 DIRTY\nD35 Calibre VIA_ENC 40 CLEAN\nD35 Calibre VIA_ENC 41 CLEAN\nD35 Calibre SLOT_MAX 499 CLEAN\nD35 Calibre SLOT_MAX 500 CLEAN\nD35 Calibre SLOT_MAX 501 DIRTY\nD35 Pegasus MET_W 89 DIRTY\nD35 Pegasus MET_W 90 CLEAN\nD35 Pegasus MET_W 91 CLEAN\nD35 Pegasus VIA_ENC 39 DIRTY\nD35 Pegasus VIA_ENC 40 CLEAN\nD35 Pegasus VIA_ENC 41 CLEAN\nD35 Pegasus SLOT_MAX 499 CLEAN\nD35 Pegasus SLOT_MAX 500 CLEAN\nD35 Pegasus SLOT_MAX 501 DIRTY\nD35 ICV MET_W 89 DIRTY\nD35 ICV MET_W 90 CLEAN\nD35 ICV MET_W 91 CLEAN\nD35 ICV VIA_ENC 39 DIRTY\nD35 ICV VIA_ENC 40 CLEAN\nD35 ICV SLOT_MAX 499 CLEAN\nD35 ICV SLOT_MAX 500 CLEAN\nD35 ICV SLOT_MAX 501 DIRTY\nD35 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_23",
+      "input": {
+        "spec": {
+          "release": "D21",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "20/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "PENDING"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D21 Calibre MET_W 89 DIRTY\nD21 Calibre MET_W 90 CLEAN\nD21 Calibre MET_W 91 CLEAN\nD21 Calibre VIA_ENC 39 DIRTY\nD21 Calibre VIA_ENC 40 CLEAN\nD21 Calibre VIA_ENC 41 CLEAN\nD21 Calibre SLOT_MAX 499 CLEAN\nD21 Calibre SLOT_MAX 500 CLEAN\nD21 Calibre SLOT_MAX 501 DIRTY\nD21 Pegasus MET_W 89 DIRTY\nD21 Pegasus MET_W 90 CLEAN\nD21 Pegasus MET_W 91 CLEAN\nD21 Pegasus VIA_ENC 39 SKIPPED\nD21 Pegasus VIA_ENC 40 CLEAN\nD21 Pegasus VIA_ENC 41 CLEAN\nD21 Pegasus SLOT_MAX 499 CLEAN\nD21 Pegasus SLOT_MAX 500 CLEAN\nD21 Pegasus SLOT_MAX 501 DIRTY\nD21 ICV MET_W 89 DIRTY\nD21 ICV MET_W 90 CLEAN\nD21 ICV MET_W 91 CLEAN\nD21 ICV VIA_ENC 39 DIRTY\nD21 ICV VIA_ENC 40 CLEAN\nD21 ICV SLOT_MAX 499 CLEAN\nD21 ICV SLOT_MAX 500 CLEAN\nD21 ICV SLOT_MAX 501 DIRTY\nD21 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_24",
+      "input": {
+        "spec": {
+          "release": "D25",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D25 Calibre MET_W 89 DIRTY\nD25 Calibre MET_W 90 CLEAN\nD25 Calibre MET_W 91 CLEAN\nD25 Calibre VIA_ENC 39 DIRTY\nD25 Calibre VIA_ENC 40 CLEAN\nD25 Calibre VIA_ENC 41 CLEAN\nD25 Calibre SLOT_MAX 499 CLEAN\nD25 Calibre SLOT_MAX 500 CLEAN\nD25 Calibre SLOT_MAX 501 DIRTY\nD25 Pegasus MET_W 89 DIRTY\nD25 Pegasus MET_W 90 CLEAN\nD25 Pegasus MET_W 91 CLEAN\nD25 Pegasus VIA_ENC 39 DIRTY\nD25 Pegasus VIA_ENC 40 CLEAN\nD25 Pegasus VIA_ENC 41 CLEAN\nD25 Pegasus SLOT_MAX 499 CLEAN\nD25 Pegasus SLOT_MAX 500 CLEAN\nD25 Pegasus SLOT_MAX 501 DIRTY\nD25 ICV MET_W 89 DIRTY\nD25 ICV MET_W 90 CLEAN\nD25 ICV MET_W 91 CLEAN\nD25 ICV VIA_ENC 39 DIRTY\nD25 ICV VIA_ENC 40 CLEAN\nD25 ICV SLOT_MAX 499 CLEAN\nD25 ICV SLOT_MAX 500 CLEAN\nD25 ICV SLOT_MAX 501 DIRTY\nD25 ICV VIA_ENC 41 CLEAN\nD25 ICV MET_W 91 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_25",
+      "input": {
+        "spec": {
+          "release": "D56",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D56 Calibre MET_W 89 DIRTY\nD56 Calibre MET_W 90 CLEAN\nD56 Calibre MET_W 91 CLEAN\nD56 Calibre VIA_ENC 39 DIRTY\nD56 Calibre VIA_ENC 40 CLEAN\nD56 Calibre VIA_ENC 41 CLEAN\nD56 Calibre SLOT_MAX 499 CLEAN\nD56 Calibre SLOT_MAX 500 CLEAN\nD56 Calibre SLOT_MAX 501 DIRTY\nD56 Pegasus MET_W 89 DIRTY\nD56 Pegasus MET_W 90 CLEAN\nD56 Pegasus MET_W 91 CLEAN\nD56 Pegasus VIA_ENC 39 DIRTY\nD56 Pegasus VIA_ENC 40 CLEAN\nD56 Pegasus VIA_ENC 41 CLEAN\nD56 Pegasus SLOT_MAX 499 CLEAN\nD56 Pegasus SLOT_MAX 500 CLEAN\nD56 Pegasus SLOT_MAX 501 DIRTY\nD56 ICV MET_W 89 DIRTY\nD56 ICV MET_W 90 CLEAN\nD56 ICV MET_W 91 CLEAN\nD56 ICV VIA_ENC 39 DIRTY\nD56 ICV VIA_ENC 40 CLEAN\nD56 ICV SLOT_MAX 499 CLEAN\nD56 ICV SLOT_MAX 500 CLEAN\nD56 ICV SLOT_MAX 501 DIRTY\nD56 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_26",
+      "input": {
+        "spec": {
+          "release": "D18",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "PENDING"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D18 Calibre MET_W 89 DIRTY\nD18 Calibre MET_W 90 CLEAN\nD18 Calibre MET_W 91 CLEAN\nD18 Calibre VIA_ENC 39 DIRTY\nD18 Calibre VIA_ENC 40 CLEAN\nD18 Calibre VIA_ENC 41 CLEAN\nD18 Calibre SLOT_MAX 499 CLEAN\nD18 Calibre SLOT_MAX 500 CLEAN\nD18 Calibre SLOT_MAX 501 DIRTY\nD18 Pegasus MET_W 89 DIRTY\nD18 Pegasus MET_W 90 CLEAN\nD18 Pegasus MET_W 91 CLEAN\nD18 Pegasus VIA_ENC 39 DIRTY\nD18 Pegasus VIA_ENC 40 CLEAN\nD18 Pegasus VIA_ENC 41 CLEAN\nD18 Pegasus SLOT_MAX 499 CLEAN\nD18 Pegasus SLOT_MAX 500 CLEAN\nD18 Pegasus SLOT_MAX 501 DIRTY\nD18 ICV MET_W 89 DIRTY\nD18 ICV MET_W 91 CLEAN\nD18 ICV VIA_ENC 39 DIRTY\nD18 ICV VIA_ENC 40 CLEAN\nD18 ICV SLOT_MAX 499 CLEAN\nD18 ICV SLOT_MAX 500 CLEAN\nD18 ICV SLOT_MAX 501 DIRTY\nD18 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_27",
+      "input": {
+        "spec": {
+          "release": "D45",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "20/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "CUT1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D45 Calibre MET_W 89 DIRTY\nD45 Calibre MET_W 90 CLEAN\nD45 Calibre MET_W 91 CLEAN\nD45 Calibre VIA_ENC 39 DIRTY\nD45 Calibre VIA_ENC 40 CLEAN\nD45 Calibre VIA_ENC 41 CLEAN\nD45 Calibre SLOT_MAX 499 CLEAN\nD45 Calibre SLOT_MAX 500 CLEAN\nD45 Calibre SLOT_MAX 501 DIRTY\nD45 Pegasus MET_W 89 DIRTY\nD45 Pegasus MET_W 90 CLEAN\nD45 Pegasus MET_W 91 CLEAN\nD45 Pegasus VIA_ENC 39 DIRTY\nD45 Pegasus VIA_ENC 40 CLEAN\nD45 Pegasus VIA_ENC 41 CLEAN\nD45 Pegasus SLOT_MAX 499 CLEAN\nD45 Pegasus SLOT_MAX 500 CLEAN\nD45 Pegasus SLOT_MAX 501 DIRTY\nD45 ICV MET_W 89 DIRTY\nD45 ICV MET_W 90 CLEAN\nD45 ICV MET_W 91 CLEAN\nD45 ICV VIA_ENC 39 DIRTY\nD45 ICV VIA_ENC 40 CLEAN\nD45 ICV SLOT_MAX 499 CLEAN\nD45 ICV SLOT_MAX 500 CLEAN\nD45 ICV SLOT_MAX 501 DIRTY\nD45 ICV VIA_ENC 41 CLEAN\nD45 Pegasus VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_28",
+      "input": {
+        "spec": {
+          "release": "D56",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "PENDING"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D56 Calibre MET_W 89 DIRTY\nD56 Calibre MET_W 90 CLEAN\nD56 Calibre MET_W 91 CLEAN\nD56 Calibre VIA_ENC 39 DIRTY\nD56 Calibre VIA_ENC 40 CLEAN\nD56 Calibre VIA_ENC 41 CLEAN\nD56 Calibre SLOT_MAX 499 CLEAN\nD56 Calibre SLOT_MAX 500 CLEAN\nD56 Calibre SLOT_MAX 501 DIRTY\nD56 Pegasus MET_W 89 DIRTY\nD56 Pegasus MET_W 90 CLEAN\nD56 Pegasus MET_W 91 CLEAN\nD56 Pegasus VIA_ENC 39 DIRTY\nD56 Pegasus VIA_ENC 40 CLEAN\nD56 Pegasus VIA_ENC 41 CLEAN\nD56 Pegasus SLOT_MAX 499 CLEAN\nD56 Pegasus SLOT_MAX 500 CLEAN\nD56 Pegasus SLOT_MAX 501 DIRTY\nD56 ICV MET_W 90 CLEAN\nD56 ICV MET_W 91 CLEAN\nD56 ICV VIA_ENC 39 DIRTY\nD56 ICV VIA_ENC 40 CLEAN\nD56 ICV SLOT_MAX 499 CLEAN\nD56 ICV SLOT_MAX 500 CLEAN\nD56 ICV SLOT_MAX 501 DIRTY\nD56 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_29",
+      "input": {
+        "spec": {
+          "release": "D23",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "CUT1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D23 Calibre MET_W 89 DIRTY\nD23 Calibre MET_W 90 CLEAN\nD23 Calibre MET_W 91 CLEAN\nD23 Calibre VIA_ENC 39 DIRTY\nD23 Calibre VIA_ENC 40 CLEAN\nD23 Calibre VIA_ENC 41 CLEAN\nD23 Calibre SLOT_MAX 499 CLEAN\nD23 Calibre SLOT_MAX 500 CLEAN\nD23 Calibre SLOT_MAX 501 DIRTY\nD23 Pegasus MET_W 89 DIRTY\nD23 Pegasus MET_W 90 CLEAN\nD23 Pegasus MET_W 91 CLEAN\nD23 Pegasus VIA_ENC 39 DIRTY\nD23 Pegasus VIA_ENC 40 CLEAN\nD23 Pegasus VIA_ENC 41 CLEAN\nD23 Pegasus SLOT_MAX 499 CLEAN\nD23 Pegasus SLOT_MAX 500 CLEAN\nD23 Pegasus SLOT_MAX 501 DIRTY\nD23 ICV MET_W 89 DIRTY\nD23 ICV MET_W 90 CLEAN\nD23 ICV MET_W 91 CLEAN\nD23 ICV VIA_ENC 39 DIRTY\nD23 ICV VIA_ENC 40 CLEAN\nD23 ICV SLOT_MAX 499 CLEAN\nD23 ICV SLOT_MAX 500 CLEAN\nD23 ICV SLOT_MAX 501 DIRTY\nD23 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_30",
+      "input": {
+        "spec": {
+          "release": "D41",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D41 Calibre MET_W 89 DIRTY\nD41 Calibre MET_W 90 CLEAN\nD41 Calibre MET_W 91 CLEAN\nD41 Calibre VIA_ENC 39 DIRTY\nD41 Calibre VIA_ENC 40 CLEAN\nD41 Calibre VIA_ENC 41 CLEAN\nD41 Calibre SLOT_MAX 499 CLEAN\nD41 Calibre SLOT_MAX 500 CLEAN\nD41 Calibre SLOT_MAX 501 DIRTY\nD41 Pegasus MET_W 89 DIRTY\nD41 Pegasus MET_W 90 CLEAN\nD41 Pegasus MET_W 91 CLEAN\nD41 Pegasus VIA_ENC 39 DIRTY\nD41 Pegasus VIA_ENC 40 CLEAN\nD41 Pegasus VIA_ENC 41 CLEAN\nD41 Pegasus SLOT_MAX 499 CLEAN\nD41 Pegasus SLOT_MAX 500 CLEAN\nD41 Pegasus SLOT_MAX 501 DIRTY\nD41 ICV MET_W 89 DIRTY\nD41 ICV MET_W 90 CLEAN\nD41 ICV MET_W 91 CLEAN\nD41 ICV VIA_ENC 39 DIRTY\nD41 ICV VIA_ENC 40 CLEAN\nD41 ICV SLOT_MAX 499 CLEAN\nD41 ICV SLOT_MAX 500 CLEAN\nD41 ICV SLOT_MAX 501 DIRTY\nD41 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_31",
+      "input": {
+        "spec": {
+          "release": "D17",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "20/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D17 Calibre MET_W 89 DIRTY\nD17 Calibre MET_W 90 CLEAN\nD17 Calibre MET_W 91 CLEAN\nD17 Calibre VIA_ENC 39 DIRTY\nD17 Calibre VIA_ENC 40 CLEAN\nD17 Calibre VIA_ENC 41 CLEAN\nD17 Calibre SLOT_MAX 499 CLEAN\nD17 Calibre SLOT_MAX 500 CLEAN\nD17 Calibre SLOT_MAX 501 DIRTY\nD17 Pegasus MET_W 89 DIRTY\nD17 Pegasus MET_W 90 SKIPPED\nD17 Pegasus MET_W 91 CLEAN\nD17 Pegasus VIA_ENC 39 DIRTY\nD17 Pegasus VIA_ENC 40 CLEAN\nD17 Pegasus VIA_ENC 41 CLEAN\nD17 Pegasus SLOT_MAX 499 CLEAN\nD17 Pegasus SLOT_MAX 500 CLEAN\nD17 Pegasus SLOT_MAX 501 DIRTY\nD17 ICV MET_W 89 DIRTY\nD17 ICV MET_W 90 CLEAN\nD17 ICV MET_W 91 CLEAN\nD17 ICV VIA_ENC 39 DIRTY\nD17 ICV VIA_ENC 40 CLEAN\nD17 ICV SLOT_MAX 499 CLEAN\nD17 ICV SLOT_MAX 500 CLEAN\nD17 ICV SLOT_MAX 501 DIRTY\nD17 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_32",
+      "input": {
+        "spec": {
+          "release": "D23",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "PENDING"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D23 Calibre MET_W 89 DIRTY\nD23 Calibre MET_W 90 CLEAN\nD23 Calibre MET_W 91 CLEAN\nD23 Calibre VIA_ENC 39 DIRTY\nD23 Calibre VIA_ENC 40 CLEAN\nD23 Calibre VIA_ENC 41 CLEAN\nD23 Calibre SLOT_MAX 500 CLEAN\nD23 Calibre SLOT_MAX 501 DIRTY\nD23 Pegasus MET_W 89 DIRTY\nD23 Pegasus MET_W 90 CLEAN\nD23 Pegasus MET_W 91 CLEAN\nD23 Pegasus VIA_ENC 39 DIRTY\nD23 Pegasus VIA_ENC 40 CLEAN\nD23 Pegasus VIA_ENC 41 CLEAN\nD23 Pegasus SLOT_MAX 499 CLEAN\nD23 Pegasus SLOT_MAX 500 CLEAN\nD23 Pegasus SLOT_MAX 501 DIRTY\nD23 ICV MET_W 89 DIRTY\nD23 ICV MET_W 90 CLEAN\nD23 ICV MET_W 91 CLEAN\nD23 ICV VIA_ENC 39 DIRTY\nD23 ICV VIA_ENC 40 CLEAN\nD23 ICV SLOT_MAX 499 CLEAN\nD23 ICV SLOT_MAX 500 CLEAN\nD23 ICV SLOT_MAX 501 DIRTY\nD23 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_33",
+      "input": {
+        "spec": {
+          "release": "D42",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "CUT1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D42 Calibre MET_W 89 DIRTY\nD42 Calibre MET_W 90 CLEAN\nD42 Calibre MET_W 91 CLEAN\nD42 Calibre VIA_ENC 39 DIRTY\nD42 Calibre VIA_ENC 40 CLEAN\nD42 Calibre VIA_ENC 41 CLEAN\nD42 Calibre SLOT_MAX 499 CLEAN\nD42 Calibre SLOT_MAX 500 CLEAN\nD42 Calibre SLOT_MAX 501 DIRTY\nD42 Pegasus MET_W 89 DIRTY\nD42 Pegasus MET_W 90 CLEAN\nD42 Pegasus MET_W 91 CLEAN\nD42 Pegasus VIA_ENC 39 DIRTY\nD42 Pegasus VIA_ENC 40 CLEAN\nD42 Pegasus VIA_ENC 41 CLEAN\nD42 Pegasus SLOT_MAX 499 CLEAN\nD42 Pegasus SLOT_MAX 500 CLEAN\nD42 Pegasus SLOT_MAX 501 DIRTY\nD42 ICV MET_W 89 DIRTY\nD42 ICV MET_W 90 CLEAN\nD42 ICV MET_W 91 CLEAN\nD42 ICV VIA_ENC 39 DIRTY\nD42 ICV VIA_ENC 40 CLEAN\nD42 ICV SLOT_MAX 499 CLEAN\nD42 ICV SLOT_MAX 500 CLEAN\nD42 ICV SLOT_MAX 501 DIRTY\nD42 ICV VIA_ENC 41 CLEAN\nD42 Calibre MET_W 91 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_34",
+      "input": {
+        "spec": {
+          "release": "D34",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D34 Calibre MET_W 89 DIRTY\nD34 Calibre MET_W 90 CLEAN\nD34 Calibre MET_W 91 CLEAN\nD34 Calibre VIA_ENC 39 DIRTY\nD34 Calibre VIA_ENC 40 CLEAN\nD34 Calibre VIA_ENC 41 CLEAN\nD34 Calibre SLOT_MAX 499 CLEAN\nD34 Calibre SLOT_MAX 500 CLEAN\nD34 Calibre SLOT_MAX 501 DIRTY\nD34 Pegasus MET_W 90 CLEAN\nD34 Pegasus MET_W 91 CLEAN\nD34 Pegasus VIA_ENC 39 DIRTY\nD34 Pegasus VIA_ENC 40 CLEAN\nD34 Pegasus VIA_ENC 41 CLEAN\nD34 Pegasus SLOT_MAX 499 CLEAN\nD34 Pegasus SLOT_MAX 500 CLEAN\nD34 Pegasus SLOT_MAX 501 DIRTY\nD34 ICV MET_W 89 DIRTY\nD34 ICV MET_W 90 CLEAN\nD34 ICV MET_W 91 CLEAN\nD34 ICV VIA_ENC 39 DIRTY\nD34 ICV VIA_ENC 40 CLEAN\nD34 ICV SLOT_MAX 499 CLEAN\nD34 ICV SLOT_MAX 500 CLEAN\nD34 ICV SLOT_MAX 501 DIRTY\nD34 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_35",
+      "input": {
+        "spec": {
+          "release": "D36",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "PENDING"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D36 Calibre MET_W 89 DIRTY\nD36 Calibre MET_W 90 CLEAN\nD36 Calibre MET_W 91 CLEAN\nD36 Calibre VIA_ENC 39 DIRTY\nD36 Calibre VIA_ENC 40 CLEAN\nD36 Calibre VIA_ENC 41 CLEAN\nD36 Calibre SLOT_MAX 499 CLEAN\nD36 Calibre SLOT_MAX 500 CLEAN\nD36 Calibre SLOT_MAX 501 DIRTY\nD36 Pegasus MET_W 89 DIRTY\nD36 Pegasus MET_W 90 CLEAN\nD36 Pegasus MET_W 91 CLEAN\nD36 Pegasus VIA_ENC 39 DIRTY\nD36 Pegasus VIA_ENC 40 CLEAN\nD36 Pegasus VIA_ENC 41 CLEAN\nD36 Pegasus SLOT_MAX 499 CLEAN\nD36 Pegasus SLOT_MAX 500 CLEAN\nD36 Pegasus SLOT_MAX 501 DIRTY\nD36 ICV MET_W 89 DIRTY\nD36 ICV MET_W 90 CLEAN\nD36 ICV MET_W 91 CLEAN\nD36 ICV VIA_ENC 39 DIRTY\nD36 ICV VIA_ENC 40 CLEAN\nD36 ICV SLOT_MAX 499 CLEAN\nD36 ICV SLOT_MAX 500 CLEAN\nD36 ICV SLOT_MAX 501 DIRTY\nD36 ICV VIA_ENC 41 CLEAN"
+      }
+    },
+    {
+      "id": "RUN_36",
+      "input": {
+        "spec": {
+          "release": "D49",
+          "layers": [
+            {
+              "name": "M1",
+              "old": "10/0",
+              "next": "20/0",
+              "approval": "ECO17"
+            },
+            {
+              "name": "V1",
+              "old": "11/0",
+              "next": "21/0",
+              "approval": "TICKET42"
+            },
+            {
+              "name": "M2",
+              "old": "12/0",
+              "next": "12/0"
+            }
+          ],
+          "rules": [
+            {
+              "id": "MET_W",
+              "layers": [
+                "M1"
+              ],
+              "kind": "min",
+              "oldNm": 80,
+              "newNm": 90,
+              "approval": "ECO17"
+            },
+            {
+              "id": "VIA_ENC",
+              "layers": [
+                "M1",
+                "V1"
+              ],
+              "kind": "min",
+              "oldNm": 40,
+              "newNm": 40
+            },
+            {
+              "id": "SLOT_MAX",
+              "layers": [
+                "M2"
+              ],
+              "kind": "max",
+              "oldNm": 500,
+              "newNm": 500
+            }
+          ]
+        },
+        "ledger": "D49 Calibre MET_W 89 DIRTY\nD49 Calibre MET_W 90 CLEAN\nD49 Calibre MET_W 91 CLEAN\nD49 Calibre VIA_ENC 39 DIRTY\nD49 Calibre VIA_ENC 40 CLEAN\nD49 Calibre VIA_ENC 41 CLEAN\nD49 Calibre SLOT_MAX 499 CLEAN\nD49 Calibre SLOT_MAX 500 CLEAN\nD49 Calibre SLOT_MAX 501 DIRTY\nD49 Pegasus MET_W 89 DIRTY\nD49 Pegasus MET_W 90 CLEAN\nD49 Pegasus MET_W 91 CLEAN\nD49 Pegasus VIA_ENC 39 DIRTY\nD49 Pegasus VIA_ENC 40 CLEAN\nD49 Pegasus VIA_ENC 41 CLEAN\nD49 Pegasus SLOT_MAX 499 CLEAN\nD49 Pegasus SLOT_MAX 500 CLEAN\nD49 Pegasus SLOT_MAX 501 DIRTY\nD49 ICV MET_W 89 DIRTY\nD49 ICV MET_W 90 CLEAN\nD49 ICV MET_W 91 CLEAN\nD49 ICV VIA_ENC 39 DIRTY\nD49 ICV VIA_ENC 40 CLEAN\nD49 ICV SLOT_MAX 499 CLEAN\nD49 ICV SLOT_MAX 500 CLEAN\nD49 ICV SLOT_MAX 501 DIRTY\nD49 ICV VIA_ENC 41 CLEAN"
+      }
+    }
+  ]
+}

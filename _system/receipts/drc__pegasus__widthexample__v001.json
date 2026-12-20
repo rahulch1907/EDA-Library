@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Pegasus__WidthExample__v001",
+  "area": "DRC",
+  "tool": "Pegasus",
+  "name": "WidthExample",
+  "version": "v001",
+  "path": "02_DRC/Pegasus/WidthExample/DRC__Pegasus__WidthExample__v001.zip",
+  "bytes": 753,
+  "sha256": "ce7f3a12e55535ad19490918d3b1bcad8909464814c6a228a1511402036775f1",
+  "added": "2026-12-16",
+  "description": "PVL teaching deck and layout. Review syntax in your authorised tool environment before use.",
+  "source": "Layer Lab v16"
+}

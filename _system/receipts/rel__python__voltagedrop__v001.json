@@ -1,0 +1,13 @@
+{
+  "key": "REL__Python__VoltageDrop__v001",
+  "area": "REL",
+  "tool": "Python",
+  "name": "VoltageDrop",
+  "version": "v001",
+  "path": "04_ESD_EMIR/Python/VoltageDrop/REL__Python__VoltageDrop__v001.zip",
+  "bytes": 2157,
+  "sha256": "21c79a85f2c41f0c93dd582be9f52374194372b4e5ae19804e51521d635d7a9d",
+  "added": "2026-12-16",
+  "description": "Compare each measured node voltage with its own rail nominal and drop limit.",
+  "source": "EDA Library v2"
+}

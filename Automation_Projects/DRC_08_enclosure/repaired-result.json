@@ -1,0 +1,17 @@
+{
+  "project": "enclosure",
+  "summary": "3 rectangles · limit 20 nm",
+  "flags": 0,
+  "evidence": [
+    [
+      "OK",
+      "M1 · 30,30,80,80",
+      "30 nm · margin to limit 10 nm"
+    ],
+    [
+      "OK",
+      "M2 · 30,30,80,80",
+      "20 nm · margin to limit 0 nm"
+    ]
+  ]
+}

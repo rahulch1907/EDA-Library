@@ -1,0 +1,134 @@
+{
+  "schema": "eda.run/4",
+  "started": "2026-12-20T16:25:32.967Z",
+  "environment": {
+    "system": "Linux",
+    "distro": "Linux",
+    "python": "3.12.16",
+    "count": 4
+  },
+  "rows": [
+    {
+      "key": "LVS__Python__ConnectivityDiff__v001",
+      "mode": "both",
+      "sha256": "eb5bc81288f5bf54c8a4a1ee7695038236e10d077d6a03e2e30507e39c3bb1b9",
+      "tests": [
+        {
+          "example": "sample",
+          "status": "match",
+          "ms": 64,
+          "code": 0,
+          "out": "SPLIT Y -> N7, Y\nMERGE N7 -> VDD, Y\n6 terminals | 2 findings\n",
+          "expected": "SPLIT Y -> N7, Y\nMERGE N7 -> VDD, Y\n6 terminals | 2 findings\n",
+          "error": "",
+          "inputHash": "6882d97cb4f85578c59686acdc6377908bbeb5b25f66856905e3a44bcc973b4e"
+        },
+        {
+          "example": "alternate",
+          "status": "match",
+          "ms": 32,
+          "code": 0,
+          "out": "6 terminals | 0 findings\n",
+          "expected": "6 terminals | 0 findings\n",
+          "error": "",
+          "inputHash": "4585299950481dca62f477f8c4955a839bf68f254bbfbc268b26e40e6e54d3f4"
+        }
+      ],
+      "status": "match",
+      "message": "",
+      "ms": 98
+    },
+    {
+      "key": "LVS__Tcl__SummaryGate__v001",
+      "mode": "both",
+      "sha256": "9bb88ad7c21cb0ce0455ae10390931c5559e9e5e547731847f738d7ca1719c2e",
+      "tests": [
+        {
+          "example": "sample",
+          "status": "match",
+          "ms": 8,
+          "code": 0,
+          "out": "INV INCOMPLETE (0 discrepancies)\n",
+          "expected": "INV INCOMPLETE (0 discrepancies)\n",
+          "error": "",
+          "inputHash": "5d47d891dc1473f27759a328caceca9061dbc9e6764bbf692ad7e45cc5485fa4"
+        },
+        {
+          "example": "alternate",
+          "status": "match",
+          "ms": 8,
+          "code": 0,
+          "out": "INV PASS (0 discrepancies)\n",
+          "expected": "INV PASS (0 discrepancies)\n",
+          "error": "",
+          "inputHash": "22f1fe6bb4df664297a07e513dd338b777c08b0870fd9bde5db1fd14bc502f88"
+        }
+      ],
+      "status": "match",
+      "message": "",
+      "ms": 16
+    },
+    {
+      "key": "LVS__Bash__LaunchManifest__v001",
+      "mode": "both",
+      "sha256": "ff70345790ed7064dbe25cdb86d61c2fc56bf5e60d47e60f4734f5c76e9075fd",
+      "tests": [
+        {
+          "example": "sample",
+          "status": "match",
+          "ms": 4,
+          "code": 0,
+          "out": "MISSING deck\nTOP_MISMATCH\n2 setup issues\n",
+          "expected": "MISSING deck\nTOP_MISMATCH\n2 setup issues\n",
+          "error": "",
+          "inputHash": "859741f13fc8e734cf0052bb9d71316eeae300ac5f2114ee8b565e81bce46c55"
+        },
+        {
+          "example": "alternate",
+          "status": "match",
+          "ms": 4,
+          "code": 0,
+          "out": "0 setup issues\n",
+          "expected": "0 setup issues\n",
+          "error": "",
+          "inputHash": "d1cfd288b5ad95eaf85173bb0dfadbb2836e81ebec083c5ad7147929772d9b6b"
+        }
+      ],
+      "status": "match",
+      "message": "",
+      "ms": 8
+    },
+    {
+      "key": "DRC__Python__ViaEnclosure__v001",
+      "mode": "both",
+      "sha256": "6e4d4738c8402981793ea4f632de604fa76feba850b1aef0e87e165b32fb1f95",
+      "tests": [
+        {
+          "example": "sample",
+          "status": "match",
+          "ms": 32,
+          "code": 0,
+          "out": "V1 FAIL left 10nm\nV2 OUTSIDE right -5nm\n",
+          "expected": "V1 FAIL left 10nm\nV2 OUTSIDE right -5nm\n",
+          "error": "",
+          "inputHash": "085d8393b72d9ed80b5d749e667258417bbc72e7ed903052596b1a59d765cdf6"
+        },
+        {
+          "example": "alternate",
+          "status": "match",
+          "ms": 32,
+          "code": 0,
+          "out": "V1 PASS left 20nm\n",
+          "expected": "V1 PASS left 20nm\n",
+          "error": "",
+          "inputHash": "96b221da51b186d64363702a06f2b7f7e07676474bd9ad1079eebeee96f6f2b0"
+        }
+      ],
+      "status": "match",
+      "message": "",
+      "ms": 64
+    }
+  ],
+  "source": "terminal",
+  "finished": "2026-12-20T16:25:33.154Z"
+}

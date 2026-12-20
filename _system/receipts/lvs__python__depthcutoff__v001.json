@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__DepthCutoff__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "DepthCutoff",
+  "version": "v001",
+  "path": "01_LVS/Python/DepthCutoff/LVS__Python__DepthCutoff__v001.zip",
+  "bytes": 4157,
+  "sha256": "ccf58825179123ba52524e08b5ee269e46ca5f792296fb3f9bc1bc58949f1fc0",
+  "added": "2026-12-18",
+  "description": "Each frontier call has a fixed number of children and leaves per child. Count leaves that were not visited.",
+  "source": "EDA Library v12"
+}

@@ -1,0 +1,3 @@
+84
+
+5 × (3 × 5 + 1) + 4 = 84. A matching total alone cannot prove connectivity.

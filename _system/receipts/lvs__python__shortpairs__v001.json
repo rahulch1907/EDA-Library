@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__ShortPairs__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "ShortPairs",
+  "version": "v001",
+  "path": "01_LVS/Python/ShortPairs/LVS__Python__ShortPairs__v001.zip",
+  "bytes": 3967,
+  "sha256": "fa770419b9c97fa304e34d86f588ce8f45ee3740a900efea0365804423a2f9f4",
+  "added": "2026-12-18",
+  "description": "Count unordered pairs of intended nets in disjoint merged groups of two, three and four.",
+  "source": "EDA Library v12"
+}

@@ -1,0 +1,8 @@
+Find unclassified channels
+
+Mark gate portions covered by neither implant. Ignore the well for this diagnostic.
+
+Hint
+Complement the union of NIMP and PIMP within G.
+
+A missing implant and a dual implant require different fixes. The gap layout has missing coverage even though both tag layers are present.

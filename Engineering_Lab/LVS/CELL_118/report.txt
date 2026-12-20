@@ -1,0 +1,6 @@
+CELL_118
+NOR2
+Match -> Review
+Short  A and Y share one physical conductor.
+Bulk  MN1.B has no labelled body tie.
+Bulk  MN2.B has no labelled body tie.

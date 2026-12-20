@@ -1,0 +1,13 @@
+{
+  "key": "PD__Python__SweepCoverage__v001",
+  "area": "PD",
+  "tool": "Python",
+  "name": "SweepCoverage",
+  "version": "v001",
+  "path": "08_Physical_Design/Python/SweepCoverage/PD__Python__SweepCoverage__v001.zip",
+  "bytes": 2922,
+  "sha256": "0d69efff89aad3b16f63c39094ccc1393d66c567fbd93b527fbcb7c61d66f038",
+  "added": "2026-12-17",
+  "description": "Return each missing period and target utilization pair. Inputs are integer picoseconds and percentages.",
+  "source": "EDA Library v6"
+}

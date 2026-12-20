@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__MinimumFill__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "MinimumFill",
+  "version": "v001",
+  "path": "02_DRC/Python/MinimumFill/DRC__Python__MinimumFill__v001.zip",
+  "bytes": 4313,
+  "sha256": "f1d9bd6a3f661d2c14734957413436551f83d99fbca0757b6271e1d23ca1f424",
+  "added": "2026-12-18",
+  "description": "Metal is already clipped to the eligible region. Round the minimum required area up to a whole square micrometer and return missing area.",
+  "source": "EDA Library v12"
+}

@@ -1,0 +1,13 @@
+B513, B515, B516, B518
+
+B510 → clear
+B511 → clear
+B512 → clear
+B513 → hold
+B514 → clear
+B515 → hold
+B516 → hold
+B517 → clear
+B518 → hold
+B519 → clear
+Full case PV35 uses 650 cells. Check the failing controls after repair.

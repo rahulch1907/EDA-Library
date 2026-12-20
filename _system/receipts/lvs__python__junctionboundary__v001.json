@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__JunctionBoundary__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "JunctionBoundary",
+  "version": "v001",
+  "path": "01_LVS/Python/JunctionBoundary/LVS__Python__JunctionBoundary__v001.zip",
+  "bytes": 4084,
+  "sha256": "aa0de31489d1ae60c09f16fabd1ece2e61e5ddee99af99ed79dba6aecf257d42",
+  "added": "2026-12-18",
+  "description": "Two adjacent diffusion rectangles share an edge. Compute exposed union perimeter minus target.",
+  "source": "EDA Library v12"
+}

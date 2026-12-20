@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__Multiplicity__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "Multiplicity",
+  "version": "v001",
+  "path": "01_LVS/Python/Multiplicity/LVS__Python__Multiplicity__v001.zip",
+  "bytes": 2752,
+  "sha256": "7126c0bf81ec41c3c490b7d47580809ef19570e9cd580d7cf9cc21f1091fee83",
+  "added": "2026-12-16",
+  "description": "Expand compacted counts for one model and subtract its target.",
+  "source": "EDA Library v3"
+}

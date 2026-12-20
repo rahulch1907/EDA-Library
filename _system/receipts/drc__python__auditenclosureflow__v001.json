@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__AuditEnclosureFlow__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "AuditEnclosureFlow",
+  "version": "v001",
+  "path": "02_DRC/Python/AuditEnclosureFlow/DRC__Python__AuditEnclosureFlow__v001.zip",
+  "bytes": 3950,
+  "sha256": "16420a16f13afd81e631fa1fc10114ff9c725ca9b7f7744dee16cbaf78bfed7d",
+  "added": "2026-12-18",
+  "description": "Each row has west, east, south, north and required nm. Count failed landings once, even if two sides are deficient.",
+  "source": "EDA Library v14"
+}

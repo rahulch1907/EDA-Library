@@ -1,0 +1,15 @@
+RELEASE
+
+B630 → clear
+B631 → clear
+B632 → clear
+B633 → clear
+B634 → clear
+B635 → clear
+B636 → clear
+B637 → clear
+B638 → clear
+B639 → clear
+B640 → clear
+B641 → clear
+Full case PV43 uses 700 cells. Check the failing controls after repair.

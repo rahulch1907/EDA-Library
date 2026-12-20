@@ -1,0 +1,4 @@
+LEAF contains 2 MOS devices
+ROW contains 6 LEAF instances and 1 local MOS
+TOP contains 5 ROW instances, 3 local MOS and one SPARE of type ROW
+SPARE is expanded

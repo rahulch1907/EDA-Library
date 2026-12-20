@@ -1,0 +1,27 @@
+{
+  "project": "coverage",
+  "summary": "3 control runs · paired coverage",
+  "flags": 2,
+  "evidence": [
+    [
+      "Missing",
+      "W1",
+      "FAIL control absent"
+    ],
+    [
+      "OK",
+      "W1 · exact",
+      "PASS → PASS"
+    ],
+    [
+      "Unexpected",
+      "S1 · near",
+      "FAIL → PASS"
+    ],
+    [
+      "OK",
+      "S1 · far",
+      "PASS → PASS"
+    ]
+  ]
+}

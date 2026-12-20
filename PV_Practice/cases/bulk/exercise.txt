@@ -1,0 +1,5 @@
+The supply nets are both present. Which body terminal is on the wrong rail?
+
+Change the fourth terminal of MP from VN to VP. Verify the actual well contact before changing a real netlist.
+
+Options {}

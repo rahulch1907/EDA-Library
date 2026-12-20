@@ -1,0 +1,5 @@
+2026-12-18
+---
+id,cell,rule,approved_cell,approved_rule,expiry
+W1,BUF,S1,INV,S2,2026-12-18
+W2,INV,W1,INV,W1,2027-01-12

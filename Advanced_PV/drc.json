@@ -1,0 +1,707 @@
+{
+  "sources": [
+    {
+      "title": "KLayout DRC reference for layer operations and distance checks",
+      "url": "https://klayout.de/doc/about/drc_ref_layer.html"
+    },
+    {
+      "title": "KLayout DRC runsets, distance metrics and shielding",
+      "url": "https://klayout.de/doc/manual/drc_runsets.html"
+    },
+    {
+      "title": "GlobalFoundries GF180MCU design manual, antenna ratio rules",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_08.html"
+    },
+    {
+      "title": "OpenROAD antenna rule checker, reports and traversal algorithm",
+      "url": "https://openroad.readthedocs.io/en/latest/main/openroad/ant/README.html"
+    },
+    {
+      "title": "Siemens Calibre, spacing between voltage regions",
+      "url": "https://blogs.sw.siemens.com/calibre/2015/06/16/how-close-can-we-put-different-voltage-regions-together/"
+    },
+    {
+      "title": "Siemens Calibre, voltage propagation and layout annotation",
+      "url": "https://blogs.sw.siemens.com/calibre/2016/02/02/an-automated-solution-for-voltage-aware-drc/"
+    },
+    {
+      "title": "GlobalFoundries GF180MCU design manual, wide top-metal spacing",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_07_16.html"
+    },
+    {
+      "title": "Siemens Calibre, multi-patterning decomposition and checking",
+      "url": "https://blogs.sw.siemens.com/calibre/2015/12/28/resetting-expectations-on-multi-patterning-decomposition-and-checking/"
+    },
+    {
+      "title": "Siemens Calibre, double-patterning stitches and odd cycles",
+      "url": "https://blogs.sw.siemens.com/calibre/2016/10/10/the-pitfalls-of-auto-stitching-in-double-patterning/"
+    },
+    {
+      "title": "Siemens Calibre, pattern matching in design verification",
+      "url": "https://blogs.sw.siemens.com/calibre/2016/06/01/pattern-matching-in-design-verification/"
+    },
+    {
+      "title": "Siemens Calibre, matching memory cells in their assembled context",
+      "url": "https://blogs.sw.siemens.com/calibre/2017/01/17/using-automated-pattern-matching-for-sram-physical-verification/"
+    },
+    {
+      "title": "Siemens Calibre Fundamentals, writing DRC and LVS rules in SVRF",
+      "url": "https://training.plm.automation.siemens.com/ilt/iltdescription.cfm?pID=058450-TW_____EDA__2026.2_1188"
+    },
+    {
+      "title": "Cadence Physical Verification Language Rules Writer, PVL operations and debugging",
+      "url": "https://www.cadence.com/en_US/home/training/all-courses/85079.html"
+    },
+    {
+      "title": "Synopsys IC Validator, PXL and programmable runsets",
+      "url": "https://www.synopsys.com/blogs/chip-design/advanced-node-physical-verification-nvidia.html"
+    },
+    {
+      "title": "Synopsys IC Validator learning journeys, DRC runsets and layer debugging",
+      "url": "https://www.synopsys.com/content/dam/synopsys/external-hosting/lms/ace-learning-paths.pdf#page=19"
+    },
+    {
+      "title": "GlobalFoundries GF180MCU design manual, dummy metal addition",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_13_3.html"
+    },
+    {
+      "title": "GlobalFoundries GF180MCU design manual, design for manufacturability guidelines",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_05_3.html"
+    },
+    {
+      "title": "IHP Open PDK, SG13G2 DRC regression testing and golden results",
+      "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/verification/drc/04_05_testing.html"
+    },
+    {
+      "title": "Siemens Calibre, density windows, fill and extraction",
+      "url": "https://blogs.sw.siemens.com/calibre/2025/11/18/design-rule-checking-errors-and-how-calibre-nmdrc-helps-avoid-them/"
+    }
+  ],
+  "lessons": [
+    {
+      "n": 181,
+      "title": "Which corner is inside the search radius?",
+      "concept": "Projection spacing compares the perpendicular gap along a shared run of facing edges. A radial check uses the shortest Euclidean distance and can catch diagonally separated tips. A square search extends farther along a diagonal than a circle of the same half-width.",
+      "evidence": "Teaching layout in nm, two axis-aligned rectangles\nA occupies x = 0…80, y = 0…40\nB occupies x = 104…164, y = 72…110\nFlag distances < 38. Projection requires positive overlap.\nSquare distance = larger of the two axis gaps.",
+      "ask": "Which checks flag the pair?",
+      "choices": [
+        "Projection and radial",
+        "Radial and square",
+        "Square alone",
+        "Projection alone"
+      ],
+      "answer": 2,
+      "why": "The closest corners differ by 24 nm in x and 32 nm in y. Their radial distance is √(24² + 32²) = 40 nm. Neither axis has overlapping spans, so projection finds no pair. The square distance is 32 nm and fails.",
+      "trap": "Using the smaller axis gap as a perpendicular spacing assumes the edges actually face each other over a run.",
+      "deliverable": "Slide B down 4 nm and identify which result changes by recalculating the corner distance.",
+      "refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "n": 182,
+      "title": "Select the parallel run before measuring space",
+      "concept": "A length-dependent spacing rule can target a band of parallel run lengths. For two parallel segments, the run equals the intersection of their spans along the edge direction. Equality can have different meanings at the two ends of a band.",
+      "evidence": "Teaching rule in nm, independent test pairs\nReport gap < 56 when 80 ≤ run < 120.\nReference edge spans x = 20…200 in each pair.\nP spans 120…260, gap 55\nQ spans 80…240, gap 54\nR spans 110…210, gap 56",
+      "ask": "Which pair IDs enter the error database?",
+      "choices": [
+        "P only",
+        "P and Q",
+        "Q and R",
+        "P and R"
+      ],
+      "answer": 0,
+      "why": "The overlaps end at 200 nm and start at 120, 80 and 110 nm, giving runs of 80, 120 and 90 nm. P qualifies at the inclusive lower bound and its gap fails. Q reaches the excluded upper bound. R meets the gap requirement exactly.",
+      "trap": "Using the shorter edge length counts the part of that edge extending beyond its partner.",
+      "deliverable": "Draw three additional cases that isolate 79, 119 and 121 nm runs at the same failing gap.",
+      "refs": [
+        0
+      ]
+    },
+    {
+      "n": 183,
+      "title": "A bridge changes the type of spacing error",
+      "concept": "A notch is a gap between exterior-facing edges of one polygon. An isolation check compares distinct polygons. Merging touching shapes on the measured layer can move a gap from one category to the other even though its width stays fixed.",
+      "evidence": "Scratch layout in nm, merge shared edges before checking\nM1 left bar x = 0…40, right bar x = 76…116\nBoth bars span y = 0…200. Minimum gap = 40.\nA adds M1 x = 0…116, y = 0…20.\nB connects the bars only via upper metal and vias.\nInspect the 36 nm gap at y = 100. Ignore net labels.",
+      "ask": "Which M1 check identifies the gap in each layout?",
+      "choices": [
+        "Isolation in both",
+        "Notch in both",
+        "A isolation, B notch",
+        "A notch, B isolation"
+      ],
+      "answer": 3,
+      "why": "In A the bottom strip joins the bars into one U-shaped M1 polygon. The opposing walls enclose an open slot 76 − 40 = 36 nm wide. B has two M1 polygons even though the full electrical network connects them. Both gaps violate the 40 nm rule.",
+      "trap": "An electrical connection through another layer does not merge disconnected shapes on the measured layer.",
+      "deliverable": "Move the bridge to the top of A and predict the error class and the new length of the open slot.",
+      "refs": [
+        0
+      ]
+    },
+    {
+      "n": 184,
+      "title": "Account for a missing outer pair",
+      "concept": "Geometric shielding suppresses a candidate measurement when an intervening feature fully blocks the path between edges. A transparent check keeps such pairs. This choice changes which violations appear in a report even with identical coordinates and thresholds.",
+      "evidence": "Teaching projection check on three parallel bars, nm\nAll span y = 0…180. Compare facing vertical edges.\nA spans x = 0…30\nB spans x = 52…68\nC spans x = 92…122\nReport gaps < 65, once per pair. All bars can block.",
+      "ask": "Which pair sets should the shielded and transparent runs report, respectively?",
+      "choices": [
+        "AB and BC / AC",
+        "AB and BC / AB, BC and AC",
+        "AB / AB and BC",
+        "AC / AB, BC and AC"
+      ],
+      "answer": 1,
+      "why": "AB and BC have clear paths of 22 and 24 nm. AC measures 92 − 30 = 62 nm including B’s width, so it also fails the threshold. B covers the entire run of AC. Only the transparent run can report that outer pair.",
+      "trap": "Summing the two adjacent gaps omits the width of the intervening bar and predicts the wrong outer distance.",
+      "deliverable": "Increase B’s width by moving only its right edge and tabulate which pair distances actually change.",
+      "refs": [
+        1
+      ]
+    },
+    {
+      "n": 185,
+      "title": "Recover the failing span from a whole-edge marker",
+      "concept": "A marker may display the full contributing edge even when only a short part fails. In a radial check the forbidden region around a finite segment has semicircular ends. Intersect that region with the test edge to recover the affected length.",
+      "evidence": "Continuous teaching geometry in nm, no grid rounding\nTest edge x = 0…240 at y = 0\nOpposing segment x = 90…150 at y = 24\nReport distances < 40, with no other geometry.\nViewer highlights all 240 nm of the test edge.",
+      "ask": "How much of the test edge actually fails the radial check?",
+      "choices": [
+        "60 nm",
+        "124 nm",
+        "140 nm",
+        "240 nm"
+      ],
+      "answer": 1,
+      "why": "Directly under the segment, 60 nm fails. At either end, a horizontal offset u reaches the limit when u² + 24² = 40², so u = 32 nm. The failing interval is 58 < x < 182. Its length is 124 nm even though both endpoints pass.",
+      "trap": "Adding a full 40 nm at each end describes a square search and ignores how the vertical gap uses part of the radius.",
+      "deliverable": "Repeat the calculation at a 32 nm gap and sketch the interval that a projection-only check would mark.",
+      "refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "n": 186,
+      "title": "Rebuild the net at the etch step",
+      "concept": "During plasma processing, charge collected by a conductor can stress a thin gate oxide. The antenna ratio compares a specified collecting area with the vulnerable gate area connected at that step. A connection made by a later metal cannot protect a gate during an earlier etch.",
+      "evidence": "Teaching process, areas in µm²\nAt M1 etch, island A has collector 18 and gate 0.04.\nIsland B has collector 6 and gate 0.08.\nOnly M2 will join the islands. No diode credit.\nEach M1 island must have ratio ≤ 300.",
+      "ask": "Which M1 result belongs in the report?",
+      "choices": [
+        "Both pass at 200",
+        "Only B fails at 600",
+        "Both fail at 450",
+        "Only A fails at 450"
+      ],
+      "answer": 3,
+      "why": "A gives 18/0.04 = 450. B gives 6/0.08 = 75. Only A exceeds the limit. Pooling the areas would produce 24/0.12 = 200, but that connection does not yet exist during M1 etch.",
+      "trap": "A clean final connectivity comparison cannot establish the absence of intermediate charging risks.",
+      "deliverable": "Move 7 µm² of collector from A to B without adding a connection and recompute both M1 margins.",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "n": 187,
+      "title": "Remove an artificial sidewall",
+      "concept": "For a sidewall antenna rule, exposed area is the exterior perimeter of the conductor multiplied by its process thickness. A shared edge between two rectangles on the same mask disappears when they form a solid wire. The top surface belongs to a different area model.",
+      "evidence": "Teaching M2 pair, coordinates in µm\nA spans x = 0…8, B spans x = 8…16\nBoth span y = 0…1. Metal thickness = 0.50.\nOne gate of area 0.05 µm². No diffusion credit.\nMaximum sidewall ratio = 350.",
+      "ask": "Which ratio and verdict follow after merging?",
+      "choices": [
+        "340, pass",
+        "360, fail",
+        "320, pass",
+        "350, pass"
+      ],
+      "answer": 0,
+      "why": "The union is 16 µm by 1 µm, with perimeter 2 × (16 + 1) = 34 µm. The sidewall area is 17 µm² and the ratio is 17/0.05 = 340. Adding separate perimeters would count the shared 1 µm seam twice and give 360.",
+      "trap": "Top area divided by gate area gives a plausible 320, but ignores the thickness in the specified rule.",
+      "deliverable": "Split the same rectangle into four equal tiles and quantify the false excess if each perimeter is summed.",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "n": 188,
+      "title": "Budget redundant cuts on one gate island",
+      "concept": "Via etch can have its own antenna check based on exposed cut area. All qualifying cuts on the same island contribute even when they provide redundant current paths. Satisfying a metal sidewall limit does not settle the cut-area check.",
+      "evidence": "Teaching via stage, all areas in µm²\nGate area = 0.025. Maximum cut ratio = 12.\nArray A has six cuts of 0.025 each.\nArray B has four cuts of 0.020 each.\nA and B share the gate through lower metal.\nProposed extra cuts each add 0.025. No diode.",
+      "ask": "How many extra whole cuts fit before this antenna rule fails?",
+      "choices": [
+        "One",
+        "Three",
+        "Two",
+        "Six"
+      ],
+      "answer": 2,
+      "why": "The total cut budget is 12 × 0.025 = 0.300 µm². Existing cuts consume 0.150 + 0.080 = 0.230 µm². Two additions bring the sum to 0.280. A third gives 0.305, or a ratio of 12.2.",
+      "trap": "Rounding the headroom of 2.8 cuts to the nearest integer would overspend a hard maximum.",
+      "deliverable": "Recalculate the maximum for 0.020 µm² additions and separately list the via reliability limits needed before changing the array.",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "n": 189,
+      "title": "Trace the cumulative failure through a branch",
+      "concept": "A partial area ratio describes one stage of antenna exposure. A cumulative area ratio combines contributions over a process path under the deck’s accumulation rules. A shared upper wire can affect several gates while each lower branch has its own history.",
+      "evidence": "Teaching report, partial ratios already normalized\nM1 path to gate A = 140, M1 path to gate B = 85\nShared M2 = 105, shared M3 = 70\nEach gate sums only its path through the current stage.\nPartial limit = 150. Cumulative limit = 300 throughout.\nEquality passes. No cuts or additional factors.",
+      "ask": "Where does the first violation occur?",
+      "choices": [
+        "A at M2",
+        "A at M3",
+        "Both at M2",
+        "Neither path fails"
+      ],
+      "answer": 1,
+      "why": "All partial ratios are at most 140. At M2 the cumulative values are 245 for A and 190 for B. Adding M3 produces 315 and 260. Only A crosses 300, by 15, and only at M3.",
+      "trap": "Adding both lower branches to the shared M2 term incorrectly assigns B’s earlier exposure to A under this path model.",
+      "deliverable": "Find the smallest reduction of the shared M2 partial ratio that clears both paths, then recompute every stage.",
+      "refs": [
+        3,
+        2
+      ]
+    },
+    {
+      "n": 190,
+      "title": "Choose a repair that survives the next mask",
+      "concept": "A jumper breaks a lower-layer route and reconnects it through a later metal. That can reduce early exposure while increasing a later one. A qualifying reverse-biased diode provides a discharge path only from the step when it is connected.",
+      "evidence": "Teaching ratios for M1 and M2, each ≤ 300\nRatio = collector / (0.04 + 2 × connected diode area)\nAreas in µm². Only these two checks apply.\nBase collectors M1 = 20, M2 = 21.\nJumper J changes them to 8 and 26.\nDiode D adds 0.03 from M2 onward only.\nDiode E adds 0.01 from M1 onward. No other changes.",
+      "ask": "Which proposed edit passes both steps?",
+      "choices": [
+        "D alone",
+        "J alone",
+        "E alone",
+        "J with D"
+      ],
+      "answer": 3,
+      "why": "J with D gives 8/0.04 = 200 at M1 and 26/0.10 = 260 at M2. D alone leaves M1 at 500. J alone drives M2 to 650. E is present early, but its denominator of 0.06 still leaves M1 above 333.",
+      "trap": "Late diode credit cannot be applied retrospectively to the M1 island.",
+      "deliverable": "Derive the minimum effective diode area needed at M2 after J and propose a boundary test for it.",
+      "refs": [
+        2,
+        3
+      ]
+    },
+    {
+      "n": 191,
+      "title": "Compute the differential across the gap",
+      "concept": "The electric field in an interconnect dielectric depends on the potential difference across it and on local geometry. A voltage-aware deck can choose a spacing band from the worst allowed voltage difference. If two ranges vary independently, opposite endpoints bound that difference.",
+      "evidence": "Teaching rule, independently reachable voltages\nNet A ranges from −0.4 to +1.2 V\nNet B ranges from +0.5 to +2.8 V\nMinimum gap is 70 nm up to 2 V, 100 nm up to 3 V,\nand 140 nm above 3 V. Measured gap = 112 nm.",
+      "ask": "What worst differential and spacing margin should be recorded?",
+      "choices": [
+        "3.2 V, 28 nm short",
+        "1.6 V, 42 nm spare",
+        "2.8 V, 12 nm spare",
+        "4.0 V, 28 nm short"
+      ],
+      "answer": 0,
+      "why": "The extreme differences are |−0.4 − 2.8| = 3.2 V and |1.2 − 0.5| = 0.7 V. The larger value selects 140 nm. The signed margin is 112 − 140 = −28 nm.",
+      "trap": "Subtracting only the two upper voltage bounds misses the negative excursion of A.",
+      "deliverable": "Calculate the lowest allowed A minimum that keeps this gap legal if all other bounds stay fixed.",
+      "refs": [
+        4
+      ]
+    },
+    {
+      "n": 192,
+      "title": "Keep mutually exclusive power states separate",
+      "concept": "Voltage bounds may be correlated by the power controller. Combining extrema from incompatible states can overstate the differential. A state-specific check is defensible when the methodology accepts it and all reachable states and transitions are covered.",
+      "evidence": "Teaching flow accepts exactly these joint states.\nA and B voltages are fixed in each row, in V.\nOff        A = 0.0   B = 0.0\nTrack      A = 3.3   B = 3.0\nTransition A = 1.8   B = 0.6\nGap = 90 nm. Require 80 nm at ≤ 1.2 V, else 130 nm.",
+      "ask": "Which maximum difference and verdict follow from the joint table?",
+      "choices": [
+        "3.3 V, fail",
+        "0.3 V, pass",
+        "1.2 V, pass",
+        "1.2 V, fail"
+      ],
+      "answer": 2,
+      "why": "Within each row the differences are 0, 0.3 and 1.2 V. The transition controls and lies exactly in the lower band, leaving 10 nm spare. The 3.3 V extreme would pair Track A with Off B, an impossible state here.",
+      "trap": "Checking only stable operating states conceals the worst valid differential even when the final verdict happens to agree.",
+      "deliverable": "Add a startup row with A at 2.4 V and B at 0.5 V and recompute the required separation.",
+      "refs": [
+        4,
+        5
+      ]
+    },
+    {
+      "n": 193,
+      "title": "Trace a voltage label across an instance boundary",
+      "concept": "Two placements of the same cell can inherit different voltages through their top-level connections. Voltage propagation must preserve the association between an extracted conductor and its instance path. A reused local pin name can hide a high-voltage case.",
+      "evidence": "Teaching mapping audit, P runs beside grounded metal\nTop netlist   U0/P → VLO = 1.0 V, U1/P → VHI = 3.3 V\nExtraction    correct distinct connections in both\nImport log    key P written 3.3 V then replaced by 1.0 V\nGap at each instance = 86 nm\nMinimum is 70 nm through 2 V and 120 nm above.",
+      "ask": "After importing voltages by full instance path, what changes?",
+      "choices": [
+        "U0 fails by 34 nm",
+        "Both fail by 34 nm",
+        "Both pass by 16 nm",
+        "U1 fails by 34 nm"
+      ],
+      "answer": 3,
+      "why": "The import collapsed two different pins into one key. Restoring the paths leaves U0 at 1.0 V with 86 − 70 = 16 nm spare. U1 faces ground at 3.3 V and needs another 120 − 86 = 34 nm.",
+      "trap": "A correct extraction can coexist with a broken voltage import, so repeating the connectivity comparison alone will miss the defect.",
+      "deliverable": "Construct a two-row import audit that links each instance pin to its extracted net, voltage source and selected spacing.",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "n": 194,
+      "title": "Combine wide-wire and voltage rules",
+      "concept": "Geometry and electrical context can impose independent minima on the same gap. Meeting every active minimum means taking their maximum. The measurement of a parallel run must use just the shared portion of the two edges.",
+      "evidence": "Teaching minima in nm, base = 60\nRequire 96 if either width ≥ 100 and shared run ≥ 180.\nRequire 110 if differential > 2 V.\nPair   widths    edge spans along x      volts   gap\nP      100/70    0…300 and 120…380        2.0     95\nQ      130/60    0…250 and 80…320         2.2    110\nR       90/95    0…300 and 25…250         1.8     62",
+      "ask": "Which pairs fail after all predicates are applied?",
+      "choices": [
+        "P and Q",
+        "P alone",
+        "Q and R",
+        "None"
+      ],
+      "answer": 1,
+      "why": "P shares 180 nm and hits the width boundary, activating 96 nm. Its 95 nm gap fails. Q shares only 170 nm, but the voltage rule imposes 110 nm, met exactly. R has enough run but neither width qualifies, so 62 nm meets the base minimum.",
+      "trap": "Treating the voltage table as a replacement for all geometric rules would clear P incorrectly.",
+      "deliverable": "Change only P’s second span to start at 121 nm and explain why a 1 nm shift can change the applicable rule.",
+      "refs": [
+        0,
+        4,
+        6
+      ]
+    },
+    {
+      "n": 195,
+      "title": "Place a rail between two constrained neighbors",
+      "concept": "Moving a wire inside a fixed channel transfers space from one side to the other. The allowable displacement is the intersection of constraints from both neighbors. Routing tracks can make a continuous solution impossible or reduce it to one legal point.",
+      "evidence": "Teaching channel, voltages fixed and widths unchanged\nLeft rail = 0 V, center = 3.3 V, right = 1.8 V\nCurrent gaps are 93 nm left and 127 nm right.\nUp to 2 V requires 80 nm. Above 2 V requires 120 nm.\nA wide pair on the right also requires 96 nm.\nCenter may shift right in 4 nm steps. No other rules.",
+      "ask": "Which rightward displacement satisfies both neighbors?",
+      "choices": [
+        "24 nm",
+        "32 nm",
+        "28 nm",
+        "36 nm"
+      ],
+      "answer": 2,
+      "why": "Left differential is 3.3 V, so 93 + d ≥ 120 requires d ≥ 27 nm. Right differential is 1.5 V, but width raises the minimum to 96 nm. Thus 127 − d ≥ 96 requires d ≤ 31 nm. Only 28 lies on the 4 nm grid inside this interval.",
+      "trap": "Choosing the nearest track to the left-side deficit without checking the right-side upper bound can create a fresh error.",
+      "deliverable": "Reduce the right gap by 4 nm, derive the new continuous interval and test whether a legal track still exists.",
+      "refs": [
+        4,
+        6
+      ]
+    },
+    {
+      "n": 196,
+      "title": "Break two odd cycles with one change",
+      "concept": "In double patterning, close features may have to print on opposite masks. Represent each feature by a vertex and each opposite-mask requirement by an edge. Alternating two masks around an odd cycle forces a feature to disagree with itself.",
+      "evidence": "Teaching conflict graph, no fixed colors or stitches\nEdges are AB, BC, CA, BD and DA.\nEach edge means its endpoints need different masks.\nEach allowed spacing edit removes exactly its named edge.\nAll other constraints stay unchanged.",
+      "ask": "Which single edit makes the graph two-colorable?",
+      "choices": [
+        "Remove CA",
+        "Remove BD",
+        "Remove AB",
+        "Remove BC"
+      ],
+      "answer": 2,
+      "why": "ABC and ABD are both triangles. AB belongs to both, so removing it leaves the even cycle A–C–B–D–A. Assign A and B to the first mask and C and D to the second. Each other proposed edit leaves an intact triangle.",
+      "trap": "Repairing only the first highlighted odd cycle can leave a second conflict that shares some of the same geometry.",
+      "deliverable": "Add edge CD to the original graph and find a minimum set of edge removals with a valid coloring as proof.",
+      "refs": [
+        7,
+        8
+      ]
+    },
+    {
+      "n": 197,
+      "title": "Honor fixed colors at a cell boundary",
+      "concept": "A two-mask graph without odd cycles still has to respect any mask assignments fixed by the cell library. Every path of even length forces its endpoints onto the same mask. At a block boundary this can contradict a pin color inherited from a neighboring cell.",
+      "evidence": "Teaching chain with no other edges or stitches\nConflicts A–B, B–C, C–D, D–E\nLibrary locks A to red and E to blue.\nThe two available masks are red and blue.\nAn approved alternate cell can change E to red.",
+      "ask": "Which diagnosis and remedy satisfy all remaining constraints?",
+      "choices": [
+        "An odd cycle requires moving C",
+        "The fixed endpoints conflict, so use the alternate E",
+        "The original chain works with B and D red",
+        "Swapping both fixed colors restores feasibility"
+      ],
+      "answer": 1,
+      "why": "Starting from red A forces B blue, C red, D blue and E red. That contradicts blue E. The alternate E removes the contradiction without changing any edge. Exchanging both locked colors preserves their disagreement across four edges.",
+      "trap": "An unconstrained bipartite test only demonstrates that some two-color assignment exists before fixed colors are imposed.",
+      "deliverable": "Insert one more conflicting feature between D and E, replacing the original DE edge, and retest the original locks.",
+      "refs": [
+        7,
+        8
+      ]
+    },
+    {
+      "n": 198,
+      "title": "Check a stitch for both coloring and overlap",
+      "concept": "A stitch lets two masks print overlapping parts of one conductor. It can separate incompatible color demands while retaining electrical continuity. Mask overlay error can reduce the printed overlap, so a valid graph split also needs geometric margin.",
+      "evidence": "Teaching triangle AB, BC, CA, each pair needs different masks\nB is red and C is blue. Only A may split.\nPrint overlap must remain ≥ 8 nm after a worst 5 nm loss.\nS1 separates B and C contacts on A, drawn overlap 12 nm.\nS2 separates them, drawn overlap 14 nm.\nS3 puts both conflict sites on one half, overlap 18 nm.",
+      "ask": "Which stitch candidates meet both requirements?",
+      "choices": [
+        "S1 and S2",
+        "S2 and S3",
+        "S3 only",
+        "S2 only"
+      ],
+      "answer": 3,
+      "why": "At S2, A’s half near B can be blue and its half near C red. Residual overlap is 14 − 5 = 9 nm. S1 leaves only 7 nm. S3 leaves ample overlap but forces one half of A to satisfy both conflicting colors.",
+      "trap": "Choosing the widest overlap without checking which neighbors constrain each fragment can leave the original odd cycle intact.",
+      "deliverable": "Find the maximum overlay loss that S2 can tolerate, then draw a passing split with zero spare margin.",
+      "refs": [
+        8
+      ]
+    },
+    {
+      "n": 199,
+      "title": "Distinguish a rotated hotspot from its mirror",
+      "concept": "A lithographic hotspot template can specify relationships among features on different layers. Permitted rotations and reflections are part of its definition. Matching all offsets requires one consistent transformation about the anchor.",
+      "evidence": "Teaching template, offsets in nm from an M1 tip at (0,0)\nV1 cut center = (30,0), M2 corner = (0,50)\nAllow translations and quarter turns, never reflection.\nCandidates list the V1 offset first and M2 offset second.\nP   (0,30)    (−50,0)\nQ   (0,30)    (50,0)\nR   (−30,0)   (0,50)",
+      "ask": "Which candidates match the template exactly?",
+      "choices": [
+        "P only",
+        "P and Q",
+        "Q and R",
+        "All three"
+      ],
+      "answer": 0,
+      "why": "A 90° counterclockwise turn maps (x,y) to (−y,x), giving P. Q sends the M2 corner in the opposite direction from that same rotation. R would require a 180° turn for V1 but leaves M2 unchanged. Q and R reverse the orientation.",
+      "trap": "Two matching distances from the anchor establish lengths but lose the handedness of the pattern.",
+      "deliverable": "List the offsets for every allowed rotation and add a one-grid-step near miss for each.",
+      "refs": [
+        9
+      ]
+    },
+    {
+      "n": 200,
+      "title": "Recover a hotspot across a tile boundary",
+      "concept": "A pattern can require metal in one region and empty space in another. A tiled search needs enough neighboring geometry to evaluate both. It also needs one reporting owner per anchor to prevent duplicate markers where read windows overlap.",
+      "evidence": "Teaching search, all x coordinates in nm\nCore L owns [0,500), core R owns [500,1000).\nRead windows extend h beyond each core. Process owned anchors.\nAnchor x = 488 needs metal at +24 and no metal at +42.\nBoth sites contain metal. Outside the read window appears empty.\nCoordinates on a read boundary are visible. Current h = 20.",
+      "ask": "What is the minimum h for this anchor and how does its result change?",
+      "choices": [
+        "12 nm, match disappears",
+        "30 nm, match disappears",
+        "42 nm, match appears",
+        "30 nm, match remains"
+      ],
+      "answer": 1,
+      "why": "L owns 488. At h = 20 its view reaches 520, revealing required metal at 512 but hiding the disqualifying metal at 530. Reaching 530 needs 30 nm beyond 500. The previous hit is a false positive and R never owns this anchor.",
+      "trap": "The farthest offset of 42 nm is a safe general halo for this direction, but this anchor already sits 12 nm inside the boundary.",
+      "deliverable": "Move the anchor and both sites 8 nm to the right and compute the smallest read extension that agrees with a full-layout search.",
+      "refs": [
+        9,
+        10
+      ]
+    },
+    {
+      "n": 201,
+      "title": "Find the first wrong layer in a deck port",
+      "concept": "Calibre SVRF, Cadence PVL and IC Validator PXL express rule logic in different languages. Compare the shapes each stage consumes before comparing final markers. A stream layer number can carry several datatypes with distinct purposes.",
+      "evidence": "Synthetic readback, disjoint shapes, no merging\nInput layer/datatype   shapes   area in µm²\n31/0 drawing              60      120\n31/1 pins                  6        3\n31/5 fill                 10       40\nCheck scope is drawing plus fill.\nSVRF and PXL inputs show 70 shapes, area 160.\nPVL input shows 66 shapes, area 123.",
+      "ask": "Which PVL input map explains both discrepancies?",
+      "choices": [
+        "31/0 alone",
+        "31/0 with 31/1",
+        "31/0 with 31/5",
+        "All three datatypes"
+      ],
+      "answer": 1,
+      "why": "Drawing plus pins gives exactly 60 + 6 = 66 shapes and 120 + 3 = 123 µm². Replace the pin datatype with the fill datatype and confirm the resulting geometry against the intended union before inspecting distance options.",
+      "trap": "Reconciling counts alone can hide swapped datatypes when two populations happen to have the same size.",
+      "deliverable": "Design one isolated failing pair per datatype and predict which markers each input map should permit.",
+      "refs": [
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "n": 202,
+      "title": "Port a polygon selector without cutting the wire",
+      "concept": "A Boolean intersection returns the common area of two layers. A selector can keep the whole source polygon when it overlaps a marker. A translation between SVRF and PVL must preserve which of those shapes the next width check receives.",
+      "evidence": "Teaching case in nm, positive area qualifies\nSelect every M1 polygon overlapping zone Z.\nCheck selected polygons for width < 40 nm.\nWire W is 200 × 60. Z covers its central 25 × 60 strip.\nSVRF debug area = 12000 nm², no width error\nPVL debug area = 1500 nm², one width error",
+      "ask": "Which change restores the specified geometry?",
+      "choices": [
+        "Select whole intersecting M1 polygons",
+        "Subtract Z from M1 before measuring",
+        "Keep the intersection and test only its long side",
+        "Measure only M1 polygons entirely inside Z"
+      ],
+      "answer": 0,
+      "why": "The intended operand is the entire 200 × 60 wire. The observed PVL area equals 25 × 60, so clipping has manufactured a 25 nm width. Preserving W retains the correct area and minimum width of 60 nm.",
+      "trap": "Excluding all boundary-crossing wires would remove this false error but also skip genuine narrow wires entering the zone.",
+      "deliverable": "Add a narrow wire that crosses Z and specify expected debug areas and markers for both selection and clipping.",
+      "refs": [
+        11,
+        12,
+        0
+      ]
+    },
+    {
+      "n": 203,
+      "title": "Preserve a strict limit on an integer grid",
+      "concept": "An integer comparison can represent an off-grid threshold exactly as a set of failing grid points. The correct conversion depends on both the grid and the comparison operator. Rounding to the nearest grid point before choosing that operator can alter the rule.",
+      "evidence": "Synthetic PXL helper being reviewed against an SVRF spec\nReject gaps strictly below 0.073 µm.\nThe helper receives integer gap k in 2 nm database units.\nOnly axis-aligned measurements occur. Coordinates are exact.\nReference rejects 70 and 72 nm, accepts 74 and 76 nm.",
+      "ask": "Which mathematical predicate should the helper implement?",
+      "choices": [
+        "k < 36",
+        "k ≤ 37",
+        "k < 73",
+        "k < 37"
+      ],
+      "answer": 3,
+      "why": "Convert 0.073 µm to 73 nm. The condition 2k < 73 is equivalent to k < 36.5. For integer k, the largest failure is 36 and the smallest pass is 37. Thus k < 37 exactly preserves the intended failure set.",
+      "trap": "Using k ≤ 37 includes the first legal 74 nm gap. The rounding rule and the operator must be reviewed together.",
+      "deliverable": "Derive an integer predicate for gaps at or below 74 nm on the same grid and list the two boundary tests.",
+      "refs": [
+        11,
+        13,
+        14
+      ]
+    },
+    {
+      "n": 204,
+      "title": "Encode opposite-side enclosure as a pair test",
+      "concept": "A via rule may require a small enclosure on all sides and extra enclosure on either opposing pair. Counting two strong sides loses the distinction between opposite and adjacent. Preserve the pairing when translating the rule into a PVL block or a PXL function.",
+      "evidence": "Teaching enclosure in nm, tuples ordered left/right/bottom/top\nEvery side ≥ 6 and one opposite pair ≥ 14 on both sides.\nP = (14, 6,14, 6)\nQ = (14,14, 6, 6)\nR = (18,18, 5,12)\nS = ( 7, 8,14,16)\nA draft checks the minimum and counts any two sides ≥ 14.",
+      "ask": "Which cases must pass the corrected rule?",
+      "choices": [
+        "P, Q and S",
+        "Q, R and S",
+        "Q and S",
+        "Q alone"
+      ],
+      "answer": 2,
+      "why": "First require the minimum of all four values to reach 6, eliminating R. Then take the larger of the left/right minimum and bottom/top minimum. P scores 6, Q scores 14 and S scores 14. The draft would wrongly admit P.",
+      "trap": "Fixing the check to require only left and right would break a valid 90° rotation of the same via geometry.",
+      "deliverable": "Write the violation condition using Boolean operators and verify that rotating every tuple preserves its result.",
+      "refs": [
+        12,
+        13,
+        0
+      ]
+    },
+    {
+      "n": 205,
+      "title": "Reconcile fragmented results across three engines",
+      "concept": "Two reports may describe the same failing edge as a single interval or as several contiguous fragments. Compare their union after aligning rule ID, instance, edge identity and coordinates. Equal area or equal total length alone cannot establish location agreement.",
+      "evidence": "Synthetic exports in nm, same rule and physical edge\nAll intervals include the left endpoint and exclude the right.\nSVRF top x      [100,160)  [200,220)\nPVL top x       [100,130)  [130,160)  [200,220)\nPXL local x     [0,60)     [101,121)\nPXL placement adds 100 nm without rotation.",
+      "ask": "What is the total length covered by exactly one of the SVRF and PXL results?",
+      "choices": [
+        "2 nm",
+        "0 nm",
+        "1 nm",
+        "20 nm"
+      ],
+      "answer": 0,
+      "why": "PVL merges to the SVRF reference. Translating PXL gives [100,160) and [201,221). The second interval misses [200,201) and adds [220,221). Each strip is 1 nm long, so their symmetric difference totals 2 nm.",
+      "trap": "The signed length difference is zero because a lost interval cancels an extra one. Counting report rows would also flag the equivalent PVL output.",
+      "deliverable": "Create a comparison test that accepts a split marker but rejects a shifted marker of equal length.",
+      "refs": [
+        11,
+        12,
+        14
+      ]
+    },
+    {
+      "n": 206,
+      "title": "Choose the density denominator at a die edge",
+      "concept": "Local metal density measures the covered fraction of a specified window. At a die boundary, treating the exterior as empty lowers the reported fraction compared with clipping the window to the die. The rule’s boundary convention determines which result is relevant.",
+      "evidence": "Teaching density rule, minimum 32%\nWindow = 100 × 100 µm. Inside die = 75 × 100 µm.\nRule ignores all area beyond the rectangular die.\nIn-die coverage in µm², functional = 2300, fill = 500.\nThe two imported layer views share 200 µm².\nUse union area for coverage.",
+      "ask": "What density and verdict should be reported?",
+      "choices": [
+        "26.0%, fail",
+        "37.3%, pass",
+        "28.0%, fail",
+        "34.7%, pass"
+      ],
+      "answer": 3,
+      "why": "Metal covers 2300 + 500 − 200 = 2600 µm² after removing double counting. The valid window area is 7500 µm². Dividing gives 34.67%, above the minimum. Treating the whole 10000 µm² tile as valid would produce 26%.",
+      "trap": "Clipping the denominator alone does not correct overlapping metal records in the numerator.",
+      "deliverable": "Calculate the extra unique area needed if the same window instead uses zero-density padding beyond the die.",
+      "refs": [
+        0,
+        15
+      ]
+    },
+    {
+      "n": 207,
+      "title": "Find the sparse window a coarse scan misses",
+      "concept": "Chemical mechanical polishing can remove material unevenly across regions with different metal coverage. A sliding density check samples local neighborhoods. Step size determines which neighborhoods are tested even if window dimensions remain fixed.",
+      "evidence": "Teaching strip 200 × 100 µm, four adjacent 50 µm slices\nSlice from left    A      B      C      D\nCovered µm²       2600    900    800   2700\nWindow = 100 × 100 µm. Minimum density = 30%.\nStart at x = 0. Use only complete windows.\nReference step = 50 µm, quick step = 100 µm.",
+      "ask": "Which window does the quick scan miss, and what is its deficit?",
+      "choices": [
+        "x = 0, 500 µm²",
+        "x = 50, 1300 µm²",
+        "x = 50, 1700 µm²",
+        "x = 100, 500 µm²"
+      ],
+      "answer": 1,
+      "why": "Both outside windows cover 3500 µm², giving 35%. The middle window combines B and C, totaling 1700 µm² or 17%. It needs 3000 − 1700 = 1300 µm² of additional coverage. The 100 µm step skips this origin.",
+      "trap": "The 35% outside windows overlap the sparse center in pieces. Neither bounds the minimum of the shifted window.",
+      "deliverable": "Calculate the global density and construct a second four-slice profile with the same total but no failing window.",
+      "refs": [
+        0,
+        15
+      ]
+    },
+    {
+      "n": 208,
+      "title": "Share fill without exceeding a neighbor’s ceiling",
+      "concept": "One fill shape can contribute to multiple overlapping density windows. Shared fill reduces the total metal needed, but a neighboring window near its upper bound limits how much can be shared. Placement exclusions further restrict the available sites.",
+      "evidence": "Teaching windows A and B, each 10000 µm²\nAllowed density = 30% to 60% inclusive.\nA has 2650 µm² metal. B has 5800 µm².\nLegal sites after exclusions hold at most 200 µm² in A alone.\nEach fill tile adds 50 µm² to every window containing it.\nShared sites are plentiful. No tile overlaps existing metal.",
+      "ask": "For the least A-only fill, how many shared and A-only tiles should be added?",
+      "choices": [
+        "3 shared, 4 A-only",
+        "5 shared, 2 A-only",
+        "4 shared, 3 A-only",
+        "2 shared, 5 A-only"
+      ],
+      "answer": 2,
+      "why": "A needs at least 350 µm², or seven tiles. B can accept 200 µm², so at most four tiles can be shared. Four shared and three exclusive tiles put A at 30% and B at 60%, with 150 µm² used in A alone.",
+      "trap": "Three shared and four exclusive tiles also satisfy density but consume another scarce exclusive site.",
+      "deliverable": "Reduce available A-only area to 100 µm² and quantify the remaining deficit under the same B ceiling.",
+      "refs": [
+        15,
+        0
+      ]
+    },
+    {
+      "n": 209,
+      "title": "Balance fill coverage against extracted coupling",
+      "concept": "Floating fill changes the capacitance seen by nearby signals. A design for manufacturability review can screen legal fill candidates against a timing budget using extracted capacitance. A simplified delay estimate helps rank choices before detailed timing analysis.",
+      "evidence": "Teaching model, choose complete banks, each at most once\nNeed ≥ 240 µm² added coverage. Delay budget = 3.0 ps.\nBank      area in µm²     added capacitance in fF\nA             140                 2.0\nB             120                 2.8\nC             100                 1.5\nAll satisfy spacing. Capacitances add.\nAdded delay in ps = 0.8 × total added fF.",
+      "ask": "Which choice meets both limits?",
+      "choices": [
+        "A and C",
+        "A and B",
+        "B and C",
+        "A, B and C"
+      ],
+      "answer": 0,
+      "why": "A with C covers 240 µm² and adds 0.8 × 3.5 = 2.8 ps. A with B covers 260 µm² but adds 3.84 ps. B with C covers only 220 µm². All three add 5.04 ps, exceeding the budget.",
+      "trap": "Ranking by metal area alone favors choices that can compromise a timing path after extraction.",
+      "deliverable": "Derive the maximum allowed total capacitance and the remaining capacitance margin of the chosen banks.",
+      "refs": [
+        16,
+        18
+      ]
+    },
+    {
+      "n": 210,
+      "title": "Qualify a changed deck against seeded defects",
+      "concept": "Deck qualification needs known failing examples and clean controls for each changed rule. Compare markers against reviewed expected locations and check which rules actually ran. A matching marker count can conceal a missed fault and a new false alarm.",
+      "evidence": "Teaching release gate, one marker per rule and test cell\nAll three rules must run and match the approved set.\nRule       Expected cells    Observed cells    Run status\nDENS       A, C              A, B              complete\nFILL       D                 D                 complete\nSPACE      none              none              skipped\nThe specification and test layouts are unchanged.",
+      "ask": "Which release assessment follows?",
+      "choices": [
+        "Accept, three markers match the expected total",
+        "Rerun SPACE only, all completed rules match",
+        "Investigate B only and accept C as a removal",
+        "Hold for a miss at C, a false alarm at B and missing SPACE coverage"
+      ],
+      "answer": 3,
+      "why": "DENS finds A, misses C and flags clean B. FILL finds D as expected. SPACE never ran, so its empty output gives no evidence about its clean controls. Resolve both DENS differences and restore SPACE execution before approving the run.",
+      "trap": "Regenerating the approved set directly from the candidate would teach the regression to accept its own defects.",
+      "deliverable": "Add one seeded SPACE violation and one exact-boundary clean control, then specify the results required to release the deck.",
+      "refs": [
+        17
+      ]
+    }
+  ]
+}

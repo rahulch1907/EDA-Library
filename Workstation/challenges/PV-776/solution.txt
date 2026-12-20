@@ -1,0 +1,13 @@
+B375, B376, B377, B378, B379, B381, B382, B383
+
+B375 → hold
+B376 → hold
+B377 → hold
+B378 → hold
+B379 → hold
+B380 → clear
+B381 → hold
+B382 → hold
+B383 → hold
+B384 → clear
+Full case PV26 uses 600 cells. Check the failing controls after repair.

@@ -1,0 +1,8 @@
+Identify conducting via area
+
+Keep only VIA1 area covered by both M1 and M2.
+
+Hint
+Overlap of the metal layers alone is insufficient. Require the cut too.
+
+Use positive-area intersections. This task selects conducting area only. It does not enforce a minimum landing margin.

@@ -1,0 +1,373 @@
+{
+  "schema": "pv-project/1",
+  "project": 1,
+  "set": 1,
+  "title": "Identify real LVS escapes",
+  "task": "Compare the source and extracted MOS networks. Report the number of legal device and net bijections. Pin names are fixed. NMOS and PMOS allow source and drain exchange only when swap is true. Use the given per-device W tolerance in percent, compare L exactly, and treat every anchor as a forced internal-net correspondence. Different transistor pairings count separately. Use 0 when no assignment exists.",
+  "format": {
+    "bijections": "number"
+  },
+  "deliverable": "Include one correspondence table and a counterexample showing how a permissive pin swap hides a defect.",
+  "cases": [
+    {
+      "id": "RUN_01",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1100n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1100n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 Z G X15_0 VSS NMOS W=1100n L=180n\nM2 X15_0 G VSS VSS NMOS W=500n L=180n\nM3 Y G X15_1 VSS NMOS W=1100n L=180n\nM4 X15_1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 1,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_02",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1150n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1150n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\nM5 Y G N2 VSS NMOS W=1150n L=180n\nM6 N2 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 Y G X8_2 VSS NMOS W=1150n L=180n\nM2 X8_2 G VSS VSS NMOS W=500n L=180n\nM3 Y G X8_1 VSS NMOS W=1150n L=180n\nM4 X8_1 G VSS VSS NMOS W=500n L=180n\nM5 Z G X8_0 VSS NMOS W=1150n L=180n\nM6 X8_0 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 1,
+        "anchors": "N1 X8_1"
+      }
+    },
+    {
+      "id": "RUN_03",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1250n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1250n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\nM5 Y G N2 VSS NMOS W=1250n L=180n\nM6 N2 G VSS VSS NMOS W=500n L=180n\nM7 Y G N3 VSS NMOS W=1250n L=180n\nM8 N3 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 X14_2 G Y VSS NMOS W=1250n L=180n\nM2 X14_2 G VSS VSS NMOS W=500n L=180n\nM3 X14_0 G Z VSS NMOS W=1250n L=180n\nM4 X14_0 G VSS VSS NMOS W=500n L=180n\nM5 X14_3 G Y VSS NMOS W=1250n L=180n\nM6 X14_3 G VSS VSS NMOS W=500n L=180n\nM7 X14_1 G Y VSS NMOS W=1250n L=180n\nM8 X14_1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 2,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_04",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1350n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1350n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 Y G X12_1 VSS NMOS W=1350n L=180n\nM2 X12_1 G VSS VSS NMOS W=500n L=180n\nM3 Z G X12_0 VSS NMOS W=1350n L=180n\nM4 X12_0 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 1,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_05",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1050n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1050n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\nM5 Y G N2 VSS NMOS W=1050n L=180n\nM6 N2 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 Z G X3_0 VSS NMOS W=1050n L=180n\nM2 X3_0 G VSS VSS NMOS W=500n L=180n\nM3 Y G X3_2 VSS NMOS W=1050n L=180n\nM4 X3_2 G VSS VSS NMOS W=500n L=180n\nM5 Y G X3_1 VSS NMOS W=1050n L=180n\nM6 X3_1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 2,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_06",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1250n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1250n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 Z G X18_0 VSS NMOS W=1250n L=180n\nM2 X18_0 G VSS VSS NMOS W=500n L=180n\nM3 Y G X18_1 VSS NMOS W=1250n L=180n\nM4 X18_1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 2,
+        "anchors": "N1 X18_1"
+      }
+    },
+    {
+      "id": "RUN_07",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1150n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1150n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 Y G X17_1 VSS NMOS W=1150n L=180n\nM2 X17_1 G VSS VSS NMOS W=500n L=180n\nM3 Z G X17_0 VSS NMOS W=1150n L=180n\nM4 X17_0 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": false,
+        "tol": 1,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_08",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1100n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1100n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\nM5 Y G N2 VSS NMOS W=1100n L=180n\nM6 N2 G VSS VSS NMOS W=500n L=180n\nM7 Y G N3 VSS NMOS W=1100n L=180n\nM8 N3 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 X15_2 G Y VSS NMOS W=1100n L=180n\nM2 X15_2 G VSS VSS NMOS W=500n L=180n\nM3 X15_3 G Y VSS NMOS W=1100n L=180n\nM4 X15_3 G VSS VSS NMOS W=500n L=180n\nM5 X15_1 G Y VSS NMOS W=1100n L=180n\nM6 X15_1 G VSS VSS NMOS W=500n L=180n\nM7 X15_0 G Z VSS NMOS W=1100n L=180n\nM8 X15_0 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": false,
+        "tol": 2,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_09",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1350n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1350n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\nM5 Y G N2 VSS NMOS W=1350n L=180n\nM6 N2 G VSS VSS NMOS W=500n L=180n\nM7 Y G N3 VSS NMOS W=1350n L=180n\nM8 N3 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 X4_3 G Y VSS NMOS W=1350n L=180n\nM2 X4_3 G VSS VSS NMOS W=500n L=180n\nM3 X4_2 G Y VSS NMOS W=1350n L=180n\nM4 X4_2 G VSS VSS NMOS W=500n L=180n\nM5 X4_0 G Z VSS NMOS W=1360n L=180n\nM6 X4_0 G VSS VSS NMOS W=500n L=180n\nM7 X4_1 G Y VSS NMOS W=1350n L=180n\nM8 X4_1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 1,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_10",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1300n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1300n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\nM5 Y G N2 VSS NMOS W=1300n L=180n\nM6 N2 G VSS VSS NMOS W=500n L=180n\nM7 Y G N3 VSS NMOS W=1300n L=180n\nM8 N3 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 X9_1 G Y VSS NMOS W=1300n L=180n\nM2 X9_1 G VSS VSS NMOS W=500n L=180n\nM3 X9_0 G Z VSS NMOS W=1310n L=180n\nM4 X9_0 G VSS VSS NMOS W=500n L=180n\nM5 X9_2 G Y VSS NMOS W=1300n L=180n\nM6 X9_2 G VSS VSS NMOS W=500n L=180n\nM7 X9_3 G Y VSS NMOS W=1300n L=180n\nM8 X9_3 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 2,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_11",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1300n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1300n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\nM5 Y G N2 VSS NMOS W=1300n L=180n\nM6 N2 G VSS VSS NMOS W=500n L=180n\nM7 Y G N3 VSS NMOS W=1300n L=180n\nM8 N3 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 Y G X15_1 VSS NMOS W=1300n L=180n\nM2 X15_1 G VSS VSS NMOS W=500n L=180n\nM3 Z G X15_0 VSS NMOS W=1300n L=180n\nM4 X15_0 G VSS VSS NMOS W=500n L=180n\nM5 Y G X15_2 VSS NMOS W=1300n L=180n\nM6 X15_2 G VSS VSS NMOS W=500n L=180n\nM7 Y G X15_3 VSS NMOS W=1300n L=180n\nM8 X15_3 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 1,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_12",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1250n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1250n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 X16_0 G Z VSS NMOS W=1250n L=180n\nM2 X16_0 G VSS VSS NMOS W=500n L=180n\nM3 X16_1 G Y VSS NMOS W=1250n L=180n\nM4 X16_1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 2,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_13",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1050n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1050n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\nM5 Y G N2 VSS NMOS W=1050n L=180n\nM6 N2 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 Y G X4_1 VSS NMOS W=1050n L=180n\nM2 X4_1 G VSS VSS NMOS W=500n L=180n\nM3 Y G X4_2 VSS NMOS W=1050n L=180n\nM4 X4_2 G VSS VSS NMOS W=500n L=180n\nM5 Z G X4_0 VSS NMOS W=1050n L=180n\nM6 X4_0 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 1,
+        "anchors": "N1 X4_1"
+      }
+    },
+    {
+      "id": "RUN_14",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1200n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1200n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\nM5 Y G N2 VSS NMOS W=1200n L=180n\nM6 N2 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 X0_2 G Y VSS NMOS W=1200n L=180n\nM2 X0_2 G VSS VSS NMOS W=500n L=180n\nM3 X0_0 G Z VSS NMOS W=1200n L=180n\nM4 X0_0 G VSS VSS NMOS W=500n L=180n\nM5 X0_1 G Y VSS NMOS W=1200n L=180n\nM6 X0_1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 0,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_15",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1250n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1250n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\nM5 Y G N2 VSS NMOS W=1250n L=180n\nM6 N2 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 X0_0 G Z VSS NMOS W=1250n L=180n\nM2 X0_0 G VSS VSS NMOS W=500n L=180n\nM3 X0_2 G Y VSS NMOS W=1250n L=180n\nM4 X0_2 G VSS VSS NMOS W=500n L=180n\nM5 X0_1 G Y VSS NMOS W=1250n L=180n\nM6 X0_1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 2,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_16",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1000n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1000n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\nM5 Y G N2 VSS NMOS W=1000n L=180n\nM6 N2 G VSS VSS NMOS W=500n L=180n\nM7 Y G N3 VSS NMOS W=1000n L=180n\nM8 N3 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 X18_2 G Y VSS NMOS W=1000n L=180n\nM2 X18_2 G VSS VSS NMOS W=500n L=180n\nM3 X18_1 G Y VSS NMOS W=1000n L=180n\nM4 X18_1 G VSS VSS NMOS W=500n L=180n\nM5 X18_3 G Y VSS NMOS W=1000n L=180n\nM6 X18_3 G VSS VSS NMOS W=500n L=180n\nM7 X18_0 G Z VSS NMOS W=1000n L=180n\nM8 X18_0 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 0,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_17",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1300n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1300n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\nM5 Y G N2 VSS NMOS W=1300n L=180n\nM6 N2 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 X5_2 G Y VSS NMOS W=1300n L=180n\nM2 X5_2 G VSS VSS NMOS W=500n L=180n\nM3 X5_0 G Z VSS NMOS W=1300n L=180n\nM4 X5_0 G VSS VSS NMOS W=500n L=180n\nM5 X5_1 G Y VSS NMOS W=1300n L=180n\nM6 X5_1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": false,
+        "tol": 2,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_18",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1150n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1150n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\nM5 Y G N2 VSS NMOS W=1150n L=180n\nM6 N2 G VSS VSS NMOS W=500n L=180n\nM7 Y G N3 VSS NMOS W=1150n L=180n\nM8 N3 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 X16_2 G Y VSS NMOS W=1150n L=180n\nM2 X16_2 G VSS VSS NMOS W=500n L=180n\nM3 X16_3 G Y VSS NMOS W=1150n L=180n\nM4 X16_3 G VSS VSS NMOS W=500n L=180n\nM5 X16_0 G Z VSS NMOS W=1150n L=180n\nM6 X16_0 G VSS VSS NMOS W=500n L=180n\nM7 X16_1 G Y VSS NMOS W=1150n L=180n\nM8 X16_1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 0,
+        "anchors": "N1 X16_1"
+      }
+    },
+    {
+      "id": "RUN_19",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1250n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1250n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 Z G X18_0 VSS NMOS W=1250n L=180n\nM2 X18_0 G VSS VSS NMOS W=500n L=180n\nM3 Y G X18_1 VSS NMOS W=1250n L=180n\nM4 X18_1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 1,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_20",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1200n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1200n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 X12_1 G Y VSS NMOS W=1200n L=180n\nM2 X12_1 G VSS VSS NMOS W=500n L=180n\nM3 X12_0 G Z VSS NMOS W=1200n L=180n\nM4 X12_0 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 1,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_21",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1200n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1200n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 X7_1 G Y VSS NMOS W=1200n L=180n\nM2 X7_1 G VSS VSS NMOS W=500n L=180n\nM3 X7_0 G Z VSS NMOS W=1210n L=180n\nM4 X7_0 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": false,
+        "tol": 2,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_22",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1200n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1200n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\nM5 Y G N2 VSS NMOS W=1200n L=180n\nM6 N2 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 X3_2 G Y VSS NMOS W=1200n L=180n\nM2 X3_2 G VSS VSS NMOS W=500n L=180n\nM3 X3_1 G Y VSS NMOS W=1200n L=180n\nM4 X3_1 G VSS VSS NMOS W=500n L=180n\nM5 X3_0 Y Z VSS NMOS W=1200n L=180n\nM6 X3_0 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 0,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_23",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1100n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1100n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 X1_0 G Z VSS NMOS W=1100n L=180n\nM2 X1_0 G VSS VSS NMOS W=500n L=180n\nM3 X1_1 G Y VSS NMOS W=1100n L=180n\nM4 X1_1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 2,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_24",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1200n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1200n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 X13_0 G Z VSS NMOS W=1210n L=180n\nM2 X13_0 G VSS VSS NMOS W=500n L=180n\nM3 X13_1 G Y VSS NMOS W=1200n L=180n\nM4 X13_1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 1,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_25",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1200n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1200n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\nM5 Y G N2 VSS NMOS W=1200n L=180n\nM6 N2 G VSS VSS NMOS W=500n L=180n\nM7 Y G N3 VSS NMOS W=1200n L=180n\nM8 N3 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 X6_0 Y Z VSS NMOS W=1200n L=180n\nM2 X6_0 G VSS VSS NMOS W=500n L=180n\nM3 X6_3 G Y VSS NMOS W=1200n L=180n\nM4 X6_3 G VSS VSS NMOS W=500n L=180n\nM5 X6_2 G Y VSS NMOS W=1200n L=180n\nM6 X6_2 G VSS VSS NMOS W=500n L=180n\nM7 X6_1 G Y VSS NMOS W=1200n L=180n\nM8 X6_1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 0,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_26",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1150n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1150n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 X6_0 G Z VSS NMOS W=1150n L=180n\nM2 X6_0 G VSS VSS NMOS W=500n L=180n\nM3 X6_1 G Y VSS NMOS W=1150n L=180n\nM4 X6_1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 1,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_27",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1250n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1250n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\nM5 Y G N2 VSS NMOS W=1250n L=180n\nM6 N2 G VSS VSS NMOS W=500n L=180n\nM7 Y G N3 VSS NMOS W=1250n L=180n\nM8 N3 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 Z G X15_0 VSS NMOS W=1250n L=180n\nM2 X15_0 G VSS VSS NMOS W=500n L=180n\nM3 Y G X15_3 VSS NMOS W=1250n L=180n\nM4 X15_3 G VSS VSS NMOS W=500n L=180n\nM5 Y G X15_1 VSS NMOS W=1250n L=180n\nM6 X15_1 G VSS VSS NMOS W=500n L=180n\nM7 Y G X15_2 VSS NMOS W=1250n L=180n\nM8 X15_2 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 1,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_28",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1200n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1200n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 Z G X3_0 VSS NMOS W=1200n L=180n\nM2 X3_0 G VSS VSS NMOS W=500n L=180n\nM3 Y G X3_1 VSS NMOS W=1200n L=180n\nM4 X3_1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 2,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_29",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1300n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1300n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 Y G X4_1 VSS NMOS W=1300n L=180n\nM2 X4_1 G VSS VSS NMOS W=500n L=180n\nM3 Z G X4_0 VSS NMOS W=1310n L=180n\nM4 X4_0 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 0,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_30",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1300n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1300n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\nM5 Y G N2 VSS NMOS W=1300n L=180n\nM6 N2 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 Y G X19_2 VSS NMOS W=1300n L=180n\nM2 X19_2 G VSS VSS NMOS W=500n L=180n\nM3 Y G X19_1 VSS NMOS W=1300n L=180n\nM4 X19_1 G VSS VSS NMOS W=500n L=180n\nM5 Z G X19_0 VSS NMOS W=1300n L=180n\nM6 X19_0 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 0,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_31",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1150n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1150n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 X10_1 G Y VSS NMOS W=1150n L=180n\nM2 X10_1 G VSS VSS NMOS W=500n L=180n\nM3 X10_0 G Z VSS NMOS W=1150n L=180n\nM4 X10_0 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": false,
+        "tol": 2,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_32",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1100n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1100n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\nM5 Y G N2 VSS NMOS W=1100n L=180n\nM6 N2 G VSS VSS NMOS W=500n L=180n\nM7 Y G N3 VSS NMOS W=1100n L=180n\nM8 N3 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 Z Y X13_0 VSS NMOS W=1100n L=180n\nM2 X13_0 G VSS VSS NMOS W=500n L=180n\nM3 Y G X13_3 VSS NMOS W=1100n L=180n\nM4 X13_3 G VSS VSS NMOS W=500n L=180n\nM5 Y G X13_2 VSS NMOS W=1100n L=180n\nM6 X13_2 G VSS VSS NMOS W=500n L=180n\nM7 Y G X13_1 VSS NMOS W=1100n L=180n\nM8 X13_1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 1,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_33",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1200n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1200n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\nM5 Y G N2 VSS NMOS W=1200n L=180n\nM6 N2 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 Y G X2_2 VSS NMOS W=1200n L=180n\nM2 X2_2 G VSS VSS NMOS W=500n L=180n\nM3 Y G X2_1 VSS NMOS W=1200n L=180n\nM4 X2_1 G VSS VSS NMOS W=500n L=180n\nM5 Z G X2_0 VSS NMOS W=1210n L=180n\nM6 X2_0 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 0,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_34",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1200n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1200n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\nM5 Y G N2 VSS NMOS W=1200n L=180n\nM6 N2 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 Y G X17_2 VSS NMOS W=1200n L=180n\nM2 X17_2 G VSS VSS NMOS W=500n L=180n\nM3 Y G X17_1 VSS NMOS W=1200n L=180n\nM4 X17_1 G VSS VSS NMOS W=500n L=180n\nM5 Z G X17_0 VSS NMOS W=1200n L=180n\nM6 X17_0 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": false,
+        "tol": 2,
+        "anchors": "N1 X17_1"
+      }
+    },
+    {
+      "id": "RUN_35",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1200n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1200n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\nM5 Y G N2 VSS NMOS W=1200n L=180n\nM6 N2 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 Z G X18_0 VSS NMOS W=1200n L=180n\nM2 X18_0 G VSS VSS NMOS W=500n L=180n\nM3 Y G X18_1 VSS NMOS W=1200n L=180n\nM4 X18_1 G VSS VSS NMOS W=500n L=180n\nM5 Y G X18_2 VSS NMOS W=1200n L=180n\nM6 X18_2 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 1,
+        "anchors": ""
+      }
+    },
+    {
+      "id": "RUN_36",
+      "input": {
+        "source": ".SUBCKT MUX G Y Z VSS\nM1 Z G N0 VSS NMOS W=1250n L=180n\nM2 N0 G VSS VSS NMOS W=500n L=180n\nM3 Y G N1 VSS NMOS W=1250n L=180n\nM4 N1 G VSS VSS NMOS W=500n L=180n\nM5 Y G N2 VSS NMOS W=1250n L=180n\nM6 N2 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "layout": ".SUBCKT MUX G Y Z VSS\nM1 Z G X2_0 VSS NMOS W=1250n L=180n\nM2 X2_0 G VSS VSS NMOS W=500n L=180n\nM3 Y G X2_2 VSS NMOS W=1250n L=180n\nM4 X2_2 G VSS VSS NMOS W=500n L=180n\nM5 Y G X2_1 VSS NMOS W=1250n L=180n\nM6 X2_1 G VSS VSS NMOS W=500n L=180n\n.ENDS",
+        "swap": true,
+        "tol": 1,
+        "anchors": "N1 X2_1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,746 @@
+{
+  "sources": [
+    {
+      "title": "SkyWater SKY130 PDK • Layers reference",
+      "url": "https://skywater-pdk.readthedocs.io/en/main/rules/layers.html"
+    },
+    {
+      "title": "GF180MCU design manual • Mask layer numbering",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_04_3.html"
+    },
+    {
+      "title": "OpenLane • Using macros and physical views",
+      "url": "https://openlane2.readthedocs.io/en/latest/usage/using_macros.html"
+    },
+    {
+      "title": "KLayout • LVS connectivity",
+      "url": "https://klayout.de/doc-qt5/manual/lvs_connect.html"
+    },
+    {
+      "title": "KLayout • LVS device extractors",
+      "url": "https://www.klayout.de/doc/manual/lvs_device_extractors.html"
+    },
+    {
+      "title": "KLayout • Layout class and database unit",
+      "url": "https://www.klayout.de/doc/code/class_Layout.html"
+    },
+    {
+      "title": "GF180MCU design manual • Layout information and grid",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_03.html"
+    },
+    {
+      "title": "GF180MCU design manual • MIM option B",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_10_4_2.html"
+    },
+    {
+      "title": "ngspice 46 manual • Subcircuits, section 2.6",
+      "url": "https://ngspice.sourceforge.io/docs/ngspice-46-manual.pdf#page=57"
+    },
+    {
+      "title": "GF180MCU electrical specifications • Sheet resistance",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/analog/spice/elec_specs/elec_specs_5_1.html"
+    },
+    {
+      "title": "KLayout • Layer mapping tables",
+      "url": "https://www.klayout.de/doc/about/layer_mapping.html"
+    },
+    {
+      "title": "KLayout 0.29 • DRC layer operations and distance metrics",
+      "url": "https://www.klayout.de/0.29/doc/about/drc_ref_layer.html"
+    },
+    {
+      "title": "KLayout • DRC runsets, units and tiling",
+      "url": "https://www.klayout.de/doc/manual/drc_runsets.html"
+    },
+    {
+      "title": "NASA Systems Engineering Handbook • Appendix D, requirements verification matrix",
+      "url": "https://www.nasa.gov/reference/system-engineering-handbook-appendix/"
+    },
+    {
+      "title": "GF180MCU design manual • Appendix B, rules not coded",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_16.html"
+    },
+    {
+      "title": "PIT • Mutation testing concepts",
+      "url": "https://pitest.org/quickstart/basic_concepts/"
+    },
+    {
+      "title": "NIST SP 800-142 • Practical combinatorial testing",
+      "url": "https://csrc.nist.gov/pubs/sp/800/142/final"
+    },
+    {
+      "title": "KLayout • Marker browser and report database",
+      "url": "https://www.klayout.de/doc/manual/marker_browser.html"
+    },
+    {
+      "title": "NIST/SEMATECH • Two-factor experiments and interactions",
+      "url": "https://itl.nist.gov/div898/handbook/pri/section5/pri5997.htm"
+    },
+    {
+      "title": "SLSA 1.1 • Provenance and resolved dependencies",
+      "url": "https://slsa.dev/spec/v1.1/provenance"
+    },
+    {
+      "title": "OpenLane • Built-in verification steps and checkers",
+      "url": "https://openlane2.readthedocs.io/en/latest/reference/step_config_vars.html"
+    },
+    {
+      "title": "KLayout • LVS comparison and top-level pin checks",
+      "url": "https://www.klayout.de/doc/manual/lvs_compare.html"
+    },
+    {
+      "title": "KLayout • Coordinate transformations",
+      "url": "https://klayout.de/doc/about/transformations.html"
+    },
+    {
+      "title": "KLayout • DRC basics and waiver matching",
+      "url": "https://www.klayout.de/doc/manual/drc_basic.html"
+    },
+    {
+      "title": "OpenROAD • OpenRCX parasitics extraction and correlation",
+      "url": "https://openroad.readthedocs.io/en/latest/main/openroad/rcx/README.html"
+    },
+    {
+      "title": "OpenROAD • Field solver for interconnect capacitance",
+      "url": "https://openroad.readthedocs.io/en/latest/main/openroad/fsv/README.html"
+    },
+    {
+      "title": "OpenROAD • IR drop analysis and voltage source models",
+      "url": "https://openroad.readthedocs.io/en/latest/main/openroad/psm/README.html"
+    },
+    {
+      "title": "GF180MCU design manual • Electromigration and contact current",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_14_2.html"
+    },
+    {
+      "title": "GF180MCU design manual • Essential tapeout checklist",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_06.html"
+    }
+  ],
+  "lessons": [
+    {
+      "n": 271,
+      "title": "Read a layer map by purpose",
+      "concept": "A process design kit (PDK) defines how layout records map to process features. Two polygons with the same GDS layer number can have different purposes. A visual overlay can hide that distinction.",
+      "evidence": "Teaching map for metal 1 (M1)\n41/0 drawn conductor, 41/5 pin annotation, 41/9 routing blockage\nDisjoint records in µm², one of each in order\n12.0, 1.5, 4.0\nThe extractor takes only drawn conductors.",
+      "ask": "What area should reach the M1 conductor input?",
+      "choices": [
+        "13.5 µm²",
+        "17.5 µm²",
+        "12.0 µm²",
+        "16.0 µm²"
+      ],
+      "answer": 2,
+      "why": "Select both layer 41 and datatype 0. That retains the 12.0 µm² polygon. The pin carries terminal intent and the blockage constrains routing, so neither adds area in this map.",
+      "trap": "Selecting every datatype on layer 41 converts a routing restriction into a wire.",
+      "deliverable": "Build a three-row import table and add a test that reports any unknown datatype before extraction.",
+      "refs": [
+        0
+      ]
+    },
+    {
+      "n": 272,
+      "title": "Separate mask output from design input",
+      "concept": "The mask shop can generate features from multiple drawn layers. A mask identifier in a manufacturing table therefore need not correspond to an input a designer must draw.",
+      "evidence": "Training handoff for a cell with implants\nRequired inputs ACTIVE and SELECT are present\nImplant mask I is generated as ACTIVE intersect SELECT\nACTIVE area 36 µm², SELECT area 22 µm², overlap 14 µm²\nInput stream contains no I polygons.",
+      "ask": "What should the intake check predict?",
+      "choices": [
+        "Inputs complete, generated I area 14 µm²",
+        "Missing input I, supply 14 µm²",
+        "Inputs complete, generated I area 22 µm²",
+        "Inputs complete, generated I area 44 µm²"
+      ],
+      "answer": 0,
+      "why": "The manifest requires the two parents. The generation expression retains exactly their shared area, 14 µm². The larger 44 µm² result would come from taking the union.",
+      "trap": "A list of output masks can include layers that designers have no authority to supply.",
+      "deliverable": "Draw a dependency diagram for a second mask that uses I minus an exclusion region.",
+      "refs": [
+        1
+      ]
+    },
+    {
+      "n": 273,
+      "title": "Audit a macro pin across physical views",
+      "concept": "A router reads pin access from a Library Exchange Format (LEF) abstract. The final GDS layout supplies the conductor. A landing can fit the abstract and still miss part of the manufactured pin.",
+      "evidence": "Toy M2 pin P, same origin and orientation, all coordinates in nm\nLEF x=100–300, GDS x=160–360, both y=0–100\nSquare landing 80 per side, center (170,50)\nRequire full coverage in both views, edges may coincide.",
+      "ask": "What is the smallest horizontal shift that makes this landing legal?",
+      "choices": [
+        "0 nm",
+        "10 nm right",
+        "60 nm right",
+        "30 nm right"
+      ],
+      "answer": 3,
+      "why": "The common x interval is 160–300. Subtract a 40 nm half width from each end of the usable span to get legal centers 200–260. The current center is 30 nm short of 200. Its y span already fits.",
+      "trap": "Shifting by the pin offset of 60 nm works but needlessly moves a landing that already has some margin.",
+      "deliverable": "Create a pin-access overlay for a mirrored instance and mark every legal center on a 10 nm grid.",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "n": 274,
+      "title": "Trace labels through a via stack",
+      "concept": "In layout versus schematic (LVS) extraction, touching shapes on one conductor layer form an island. Connections between layers require an explicit path. A label can name a component without adding a conductive path.",
+      "evidence": "Teaching extractor attaches text at its origin and never joins equal names\nM1 islands A and B separated, each labeled CLK\nOne M2 stripe crosses both islands\nOnly A has a via overlapping M1 and M2\nNo other conductors",
+      "ask": "Which physical component list should appear before name-conflict handling?",
+      "choices": [
+        "One CLK containing A, B and the stripe",
+        "Two CLK components, A with stripe and B alone",
+        "Three components, two CLK and an unnamed stripe",
+        "Two components, A with B and an unnamed stripe"
+      ],
+      "answer": 1,
+      "why": "The via adds an edge between A and the stripe. No edge reaches B. Walking from each label therefore visits a different component even though both walks carry the name CLK.",
+      "trap": "Matching strings in a net list can conceal a missing contact if the report omits component identities.",
+      "deliverable": "Make a connectivity graph before and after adding a via at B and record the component count in each case.",
+      "refs": [
+        3
+      ]
+    },
+    {
+      "n": 275,
+      "title": "Partition gate geometry into device classes",
+      "concept": "A metal–oxide–semiconductor transistor can be recognized where a gate crosses active material. A marker can select a threshold-voltage class. Each gate must reach exactly one class or an explicit error branch.",
+      "evidence": "Toy rule on four disjoint gates, all otherwise valid\nFull marker coverage selects low threshold, no overlap selects standard\nPartial coverage must raise an error\nGate area and covered area in nm²\nG1 400/400, G2 400/0, G3 400/160, G4 400/400",
+      "ask": "Which inventory obeys the rule?",
+      "choices": [
+        "3 low, 1 standard, 0 errors",
+        "2 low, 2 standard, 0 errors",
+        "2 low, 1 standard, 1 error",
+        "2 low, 1 standard, 0 errors"
+      ],
+      "answer": 2,
+      "why": "G1 and G4 are fully marked. G2 is untouched. G3 has 160/400 = 40% coverage, so it must be reported once and kept out of both device lists. All four original gates are accounted for.",
+      "trap": "Selecting by any overlap promotes a partially marked gate to a valid low-threshold device.",
+      "deliverable": "Construct five marker placements including edge contact and define the positive-area test you will use for each.",
+      "refs": [
+        0,
+        4
+      ]
+    },
+    {
+      "n": 276,
+      "title": "Preserve physical dimensions across database units",
+      "concept": "A database unit (DBU) gives the physical length of one integer coordinate step. During a port, coordinate conversion and intentional device resizing are separate operations. A reference structure can isolate the conversion.",
+      "evidence": "Teaching port with no intended scaling\nOld DBU 0.002 µm, new DBU 0.0005 µm\nOld bar x=125–725 in old DBU\nNew grid permits every integer DBU, same origin",
+      "ask": "Which new coordinate pair preserves position and width?",
+      "choices": [
+        "125–725",
+        "500–2900",
+        "31–181",
+        "250–1450"
+      ],
+      "answer": 1,
+      "why": "The original edges sit at 0.25 and 1.45 µm. Dividing by the new DBU gives 500 and 2900. Their difference of 2400 steps still spans 1.20 µm.",
+      "trap": "Editing just the unit metadata leaves integer positions unchanged and shrinks the physical bar by a factor of four.",
+      "deliverable": "Design a round-trip test with one negative coordinate and one instance offset and compare their physical bounds.",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "n": 277,
+      "title": "Snap a landing without losing enclosure",
+      "concept": "Via enclosure is the margin of metal beyond a cut. Moving every edge to its nearest legal grid point can reduce that margin. Solve the enclosure inequalities before rounding.",
+      "evidence": "Toy target grid 10 nm, fixed via x=100–180 nm\nMinimum left and right enclosure 24 nm each, y already passes\nLegacy landing x=76–204 nm\nTarget rule requires both metal edges on grid",
+      "ask": "Which target landing minimizes metal width while meeting both margins?",
+      "choices": [
+        "80–200 nm",
+        "70–200 nm",
+        "60–220 nm",
+        "70–210 nm"
+      ],
+      "answer": 3,
+      "why": "The left edge must be at most 100 − 24 = 76 nm and the right at least 180 + 24 = 204 nm. Rounding outward gives 70 and 210. The result has 30 nm margin on both sides.",
+      "trap": "Nearest-grid rounding produces two 20 nm margins. A successful file import cannot certify enclosure.",
+      "deliverable": "Write a four-edge rounding routine and test a via near a neighboring wire that limits outward growth.",
+      "refs": [
+        6,
+        7
+      ]
+    },
+    {
+      "n": 278,
+      "title": "Move a capacitor with the metal stack",
+      "concept": "A metal–insulator–metal capacitor uses two electrodes separated by a dielectric. Some process options define a plate relative to the highest routing level. A translated layer number alone may select the wrong electrode or access path.",
+      "evidence": "Teaching option, N is the top routing level\nBottom plate M(N−1), access only upward through V(N−1) to MN\nSeparate upper electrode unchanged, access outside it\nSource N=4, target N=6, Vk joins Mk to M(k+1)",
+      "ask": "Which target bottom plate and access implement the option?",
+      "choices": [
+        "M5 through V5 to M6",
+        "M3 through V3 to M4",
+        "M5 through V4 to M4",
+        "M4 through V4 to M5"
+      ],
+      "answer": 0,
+      "why": "For N=6, the plate index is 5 and its permitted access crosses the M5–M6 interface. V4 also touches M5 but approaches from the prohibited side.",
+      "trap": "A fixed source-to-target map for ordinary routes may preserve a capacitor's old layer number while losing its device role.",
+      "deliverable": "Draw two target cross sections and annotate the exact plate or via condition that would reject one of them.",
+      "refs": [
+        7,
+        10
+      ]
+    },
+    {
+      "n": 279,
+      "title": "Rebind a migrated SPICE wrapper",
+      "concept": "A SPICE subcircuit instance associates nets with external terminals by position. A replacement cell can keep every port name and still require a new call order. For a directional buffer, reversing ports changes function.",
+      "evidence": "Teaching library headers and original instance\n.SUBCKT BUF_A IN OUT VP VN\nX7 din dout vdd vss BUF_A\n.SUBCKT BUF_B VP IN VN OUT\nBoth cells implement the same buffer function.",
+      "ask": "Which replacement preserves all four connections?",
+      "choices": [
+        "X7 din dout vdd vss BUF_B",
+        "X7 vdd dout vss din BUF_B",
+        "X7 vdd din vss dout BUF_B",
+        "X7 vdd din dout vss BUF_B"
+      ],
+      "answer": 2,
+      "why": "The old call assigns din to IN, dout to OUT, vdd to VP and vss to VN. Reading that binding in BUF_B order gives vdd, din, vss, dout.",
+      "trap": "A port-count check accepts every candidate here. It cannot detect a swapped supply or reversed signal path.",
+      "deliverable": "Write a small name-to-position translator that rejects missing and duplicated formal ports before emitting an instance.",
+      "refs": [
+        8
+      ]
+    },
+    {
+      "n": 280,
+      "title": "Recover a migrated strap's resistance budget",
+      "concept": "Sheet resistance gives the resistance of one square of a uniform film. A straight strip contains length divided by width squares. Via and contact resistance consume part of the same series budget.",
+      "evidence": "Toy migration, same temperature and length 90 µm\nOld film 0.04 Ω/square, old width 2 µm\nTarget film 0.06 Ω/square, fixed target contacts 0.40 Ω total\nTarget end-to-end limit 2.40 Ω, width steps 0.25 µm\nIgnore spreading and parallel paths.",
+      "ask": "What is the smallest legal target width for this budget?",
+      "choices": [
+        "2.25 µm",
+        "2.75 µm",
+        "3.00 µm",
+        "2.50 µm"
+      ],
+      "answer": 1,
+      "why": "The target strip may spend 2.40 − 0.40 = 2.00 Ω. Its width must reach 0.06 × 90 / 2.00 = 2.70 µm. Rounding upward gives 2.75 µm and about 2.36 Ω including contacts.",
+      "trap": "Scaling width by the ratio of sheet resistances preserves the old strip resistance, which overdesigns this particular budget.",
+      "deliverable": "Tabulate three contact-resistance corners and flag the first one that cannot fit a 3 µm corridor.",
+      "refs": [
+        9
+      ]
+    },
+    {
+      "n": 281,
+      "title": "Select a wire without cutting it",
+      "concept": "A design rule check (DRC) can classify entire shapes by overlap or compute only their geometric intersection. These operations yield different edges. A width rule on a whole wire must preserve its original boundaries.",
+      "evidence": "Toy rule W7 checks every complete M2 rectangle with positive overlap on zone Z\nMinimum width 100 nm, width is the shorter side\nWire x=0–800, y=0–140 nm\nZ x=0–800, y=100–300 nm",
+      "ask": "Which implementation and result follow W7?",
+      "choices": [
+        "Intersect with Z, report width 40 nm",
+        "Select only fully enclosed wires, skip this one",
+        "Subtract Z, pass a 100 nm wire",
+        "Select by overlap, pass a 140 nm wire"
+      ],
+      "answer": 3,
+      "why": "The 40 nm overlap is enough to select the rectangle. W7 measures its original 140 nm width, which exceeds 100 nm. Clipping would manufacture a 40 nm strip with an artificial edge.",
+      "trap": "Two implementations can both emit no marker while only one actually checks the required wire.",
+      "deliverable": "Build a four-wire test cell with disjoint, touching, partially overlapping and fully covered examples and tabulate both selection and verdict.",
+      "refs": [
+        11
+      ]
+    },
+    {
+      "n": 282,
+      "title": "Audit units at a rule interface",
+      "concept": "KLayout DRC interprets a bare integer dimension as database units and a floating-point dimension as micrometers. A rule-deck generator must preserve each parameter's physical unit across layouts.",
+      "evidence": "Teaching clause M3.W requires width ≥ 120 nm\nKLayout run A has DBU 1 nm, run B has DBU 2 nm\nBoth contain a 160 nm strip\nGenerated check in both runs is m3.width(120)",
+      "ask": "Which observation and repair match the documented units?",
+      "choices": [
+        "A passes and B flags, use m3.width(0.120)",
+        "Both pass, use m3.width(120.0)",
+        "A flags and B passes, use m3.width(0.120)",
+        "Both flag, use m3.width(60)"
+      ],
+      "answer": 0,
+      "why": "The thresholds are 120 × 1 = 120 nm in A and 120 × 2 = 240 nm in B. The same strip fails only B. A float of 0.120 µm restores 120 nm in both databases.",
+      "trap": "Changing the literal to 120.0 changes the unit as well as the type, producing a 120 µm threshold.",
+      "deliverable": "Generate width cases at 118, 120 and 122 nm for both databases and archive the expected flags.",
+      "refs": [
+        12,
+        5
+      ]
+    },
+    {
+      "n": 283,
+      "title": "Identify a spacing metric from corner probes",
+      "concept": "A rule's distance metric changes the set of shapes it rejects. For two diagonally opposed rectangle corners, Euclidean distance is the straight line between them. A square neighborhood uses the larger of the absolute x and y gaps.",
+      "evidence": "Toy clause S9 requires Euclidean spacing ≥ 100 nm\nNearest corner gaps (dx,dy) in nm\nP (60,80), Q (70,70), R (90,60)\nCurrent deck flags P, Q and R, no shielding or exceptions",
+      "ask": "What should the corrected rule report?",
+      "choices": [
+        "P and Q",
+        "Q alone",
+        "Q and R",
+        "All three"
+      ],
+      "answer": 1,
+      "why": "P is exactly 100 nm away and passes. Q is √9800 ≈ 99.0 nm away and fails. R is √11700 ≈ 108.2 nm away and passes. All three have square distance below 100 nm, consistent with the current flags.",
+      "trap": "Axis-aligned gaps give the same answer under both metrics and cannot establish which one the deck uses.",
+      "deliverable": "Add two diagonal probes that distinguish a wrong metric from an accidental inclusive failure at equality.",
+      "refs": [
+        11
+      ]
+    },
+    {
+      "n": 284,
+      "title": "Size context for a tiled rule",
+      "concept": "A tiled checker reads extra layout beyond a tile to evaluate neighbors near its edge. That extra band is often called a halo. For a local calculation with two sequential searches, the second search can extend beyond the first.",
+      "evidence": "Teaching implementation reads original point features in a fixed band and never fetches more\nFor each point A inside a tile, find B within 70 nm of A\nThen flag A if a C is within 45 nm of any such B\nDistances include equality, A may lie on a tile edge",
+      "ask": "What is the smallest uniform halo guaranteed to cover both stages?",
+      "choices": [
+        "45 nm",
+        "70 nm",
+        "115 nm",
+        "140 nm"
+      ],
+      "answer": 2,
+      "why": "A straight chain pointing out of the tile can put B 70 nm outside and C another 45 nm beyond B. A 115 nm halo reaches that C. The triangle inequality bounds every other direction by the same distance.",
+      "trap": "Using only the maximum single search radius ignores the displacement of the second search origin.",
+      "deliverable": "Build a tile-edge case with A, B and C collinear and compare the tiled marker set to a whole-layout run at two halo sizes.",
+      "refs": [
+        12
+      ]
+    },
+    {
+      "n": 285,
+      "title": "Trace a split rule through a release",
+      "concept": "A verification matrix links each applicable requirement to an implementation, a test and review evidence. One printed rule can contain several independently verifiable obligations. Some foundry checks require a documented manual review.",
+      "evidence": "Teaching revision 4 splits V8 into V8a enclosure and V8b access direction\nClosure requires current evidence for each applicable clause\nV8a automated, current pass and fail fixtures verified\nV8b manual, reviewer assigned, no result\nOld V8 report covered enclosure only",
+      "ask": "What closes the remaining gap for revision 4?",
+      "choices": [
+        "Record a design-specific V8b review against the new text",
+        "Attach the V8a fail fixture to both clauses",
+        "Carry forward the old V8 report under its parent ID",
+        "Add an empty V8b category to the automated report"
+      ],
+      "answer": 0,
+      "why": "Only V8a has evidence for its actual obligation. A reviewer must inspect access direction and record the scope, result and revision for V8b. A missing result stays open even when an owner is assigned.",
+      "trap": "Counting report categories measures bookkeeping and can hide an unchecked manual obligation.",
+      "deliverable": "Create a three-clause matrix that records the manual evidence location and invalidates it when the reviewed layout changes.",
+      "refs": [
+        13,
+        14
+      ]
+    },
+    {
+      "n": 286,
+      "title": "Expose a surviving rule mutation",
+      "concept": "A mutation test deliberately changes a rule and asks whether a fixture detects the error. A surviving mutation can reveal an untested branch even if the rule runs on every cell.",
+      "evidence": "Toy width-dependent spacing rule, all values in nm\nFor width ≥ 300 require gap ≥ 140, otherwise gap ≥ 100\nMutation changes width ≥ 300 to width > 300\nExisting (width,gap) fixtures (290,90), (310,120), (300,150)",
+      "ask": "Which additional case must distinguish the two implementations?",
+      "choices": [
+        "(300,90)",
+        "(300,140)",
+        "(300,120)",
+        "(301,120)"
+      ],
+      "answer": 2,
+      "why": "Only a width of exactly 300 changes branches. At a gap of 120, the specified rule flags a 20 nm shortfall while the mutation permits the gap. A gap below 100 fails under either branch.",
+      "trap": "Testing the exact width boundary with a generous gap exercises the branch without observing its effect.",
+      "deliverable": "Create a compact mutation table for both comparison operators and identify a fixture that detects each change.",
+      "refs": [
+        15,
+        12
+      ]
+    },
+    {
+      "n": 287,
+      "title": "Cover every legal option pair",
+      "concept": "Pairwise coverage requires every permitted value pair across any two factors to appear in a test. Enumerate legal combinations first so unsupported process options do not distort coverage.",
+      "evidence": "Teaching release factors are metal count, capacitor option and run mode\n4 or 6 metals, capacitor off or on, flat or hierarchical\nOnly 6 metals supports capacitor on\nCompleted rows\n4 off flat\n4 off hierarchical\n6 off flat\n6 on hierarchical",
+      "ask": "Which single row completes legal pairwise coverage?",
+      "choices": [
+        "6 off hierarchical",
+        "6 on flat",
+        "4 on flat",
+        "4 off hierarchical"
+      ],
+      "answer": 1,
+      "why": "Metal count pairs with every legal capacitor state and with both modes. Capacitor off has both modes, but on has only hierarchical. The remaining on/flat pair forces the six-metal stack.",
+      "trap": "The untested triple 6/off/hierarchical is legal, yet adding it leaves the missing pair uncovered.",
+      "deliverable": "Enumerate all allowed triples, compute the pair sets and name one interaction still untested by the completed pairwise suite.",
+      "refs": [
+        16,
+        7
+      ]
+    },
+    {
+      "n": 288,
+      "title": "Reconcile moving markers one to one",
+      "concept": "A regression comparator must prevent one new marker from explaining several old ones. Within a common rule and cell, matching the greatest possible number of pairs avoids order-dependent false differences.",
+      "evidence": "Toy DRC markers, same rule, cell and y coordinate\nOld x in nm = 0, 3, 21\nNew x in nm = 2, 4, 27\nPair if |Δx| ≤ 2 nm, use each marker at most once\nMaximize pair count before minimizing displacement.",
+      "ask": "Which reconciliation meets the policy?",
+      "choices": [
+        "3 matched, no changes",
+        "1 matched, 2 removed, 2 added",
+        "2 matched, 3 removed, 27 added",
+        "2 matched, 21 removed, 27 added"
+      ],
+      "answer": 3,
+      "why": "Old 0 needs new 2. Assigning old 3 to new 4 leaves both within tolerance. Old 21 has no partner and new 27 is unmatched. The total count stays three despite a removal and an addition.",
+      "trap": "A closest-first tie that gives new 2 to old 3 strands old 0, even though old 3 has another partner.",
+      "deliverable": "Implement an order-independent matcher and test all permutations of these two lists plus a duplicated marker.",
+      "refs": [
+        17
+      ]
+    },
+    {
+      "n": 289,
+      "title": "Isolate a deck and engine interaction",
+      "concept": "A two-factor experiment crosses two deck revisions with two engine versions. An interaction occurs when changing one factor has a different effect at different levels of the other factor. Fix the input and expected results before interpreting the matrix.",
+      "evidence": "Teaching suite of 40 independent cells, all runs complete and repeatable\nNumber of cells with wrong verdicts\nOld engine, old deck 0\nOld engine, new deck 0\nNew engine, old deck 0\nNew engine, new deck 6",
+      "ask": "What does this evidence establish?",
+      "choices": [
+        "The deck update causes six errors on either engine",
+        "The engine update causes six errors on either deck",
+        "The combined update fails on six cells and needs joint investigation",
+        "Each update independently contributes three errors"
+      ],
+      "answer": 2,
+      "why": "The deck change adds zero errors under the old engine and six under the new engine. That difference supports an interaction. The matrix alone cannot tell which implementation violates the interface.",
+      "trap": "A single comparison between the oldest and newest pair confounds both changes and cannot assign responsibility.",
+      "deliverable": "Reduce a failing cell, repeat the four combinations and attach the first intermediate layer that diverges.",
+      "refs": [
+        18
+      ]
+    },
+    {
+      "n": 290,
+      "title": "Find the missing release dependency",
+      "concept": "A verification deck can load nested rule files at run time. Reproducible validation ties results to the resolved content of those inputs. A top-level filename or version label alone can survive a dependent change.",
+      "evidence": "Teaching policy permits reuse only with identical effective inputs\nBoth runs have layout L7, engine E4, options O2 and main deck digest A1\nMain deck includes file W, which reads the active layer map\nRun 1 W digest B2, map digest C3\nRun 2 W digest B2, map digest C4\nDigests are abbreviated content fingerprints.",
+      "ask": "How should the release system handle run 2?",
+      "choices": [
+        "Rerun and track the resolved layer map in the reuse key",
+        "Reuse because both direct file digests match",
+        "Reuse if both runs produce the same marker count",
+        "Change the key only when W gets a new filename"
+      ],
+      "answer": 0,
+      "why": "The main file and W are identical but W reads different map content. A changed conductor selection can affect every downstream check. The policy requires a new run and a key that includes the nested input.",
+      "trap": "Recording a path called current.map does not freeze the bytes that a future run will load.",
+      "deliverable": "Produce a manifest walker for a three-file include tree and demonstrate invalidation after editing only the leaf.",
+      "refs": [
+        19,
+        10
+      ]
+    },
+    {
+      "n": 291,
+      "title": "Project · Build a verification run collector",
+      "concept": "A verification runner separates job completion from the design verdict. Its collector should match each report to a scheduled case and compare the evidence with an independently declared expectation. A deliberate fault can make a successful regression produce a design error.",
+      "evidence": "Pilot suite R52 requires complete current DRC and LVS reports per case\nGOOD expects no markers and a match\nGAP expects one S4 marker and a match\nOPEN expects no markers and one open on OUT\nAll six jobs exit 0, five reports match R52 exactly\nOPEN LVS reports one OUT open but carries run ID R51",
+      "ask": "How should the collector summarize R52?",
+      "choices": [
+        "Three passed cases",
+        "Two passed, OPEN incomplete",
+        "One passed, GAP and OPEN failed",
+        "Two passed, OPEN design mismatch"
+      ],
+      "answer": 1,
+      "why": "GOOD and GAP have complete expected results. The OUT open has the right signature but belongs to another run. R52 therefore has no admissible OPEN LVS result and the suite cannot close.",
+      "trap": "An exit status can confirm that a program finished while its report path still points to yesterday's file.",
+      "deliverable": "Build a manifest-driven collector with six mock reports and tests that separately inject stale, missing, duplicate and wrong-verdict records.",
+      "refs": [
+        20,
+        19
+      ]
+    },
+    {
+      "n": 292,
+      "title": "Project · Validate a macro's external pins",
+      "concept": "A topology comparison can succeed even when a macro's external names have never been checked. KLayout's top-level pin check uses schematic pins to identify the nets to inspect. An empty pin set makes a clean mismatch count ambiguous.",
+      "evidence": "Pilot acceptance requires clean DRC, matched LVS topology and verified names on exactly four ports\nLEF and expected set are A, Y, VP, VN\nLayout labels contain all four names\nTopology matched, DRC clean\nReference top has no declared pins\nPin check inspected 0 nets and logged a warning",
+      "ask": "Which change lets the runner collect the missing evidence?",
+      "choices": [
+        "Accept identical LEF and layout name sets",
+        "Count every internal net as a required port",
+        "Treat a matched topology as four pin matches",
+        "Declare the four reference pins and verify each mapped net"
+      ],
+      "answer": 3,
+      "why": "The report covers zero of four required bindings. With a top subcircuit exposing the intended ports, rerun the comparison and check that all four associated layout nets carry the expected names. Reject a short count.",
+      "trap": "A set comparison misses an exchange of A and Y because the same two strings are still present.",
+      "deliverable": "Ship a pin audit script with passing, swapped-label and empty-reference examples plus a per-port evidence table.",
+      "refs": [
+        21,
+        2,
+        20
+      ]
+    },
+    {
+      "n": 293,
+      "title": "Project · Link physical markers to LVS opens",
+      "concept": "A debugging tool can correlate a DRC marker with an LVS open by transforming both into a common coordinate frame. It must retain the complete instance path because the same child can occur more than once. Proximity supplies a lead for inspection.",
+      "evidence": "Toy join requires same path and metal, Euclidean distance ≤ 5 nm\nLocal M2 break marker (30,10) in TOP/U7\nU7 rotates 90° counterclockwise about (0,0), then translates by (100,200) nm\nLVS endpoints in top coordinates, all M2\nA U7 (94,233), B U7 (130,210), C U8 (90,230), D U7 (86,234)",
+      "ask": "Which endpoint should the tool link?",
+      "choices": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": 0,
+      "why": "Rotation gives (−10,30) and translation gives (90,230). A lies exactly 5 nm away. D lies √32 nm away, B uses translation alone and C belongs to another occurrence. Only A qualifies for review.",
+      "trap": "The nearest coordinate can belong to a different instance, and a correlated pair still needs a connectivity check.",
+      "deliverable": "Build a cross-probe table for rotated and reflected instances, preserving unmatched markers and linking each proposed pair to a local connectivity sketch.",
+      "refs": [
+        22,
+        17,
+        3
+      ]
+    },
+    {
+      "n": 294,
+      "title": "Project · Audit waiver scope before merging reports",
+      "concept": "A waiver records permission to accept a particular finding. An automated merger can apply a stricter approval scope than a tool's marker tags. Keep raw findings so reviewers can reconstruct each exclusion across DRC and LVS.",
+      "evidence": "Pilot policy matches discipline, rule, instance path, geometry key and deck revision exactly\nOne approval covers DRC W5 U1 g7 rev3\nCurrent rev3 rows\nDRC W5 U1 g7\nDRC W5 U2 g7\nDRC W5 U1 g8\nLVS OPEN U1 g7\nRelease requires zero unapproved rows.",
+      "ask": "What disposition follows from an exact join?",
+      "choices": [
+        "Release with all four rows excluded",
+        "Hold with one open row",
+        "Hold with three open rows",
+        "Hold with two open rows"
+      ],
+      "answer": 2,
+      "why": "Only the first row matches every field. U2 changes the occurrence, g8 changes the geometry, and the LVS open changes both discipline and rule. Preserve all four rows and attach approval evidence to one.",
+      "trap": "A waived geometry key is insufficient evidence for excluding another occurrence of a shared cell.",
+      "deliverable": "Implement a waiver ledger with an approval ID per match, then show that advancing the deck to rev4 reopens all four findings.",
+      "refs": [
+        23,
+        17,
+        13
+      ]
+    },
+    {
+      "n": 295,
+      "title": "Project · Plan an incremental verification release",
+      "concept": "A parent check can depend on descendant geometry even when the parent's own file is unchanged. A scheduler can key each block on its own inputs and its children's resolved content. Verification of the assembled top also catches interactions across block boundaries.",
+      "evidence": "Toy hierarchy with prior clean DRC and LVS for each distinct cell\nTOP uses A, B and C\nA and B each use X, C uses only Y\nOnly X layout changed, all reference netlists fixed\nBoth checks depend on each full subtree, unchanged subtrees reusable\nRun each affected cell once per check and require all new results clean.",
+      "ask": "What is the minimum valid schedule?",
+      "choices": [
+        "Two jobs on X",
+        "Six jobs on X, A and B",
+        "Twelve jobs on all cells",
+        "Eight jobs on X, A, B and TOP"
+      ],
+      "answer": 3,
+      "why": "Follow every parent of X and include TOP once. The affected set has four distinct cells, each needing two checks. C and Y retain identical subtrees and qualify for reuse.",
+      "trap": "Following one instance path out of X misses its second parent. Scheduling by occurrence can instead charge twice for the same cell.",
+      "deliverable": "Deliver a dependency planner with a dry-run job list, reasons for reuse and a test showing that a failed parent prevents release.",
+      "refs": [
+        19,
+        21,
+        20
+      ]
+    },
+    {
+      "n": 296,
+      "title": "Project · Qualify a parasitic extraction model",
+      "concept": "Parasitic extraction (PEX) estimates the resistance and capacitance introduced by physical wiring. A field solver can supply independent capacitance references. Keep test structures outside the fitting set to check whether the model predicts new geometries.",
+      "evidence": "Pilot holdout set, same stack and corner, negligible solver uncertainty\nRequire absolute relative error ≤ 5% on every coupling value\nReference and model in femtofarads (fF)\nSide by side 20.0 / 20.6\nVertical overlap 10.0 / 9.6\nDiagonal neighbors 5.0 / 5.4\nAll fitting cases were within 2%.",
+      "ask": "Which result belongs in the qualification report?",
+      "choices": [
+        "Accept, signed mean error is below 5%",
+        "Accept, total coupling differs by less than 5%",
+        "Hold, diagonal error is 8%",
+        "Hold, vertical error is 6%"
+      ],
+      "answer": 2,
+      "why": "Divide each absolute difference by its reference. The errors are 3%, 4% and 8%. Only the diagonal geometry exceeds the limit. Review its spacing and vertical context before fitting again, then test on fresh structures.",
+      "trap": "A total dominated by large capacitors can mask a systematic error on smaller neighbors.",
+      "deliverable": "Deliver a correlation workbook for six new patterns with fit and holdout IDs, per-pattern residuals and a release decision by geometry.",
+      "refs": [
+        24,
+        25
+      ]
+    },
+    {
+      "n": 297,
+      "title": "Project · Reconcile two coupling reports",
+      "concept": "An extractor can replace small coupling capacitors with grounded capacitance. A victim net's total load may survive that reduction while the identity of a switching neighbor disappears. Correlation for noise analysis needs the individual coupling pairs.",
+      "evidence": "Pilot victim V, all values in fF, no other neighbors\nTool A ground 1.00, V–X 0.08, V–Y 0.22\nTool B ground 1.08, V–Y 0.22, V–X absent\nB grounds coupling below 0.10 at full value on V\nRequire every reference pair ≥ 0.05 present and within 0.01, totals within 0.02.",
+      "ask": "Which action supports a valid decision?",
+      "choices": [
+        "Accept because both victim totals are 1.30",
+        "Align both cutoffs below 0.05 and rerun pair comparison",
+        "Assign 0.08 from B's ground to X and approve",
+        "Raise A's cutoff to 0.10 and compare totals"
+      ],
+      "answer": 1,
+      "why": "Both totals are 1.30, but V–X is mandatory and was removed in B. The change in ground is consistent with reduction. Lowering the cutoffs lets both reports expose the pair so its original extracted value can be tested.",
+      "trap": "Inferring a missing pair from an aggregate ground difference assumes the very agreement the project must measure.",
+      "deliverable": "Build a pair comparator that handles reversed endpoint order, units and missing pairs, then demonstrate it before and after reduction.",
+      "refs": [
+        24
+      ]
+    },
+    {
+      "n": 298,
+      "title": "Project · Align static voltage-drop models",
+      "concept": "Resistive voltage loss, often called IR drop, depends on where the source fixes voltage as well as on wire resistance. Two solvers can give different correct answers for different source locations. A small circuit with a known solution isolates this setup error.",
+      "evidence": "Pilot series path, no other loads or sources\nPad P to node T 0.30 Ω, T to load L 0.20 Ω\nLoad draws constant 40 mA, ideal return\nA fixes P at 1 V, reports 20 mV drop at L\nB fixes T at 1 V, reports 8 mV drop at L\nRequire pad-fed operation and agreement within 1 mV.",
+      "ask": "What should the correlation team do first?",
+      "choices": [
+        "Scale B's metal resistances by 2.5",
+        "Move A's source to T and approve at 8 mV",
+        "Average the reports and compare with 14 mV",
+        "Move B's source to P and check for 20 mV"
+      ],
+      "answer": 3,
+      "why": "A includes 0.50 Ω, giving 40 mA × 0.50 Ω = 20 mV. B idealizes away the first 0.30 Ω, accounting for the entire 12 mV difference. Require B's pad-fed rerun before declaring agreement.",
+      "trap": "Tuning sheet resistance to match one load can hide an omitted source path and distort other nodes.",
+      "deliverable": "Deliver a three-node reference circuit with expected voltages, source-location manifests and an automated 1 mV comparison for two loads.",
+      "refs": [
+        26,
+        9
+      ]
+    },
+    {
+      "n": 299,
+      "title": "Project · Audit current sharing in a via array",
+      "concept": "Electromigration (EM) is material transport driven by current. A limit per via must be applied to each cut at the specified operating condition. Unequal access resistances can concentrate current even when the total IR drop is small.",
+      "evidence": "Teaching hot corner, 6 mA direct current\nTwo parallel paths each have one via, total branch resistances 1 Ω and 2 Ω\nShared endpoints, no other resistance\nAccept drop ≤ 5 mV and current ≤ 3.5 mA per cut\nDashboard shows 4 mV and an average of 3 mA per cut.",
+      "ask": "Which disposition follows from the branch solution?",
+      "choices": [
+        "Hold for EM on the 1 Ω path only",
+        "Accept both checks",
+        "Hold for excessive drop alone",
+        "Hold for EM on the 2 Ω path only"
+      ],
+      "answer": 0,
+      "why": "Parallel resistance is 2/3 Ω, so the dashboard's 4 mV is correct. Dividing that voltage by each branch resistance gives 4 and 2 mA. The lower-resistance path exceeds its via limit by 0.5 mA while the voltage check passes.",
+      "trap": "Dividing array current by cut count assumes equal branch conductance, which the extracted network contradicts.",
+      "deliverable": "Build a per-cut audit with a current-conservation check and verify one routing change that meets both limits at 6 mA.",
+      "refs": [
+        27,
+        26
+      ]
+    },
+    {
+      "n": 300,
+      "title": "Project · Decide the qualified PDK release scope",
+      "concept": "A release board needs separate evidence for tool agreement and for compliance with electrical limits. A pilot may qualify a restricted process option when unsupported options can be disabled. A passing subset must remain identifiable in every downstream run.",
+      "evidence": "Pilot permits separate four- and six-metal releases, each needs nominal and hot rows\nDRC, LVS and manual reviews complete, matched tool settings\nLimits per row are PEX error ≤ 5%, tool drop difference ≤ 2 mV, each drop ≤ 30 mV and peak via current ≤ 4 mA\nStack, corner | PEX | drops A/B in mV | via mA\n4 nominal | 2% | 18/19 | 3.2\n4 hot | 5% | 28/30 | 4.0\n6 nominal | 3% | 20/21 | 3.7\n6 hot | 4% | 30/31 | 3.9",
+      "ask": "What is the broadest supported pilot release?",
+      "choices": [
+        "Both stacks",
+        "Six metals alone",
+        "Four metals alone",
+        "Neither stack"
+      ],
+      "answer": 2,
+      "why": "Four-metal hot reaches several inclusive limits and passes. Six-metal hot agrees to 1 mV but B exceeds the absolute ceiling by 1 mV. Disable six metals pending correction and renewed evidence.",
+      "trap": "Agreement between tools can coexist with a failing operating point.",
+      "deliverable": "Produce a signed-off pilot matrix template, a machine-readable option allowlist and a test that rejects a request for the held stack.",
+      "refs": [
+        28,
+        13,
+        24,
+        26,
+        27
+      ]
+    }
+  ]
+}

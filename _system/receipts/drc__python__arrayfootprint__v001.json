@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__ArrayFootprint__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "ArrayFootprint",
+  "version": "v001",
+  "path": "02_DRC/Python/ArrayFootprint/DRC__Python__ArrayFootprint__v001.zip",
+  "bytes": 4219,
+  "sha256": "147bc8e2b183a4f231306a7d5fbace6a0e9eb0903583d8ce2c54e6fee753e64a",
+  "added": "2026-12-18",
+  "description": "Each cut contributes its width. Adjacent pairs contribute one gap. Include both enclosure margins and return overflow.",
+  "source": "EDA Library v12"
+}

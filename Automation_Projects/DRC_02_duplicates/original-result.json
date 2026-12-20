@@ -1,0 +1,22 @@
+{
+  "project": "duplicates",
+  "summary": "4 markers · 3 groups",
+  "flags": 1,
+  "evidence": [
+    [
+      "Duplicate",
+      "BUF / W1 / M1 0,0,20,20",
+      "2 markers · lines 2, 3"
+    ],
+    [
+      "OK",
+      "BUF / W1 / M1 60,0,80,20",
+      "1 markers · lines 4"
+    ],
+    [
+      "OK",
+      "BUF / S1 / M1 0,0,20,20",
+      "1 markers · lines 5"
+    ]
+  ]
+}

@@ -1,0 +1,8 @@
+U235, U238, U239
+
+U235,Pass,Fail,Fail,Disagree
+U236,Fail,Fail,Fail,Agree
+U237,Fail,Fail,Fail,Agree
+U238,Fail,Pass,Fail,Disagree
+U239,Fail,Pass,Fail,Disagree
+

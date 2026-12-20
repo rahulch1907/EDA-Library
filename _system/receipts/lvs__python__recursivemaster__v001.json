@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__RecursiveMaster__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "RecursiveMaster",
+  "version": "v001",
+  "path": "01_LVS/Python/RecursiveMaster/LVS__Python__RecursiveMaster__v001.zip",
+  "bytes": 2779,
+  "sha256": "d4302f36c7991f6b2ce1a770e9a1df8933c3ccf32db68c318a0b33e3bc2e604d",
+  "added": "2026-12-17",
+  "description": "Read a single root-to-leaf stack of cell names. Return the first repeated master or CLEAR.",
+  "source": "EDA Library v10"
+}

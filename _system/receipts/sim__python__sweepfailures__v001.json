@@ -1,0 +1,13 @@
+{
+  "key": "SIM__Python__SweepFailures__v001",
+  "area": "SIM",
+  "tool": "Python",
+  "name": "SweepFailures",
+  "version": "v001",
+  "path": "06_SPICE/Python/SweepFailures/SIM__Python__SweepFailures__v001.zip",
+  "bytes": 2854,
+  "sha256": "8564874dd00867ec55e413a0d9fadfa8d552e3230f9c6a77389dfe8fbb41a40c",
+  "added": "2026-12-16",
+  "description": "Flag failed status or excessive iteration counts in normalized sweep rows.",
+  "source": "EDA Library v3"
+}

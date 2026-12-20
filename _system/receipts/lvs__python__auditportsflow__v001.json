@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__AuditPortsFlow__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "AuditPortsFlow",
+  "version": "v001",
+  "path": "01_LVS/Python/AuditPortsFlow/LVS__Python__AuditPortsFlow__v001.zip",
+  "bytes": 3944,
+  "sha256": "68e01b11064259db3e87142b2f89d683227126bfbb81f867eb5bbb2881ba4999",
+  "added": "2026-12-18",
+  "description": "Count different slots, including every unmatched trailing pin. Use ordered, nonempty pin lists.",
+  "source": "EDA Library v13"
+}

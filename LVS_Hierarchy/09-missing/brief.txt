@@ -1,0 +1,11 @@
+Recover a missing branch
+
+Restore the missing second-stage instance and confirm that all four inverter copies return.
+
+Start at XU/XL/X2.
+
+Hint
+The BUF definition needs an X2 call after X1. The first stage drives mid and the second drives O.
+
+Explanation
+One missing call in the master removed two instances and four MOS devices. Reinsert the call inside BUF before its .ENDS.

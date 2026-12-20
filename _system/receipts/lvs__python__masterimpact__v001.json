@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__MasterImpact__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "MasterImpact",
+  "version": "v001",
+  "path": "01_LVS/Python/MasterImpact/LVS__Python__MasterImpact__v001.zip",
+  "bytes": 2827,
+  "sha256": "35ded48eacb6901f6b600f097b740ad15fa3f6bb950152c14e502a712a498c71",
+  "added": "2026-12-17",
+  "description": "Count distinct instance paths for a given master. Each row is [path, master, terminal].",
+  "source": "EDA Library v10"
+}

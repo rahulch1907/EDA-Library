@@ -1,0 +1,13 @@
+{
+  "key": "RTL__Verilog__ALU16__v001",
+  "area": "RTL",
+  "tool": "Verilog",
+  "name": "ALU16",
+  "version": "v001",
+  "path": "07_RTL_DV/Verilog/ALU16/RTL__Verilog__ALU16__v001.zip",
+  "bytes": 9750,
+  "sha256": "24175e60c5359e7eecdc50965781fb4e9006bd20c3ae3eb2385db5f27c11be0a",
+  "added": "2026-12-16",
+  "description": "16-bit ALU module and matching testbench files from the semester project.",
+  "source": "ALU16 project"
+}

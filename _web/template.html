@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Rahul’s EDA signoff academy with a thousand engineering checkpoints, interactive models and independent semiconductor assignments.">
+<title>Rahul’s EDA Library</title>
+<meta name="theme-color" content="#050506">
+<script src="./_web/appearance-core.js"></script>
+<link rel="stylesheet" href="./_web/style.css">
+<link rel="stylesheet" href="./_web/bench.css">
+<link rel="stylesheet" href="./_web/run.css">
+<link rel="stylesheet" href="./_web/pdk.css">
+<link rel="stylesheet" href="./_web/ppa.css">
+<link rel="stylesheet" href="./_web/pv.css">
+<link rel="stylesheet" href="./_web/rules.css">
+<link rel="stylesheet" href="./_web/extract.css">
+<link rel="stylesheet" href="./_web/hierarchy.css">
+<link rel="stylesheet" href="./_web/matching.css">
+<link rel="stylesheet" href="./_web/academy.css">
+<link rel="stylesheet" href="./_web/projects.css">
+<link rel="stylesheet" href="./_web/field.css">
+<link rel="stylesheet" href="./_web/department.css">
+<link rel="stylesheet" href="./_web/studio99.css">
+<link rel="stylesheet" href="./_web/surface.css">
+<link rel="stylesheet" href="./_web/qualification150.css">
+<link rel="stylesheet" href="./_web/advanced.css">
+<link rel="stylesheet" href="./_web/pro16.css">
+<link rel="stylesheet" href="./_web/final17/academy.css">
+<link rel="stylesheet" href="./_web/appearance.css">
+</head>
+<body>
+<div class="shell">
+<div class="shade" hidden></div>
+<aside id="side">
+<div class="liquidTrack" aria-hidden="true"></div>
+<div class="brand"><a id="brandHome" href="#home" aria-label="EDA Library home"><span data-icon="chip" class="mark"></span>EDA Library</a><button id="mobileClose" class="plain" data-icon="x" aria-label="Close menu"></button></div>
+<div class="scroll">
+<nav class="mainNav" aria-label="Workspace">
+<button data-nav="all" class="selected"><i data-icon="grid"></i>All packages<span id="total"></span></button>
+<button data-nav="new"><i data-icon="terminal"></i>Runnable<span id="newCount"></span></button>
+<button data-nav="stars"><i data-icon="star"></i>Starred<span id="starCount"></span></button>
+<button data-nav="recent"><i data-icon="history"></i>Recently viewed</button>
+</nav>
+<section class="collection benchNav"><h3>Workbench</h3>
+<button id="finalNav"><i data-icon="shield"></i>Signoff academy</button>
+<button id="proNav"><i data-icon="chip"></i>Engineering studio</button>
+<button id="advancedNav"><i data-icon="gates"></i>Advanced PV</button>
+<button id="qualNav"><i data-icon="shield"></i>Qualification lab</button>
+<button id="workNav"><i data-icon="chip"></i>Workstation</button>
+<button id="opNav"><i data-icon="nodes"></i>PV department</button>
+<button id="fieldNav"><i data-icon="trace"></i>Engineering lab</button>
+<button id="projectsNav"><i data-icon="flow"></i>Automation projects</button>
+<button id="academyNav"><i data-icon="lab"></i>PV Academy</button>
+<button id="matchingNav"><i data-icon="gates"></i>Device matching</button>
+<button id="hierarchyNav"><i data-icon="nodes"></i>Hierarchical LVS</button>
+<button id="extractNav"><i data-icon="chip"></i>LVS extraction</button>
+<button id="rulesNav"><i data-icon="code"></i>Runset studio</button>
+<button id="pvNav"><i data-icon="shield"></i>PV studio</button>
+<button id="ppaNav"><i data-icon="chart"></i>PPA studio</button>
+<button id="pdkNav"><i data-icon="layers"></i>PDK studio</button>
+<button id="runNav"><i data-icon="terminal"></i>Run center<span id="runnerBadge"></span></button>
+<button id="labs"><i data-icon="lab"></i>Practice labs<span>225</span></button>
+<button id="debug"><i data-icon="bug"></i>Debug cases<span>225</span></button>
+<button id="gds"><i data-icon="layers"></i>GDS viewer</button>
+<button id="tools"><i data-icon="chip"></i>Tool guides</button>
+<button id="flow"><i data-icon="flow"></i>Workflows</button>
+<button id="interview"><i data-icon="help"></i>Interview prep</button>
+<button id="guide"><i data-icon="help"></i>Storage guide</button>
+<button id="progress"><i data-icon="chart"></i>My progress</button>
+</section>
+<section class="collection"><h3>Collections</h3><div id="areas"></div><button id="toggleAreas"></button></section>
+</div>
+<div class="sideFoot"><button id="settingsNav" aria-controls="appearanceView"><i data-icon="settings"></i>Settings</button>
+<div class="user"><div class="avatar">RR</div><div><strong>Chinta Rahul Reddy</strong><small>Personal workspace</small></div></div></div>
+</aside>
+<main>
+<header>
+<button id="railToggle" data-icon="sidebar" class="plain" aria-label="Collapse sidebar" aria-controls="side" aria-expanded="true"></button>
+<button id="mobileOpen" aria-expanded="false" aria-controls="side" data-icon="menu" class="plain" aria-label="Open menu"></button>
+<nav id="settingsTrail" aria-label="Settings navigation" hidden>
+<button id="settingsBack">Back</button><button id="settingsHome">Home</button><i data-icon="chevron"></i><span>Settings</span><i data-icon="chevron"></i><strong>Appearance</strong>
+</nav>
+<button id="globalFind" class="search" aria-label="Search everything" aria-keyshortcuts="Control+k Meta+k /"><i data-icon="search"></i><span>Search the library…</span><kbd>Ctrl K</kbd></button>
+<div class="headActions"><button id="appearanceShortcut" class="plain" aria-label="Appearance settings" aria-controls="appearanceView" title="Appearance settings" data-icon="palette"></button><button id="theme" class="plain" title="Dark mode" aria-label="Dark mode" data-icon="moon"></button><button class="btn" id="connect" aria-label="Connect folder"><i data-icon="folder"></i><span>Connect folder</span></button><button id="add" aria-label="Add package" class="btn primary"><i data-icon="plus"></i><span>Add package</span></button></div>
+</header>
+<section id="appearanceView" hidden aria-labelledby="appearanceTitle">
+ <h1 id="appearanceTitle" tabindex="-1">Workspace settings</h1>
+ <p class="settingsLede">Customize the colors, motion and visual effects on this device.</p>
+ <section class="prefsCard" aria-labelledby="appearanceSection">
+  <h2 id="appearanceSection"><i data-icon="palette"></i>Appearance</h2>
+  <div class="prefsGrid" id="prefsStyle"></div>
+  <p class="prefsNote">Applies across the library on this device. Icons and engineering diagrams keep their own colors.</p>
+  <div class="prefsRule"></div>
+  <h3>Visual effects</h3>
+  <div id="prefsSwitches"></div>
+  <div class="prefsGrid" id="prefsMotion"></div>
+  <p class="prefsNote" id="motionStatus" role="status"></p>
+ </section>
+ <div class="prefsBottom"><button class="btn" id="hubbackup">Learning data · Backup &amp; restore</button></div>
+ <div class="prefsBottom"><span id="prefsSaved" role="status"></span><button id="prefsReset" class="btn"><i data-icon="history"></i>Restore defaults</button></div>
+</section>
+<section id="fieldView" hidden aria-label="Physical verification workspace"></section>
+<section id="projectsView" hidden aria-label="Automation projects"></section>
+<section id="academyView" hidden aria-label="PV Academy"></section>
+<section id="matchingView" hidden aria-label="Device matching"></section>
+<section id="hierarchyView" hidden aria-label="Hierarchical LVS"></section>
+<section id="extractView" hidden aria-label="LVS extraction"></section>
+<section id="rulesView" hidden aria-label="Runset studio"></section>
+<section id="pvView" hidden aria-label="PV studio"></section>
+<section id="ppaView" hidden aria-label="PPA studio"></section>
+<section id="pdkView" hidden aria-label="PDK studio"></section>
+<section id="runView" hidden aria-label="Run center"></section>
+<div class="body" id="catalogView">
+<section id="hero">
+<div class="visual" aria-hidden="true"><svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" focusable="false">
+ <defs>
+  <linearGradient id="flowA" x1=".04" y1=".38" x2=".96" y2=".58">
+   <stop stop-color="#eefaff" stop-opacity="0"/><stop offset=".38" stop-color="#e3f8ff" stop-opacity=".68"/><stop offset=".54" stop-color="#8bacff"/><stop offset=".77" stop-color="#494bfa"/><stop offset="1" stop-color="#af95ff"/>
+  </linearGradient>
+  <linearGradient id="flowB" x1=".08" y1=".64" x2=".93" y2=".1">
+   <stop stop-color="#d8fbff" stop-opacity="0"/><stop offset=".45" stop-color="#73e0ff" stop-opacity=".72"/><stop offset=".68" stop-color="#f5fbff"/><stop offset=".81" stop-color="#d6bbff"/><stop offset="1" stop-color="#ffffff" stop-opacity=".08"/>
+  </linearGradient>
+  <linearGradient id="shine" x1="0" y1="0" x2=".7" y2="1">
+   <stop stop-color="#fff" stop-opacity=".96"/><stop offset=".43" stop-color="#fff" stop-opacity=".06"/><stop offset=".77" stop-color="#f9f3ff" stop-opacity=".16"/><stop offset="1" stop-color="#a9edff" stop-opacity=".92"/>
+  </linearGradient>
+  <linearGradient id="edge" x1="0" x2="1">
+   <stop stop-color="#edfaff"/><stop offset=".03" stop-color="#9fcbff"/><stop offset=".14" stop-color="#646dfa"/><stop offset=".41" stop-color="#443ac8"/><stop offset=".485" stop-color="#9290ff"/><stop offset=".51" stop-color="#cef4ff"/><stop offset=".54" stop-color="#8298ff"/><stop offset=".8" stop-color="#6257e7"/><stop offset=".96" stop-color="#9cb5ff"/><stop offset="1" stop-color="#f5ffff"/>
+  </linearGradient>
+  <linearGradient id="wafer" x1="0" y1=".07" x2="1" y2=".88">
+   <stop stop-color="#fff"/><stop offset=".16" stop-color="#c0faff"/><stop offset=".39" stop-color="#acc2ff"/><stop offset=".66" stop-color="#c8b7ff"/><stop offset=".91" stop-color="#f3dfff"/><stop offset="1" stop-color="#92aaff"/>
+  </linearGradient>
+  <linearGradient id="silicon" x1=".09" y1=".06" x2=".84" y2=".93">
+   <stop stop-color="#b7efff"/><stop offset=".27" stop-color="#758bff"/><stop offset=".59" stop-color="#5145f1"/><stop offset=".88" stop-color="#8b54ee"/><stop offset="1" stop-color="#cabdff"/>
+  </linearGradient>
+  <linearGradient id="pins" x1=".3" y1="0" x2=".7" y2="1">
+   <stop stop-color="#fefeff"/><stop offset=".35" stop-color="#a8f5ff"/><stop offset=".6" stop-color="#fff9ff"/><stop offset="1" stop-color="#888efd"/>
+  </linearGradient>
+  <radialGradient id="pearl" cx=".27" cy=".16" r=".87">
+   <stop stop-color="#fff"/><stop offset=".19" stop-color="#c6f7ff"/><stop offset=".47" stop-color="#85aaff"/><stop offset=".81" stop-color="#7d57ea"/><stop offset=".98" stop-color="#d5caff"/>
+  </radialGradient>
+  <filter id="aura" x="-60%" y="-120%" width="220%" height="340%"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="beam" x="-30%" width="160%" y="-65%" height="230%"><feGaussianBlur stdDeviation="3.2"/></filter>
+  <path id="plate" d="M-143 -10 -22 -72Q0 -83 22 -72L143 -10Q163 0 143 10L22 72Q0 83 -22 72L-143 10Q-163 0 -143 -10Z"/>
+  <path id="rim" d="M-153 0V13Q-153 18 -143 23L-22 85Q0 96 22 85L143 23Q153 18 153 13V0L0 65Z"/>
+  <g id="slab">
+   <use href="#rim" fill="url(#edge)" stroke="#daeaff" stroke-width="1.4"/>
+   <use href="#plate" fill="url(#wafer)" stroke="white" stroke-width="2.8"/>
+   <use href="#plate" transform="scale(.936)" stroke="white" stroke-opacity=".65" stroke-width="1.6"/>
+  </g>
+  <g id="comb" fill="none" stroke="url(#pins)" stroke-width="5.4">
+   <path d="M0 0v12m10-7v12m10-7v12m10-7v12m10-7v12m10-7v12m10-7v12m10-7v12m10-7v12m10-7v12m10-7v12m10-7v12"/>
+  </g>
+  <g id="die">
+   <use href="#rim" fill="#3333a1" stroke="#8996ff" stroke-width="2"/>
+   <use href="#comb" x="-132" y="14"/><use href="#comb" transform="translate(132 14) scale(-1 1)"/>
+   <use href="#plate" fill="url(#silicon)" stroke="#d0edff" stroke-width="2"/>
+   <use href="#plate" transform="scale(.86)" stroke="#99eeff" stroke-width="2.5"/>
+   <use href="#plate" transform="scale(.67)" stroke="#badbff" stroke-width="1.4"/>
+  </g>
+  <path id="sparkle" fill="white" d="M0 -14C1 -3 3 -1 12 0C3 1 1 3 0 14C-1 3 -3 1 -12 0C-3 -1 -1 -3 0 -14"/>
+  <g id="pcb" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M-68 -27 -148 -68H-205M-85 -16 -154 -51H-231L-265 -68M-120 -18 -152 -34H-195L-225 -18H-277M-128 0H-214L-261 24H-312M-108 15 -151 36H-225M-88 22 -151 54H-192L-238 78H-276M-72 32 -152 73H-178L-210 89M-50 44 -184 113"/>
+   <g fill="#fbfeff" stroke="none">
+    <circle cx="-205" cy="-68" r="3.8"/><circle cx="-265" cy="-68" r="3"/><circle cx="-277" cy="-18" r="3.4"/><circle cx="-225" cy="36" r="3.5"/><circle cx="-192" cy="54" r="3.6"/><circle cx="-210" cy="89" r="2.8"/><circle cx="-154" cy="-51" r="2.8"/>
+   </g>
+  </g>
+ </defs>
+ <g class="waveArt">
+  <path fill="url(#flowA)" d="M-30 285C140 175 209 426 410 175C513 46 618 85 715 -107V329H-30Z"/>
+  <path fill="url(#flowB)" opacity=".82" d="M-15 300C100 162 243 377 402 188C510 60 595 145 720 -90V90C657 120 620 190 533 186C269 180 388 472 -15 300Z"/>
+  <path fill="url(#flowA)" opacity=".85" d="M202 334C327 223 392 374 526 215C631 92 665 154 718 74V326Z"/>
+  <path fill="url(#flowB)" d="M191 326C317 245 392 381 531 218C640 90 658 189 731 46V135C661 216 608 158 544 241C424 397 238 313 191 356Z"/>
+  <path stroke="white" stroke-opacity=".71" stroke-width="1.4" d="M82 254C200 233 286 353 418 180C514 54 649 88 705 -134M247 303C344 273 422 335 531 218C616 121 661 172 704 89"/>
+ </g>
+ <g transform="translate(448 156)" stroke="#ffffff" stroke-opacity=".66" stroke-width="1.4">
+  <use href="#pcb"/><use href="#pcb" transform="scale(-1 1)"/>
+ </g>
+ <ellipse cx="443" cy="243" rx="145" ry="24" fill="#2f25b2" opacity=".47" filter="url(#aura)"/>
+ <g class="floatChip">
+  <g transform="translate(448 181)">
+   <use href="#slab"/>
+   <use href="#plate" fill="#3332bd" filter="url(#aura)" opacity=".78" transform="translate(0 -13) scale(.94)"/>
+   <use href="#plate" stroke="#97ffff" stroke-width="6" filter="url(#beam)" transform="translate(0 -9) scale(.94)"/>
+  </g>
+  <g transform="translate(448 146) scale(.923)">
+   <use href="#die"/>
+   <use href="#plate" stroke="#b1ffff" stroke-width="6" filter="url(#beam)" transform="translate(0 -7) scale(.98)"/>
+  </g>
+  <g transform="translate(448 102) scale(.94)">
+   <use href="#slab"/>
+   <use href="#plate" transform="scale(.86)" fill="url(#silicon)" stroke="white" stroke-width="2.8"/>
+   <use href="#plate" transform="scale(.822)" stroke="#b3e7ff" stroke-width="1.2"/>
+   <path d="M-122 1Q-128 -2 -118 -7L-18 -58Q0 -67 18 -58L78 -28Q10 -19 -50 37Z" fill="url(#shine)" opacity=".68"/>
+   <g transform="matrix(.74 .38 -.74 .38 0 0)" stroke="url(#pins)" stroke-width="1.65" opacity=".72">
+    <path d="M-81 -41H-51L-37 -27H-23M-81 -13H-24M-81 13H-24M-81 41H-51L-37 27H-23M81 -41H51L37 -27H23M81 -13H24M81 13H24M81 41H51L37 27H23"/>
+    <path d="M-81 -41H-51L-37 -27H-23M-81 -13H-24M-81 13H-24M-81 41H-51L-37 27H-23M81 -41H51L37 -27H23M81 -13H24M81 13H24M81 41H51L37 27H23" transform="rotate(90)"/>
+   </g>
+   <g transform="scale(.473)">
+    <use href="#slab"/>
+    <use href="#plate" transform="scale(.83)" fill="url(#silicon)" stroke="white" stroke-width="3"/>
+    <g transform="matrix(.8 .41 -.8 .41 0 0)" fill="#fff" stroke="#f3fdff" stroke-width="2">
+     <rect x="-47" y="-47" width="42" height="42" rx="10"/><rect x="5" y="-47" width="42" height="42" rx="10" fill="#c0fcff"/><rect x="-47" y="5" width="42" height="42" rx="10" fill="#e0e4ff"/><rect x="5" y="5" width="42" height="42" rx="10"/>
+    </g>
+   </g>
+   <use href="#sparkle" transform="translate(-56 -55) scale(.95)"/><use href="#sparkle" transform="translate(109 32) scale(.56)"/>
+  </g>
+ </g>
+ <g class="sparkArt">
+  <use href="#sparkle" transform="translate(273 79) scale(.8)"/><use href="#sparkle" transform="translate(611 182) scale(1.1)"/><use href="#sparkle" transform="translate(362 260) scale(.57)"/>
+  <circle cx="599" cy="58" r="14" fill="url(#pearl)" stroke="#fff" stroke-opacity=".7"/><circle cx="258" cy="208" r="9" fill="url(#pearl)" stroke="#fff" stroke-opacity=".56"/>
+ </g>
+</svg></div>
+<div class="heroCopy">
+<div class="eyebrow"><i data-icon="layers"></i><span id="mode">Starter collection</span></div>
+<h1>Automation library</h1>
+<div class="stats" id="stats"></div>
+<div class="heroActions"><button class="btn heroButton" id="archive"></button><button class="btn secondaryHero" id="practice"><i data-icon="terminal"></i>Run center</button><button class="btn secondaryHero" id="qualificationAction"><i data-icon="shield"></i>Qualification lab</button><button hidden class="btn secondaryHero" id="demo"><i data-icon="chip"></i>Workstation</button></div>
+</div>
+</section>
+<div id="upgrade" hidden></div>
+<label class="search atlasFilter" for="search"><i data-icon="search"></i><input type="search" id="search"  autocomplete="off" placeholder="Search packages, tools, or files…" aria-label="Search package library"></label>
+<div class="toolbar">
+<div class="groupTitle"><h2 id="heading">All packages</h2><span id="matchCount"></span><button class="textBtn" id="clearFilters" hidden>Clear filters</button></div>
+<div class="controls">
+<div class="select"><i data-icon="filter"></i><select id="tool" aria-label="Filter by tool"><option value="">All tools</option></select><i data-icon="chevron"></i></div>
+<div class="select"><i data-icon="code"></i><select id="lang" aria-label="Filter by language"><option value="">All languages</option></select><i data-icon="chevron"></i></div>
+<div class="select"><i data-icon="sort"></i><select id="order" aria-label="Sort packages"><option value="area">Recommended</option><option value="name">Name A–Z</option><option value="new">Newest first</option><option value="size">Largest first</option></select><i data-icon="chevron"></i></div>
+<div class="toggle"><button data-icon="list" id="list" title="List view" aria-label="List view"></button><button data-icon="grid" id="grid" title="Grid view" aria-label="Grid view"></button></div>
+</div>
+</div>
+<div id="info" hidden></div>
+<div id="results" aria-live="polite"></div>
+<footer><span id="summary"></span><button id="export" class="textBtn"><i data-icon="sheet"></i>Export CSV</button></footer>
+</div>
+<div class="ownerBar" role="contentinfo">© 2027 Chinta Rahul Reddy</div>
+</main>
+<nav class="pocket" aria-label="Quick navigation">
+<button type="button" id="quickHome"><i data-icon="grid"></i>Home</button>
+<button type="button" id="quickLibrary"><i data-icon="folder"></i>Library</button>
+<button type="button" id="quickLVS"><i data-icon="chip"></i>LVS</button>
+<button type="button" id="quickRun"><i data-icon="terminal"></i>Run</button>
+<button type="button" id="quickMenu" aria-haspopup="true" aria-controls="side" aria-expanded="false"><i data-icon="menu"></i>More</button>
+</nav>
+</div>
+<dialog id="popup" aria-labelledby="popTitle">
+<div class="dlgHead"><h2 id="popTitle"></h2><button class="plain close" aria-label="Close dialog" data-icon="x"></button></div>
+<div id="popBody"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="./_web/catalog.js"></script>
+<script src="./_web/labs.js"></script>
+<script src="./_web/main.js"></script>
+<script src="./_web/workspace.js"></script>
+<script src="./_web/measures.js"></script>
+<script src="./_web/studio.js"></script>
+<script src="./_web/layout-view.js"></script>
+<script src="./_web/run.js"></script>
+<script src="./_web/pdklib.js"></script>
+<script src="./_web/pdk.js"></script>
+<script src="./_web/ppalib.js"></script>
+<script src="./_web/ppa.js"></script>
+<script src="./_web/pvlib.js"></script>
+<script src="./_web/pv.js"></script>
+<script src="./_web/rules-engine.js"></script>
+<script src="./_web/rules.js"></script>
+<script src="./_web/extract-engine.js"></script>
+<script src="./_web/extract.js"></script>
+<script src="./_web/hierarchy-engine.js"></script>
+<script src="./_web/hierarchy.js"></script>
+<script src="./_web/matching-engine.js"></script>
+<script src="./_web/matching.js"></script>
+<script src="./_web/academy-engine.js"></script>
+<script src="./_web/academy.js"></script>
+<script src="./_web/projects-engine.js"></script>
+<script src="./_web/projects.js"></script>
+<script src="./_web/field-core.js"></script>
+<script src="./_web/field.js"></script>
+<script src="./_web/department-core.js"></script>
+<script src="./_web/workbench40.js"></script>
+<script src="./_web/department.js"></script>
+<script>refresh();</script>
+<script src="./_web/work99.js"></script>
+<script src="./_web/studio99.js"></script>
+<script src="./_web/lexicon150.js"></script>
+<script src="./_web/engine150.js"></script>
+<script src="./_web/exercises150.js"></script>
+<script src="./_web/dimensions150.js"></script>
+<script src="./_web/qualification150.js"></script>
+<script src="./_web/advanced-engine.js"></script>
+<script src="./_web/advanced-projects.js"></script>
+<script src="./_web/advanced.js"></script>
+<script src="./_web/professional/fab.js"></script>
+<script src="./_web/professional/corners.js"></script>
+<script src="./_web/pro16.js"></script>
+<script src="./_web/final17/company.js"></script>
+<script src="./_web/final17/experiments.js"></script>
+<script src="./_web/final17/academy.js"></script>
+<script src="./_web/surface.js"></script>
+<script src="./_web/filters.js"></script>
+<script src="./_web/appearance.js"></script>
+<script src="./_web/effects.js"></script>
+</body>
+</html>

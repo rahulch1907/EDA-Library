@@ -1,0 +1,4 @@
+AREA_0006, AREA_0004
+
+AREA_0006 · 7501 nm² should flag
+AREA_0004 · 8009 nm² should flag

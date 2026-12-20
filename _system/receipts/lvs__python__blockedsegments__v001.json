@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__BlockedSegments__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "BlockedSegments",
+  "version": "v001",
+  "path": "01_LVS/Python/BlockedSegments/LVS__Python__BlockedSegments__v001.zip",
+  "bytes": 2727,
+  "sha256": "d47e6258e2a3e8412f55c345275905c0d3c65900ae0990771389ab221b88fe5e",
+  "added": "2026-12-17",
+  "description": "Measure surviving length for one channel interval after subtracting one exclusion interval in nm.",
+  "source": "EDA Library v8"
+}

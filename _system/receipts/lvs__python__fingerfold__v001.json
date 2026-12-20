@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__FingerFold__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "FingerFold",
+  "version": "v001",
+  "path": "01_LVS/Python/FingerFold/LVS__Python__FingerFold__v001.zip",
+  "bytes": 2862,
+  "sha256": "4aaf9a8b5be0f5f20d2cc5e5e5346b184bcb034597ca748f863ee61bcddd83ab",
+  "added": "2026-12-16",
+  "description": "Sum per-finger widths in nm with common multiplicity. Model, length and connections must agree.",
+  "source": "EDA Library v3"
+}

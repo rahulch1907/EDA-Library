@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__RootIsolation__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "RootIsolation",
+  "version": "v001",
+  "path": "01_LVS/Python/RootIsolation/LVS__Python__RootIsolation__v001.zip",
+  "bytes": 4117,
+  "sha256": "4b2df0fc446d1167414ebad944a08a832fd5c8481ec39e90a8ab498f9230477e",
+  "added": "2026-12-18",
+  "description": "Count extra roots after excluding named test roots. Called is the number of distinct defined masters referenced by another cell.",
+  "source": "EDA Library v12"
+}

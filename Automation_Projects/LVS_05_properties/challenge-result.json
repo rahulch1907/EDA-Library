@@ -1,0 +1,52 @@
+{
+  "project": "properties",
+  "summary": "Same-path MOS audit · exact W, L, M and NF",
+  "flags": 3,
+  "evidence": [
+    [
+      "OK",
+      "MP · W",
+      "600 → 600 nm · 0%"
+    ],
+    [
+      "Delta",
+      "MP · L",
+      "80 → 90 nm · 12.5%"
+    ],
+    [
+      "OK",
+      "MP · M",
+      "1 → 1 · 0%"
+    ],
+    [
+      "OK",
+      "MP · NF",
+      "1 → 1 · 0%"
+    ],
+    [
+      "Terminals",
+      "MN",
+      "Y A VSS VSS → Y A VSS VDD"
+    ],
+    [
+      "OK",
+      "MN · W",
+      "300 → 300 nm · 0%"
+    ],
+    [
+      "Delta",
+      "MN · L",
+      "80 → 90 nm · 12.5%"
+    ],
+    [
+      "OK",
+      "MN · M",
+      "1 → 1 · 0%"
+    ],
+    [
+      "OK",
+      "MN · NF",
+      "1 → 1 · 0%"
+    ]
+  ]
+}

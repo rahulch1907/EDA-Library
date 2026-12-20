@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__RevisionMix__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "RevisionMix",
+  "version": "v001",
+  "path": "01_LVS/Python/RevisionMix/LVS__Python__RevisionMix__v001.zip",
+  "bytes": 4052,
+  "sha256": "408196f6b271374ce38b1be3b75496ba846b95288a4fc3768013b50860d409db",
+  "added": "2026-12-18",
+  "description": "Subtract current and explicitly approved legacy calls from total calls. The two approved lists are disjoint.",
+  "source": "EDA Library v12"
+}

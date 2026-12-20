@@ -1,0 +1,4 @@
+ENCLOSE_0006, ENCLOSE_0001
+
+ENCLOSE_0006 · 83 nm should flag
+ENCLOSE_0001 · 85 nm should flag

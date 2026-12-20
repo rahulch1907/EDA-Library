@@ -1,0 +1,11 @@
+layer_map 1 -datatype 0 100;
+layer_def ACTIVE 100;
+layer_map 2 -datatype 0 102;
+layer_def POLY 102;
+layer_map 4 -datatype 0 104;
+layer_def NIMP 104;
+layer_map 5 -datatype 0 106;
+layer_def PIMP 106;
+and ACTIVE POLY G;
+cat NIMP PIMP TAGS;
+not G TAGS OUT;

@@ -1,0 +1,13 @@
+{
+  "key": "LVS__KLayout__GateExtraction__v001",
+  "area": "LVS",
+  "tool": "KLayout",
+  "name": "GateExtraction",
+  "version": "v001",
+  "path": "01_LVS/KLayout/GateExtraction/LVS__KLayout__GateExtraction__v001.zip",
+  "bytes": 12545,
+  "sha256": "0651c7f4c4aeed277069e662184198639f9b5ba7a0592cd457ab81e3274f36c0",
+  "added": "2026-12-16",
+  "description": "Python connectivity example with SKY130 NAND and NOR cells. Requires the klayout Python package.",
+  "source": "Layer Lab v16"
+}

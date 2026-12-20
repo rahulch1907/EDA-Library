@@ -1,0 +1,8 @@
+Require full pin support
+
+Select whole PIN rectangles completely covered by the union of M1 using @inside.
+
+Hint
+A fully supported pin leaves no remainder after subtracting all M1 geometry.
+
+The split landing tests collective coverage. No individual plate contains the full pin but their union does. This test requires no extra enclosure margin.

@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__PolaritySplit__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "PolaritySplit",
+  "version": "v001",
+  "path": "01_LVS/Python/PolaritySplit/LVS__Python__PolaritySplit__v001.zip",
+  "bytes": 4101,
+  "sha256": "ca0aa57d864c98b4c4f1132a52b59e577889389fc2e57e8a9516f4fdb6fdf5dc",
+  "added": "2026-12-18",
+  "description": "Count channels without exactly one polarity. The two tag counts both include dual-tagged channels.",
+  "source": "EDA Library v12"
+}

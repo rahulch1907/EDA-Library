@@ -1,0 +1,1 @@
+Result (pins) = 2

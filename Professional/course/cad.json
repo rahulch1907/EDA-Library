@@ -1,0 +1,611 @@
+{
+  "sources": [
+    {
+      "title": "Bash manual • Pipelines and PIPESTATUS",
+      "url": "https://manpages.debian.org/trixie/bash/bash.1.en.html"
+    },
+    {
+      "title": "GNU tee • Linux manual page",
+      "url": "https://man7.org/linux/man-pages/man1/tee.1.html"
+    },
+    {
+      "title": "Yosys • Command line driver and script options",
+      "url": "https://github.com/YosysHQ/yosys/blob/main/kernel/driver.cc"
+    },
+    {
+      "title": "Python • Subprocess management",
+      "url": "https://docs.python.org/3/library/subprocess.html"
+    },
+    {
+      "title": "Tcl • Iteration with foreach",
+      "url": "https://manpages.debian.org/testing/tcl8.6-doc/foreach.3tcl.en.html"
+    },
+    {
+      "title": "Tcl • File names and paths",
+      "url": "https://manpages.debian.org/testing/tcl8.6-doc/file.3tcl.en.html"
+    },
+    {
+      "title": "OpenROAD API • LEF, DEF and database commands",
+      "url": "https://openroad.readthedocs.io/en/latest/main/openroad/README.html"
+    },
+    {
+      "title": "Python • Regular expression operations",
+      "url": "https://docs.python.org/3/library/re.html"
+    },
+    {
+      "title": "Python • Decimal arithmetic",
+      "url": "https://docs.python.org/3/library/decimal.html"
+    },
+    {
+      "title": "Git • Automating a bisection",
+      "url": "https://git-scm.com/docs/git-bisect"
+    },
+    {
+      "title": "Slurm • Job array support",
+      "url": "https://slurm.schedmd.com/job_array.html"
+    },
+    {
+      "title": "Slurm • sbatch resource requests",
+      "url": "https://slurm.schedmd.com/sbatch.html"
+    },
+    {
+      "title": "OpenROAD • Running the application",
+      "url": "https://openroad.readthedocs.io/en/latest/main/README.html"
+    },
+    {
+      "title": "Slurm • Job state codes",
+      "url": "https://slurm.schedmd.com/job_state_codes.html"
+    },
+    {
+      "title": "Slurm • sacct job accounting",
+      "url": "https://slurm.schedmd.com/sacct.html"
+    },
+    {
+      "title": "GitHub Actions • Workflow syntax",
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+    },
+    {
+      "title": "GitHub Actions • Expressions and status checks",
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/expressions"
+    },
+    {
+      "title": "GitHub • Upload Artifact action",
+      "url": "https://github.com/actions/upload-artifact"
+    },
+    {
+      "title": "GNU time • Linux manual page",
+      "url": "https://man7.org/linux/man-pages/man1/time.1.html"
+    },
+    {
+      "title": "Linux kernel • Control Group v2",
+      "url": "https://www.kernel.org/doc/html/latest/admin-guide/cgroup-v2.html"
+    },
+    {
+      "title": "OpenROAD Flow Scripts • Metrics and regression checks",
+      "url": "https://openroad-flow-scripts.readthedocs.io/en/latest/contrib/Metrics.html"
+    },
+    {
+      "title": "AMD Vivado • Design Analysis and Closure Techniques, UG906",
+      "url": "https://docs.amd.com/api/khub/documents/GXhIH1R_iGWgQPbwuquDZg/content#page=32"
+    }
+  ],
+  "modules": [
+    {
+      "title": "Preserve synthesis failures in a Bash pipeline",
+      "lesson": "A batch wrapper often mirrors a synthesis log to a terminal and a file. Bash normally reports the last pipeline command’s status, so a healthy logger can hide failed synthesis. Enable pipefail for the rightmost nonzero status and capture PIPESTATUS immediately to preserve each command’s result. A subsequent command overwrites that array. The simulated Linux run below records both streams and gives a tool failure priority over a logging failure. The wrapper intentionally leaves errexit off while collecting evidence.",
+      "evidence": "#!/usr/bin/env bash\nset -o pipefail\nrun=\"trial 07\"\nmkdir -p \"$run\" || exit 70\nyosys -s flow.ys 2>&1 | tee \"$run/synth.log\"\nrc=(\"${PIPESTATUS[@]}\")\n# Simulated pipeline statuses in command order\n# run A   3 0\n# run B   3 1\n# run C   0 1\n(( rc[0] == 0 )) || exit \"${rc[0]}\"\nexit \"${rc[1]}\"",
+      "refs": [
+        0,
+        1,
+        2
+      ],
+      "tasks": [
+        {
+          "ask": "For run A, what would the pipeline itself return with pipefail disabled? Enter the integer status.",
+          "answer": [
+            "0"
+          ],
+          "why": "The last process is tee, which succeeded with status 0.",
+          "deliverable": "Pipe a failing Bash subshell through tee in a temporary directory and record the status with pipefail disabled."
+        },
+        {
+          "ask": "For run B, what is the pipeline status with pipefail enabled, before the wrapper selects an exit code? Enter an integer.",
+          "answer": [
+            "1"
+          ],
+          "why": "Both commands fail. The rightmost failure belongs to tee and has status 1.",
+          "deliverable": "Capture the pipeline status and both per-command statuses in a single Bash array assignment."
+        },
+        {
+          "ask": "What final status does the wrapper send to the scheduler in run B? Enter an integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "The arithmetic test is false because rc[0] is 3. The first exit therefore sends 3.",
+          "deliverable": "Build a four-row test table covering success, tool failure, logger failure and simultaneous failure."
+        },
+        {
+          "ask": "In run C, which zero-based index of rc contains the failing status? Enter an integer.",
+          "answer": [
+            "1"
+          ],
+          "why": "The second command is tee. Its nonzero status occupies index 1.",
+          "deliverable": "Add a diagnostic that prints the logger status to standard error when it fails."
+        },
+        {
+          "ask": "Which redirection sends Yosys diagnostics through the pipe along with standard output? Enter only the shell token.",
+          "answer": [
+            "2>&1"
+          ],
+          "why": "Bash connects standard output to the pipe first. The redirection duplicates that descriptor onto standard error.",
+          "deliverable": "Send distinct markers to both output streams and verify which lines reach the quoted log path."
+        }
+      ]
+    },
+    {
+      "title": "Launch a bounded Python synthesis job",
+      "lesson": "Drive a tool with a sequence of arguments so a path containing spaces stays intact. In Python, subprocess.run waits for the child and returns a CompletedProcess on success. With check enabled, nonzero exits raise CalledProcessError. Timeouts raise TimeoutExpired after the direct child is killed and reaped. Record the working directory, exact argument vector and deadline together. This illustrative Linux job writes output directly to a file to keep large synthesis logs out of the parent process’s memory.",
+      "evidence": "import subprocess\nfrom pathlib import Path\nwork = Path(\"/runs/core 2\")\nargv = [\"yosys\", \"-s\", \"scripts/map cells.ys\"]\nbudget_s, cleanup_s = 900, 75\nwith (work / \"map.log\").open(\"w\") as log:\n    result = subprocess.run(\n        argv, cwd=work, stdout=log, stderr=subprocess.STDOUT,\n        check=True, timeout=budget_s - cleanup_s)\n# Trial A exits 2 at 18 s\n# Trial B keeps running past 900 s unless stopped",
+      "refs": [
+        2,
+        3
+      ],
+      "tasks": [
+        {
+          "ask": "How many argument vector elements, including the executable, reach the operating system? Enter an integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "The list contains the executable, one option and a single script name containing a space.",
+          "deliverable": "Use a short Python child that prints repr of sys.argv to verify how a path with spaces travels."
+        },
+        {
+          "ask": "Which absolute script path does the child resolve on Linux? Enter the plain path without quotes.",
+          "answer": [
+            "/runs/core 2/scripts/map cells.ys"
+          ],
+          "why": "The child runs in /runs/core 2 and the script argument is relative to that directory.",
+          "deliverable": "Add a preflight check for the resolved script and log the full path on failure."
+        },
+        {
+          "ask": "What timeout does run receive? Enter whole seconds as a number.",
+          "answer": [
+            "825"
+          ],
+          "why": "The wrapper reserves 75 seconds for cleanup from the 900-second budget.",
+          "deliverable": "Write a tiny timeout test with a sleeping child and measure the total elapsed wall time."
+        },
+        {
+          "ask": "Which exception reports trial A? Enter the Python class name.",
+          "answer": [
+            "CalledProcessError",
+            "subprocess.CalledProcessError"
+          ],
+          "why": "A nonzero exit with check=True raises CalledProcessError. Its returncode carries the value 2.",
+          "deliverable": "Catch the nonzero exit separately and save the command, status and log location in a JSON record."
+        },
+        {
+          "ask": "Which exception should the wrapper handle for trial B when the timeout expires? Enter the Python class name.",
+          "answer": [
+            "TimeoutExpired",
+            "subprocess.TimeoutExpired"
+          ],
+          "why": "The child outlives the 825-second timeout. Python stops the child and raises TimeoutExpired.",
+          "deliverable": "Design a timeout record that preserves the partial log and marks the run incomplete before artifact collection."
+        }
+      ]
+    },
+    {
+      "title": "Build an OpenROAD checkpoint with Tcl",
+      "lesson": "OpenROAD can reconstruct a placed block from technology LEF, macro LEF and DEF, then save an OpenDB checkpoint. Read technology definitions before the macros that depend on them. Keep filenames as Tcl list elements and use file join to construct each path. Braces preserve embedded spaces during list parsing. The example uses synthetic filenames and assumes an existing output directory. For a reproducible checkpoint, save the ordered input manifest, tool build and source revision beside the database.",
+      "evidence": "set root {/lab/core kit}\nset block fuse\nset macros {logic.lef {ram bank.lef} io.lef}\nread_lef -tech [file join $root layers.lef]\nforeach leaf $macros {\n    read_lef -library [file join $root $leaf]\n}\nread_def [file join $root ${block}.def]\nwrite_db [file join out ${block}.odb]",
+      "refs": [
+        4,
+        5,
+        6
+      ],
+      "tasks": [
+        {
+          "ask": "How many read_lef calls execute if the whole script succeeds? Enter an integer.",
+          "answer": [
+            "4"
+          ],
+          "why": "One call loads technology and three calls load macros. The braced RAM filename is a single list element.",
+          "deliverable": "Use tclsh with a stub read_lef procedure that records its arguments, then inspect the call count."
+        },
+        {
+          "ask": "What absolute path reaches the second read_lef -library call on Linux? Enter the path without Tcl quoting.",
+          "answer": [
+            "/lab/core kit/ram bank.lef"
+          ],
+          "why": "The second list element is ram bank.lef. Tcl substitutes the resulting file join value as one argument.",
+          "deliverable": "Print the path and argument count for an added macro named pll analog.lef."
+        },
+        {
+          "ask": "Which read_lef flag requests the technology portion alone? Enter the exact option including its leading dash.",
+          "answer": [
+            "-tech"
+          ],
+          "why": "The first LEF supplies routing layers through the explicit -tech switch.",
+          "deliverable": "Prepare a manifest separating routing layers from macro definitions and record their read order."
+        },
+        {
+          "ask": "What is the exact relative checkpoint path passed to write_db? Enter the path without quotes.",
+          "answer": [
+            "out/fuse.odb"
+          ],
+          "why": "The braced variable name expands to fuse and the extension stays literal. file join adds the output directory.",
+          "deliverable": "Extend the output path with a run identifier and create the directory before writing the checkpoint."
+        },
+        {
+          "ask": "Which OpenROAD command restores the saved checkpoint in a fresh session? Enter only the command name.",
+          "answer": [
+            "read_db"
+          ],
+          "why": "The saved OpenDB database can be reopened with read_db without replaying the LEF and DEF imports.",
+          "deliverable": "Write a restore script and compare the original and reopened block names and instance counts."
+        }
+      ]
+    },
+    {
+      "title": "Parse timing summaries without hiding bad data",
+      "lesson": "A report parser needs an explicit contract for scope, units and missing values. The synthetic exporter below emits one setup slack per endpoint, with each row carrying its own unit. Python fullmatch checks the entire line. Convert accepted decimal strings to picoseconds before comparing them, using 1 ns = 1000 ps. Worst slack is the minimum, and total negative slack sums only negative endpoint slacks. Keep malformed data visible because an incomplete endpoint set can make a regression look healthy.",
+      "evidence": "import re\nfrom decimal import Decimal\nrow = re.compile(r\"(\\w+) ([+-]?\\d+(?:\\.\\d+)?) (ps|ns)\")\ndef decode(line):\n    m = row.fullmatch(line.strip())\n    if m is None:\n        return None\n    return m[1], Decimal(m[2]) * (1000 if m[3] == \"ns\" else 1)\nlines = [\"Q0 -0.042 ns\", \"Q1 8 ps\", \"Q2 -7.5 ps\",\n         \"Q3 -0.012 ns\", \"Q4 N/A ps\", \"Q5 -2 ps OLD\"]",
+      "refs": [
+        7,
+        8,
+        20,
+        21
+      ],
+      "tasks": [
+        {
+          "ask": "How many input lines return None when passed individually to decode? Enter an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "Q4 lacks a numeric slack and Q5 has trailing text beyond the allowed unit.",
+          "deliverable": "Write a rejection log that includes a one-based row number and the original text for each failed match."
+        },
+        {
+          "ask": "Which valid endpoint sets the worst setup slack? Enter its endpoint ID.",
+          "answer": [
+            "Q0"
+          ],
+          "why": "Q0 has −42 ps. The other valid values are 8, −7.5 and −12 ps.",
+          "deliverable": "Sort accepted records by normalized slack and include the source unit in the debug output."
+        },
+        {
+          "ask": "What signed value does decode produce for Q3 after unit conversion? Enter the exact number in ps.",
+          "answer": [
+            "-12"
+          ],
+          "why": "Multiplying −0.012 ns by 1000 gives −12 ps.",
+          "deliverable": "Test that equivalent Q3 records in ps and ns produce equal Decimal values."
+        },
+        {
+          "ask": "Using only accepted rows, what is the provisional total negative slack? Enter signed ps to one decimal place.",
+          "answer": [
+            "-61.5"
+          ],
+          "why": "The sum is −42 − 7.5 − 12 = −61.5 ps. Q1 has positive slack and contributes zero.",
+          "deliverable": "Implement the provisional sum and mark it incomplete whenever any required endpoint is absent."
+        },
+        {
+          "ask": "Assume Q0 through Q5 are all required. What fraction have valid measurements? Enter a percentage rounded to two decimals without the percent sign.",
+          "answer": [
+            "66.67"
+          ],
+          "why": "Four of six endpoints have usable values, giving 100 × 4 / 6 = 66.67% after rounding.",
+          "deliverable": "Add a duplicate Q1 record and verify that coverage counts distinct required endpoints only."
+        }
+      ]
+    },
+    {
+      "title": "Bisect a placement regression in Git",
+      "lesson": "Git bisect narrows the interval between a known good revision and a known bad one. An automated test should return 0 for a good revision, 1 for a measured regression in this harness and 125 when that revision cannot be tested. Keep the harness outside the changing checkout and hold tool build, input design, seed and thread count constant. This synthetic linear history assumes a single transition. A skipped revision near that transition can leave several possible first failures.",
+      "evidence": "git bisect start rev7 rev1\ngit bisect run /lab/check-placement\n# Harness policy for this exercise\n# bad if overflow_pct > 2.0\n# no measurement -> skip\n# tag   overflow_pct\n# rev1  0.9\n# rev2  1.2\n# rev3  2.0\n# rev4  missing\n# rev5  2.7\n# rev7  3.4",
+      "refs": [
+        9
+      ],
+      "tasks": [
+        {
+          "ask": "What status should the harness return for rev3 under this strict threshold? Enter an integer.",
+          "answer": [
+            "0"
+          ],
+          "why": "Overflow equal to 2.0% meets the limit. Only a higher value fails.",
+          "deliverable": "Write a threshold test for 1.99%, 2.00% and 2.01% and log each status."
+        },
+        {
+          "ask": "What exit status tells git bisect run that rev4 has no usable measurement? Enter an integer.",
+          "answer": [
+            "125"
+          ],
+          "why": "Git reserves 125 for a revision the test cannot classify.",
+          "deliverable": "Simulate a missing placement report and capture the harness exit status before invoking Git."
+        },
+        {
+          "ask": "Given every measurement shown and one transition, how many revisions remain possible as the first bad commit? Enter an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "The newest known good tag is rev3 and the oldest measured bad tag is rev5. The transition could start at rev4 or rev5.",
+          "deliverable": "Sketch the ordered tags and mark which interval still needs a reproducible run."
+        },
+        {
+          "ask": "If a replay gives rev4 an overflow of 2.1%, which tag first fails? Enter the tag only.",
+          "answer": [
+            "rev4"
+          ],
+          "why": "The replay exceeds 2.0%, while rev3 meets the limit. The measured transition is between those adjacent tags.",
+          "deliverable": "Prepare a paired rerun manifest for the two boundary revisions, including the placement seed."
+        },
+        {
+          "ask": "After saving the bisect log, which Git subcommand argument returns to the original checkout? Enter the single word after git bisect.",
+          "answer": [
+            "reset"
+          ],
+          "why": "git bisect reset ends the session and ordinarily restores its starting checkout.",
+          "deliverable": "In a disposable repository, save git bisect log to a file and verify that replay reconstructs your decisions."
+        }
+      ]
+    },
+    {
+      "title": "Size a Slurm array for an OpenROAD sweep",
+      "lesson": "An array index selects a run configuration, while a percent suffix limits simultaneous array elements. Within each element, request CPUs for one multithreaded process and pass that count to OpenROAD. For identical single-node jobs, estimate concurrency as the minimum of the array throttle and each resource pool divided by its per-job demand, rounding each quotient down. The synthetic exercise uses one shared node, fixed runtimes and no queue delay. The route.tcl script reads CASE_ID from the environment to choose its inputs and output folder.",
+      "evidence": "#!/usr/bin/env bash\n#SBATCH --array=0-17%6\n#SBATCH --nodes=1\n#SBATCH --ntasks=1\n#SBATCH --cpus-per-task=4\n#SBATCH --mem=12G\n#SBATCH --time=00:40:00\n#SBATCH --output=route-%A_%a.log\n# Available on one node for the entire sweep: 20 CPUs, 48 GiB\n# Each element takes 34 minutes including startup\nexport CASE_ID=\"$SLURM_ARRAY_TASK_ID\"\nopenroad -exit -threads \"$SLURM_CPUS_PER_TASK\" route.tcl",
+      "refs": [
+        10,
+        11,
+        12
+      ],
+      "tasks": [
+        {
+          "ask": "How many distinct array elements does this submission create? Enter an integer.",
+          "answer": [
+            "18"
+          ],
+          "why": "Indices 0 through 17 include both endpoints, giving 17 − 0 + 1 = 18.",
+          "deliverable": "Create a TSV mapping each array index to a unique block, corner and seed combination."
+        },
+        {
+          "ask": "How many threads does this script request from OpenROAD per element? Enter an integer.",
+          "answer": [
+            "4"
+          ],
+          "why": "Slurm exports the requested CPUs per task as 4 and the shell passes that value to -threads.",
+          "deliverable": "Add a startup log line that records CASE_ID and the value passed to -threads."
+        },
+        {
+          "ask": "Assuming the node can be shared and only the shown limits apply, how many elements can run simultaneously? Enter an integer.",
+          "answer": [
+            "4"
+          ],
+          "why": "The throttle allows six, CPUs allow floor(20 / 4) = five and memory allows floor(48 / 12) = four.",
+          "deliverable": "Tabulate the concurrency limits for memory requests of 8, 12 and 16 GiB while holding CPU demand fixed."
+        },
+        {
+          "ask": "Assuming immediate launches whenever resources free up, when does the last element finish? Enter whole minutes from the first launch.",
+          "answer": [
+            "170"
+          ],
+          "why": "Four elements fit at a time. The sweep needs ceil(18 / 4) = five waves at 34 minutes each, totaling 170 minutes.",
+          "deliverable": "Draw a schedule showing each launch wave and the unused slots in the final wave."
+        },
+        {
+          "ask": "If an element must reserve 3 minutes of its time limit for archiving, what is its maximum pre-archive runtime? Enter whole minutes.",
+          "answer": [
+            "37"
+          ],
+          "why": "The 40-minute limit applies separately to each element. Reserving three minutes leaves 37 minutes.",
+          "deliverable": "For array job 802 and task 9, resolve the Slurm log name and add it to a deadline-aware archival checklist."
+        }
+      ]
+    },
+    {
+      "title": "Classify farm failures before retrying",
+      "lesson": "Join accounting data to the tool summary by job and attempt. Slurm’s ExitCode separates the script status from the terminating signal, while the job state identifies conditions such as a timeout or node failure. A successful script can still produce unusable results. In this simulated policy, retry a node failure or a reported license shortage once, only on attempt one. Escalate memory and time limits for review. Require a complete report and zero violations before accepting any completed job.",
+      "evidence": "# Accounting query for the synthetic run\nsacct -j 701,702,703,704,705,706,707 -X -o JobID,State,ExitCode\n# Joined records, with local wrapper labels\n# ID   try state          exit  report      violations\n# 701   1  NODE_FAIL      0:0   missing     -\n# 702   1  OUT_OF_MEMORY  0:9   missing     -\n# 703   1  COMPLETED      0:0   complete    4\n# 704   1  TIMEOUT        0:15  missing     -\n# 705   2  FAILED         2:0   license     -\n# 706   1  COMPLETED      0:0   complete    0\n# 707   1  COMPLETED      0:0   missing     -",
+      "refs": [
+        13,
+        14
+      ],
+      "tasks": [
+        {
+          "ask": "Which job is eligible for an automatic retry under the stated policy? Enter its numeric ID.",
+          "answer": [
+            "701"
+          ],
+          "why": "The node failure occurred on attempt one. The license failure is already on attempt two.",
+          "deliverable": "Write a retry predicate and test it with node and license failures on both attempts."
+        },
+        {
+          "ask": "What terminating signal number is recorded for job 702? Enter the integer.",
+          "answer": [
+            "9"
+          ],
+          "why": "The second component of ExitCode records signal 9. The state supplies separate evidence for memory exhaustion.",
+          "deliverable": "Split each ExitCode into two integer fields and preserve both alongside the job state in a CSV."
+        },
+        {
+          "ask": "Which job finished with a complete report but failed the zero-violation gate? Enter its numeric ID.",
+          "answer": [
+            "703"
+          ],
+          "why": "Job 703 reports four violations despite a zero exit code and a completed state.",
+          "deliverable": "Attach a sample violation location and rule name to a design failure ticket for job 703."
+        },
+        {
+          "ask": "Which completed job must be held solely because its report is absent? Enter its numeric ID.",
+          "answer": [
+            "707"
+          ],
+          "why": "The missing report prevents verification even though the script returned success.",
+          "deliverable": "Create a test where a wrapper exits zero before writing a report and verify that publication is blocked."
+        },
+        {
+          "ask": "If every row represents a different required case, what percentage can be accepted immediately? Enter a number rounded to two decimals without the percent sign.",
+          "answer": [
+            "14.29"
+          ],
+          "why": "Only job 706 satisfies the completed state, complete report and zero violations. One of seven cases gives 14.29%.",
+          "deliverable": "Build a summary grouped by accepted, retryable, resource failure, exhausted retries, design failure and missing report."
+        }
+      ]
+    },
+    {
+      "title": "Collect regression artifacts in GitHub Actions",
+      "lesson": "A CI matrix runs combinations of designs and timing corners independently. Give each combination a unique artifact name so subsequent jobs can retrieve the correct evidence. Disable fail-fast during diagnosis to let sibling jobs finish. An upload step with always() can still run after a failed check, provided the runner is available. Decide how missing files affect the step. This illustrative job excerpt omits the runner declaration and earlier steps that create a separate out directory in each workspace.",
+      "evidence": "strategy:\n  fail-fast: false\n  max-parallel: 3\n  matrix:\n    block: [alu, spi, dma]\n    corner: [ss, ff]\nsteps:\n  - uses: actions/upload-artifact@v7\n    if: ${{ always() }}\n    with:\n      name: qor-${{ matrix.block }}-${{ matrix.corner }}\n      path: out/*.json",
+      "refs": [
+        15,
+        16,
+        17
+      ],
+      "tasks": [
+        {
+          "ask": "How many jobs does the matrix generate before accounting for failures? Enter an integer.",
+          "answer": [
+            "6"
+          ],
+          "why": "Three blocks crossed with two corners produce six jobs.",
+          "deliverable": "Expand the matrix into a table of all expected job and artifact names."
+        },
+        {
+          "ask": "With unlimited runners and identical job lengths, what is the minimum number of consecutive waves needed to run the matrix? Enter an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "The cap allows three jobs at once, so six jobs require two equal waves.",
+          "deliverable": "Estimate the completion time if five jobs take ten minutes and the last job launched takes eighteen."
+        },
+        {
+          "ask": "Which artifact name should the aggregate job request for the dma block at the ff corner? Enter only the resolved name.",
+          "answer": [
+            "qor-dma-ff"
+          ],
+          "why": "Substituting the block and corner into the name template gives qor-dma-ff.",
+          "deliverable": "Add a seed dimension to the matrix and revise the artifact template to prevent collisions."
+        },
+        {
+          "ask": "If the check immediately before upload fails and the runner remains available, which function in this fragment allows upload to run? Enter its name with parentheses.",
+          "answer": [
+            "always()"
+          ],
+          "why": "The status function always() evaluates to true after an earlier step fails.",
+          "deliverable": "Place a deliberate check failure in a test workflow and verify that its diagnostic JSON remains available."
+        },
+        {
+          "ask": "Which value of if-no-files-found should make an empty out/*.json match fail the upload? Enter the single configuration value.",
+          "answer": [
+            "error"
+          ],
+          "why": "The upload action warns by default. Setting if-no-files-found to error turns a missing match into a failed step.",
+          "deliverable": "Extend the upload configuration to reject missing files, retain reports for seven days and exclude raw design data."
+        }
+      ]
+    },
+    {
+      "title": "Profile wall time, CPU use and peak memory",
+      "lesson": "Compare matching routing runs on the same hardware with identical inputs. GNU time reports elapsed seconds, user and system CPU seconds, and peak resident memory. Average busy cores equal total CPU seconds divided by elapsed seconds. Divide again by allocated CPUs to obtain utilization of the reservation. For a multi-process job, check cgroup v2 memory.peak to capture the group and its descendants together. The synthetic measurements use a fresh cgroup per run. Repeat trials to distinguish reliable gains from timing noise.",
+      "evidence": "# Each run uses one allocated CPU per thread\n/usr/bin/time -o profile.txt -f '%e %U %S %M' \\\n  openroad -exit -threads \"$N\" route.tcl\n# Summary with separate cgroup v2 measurements\n# N  wall_s user_s sys_s  rss_KiB   group_peak_bytes\n# 2  480    780     60    6291456   7516192768\n# 4  300    960     60    7340032   8589934592\n# 8  240    1200   120    9437184  10737418240\n# 1 GiB = 1048576 KiB = 1073741824 bytes",
+      "refs": [
+        12,
+        18,
+        19
+      ],
+      "tasks": [
+        {
+          "ask": "For four threads, how many cores are busy on average? Enter a number rounded to one decimal place.",
+          "answer": [
+            "3.4"
+          ],
+          "why": "The process used 960 + 60 = 1020 CPU seconds in 300 elapsed seconds, averaging 3.4 cores.",
+          "deliverable": "Calculate busy cores at each thread count and plot them against allocated cores."
+        },
+        {
+          "ask": "What percentage of the eight-CPU reservation is used on average? Enter a number to two decimals without the percent sign.",
+          "answer": [
+            "68.75"
+          ],
+          "why": "Total CPU time is 1320 seconds. Dividing by 8 × 240 available CPU seconds and multiplying by 100 gives 68.75%.",
+          "deliverable": "Compare the reservation utilization against the percentage relative to a single CPU and explain the different denominators."
+        },
+        {
+          "ask": "What wall-time speedup does the eight-thread run achieve over the four-thread run? Enter the factor to two decimals without a suffix.",
+          "answer": [
+            "1.25"
+          ],
+          "why": "Speedup equals old elapsed time divided by new elapsed time, or 300 / 240 = 1.25.",
+          "deliverable": "Compare CPU-hours reserved by both configurations and assess the cost of saving one minute."
+        },
+        {
+          "ask": "What is the eight-thread process peak RSS? Enter the exact number in GiB.",
+          "answer": [
+            "9"
+          ],
+          "why": "The RSS field contains 9437184 KiB. Dividing by 1048576 KiB per GiB gives 9 GiB.",
+          "deliverable": "Extend the profiling output to retain the raw RSS, converted GiB and GNU time version."
+        },
+        {
+          "ask": "To cover the eight-thread group peak with 15% headroom, what whole-GiB request is needed? Round upward and enter an integer.",
+          "answer": [
+            "12"
+          ],
+          "why": "The cgroup peak is 10 GiB. Scaling by 1.15 gives 11.5 GiB, which rounds upward to 12 GiB.",
+          "deliverable": "Draft a memory request table for all three runs using group peaks and a consistent 15% margin."
+        }
+      ]
+    },
+    {
+      "title": "Gate a flow release with paired regressions",
+      "lesson": "Before promoting a flow revision, pair each case with a fixed baseline using the same design, corner, seed and technology inputs. Require a valid result for every expected case. Compare signed timing slacks by subtraction and positive costs by relative change, 100 × (candidate / baseline − 1). Apply each limit independently so gains elsewhere cannot hide a broken case. The synthetic release policy below allows small changes while requiring clean design rule checks. Keep the previous release available until every gate passes.",
+      "evidence": "# Three required cases, seed 17 and library kitA throughout\n# Each pair is baseline/candidate\n# case    setup_ps   area_um2     wall_s    DRC\n# alu_ss   26/16     2000/2020    200/220    0/0\n# spi_ff   10/-3     1500/1512    180/183    0/0\n# dma_ss   22/21     4000/4044    320/336    0/2\n# Candidate setup >= 0 ps and setup loss <= 10 ps\n# Area increase <= 1.0% and wall increase <= 10.0%\n# Candidate DRC count must be zero",
+      "refs": [
+        20
+      ],
+      "tasks": [
+        {
+          "ask": "What is the signed change in spi_ff setup slack, calculated as candidate minus baseline? Enter an integer in ps.",
+          "answer": [
+            "-13"
+          ],
+          "why": "The slack changes by −3 − 10 = −13 ps. The candidate also crosses below zero.",
+          "deliverable": "Write two independent timing checks so both absolute failure and excessive loss appear in the spi_ff report."
+        },
+        {
+          "ask": "By what percentage does dma_ss area increase? Enter a number rounded to two decimals without the percent sign.",
+          "answer": [
+            "1.10"
+          ],
+          "why": "The area increases by 44 square micrometers on a baseline of 4000, giving 100 × 44 / 4000 = 1.10%.",
+          "deliverable": "Implement the area limit with exact decimal arithmetic or integer cross multiplication and test values near 1%."
+        },
+        {
+          "ask": "What is the greatest permitted candidate wall time for alu_ss under the policy? Enter whole seconds.",
+          "answer": [
+            "220"
+          ],
+          "why": "A 10% allowance on 200 seconds gives 220 seconds. The inclusive bound accepts that exact runtime.",
+          "deliverable": "Create regression fixtures at 219, 220 and 221 seconds and verify the wall-time gate at the boundary."
+        },
+        {
+          "ask": "Which single case meets every gate? Enter the case ID.",
+          "answer": [
+            "alu_ss"
+          ],
+          "why": "The alu_ss row lands exactly on the loss, area and wall limits with positive slack and zero violations. The other rows fail timing or physical checks.",
+          "deliverable": "Build a case-by-gate table and record every failed condition, even after the first failure in a row."
+        },
+        {
+          "ask": "If only the dma_ss DRC count is corrected to zero, how many required cases still block promotion? Enter an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "The dma_ss area still exceeds its limit. The spi_ff timing failure also remains, leaving two blocking cases.",
+          "deliverable": "Draft a release decision that lists affected cases, required reruns, baseline revision and the evidence needed to unblock deployment."
+        }
+      ]
+    }
+  ]
+}

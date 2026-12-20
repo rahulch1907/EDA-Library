@@ -1,0 +1,8 @@
+Catch narrow tracks
+
+Flag each M1 rectangle whose shorter side is strictly below 120 nm. Edit the studio probe.
+
+Hint
+Inspect the 120 nm boundary. A legal track exactly at the limit must survive.
+
+The width probe uses isolated rectangles. The rotated case tests both dimensions. Equality and a one-nanometre change are separate controls.

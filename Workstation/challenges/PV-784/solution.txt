@@ -1,0 +1,13 @@
+B497, B501
+
+B495 → clear
+B496 → clear
+B497 → hold
+B498 → clear
+B499 → clear
+B500 → clear
+B501 → hold
+B502 → clear
+B503 → clear
+B504 → clear
+Full case PV34 uses 650 cells. Check the failing controls after repair.

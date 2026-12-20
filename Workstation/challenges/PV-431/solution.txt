@@ -1,0 +1,19 @@
+WIDTH_0007, WIDTH_0012, WIDTH_0008, WIDTH_0017, WIDTH_0005, WIDTH_0016, WIDTH_0015, WIDTH_0013, WIDTH_0010, WIDTH_0004, WIDTH_0014, WIDTH_0003, WIDTH_0011, WIDTH_0001, WIDTH_0009, WIDTH_0006, WIDTH_0002
+
+WIDTH_0007 · 284 nm should pass
+WIDTH_0012 · 284 nm should pass
+WIDTH_0008 · 311 nm should pass
+WIDTH_0017 · 284 nm should pass
+WIDTH_0005 · 285 nm should pass
+WIDTH_0016 · 244 nm should flag
+WIDTH_0015 · 285 nm should pass
+WIDTH_0013 · 336 nm should pass
+WIDTH_0010 · 285 nm should pass
+WIDTH_0004 · 283 nm should flag
+WIDTH_0014 · 283 nm should flag
+WIDTH_0003 · 300 nm should pass
+WIDTH_0011 · 241 nm should flag
+WIDTH_0001 · 205 nm should flag
+WIDTH_0009 · 283 nm should flag
+WIDTH_0006 · 220 nm should flag
+WIDTH_0002 · 284 nm should pass

@@ -1,0 +1,13 @@
+{
+  "key": "UTIL__Python__PackSources__v001",
+  "area": "UTIL",
+  "tool": "Python",
+  "name": "PackSources",
+  "version": "v001",
+  "path": "10_Utilities/Python/PackSources/UTIL__Python__PackSources__v001.py",
+  "bytes": 3348,
+  "sha256": "a900b8c4899c676617fa883c8c0da510e7dd96674e99ff79bc3d5df4b1530287",
+  "added": "2026-12-16",
+  "description": "Preview a personal source directory and save a new MINE package with --save. Filters out builds and logs.",
+  "source": "New utility"
+}

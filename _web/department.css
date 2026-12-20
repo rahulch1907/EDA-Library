@@ -1,0 +1,51 @@
+#opNav{--tint:#0c878b;font-weight:660}
+html.night #side #opNav{--signal:var(--aqua)}
+#fieldView .dTabs{margin:-5px 0 20px;flex-wrap:wrap;background:transparent;gap:6px;border:none;overflow:visible;padding:0}
+#fieldView .dTabs button{padding:10px 15px;flex:0 1 auto;border-radius:var(--pill)}
+#fieldView .dTabs button[aria-pressed=true]{background:var(--card);color:var(--accent);box-shadow:var(--shadow)}
+#fieldView .dMission{display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap;padding:clamp(22px,3vw,44px);color:var(--ink);border-radius:var(--large);box-shadow:var(--shadow);background:radial-gradient(65% 180% at 90% 0,#5ec9fa29,transparent 85%),linear-gradient(105deg,var(--card),var(--pale))}
+#fieldView .dMission .xStack{max-width:690px;gap:14px;flex:1 1 390px}
+#fieldView .dMission h2{font-size:clamp(1.52rem,2.4vw,2.16rem);letter-spacing:-.042em}
+#fieldView .dMission small{color:var(--accent);letter-spacing:.105em;font-size:.74rem;font-weight:750}
+#fieldView .dMission .aLine12{font-size:1rem;line-height:1.52;color:var(--body)}
+.dGauge{flex:0 0 auto;width:171px;aspect-ratio:1;display:grid;align-content:center;justify-items:center;border-radius:50%;background:radial-gradient(closest-side,var(--card) 81%,transparent 82%),conic-gradient(#28bf9c var(--fraction),#f37f80 0);box-shadow:var(--raised)}
+.dGauge strong{font-size:2.4rem;letter-spacing:-.06em;line-height:1.2}
+.dGauge span{font-size:.83rem;color:var(--muted)}
+.dMissions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.dMissions button{background:var(--soft);padding:9px 0;border-radius:13px;color:var(--body);font-size:.88rem;font-weight:620;transition:background-color .15s,transform .3s var(--spring)}
+.dMissions button.done{background:#26c69336}
+.dMissions button:hover{color:var(--accent);background:var(--pale);transform:translateY(-2px)}
+.dMissions button[aria-pressed=true]{background:var(--beam);color:white;box-shadow:var(--glow)}
+#fieldView .xSplit:has(.dBoard),#fieldView .xSplit:has(.rsEditor8){grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.dBoard{border-radius:20px;background:#10131d;overflow:hidden}
+.dBoard svg{vertical-align:middle;width:100%;height:clamp(350px,49vh,580px);touch-action:none;cursor:crosshair;user-select:none}
+.dBoard svg [data-id]{cursor:pointer}
+#fieldView .rsEditor8{border:none;background:#10121a;border-radius:18px;min-height:290px;flex:0 0 300px}
+#fieldView .rsEditor8 pre.rsGutter8{background:#191c28}
+#fieldView .v6msg{overflow-wrap:anywhere;white-space:normal}
+.dTriplet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:13px}
+.dStep{display:flex;align-items:center;gap:12px;cursor:grab;padding:12px 15px;background:var(--soft);border-radius:17px;flex-wrap:wrap}
+.dStep>.xStack{gap:0;flex:1 1 145px;overflow-wrap:anywhere}
+.dStep>strong{color:var(--accent);font-size:1.17rem}
+.dJoint{text-align:center;color:var(--muted);margin:-10px 0}
+.dDrop{border-radius:18px;background:var(--pale);font-weight:600;color:var(--accent);text-align:center;padding:19px 12px;font-size:.88rem}
+.dShelf{max-height:520px;overflow:auto;padding:3px}
+.dShelf .xFile{display:block;text-align:left;cursor:grab}
+.dShelf .xFile small{display:block;margin-top:5px}
+.dShelf .xFile svg{width:16px;height:16px;vertical-align:middle;margin-right:8px}
+.dPie svg{width:100%;max-height:265px}
+.dSwatch{width:12px;height:12px;display:inline-block;border-radius:50%}
+.dMeter{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dMeter:has(.v6msg:empty){display:none}
+#fieldView .xBanner .actions{max-width:100%}
+#fieldView .xBanner .vsel{max-width:min(100%,360px);text-overflow:ellipsis}
+#fieldView .pdTable td{max-width:480px;overflow-wrap:anywhere}
+#fieldView .pdTable td .textBtn{white-space:normal;overflow-wrap:anywhere;text-align:left}
+#fieldView .pdTable td:first-child .textBtn{min-width:min(12ch,27vw)}
+#fieldView .xSplit:has(.dBoard) .xGraph svg{min-width:380px}
+#fieldView .xSplit:has(.dBoard) .xGraph text.xTerm{font-weight:550}
+#fieldView .xPanel>.xStack>.xGraph svg text.xDeviceTitle{cursor:default}
+@media(max-width:1180px){#fieldView .xSplit:has(.dBoard),#fieldView .xSplit:has(.rsEditor8){grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.dGauge{width:128px}.dGauge strong{font-size:1.8rem}.dGauge span{font-size:.71rem}#fieldView .dTabs button{padding:9px 11px}#fieldView .dMission{gap:20px}#fieldView .xBanner .vsel{max-width:100%}.dStep>.xStack{flex:1 1 122px}}
+@media(max-width:530px){#fieldView .dMission{padding:20px}.dMission .dGauge{width:auto;aspect-ratio:auto;background:transparent;box-shadow:none;display:flex;gap:8px;align-items:baseline}.dGauge strong{font-size:1.18rem}.dGauge span{font-size:.9rem}#fieldView .dMission .xStack{gap:12px}.dBoard svg{height:350px}}
+@media(prefers-reduced-motion:reduce){.dMissions button{transition:none}}

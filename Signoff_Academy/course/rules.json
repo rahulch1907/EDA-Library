@@ -1,0 +1,1143 @@
+{
+  "sources": [
+    {
+      "title": "Siemens · Calibre Writing DRC/LVS Rules",
+      "url": "https://training.plm.automation.siemens.com/ilt/iltdescription.cfm?pID=239707-CN_____EDA__2026.2_1200"
+    },
+    {
+      "title": "KLayout · Layer operations, edge intersections and projection limits",
+      "url": "https://www.klayout.de/doc/about/drc_ref_layer.html"
+    },
+    {
+      "title": "KLayout · Connectivity across layers",
+      "url": "https://www.klayout.de/doc/manual/lvs_connect.html"
+    },
+    {
+      "title": "Siemens · Calibre eqDRC measurements and properties",
+      "url": "https://static.sw.cdn.siemens.com/siemens-disw-assets/public/2oLGdpDckPySdOtMnES2yu/en-US/82854_Siemens%20SW%20Calibre%20eqDRC%20FS%2082854%20F.pdf#page=2"
+    },
+    {
+      "title": "Siemens · Calibre TVF, compile time and runtime",
+      "url": "https://training.plm.automation.siemens.com/ilt/iltdescription.cfm?pID=234638________EDA__2025.3_1252"
+    },
+    {
+      "title": "Tcl · Dictionary commands",
+      "url": "https://www.tcl-lang.org/man/tcl8.6.13/TclCmd/dict.htm"
+    },
+    {
+      "title": "Tcl · Iterating through grouped values",
+      "url": "https://www.tcl-lang.org/man/tcl8.6.13/TclCmd/foreach.htm"
+    },
+    {
+      "title": "Tcl · Numeric expressions",
+      "url": "https://www.tcl-lang.org/man/tcl8.6.13/TclCmd/expr.htm"
+    },
+    {
+      "title": "Cadence · Writing Physical Verification Language rules",
+      "url": "https://community.cadence.com/cadence_blogs_8/b/cic/posts/physical-verification-language-rules-writer-new-online-course-is-out-now"
+    },
+    {
+      "title": "Cadence · Boolean operations in PVL",
+      "url": "https://support1.cadence.com/public/docs/content/20515951.html"
+    },
+    {
+      "title": "Cadence · Enclosure with enc",
+      "url": "https://support1.cadence.com/public/docs/content/20516173.html"
+    },
+    {
+      "title": "Cadence · External separation with exte",
+      "url": "https://support1.cadence.com/public/docs/content/20516169.html"
+    },
+    {
+      "title": "KLayout · Shielding in distance checks",
+      "url": "https://www.klayout.de/doc/manual/drc_runsets.html"
+    },
+    {
+      "title": "Cadence · Pegasus Results Viewer for DRC",
+      "url": "https://community.cadence.com/cadence_blogs_8/b/di/posts/pegasus-get-your-wings-pegasus-results-viewer"
+    },
+    {
+      "title": "PDAFlow Foundation · PXL in IC Validator runsets",
+      "url": "https://www.pdaflow.org/xpdk/docu/PXL_string.php?xmlitem=icvDrc"
+    },
+    {
+      "title": "Synopsys · IC Validator text options function",
+      "url": "https://www.synopsys.com/videos/ic-validator-functions-five.html"
+    },
+    {
+      "title": "Synopsys · IC Validator text net function",
+      "url": "https://www.synopsys.com/videos/ic-validator-functions-four.html"
+    },
+    {
+      "title": "Synopsys · IC Validator Layer Debugger",
+      "url": "https://www.synopsys.com/videos/drc-seven.html"
+    },
+    {
+      "title": "Synopsys · IC Validator WorkBench",
+      "url": "https://www.synopsys.com/implementation-and-signoff/physical-verification/icv-workbench.html"
+    },
+    {
+      "title": "Siemens · Filtering results in Calibre RVE",
+      "url": "https://blogs.sw.siemens.com/calibre/2019/01/14/simplify-your-life-with-calibre-rve-filters/"
+    },
+    {
+      "title": "Synopsys · IC Validator run options function",
+      "url": "https://www.synopsys.com/videos/ic-validator-functions.html"
+    },
+    {
+      "title": "Synopsys · Selecting IC Validator checks with run-only",
+      "url": "https://www.synopsys.com/videos/drc-thirteen.html"
+    },
+    {
+      "title": "Siemens · Rule deck comparison and results analysis",
+      "url": "https://blogs.sw.siemens.com/calibre/2015/05/19/rule-deck-comparison-doesnt-have-to-be-difficult/"
+    },
+    {
+      "title": "Tcl · Exact list searches",
+      "url": "https://www.tcl-lang.org/man/tcl8.6.13/TclCmd/lsearch.htm"
+    },
+    {
+      "title": "KLayout · Placement transformations",
+      "url": "https://www.klayout.de/doc/about/transformations.html"
+    }
+  ],
+  "modules": [
+    {
+      "title": "Calibre SVRF · Audit a macro with two layer roles",
+      "lesson": "Read a macro definition as a contract between each formal argument and its caller. Substitute one invocation at a time and keep a unique output name for each expansion. When two inputs are polygons, a type check alone can miss reversed operands. An asymmetric set difference and an independent area invariant reveal the mistake. These teaching fragments use pseudocode. The local rules and dimensions are synthetic.",
+      "evidence": "SVRF macro audit · pseudocode · all strips are 10 nm tall\ndefine REMAIN(subject,blocker,out) → out = subject NOT blocker\nM4 x=[0,90]     SLOT4 x=[65,110]\nM5 x=[0,140]    SLOT5 x=[80,100]\nA call REMAIN(M4,SLOT4,KEEP4)\nB call REMAIN(SLOT5,M5,KEEP5)\nC call REMAIN(M5,SLOT4,KEEP4)\nContract KEEPn = metal n outside its own slots\nReject duplicate outputs. Evaluate each row in isolation.",
+      "refs": [
+        0,
+        1
+      ],
+      "tasks": [
+        {
+          "ask": "In call A, what area survives in KEEP4? Enter integer nm².",
+          "answer": [
+            "650"
+          ],
+          "why": "The two strips share x from 65 to 90. Removing that overlap leaves 65 × 10 nm².",
+          "deliverable": "Draw the overlap and label the two regions that would exchange roles under operand reversal."
+        },
+        {
+          "ask": "Which formal argument in B receives M5? Enter its name.",
+          "answer": [
+            "blocker"
+          ],
+          "why": "M5 occupies the second position. That position defines the region removed from the subject.",
+          "deliverable": "Write a binding table for B and compare each role against the KEEP5 contract."
+        },
+        {
+          "ask": "How much area does B lose relative to a corrected KEEP5? Enter integer nm².",
+          "answer": [
+            "1200"
+          ],
+          "why": "SLOT5 lies inside M5, so B returns zero. Correcting the arguments gives (140 − 20) × 10 = 1200 nm².",
+          "deliverable": "Construct a partial overlap where B returns a nonzero but still incorrect result."
+        },
+        {
+          "ask": "Which output name collides when expanding C after A and B? Enter one identifier.",
+          "answer": [
+            "KEEP4"
+          ],
+          "why": "The third argument of A and C has the same spelling. Expansion should stop before either binding is trusted.",
+          "deliverable": "Design an output registry that reports both locations when two calls claim one name."
+        },
+        {
+          "ask": "After fixing B and removing C, how many disjoint strips does KEEP5 contain? Enter an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "The internal slot removes x from 80 to 100, leaving a left and a right strip.",
+          "deliverable": "Add a slot that touches the far end and predict its effect on area and component count."
+        }
+      ]
+    },
+    {
+      "title": "Calibre SVRF · Preserve source polygons across a Boolean mask",
+      "lesson": "Decide whether the next operation consumes whole objects or portions of objects. A region intersection cuts a conductor at the mask edge and may create an artificial line end. A topological selection preserves the original boundary. Build a test that distinguishes positive overlap from shared boundaries as well. Measure the output of each stage before blaming a downstream dimensional check for a new marker.",
+      "evidence": "SVRF intent · pseudocode · rectangles [xlo,xhi] × [ylo,yhi] nm\nHOT = [40,100] × [0,100]\nA = [20,55] × [10,20]\nB = [100,170] × [30,40]\nC = [45,66] × [55,65]\nCLIP = METAL AND HOT, retain positive area\nFULL = whole METAL shapes with positive HOT overlap\nTOUCH = whole METAL shapes sharing any point with HOT\nShort end test flags x spans below 20 nm on the chosen output.",
+      "refs": [
+        0,
+        1
+      ],
+      "tasks": [
+        {
+          "ask": "Which source ID enters TOUCH alone among the three outputs? Enter a letter.",
+          "answer": [
+            "B"
+          ],
+          "why": "B shares a vertical boundary at x = 100. Its intersection with HOT has zero area.",
+          "deliverable": "Shift B by one grid step to each side and tabulate membership in all three outputs."
+        },
+        {
+          "ask": "What is the summed CLIP area? Enter integer nm².",
+          "answer": [
+            "360"
+          ],
+          "why": "A contributes 15 × 10 and C contributes 21 × 10. B contributes zero.",
+          "deliverable": "Assign a source identifier to each surviving rectangle and reconstruct the area sum by identifier."
+        },
+        {
+          "ask": "For A, which new x coordinate becomes an artificial left edge after clipping? Enter integer nm.",
+          "answer": [
+            "40"
+          ],
+          "why": "The left limit moves inward from x = 20 to the left edge of HOT at 40.",
+          "deliverable": "Mark each CLIP edge as original or introduced by a mask boundary."
+        },
+        {
+          "ask": "Which output exactly implements a whole-object short end check limited to positive overlap? Enter the output name.",
+          "answer": [
+            "FULL"
+          ],
+          "why": "FULL keeps each original x span while enforcing the area test. TOUCH also admits an object with a shared edge alone.",
+          "deliverable": "Describe the layer contract a macro caller should supply for this rule."
+        },
+        {
+          "ask": "How many extra short ends does the CLIP test report compared with FULL? Count one per failing span.",
+          "answer": [
+            "1"
+          ],
+          "why": "Only A changes classification. Its span falls from 35 to 15 nm. C stays 21 nm long.",
+          "deliverable": "Create a mask adjustment that makes the clipped span of A land exactly on the threshold."
+        }
+      ]
+    },
+    {
+      "title": "Calibre SVRF · Recover connectivity after a via filter",
+      "lesson": "Treat connectivity as a graph built from named conductor islands and qualified contacts. Compute connected components before applying a spacing exception. A small cut filter can remove a remote bridge and change the net relationship of a pair whose coordinates never moved. Keep physical contact criteria separate from the policy for equal text labels. The fixture defines all links and a minimum area requirement for this exercise.",
+      "evidence": "SVRF connectivity model · pseudocode\nIslands on M1 = A B C D     islands on M2 = X Y\nEdges via_id(endpoints, overlap area nm²)\nv1(A-X,16)  v2(B-X,14)  v3(B-Y,9)  v4(C-Y,12)\nNo other links. A and D both carry label CLK. Labels never join islands.\nBASE uses area >= 9. TIGHT uses area >= 10.\nCheck distinct components only. Flag gap < 25 nm.\nPairs p(A,C,19) q(A,B,17) r(A,D,23) s(B,C,25)",
+      "refs": [
+        0,
+        2
+      ],
+      "tasks": [
+        {
+          "ask": "How many connected components does BASE build, including isolated islands? Enter an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "A reaches X, B, Y and C through the four vias. D is the second component.",
+          "deliverable": "Draw the spanning tree of the five connected islands and label its weakest overlap."
+        },
+        {
+          "ask": "Name the via whose removal separates B from Y under TIGHT. Enter its ID.",
+          "answer": [
+            "v3"
+          ],
+          "why": "Only v3 has area in the interval from 9 inclusive to 10 exclusive. Its removal cuts the sole path from B to Y.",
+          "deliverable": "Add a redundant via and show which path then survives the stricter filter."
+        },
+        {
+          "ask": "Which spacing pair newly violates after the cutoff changes? Enter its letter.",
+          "answer": [
+            "p"
+          ],
+          "why": "A and C separate electrically while their 19 nm gap stays below 25. Pair s also separates but its gap equals 25.",
+          "deliverable": "Trace both endpoints of p to their component IDs before and after filtering."
+        },
+        {
+          "ask": "Which BASE violation would disappear if equal labels incorrectly joined conductors? Enter the pair letter.",
+          "answer": [
+            "r"
+          ],
+          "why": "A and D are distinct islands 23 nm apart. A name-based join would exempt r.",
+          "deliverable": "Propose a disconnected same-label control and an independently verified connected control."
+        },
+        {
+          "ask": "With TIGHT fixed, what is the smallest integer threshold in nm that also flags s under the same strict comparator?",
+          "answer": [
+            "26"
+          ],
+          "why": "The distance on s is 25 nm and B and C are in separate components. The first integer limit greater than 25 is 26.",
+          "deliverable": "Prepare a three-distance boundary test while holding the contact graph constant."
+        }
+      ]
+    },
+    {
+      "title": "Calibre SVRF · Correlate compound predicates on the same edge pair",
+      "lesson": "An object can have a close neighbor at one end and a long parallel neighbor at the other. Combining polygon selections would satisfy both conditions using different witnesses. Carry a key for each candidate edge pair through the dimensional and topology filters. Intersect the passing keys, then reduce to the owner polygon for reporting. This order preserves the evidence needed to explain each compound result.",
+      "evidence": "Compound SVRF intent · pseudocode\nrow  owner  neighbor  gap_nm  projected_nm  same_net\nk1   U      A         16      21            0\nk2   U      B         26      70            0\nk3   V      C         19      50            1\nk4   V      D         20      40            0\nk5   W      E         21      39            0\nCLOSE = gap < 22 AND same_net = 0\nLONG = projected >= 40\nReport an owner if any single row passes CLOSE AND LONG.",
+      "refs": [
+        0,
+        1
+      ],
+      "tasks": [
+        {
+          "ask": "List the CLOSE row IDs in ascending order separated by commas.",
+          "answer": [
+            "k1,k4,k5"
+          ],
+          "why": "Rows k1, k4 and k5 have a small enough gap and cross nets. The net gate removes k3.",
+          "deliverable": "Write a two-column filter ledger recording the reason each rejected row drops out."
+        },
+        {
+          "ask": "Which row provides a complete witness under both predicates? Enter one row ID.",
+          "answer": [
+            "k4"
+          ],
+          "why": "k4 crosses nets, has a 20 nm gap and reaches the inclusive 40 nm projection limit.",
+          "deliverable": "Build an annotated pair sketch showing both measurements on the same contact region."
+        },
+        {
+          "ask": "Which extra owner appears if each predicate is reduced to owners before intersection? Enter one letter.",
+          "answer": [
+            "U"
+          ],
+          "why": "U acquires CLOSE from k1 and LONG from k2. No individual U row supplies both conditions.",
+          "deliverable": "Construct the two owner sets and mark the witness that supplied each membership."
+        },
+        {
+          "ask": "If LONG becomes strict at 40 nm, how many valid witnesses remain? Enter an integer.",
+          "answer": [
+            "0"
+          ],
+          "why": "The only complete row k4 lies on equality. The longer rows fail a different condition.",
+          "deliverable": "Write a regression assertion that catches a change in the projection comparator."
+        },
+        {
+          "ask": "Keeping all other W data fixed, how many additional projected nm would admit W? Enter an integer.",
+          "answer": [
+            "1"
+          ],
+          "why": "k5 already passes CLOSE. Raising 39 to 40 nm supplies its missing condition.",
+          "deliverable": "Add a second W edge and demonstrate why summing separate projections could create another false positive."
+        }
+      ]
+    },
+    {
+      "title": "Calibre eqDRC · Evaluate a measured spacing law on the grid",
+      "lesson": "An equation check can use measured quantities from the same candidate pair to compute a limit. Establish the physical units and cap each term exactly where the specification places the cap. A nonintegral limit on an integer grid requires careful comparison. Here an integer distance passes when it reaches the ceiling of the exact requirement. A separate continuous value helps reconstruct the decision during review.",
+      "evidence": "Synthetic eqDRC model · pseudocode · nm\nw = max(width_left,width_right)     p = common projected run\nL = 18 + min(6,max(0,w - 40)/4) + p/10\nFail when integer gap < exact L. All division is real.\nrow   left   right   p   gap\ne1    33     41      22  20\ne2    78     48      40  28\ne3    50     56      35  25\ne4    36     32      20  20",
+      "refs": [
+        0,
+        3
+      ],
+      "tasks": [
+        {
+          "ask": "What exact continuous limit applies to e1? Enter nm to two decimals.",
+          "answer": [
+            "20.45"
+          ],
+          "why": "The wider shape measures 41. Its contribution is 0.25 nm, so the limit is 18 + 0.25 + 2.2.",
+          "deliverable": "Express the comparison in scaled integer arithmetic by multiplying every term by 20."
+        },
+        {
+          "ask": "For e2, what contribution survives the width cap? Enter integer nm.",
+          "answer": [
+            "6"
+          ],
+          "why": "The wider side contributes (78 − 40)/4 = 9.5 before the 6 nm cap.",
+          "deliverable": "Plot the width term at 39, 40, 63, 64 and 65 nm to identify both slope changes."
+        },
+        {
+          "ask": "Which row would newly fail if the width cap were removed? Enter its ID.",
+          "answer": [
+            "e2"
+          ],
+          "why": "e2 passes exactly at 28 with the cap. Without it the requirement becomes 31.5. All other width terms are below the cap.",
+          "deliverable": "Prepare a paired regression test that distinguishes a missing cap from a missing width term."
+        },
+        {
+          "ask": "Keeping both widths and p fixed on e3, what minimum integer gap passes? Enter nm.",
+          "answer": [
+            "26"
+          ],
+          "why": "The requirement is 18 + 4 + 3.5 = 25.5 nm. Its first passing grid value is 26.",
+          "deliverable": "Record both the continuous deficit and the realizable repair for each failing row."
+        },
+        {
+          "ask": "At e4 widths and gap, what is the largest passing integer p in nm?",
+          "answer": [
+            "20"
+          ],
+          "why": "The width term vanishes. Solving 18 + p/10 ≤ 20 gives p ≤ 20.",
+          "deliverable": "Derive the maximum passing projection for a 52 nm wider side and a 24 nm gap."
+        }
+      ]
+    },
+    {
+      "title": "Calibre TVF · Generate symmetric and directional families",
+      "lesson": "Compile-time TVF can use Tcl to build a schedule before emitting SVRF. Decide which pairs are symmetric under operand exchange. A strict index ordering produces one row per unordered pair of distinct layers. A directional requirement can need both orders, even when two measurements share a distance. Inspect a schedule of names and operands before passing it to the emission stage. The example is standalone Tcl.",
+      "evidence": "# Tcl 8.6 scheduling fragment for a TVF generator\nset stack {M2 M3 M4 M5}\nset plan {}\nforeach a $stack {\n  foreach b $stack {\n    set i [lsearch -exact $stack $a]\n    set j [lsearch -exact $stack $b]\n    if {$i < $j && $j - $i <= 2} {\n      lappend plan ${a}_${b}\n    }\n  }\n}",
+      "refs": [
+        4,
+        6,
+        7,
+        23
+      ],
+      "tasks": [
+        {
+          "ask": "What is the third name appended to plan? Enter the exact identifier.",
+          "answer": [
+            "M3_M4"
+          ],
+          "why": "The M2 pass adds M2_M3 and M2_M4. The first accepted partner of M3 is M4.",
+          "deliverable": "Write the nested-loop trace for the first two outer iterations with both indices."
+        },
+        {
+          "ask": "Which unordered pair of distinct layers is absent solely because of the distance in stack indices? Use lower_upper format.",
+          "answer": [
+            "M2_M5"
+          ],
+          "why": "Indices 0 and 3 are three places apart. Every other increasing pair is within two steps.",
+          "deliverable": "Create an exception table that deliberately enables this pair without enabling self-pairs."
+        },
+        {
+          "ask": "For an eight-layer stack with the same guard, how many names append? Enter an integer.",
+          "answer": [
+            "13"
+          ],
+          "why": "Seven pairs differ by one index and six differ by two, giving 7 + 6 = 13.",
+          "deliverable": "Derive the count for a stack of n layers and a maximum offset of three."
+        },
+        {
+          "ask": "If only the first comparison changes to i <= j on the original stack, how many additional entries append? Enter an integer.",
+          "answer": [
+            "4"
+          ],
+          "why": "Each of the four self-pairs has zero offset and newly satisfies both comparisons.",
+          "deliverable": "Write an assertion that rejects every generated self-pair before text emission."
+        },
+        {
+          "ask": "For four layers, replacing the guard with 0 < abs(j − i) <= 2 in mathematical notation yields how many directed names? Enter an integer.",
+          "answer": [
+            "10"
+          ],
+          "why": "The original three adjacent pairs and two second-neighbor pairs now occur in both directions, giving 2 × 5.",
+          "deliverable": "Write the directional guard as two Tcl comparisons joined with logical AND and test its boundary."
+        }
+      ]
+    },
+    {
+      "title": "Calibre TVF · Resolve per-profile overrides before emission",
+      "lesson": "Keep process defaults in one dictionary and store overrides under a profile and a layer. A missing key and an explicit zero express different instructions in this exercise. Resolve the inherited value first, then apply the profile entry and decide whether to emit. Maintain an independent roster so a newly introduced layer with no default stops generation. Standalone Tcl makes these failure modes inexpensive to test.",
+      "evidence": "# Tcl 8.6 preflight for compile-time TVF, integer nm\nset base {M2 24 M3 30 M4 36 M5 42}\nset overrides {LOW {M3 0 M5 40} HIGH {M2 31 M4 48}}\nset schedule {}\nforeach p {LOW HIGH} {\n  foreach m {M2 M3 M4 M5} {\n    set d [dict get $base $m]\n    if {[dict exists $overrides $p $m]} {set d [dict get $overrides $p $m]}\n    if {$d > 0} {dict set schedule ${p}_${m} $d}\n  }\n}",
+      "refs": [
+        4,
+        5,
+        6
+      ],
+      "tasks": [
+        {
+          "ask": "Which profile-layer key is deliberately suppressed by a zero? Enter PROFILE_LAYER.",
+          "answer": [
+            "LOW_M3"
+          ],
+          "why": "The override exists and changes d from 30 to zero. The final positive-value test suppresses that entry.",
+          "deliverable": "Explain how a fallback based on the truth of the value would defeat this switch."
+        },
+        {
+          "ask": "What limit is scheduled for HIGH_M5? Enter integer nm.",
+          "answer": [
+            "42"
+          ],
+          "why": "The HIGH subdictionary supplies values for M2 and M4. M5 retains its base value of 42.",
+          "deliverable": "Make a provenance table identifying base and override entries for both profiles."
+        },
+        {
+          "ask": "How many keys in schedule inherit unmodified defaults? Enter an integer.",
+          "answer": [
+            "4"
+          ],
+          "why": "LOW inherits M2 and M4, and HIGH inherits M3 and M5. Each has a positive base limit.",
+          "deliverable": "Create a test that distinguishes an explicit override equal to a default from a genuinely inherited value."
+        },
+        {
+          "ask": "If the base M4 entry is deleted, which profile-layer lookup first halts the loop? Enter PROFILE_LAYER.",
+          "answer": [
+            "LOW_M4"
+          ],
+          "why": "The base lookup runs before overrides. LOW is visited first and reaches M4 after M2 and M3.",
+          "deliverable": "Draft a preflight that lists all missing base keys before attempting any generation."
+        },
+        {
+          "ask": "At gap 41 nm, how many scheduled entries fail a strict gap < d check? Enter an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "Only HIGH_M4 at 48 and HIGH_M5 at 42 exceed the probe. LOW_M5 has been reduced to 40.",
+          "deliverable": "Give each scheduled key two edge-case probe gaps and preserve the source profile in their names."
+        }
+      ]
+    },
+    {
+      "title": "Calibre TVF · Separate generated limits from measured branches",
+      "lesson": "Compile-time generation can compute a table from the selected process option. A width measured on a candidate belongs to the geometry evaluation phase. Encode disjoint width bands in the generated rules, then verify that every legal width chooses exactly one band. A configuration edit affects emitted constants even when layer names stay fixed. Archive the selected option, band table and probe decisions together.",
+      "evidence": "TVF to SVRF design model · pseudocode · integer nm\nCompile mode FAST sets delta = 0, SAFE sets delta = 3\nEmit bands (id, lower inclusive, upper exclusive, gap minimum)\nN [0,40)  18 + delta\nM [40,64) 22 + delta\nW [64,∞)  28 + delta\nEvaluate measured width w in its band, fail if gap < minimum\nProbes (w,gap) a(39,20) b(40,24) c(63,25) d(64,28)\nFault F changes only M upper bound to inclusive.",
+      "refs": [
+        4,
+        0,
+        7
+      ],
+      "tasks": [
+        {
+          "ask": "What ordered triple of minimum gaps does SAFE emit? Enter N,M,W as comma-separated integers in nm.",
+          "answer": [
+            "21,25,31"
+          ],
+          "why": "Adding three to each of 18, 22 and 28 yields the ordered table.",
+          "deliverable": "Sketch a generator that accepts a mode and rejects an unrecognized one before emitting bands."
+        },
+        {
+          "ask": "Which probe reaches the first width of the middle band? Enter one letter.",
+          "answer": [
+            "b"
+          ],
+          "why": "The lower endpoint 40 belongs to M. The N interval ends just before it.",
+          "deliverable": "Write the emitted band predicates and check their union over integer widths 0 through 80."
+        },
+        {
+          "ask": "How many probes change verdict when FAST becomes SAFE? Enter an integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "All pass FAST. Probes a, b and d miss their SAFE limits while c meets 25 exactly.",
+          "deliverable": "Prepare a two-mode verdict matrix with one numeric margin per cell."
+        },
+        {
+          "ask": "Under F, which probe is evaluated twice? Enter one letter.",
+          "answer": [
+            "d"
+          ],
+          "why": "The new M endpoint includes 64 and W begins at 64. Probe d now reaches both branches.",
+          "deliverable": "Choose a different gap at width 64 that makes both SAFE branches fail and explain duplicate reporting."
+        },
+        {
+          "ask": "For width 63, what is the largest integer gap that fails only SAFE? Enter nm.",
+          "answer": [
+            "24"
+          ],
+          "why": "The minimum changes from 22 to 25. The integers 22 through 24 separate the modes.",
+          "deliverable": "Design an equivalent distinguishing probe at the first W width and identify which constant it exercises."
+        }
+      ]
+    },
+    {
+      "title": "Pegasus PVL · Partition a layer before invoking rule macros",
+      "lesson": "PVL supports named rule blocks, reusable macros and conditional commands. Define a macro contract for each context, including the input region and the external report name. Where two regional masks overlap, write the priority order explicitly with Boolean operations. Verify that every piece of the source layer enters exactly one branch. Counting the sum of branch areas alone can hide a duplicated region balanced by a missing one.",
+      "evidence": "PVL macro plan · pseudocode · common height 8 nm\nM = [0,150]     HV = [10,75]     IO = [55,120]  along x in nm\nH = M AND HV\nI = (M AND IO) NOT HV\nR = M NOT (HV OR IO)\napply limit macro to (H,32,H_SP) (I,26,I_SP) (R,18,R_SP)\nEach local probe uses its branch limit in nm. Fail if gap < limit.\nProbe x=60 gap=28. Fault D removes NOT HV from I.",
+      "refs": [
+        8,
+        9
+      ],
+      "tasks": [
+        {
+          "ask": "Which report name owns the probe under the intended priority? Enter one identifier.",
+          "answer": [
+            "H_SP"
+          ],
+          "why": "At x = 60 both masks are present. Subtracting HV from I gives H exclusive ownership, and 28 falls below 32.",
+          "deliverable": "Show which branch would own the probe after reversing regional priority."
+        },
+        {
+          "ask": "What is the area of I after the priority subtraction? Enter integer nm².",
+          "answer": [
+            "360"
+          ],
+          "why": "IO spans 65 nm. The shared 20 nm belongs to H, leaving 45 × 8 = 360 nm².",
+          "deliverable": "Express the retained IO portion using a second, equivalent ordering of the Boolean operations."
+        },
+        {
+          "ask": "How many disconnected x intervals enter R? Enter an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "The mask union covers x from 10 through 120. The left and right ends of M remain separate.",
+          "deliverable": "Annotate both residual intervals with the rule identifier and applicable limit."
+        },
+        {
+          "ask": "Under D, how much does the sum of the three branch areas exceed M? Enter integer nm².",
+          "answer": [
+            "160"
+          ],
+          "why": "The overlap from 55 to 75 enters H and I. Its area is 20 × 8 = 160 nm².",
+          "deliverable": "Propose independent overlap and coverage assertions for the three branch layers."
+        },
+        {
+          "ask": "Under D at x = 60, what largest integer gap produces two report names? Enter nm.",
+          "answer": [
+            "25"
+          ],
+          "why": "Both conditions hold below the smaller limit, 26. The last integer gap satisfying both is 25.",
+          "deliverable": "Build a pair of witness gaps that distinguishes duplicate ownership from duplicate error emission."
+        }
+      ]
+    },
+    {
+      "title": "Pegasus PVL · Check alternative opposite-side enclosures",
+      "lesson": "In PVL, enc measures how a second layer encloses shapes on the first. A directional rule can permit either a horizontal or a vertical extension pattern. Evaluate all four margins on one cut before combining those alternatives. Counting any two long sides admits adjacent sides and misses the required opposition. Retain the cheaper repair direction and recheck neighboring spacing before using it.",
+      "evidence": "PVL enclosure policy · pseudocode · fully covered cuts\nFirst input CUT, second input LAND. Margins L R B T in nm.\nH requires [12,12,6,6]     V requires [6,6,12,12]\nPass H OR V. Each margin must reach its own minimum.\na  12  6   12  6\nb  7   7   13  12\nc  11  10  6   8\nd  12  12  6   6\nCost for one orientation = sum of max(0,required − actual) over sides.\nIndependent outward movements are allowed for this estimate.",
+      "refs": [
+        8,
+        10
+      ],
+      "tasks": [
+        {
+          "ask": "Which cut would pass an incorrect any-two-long-sides test but fail the required opposition test? Enter its letter.",
+          "answer": [
+            "a"
+          ],
+          "why": "The long sides of a are left and bottom. Its right side misses H and its top misses V.",
+          "deliverable": "Sketch the two valid templates and the adjacent-side trap with the same four margin values."
+        },
+        {
+          "ask": "Which orientation alone qualifies b? Enter H or V as the template ID.",
+          "answer": [
+            "V"
+          ],
+          "why": "Both horizontal margins reach 6 and the bottom and top reach 12. The 7 nm horizontal margins fall short of H.",
+          "deliverable": "Rotate b by a quarter turn and record how the margin vector and qualifying template change."
+        },
+        {
+          "ask": "How much total extension would c require under V? Enter integer nm.",
+          "answer": [
+            "10"
+          ],
+          "why": "Left and right already reach 6. Bottom needs 6 more and top needs 4 more.",
+          "deliverable": "Draw the expanded V landing and label which external neighbors require a spacing recheck."
+        },
+        {
+          "ask": "What is the least total outward movement to make c pass either template? Enter integer nm.",
+          "answer": [
+            "3"
+          ],
+          "why": "H needs 1 nm on the left and 2 on the right. V costs 10, so H is cheaper.",
+          "deliverable": "Add a one-nanometre right-side movement budget and recompute the feasible repair."
+        },
+        {
+          "ask": "A faulty combine step accepts only cuts meeting both templates. How many originally passing cuts does it lose? Enter an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "b passes V and d passes H. Neither satisfies both, so both valid cuts are lost.",
+          "deliverable": "Write the failure expression in terms of H-fail and V-fail sets and test it on all four cuts."
+        }
+      ]
+    },
+    {
+      "title": "Pegasus PVL · Split a projected run at an intervening shield",
+      "lesson": "PVL exte examines separation between exterior facing edges. Specify the permitted direction, how to treat a third shape between them and whether projected fragments may be added. The local model below clips a projection wherever the shield intervenes. Some check definitions instead suppress an entire pair or keep its full span. Compare these policies explicitly when translating a rule. The interval policy here is an exercise assumption.",
+      "evidence": "Projection model for a PVL wrapper · pseudocode · nm\nA horizontal at y=0, x=[0,120], outward up\nB horizontal at y=17, x=[15,110], outward down\nS between A and B blocks x=[42,68]\nStart with common x interval. Subtract S, keep positive spans.\nEmit one result per continuous visible span with length >= 45 and gap < 20.\nIgnore endpoint inclusion for lengths. Only A and B are candidates.",
+      "refs": [
+        8,
+        11,
+        1,
+        12
+      ],
+      "tasks": [
+        {
+          "ask": "What is the common projection before shielding? Enter integer nm.",
+          "answer": [
+            "95"
+          ],
+          "why": "The shared x range runs from max(0,15) to min(120,110), giving 110 − 15 = 95.",
+          "deliverable": "Draw the two edge normals and the common interval on a separate axis."
+        },
+        {
+          "ask": "What length would a mistaken sum of visible fragments use? Enter integer nm.",
+          "answer": [
+            "69"
+          ],
+          "why": "The shield removes 26 from 95. The remaining lengths are 27 and 42.",
+          "deliverable": "Write an interval subtraction trace that preserves the parent pair key on each fragment."
+        },
+        {
+          "ask": "How many results survive the continuous-span policy? Enter an integer.",
+          "answer": [
+            "0"
+          ],
+          "why": "The 17 nm gap qualifies. The longer visible segment is only 42 nm and neither reaches 45.",
+          "deliverable": "Construct a control where two short fragments sum to exactly 45 nm."
+        },
+        {
+          "ask": "Holding the left end of S fixed, what is the smallest leftward move of its right end that creates a result? Enter integer nm.",
+          "answer": [
+            "3"
+          ],
+          "why": "The right fragment must start at or before 110 − 45 = 65, three units left of 68.",
+          "deliverable": "Show the before and after fragment endpoints and confirm the number of emitted results."
+        },
+        {
+          "ask": "With S ignored and A fixed, what smallest upward shift of B clears the gap condition? Enter integer nm.",
+          "answer": [
+            "3"
+          ],
+          "why": "The whole projection qualifies when S is ignored. Increasing y from 17 to 20 clears the strict gap condition.",
+          "deliverable": "Design three cases separating a shield policy change from a change to the distance limit."
+        }
+      ]
+    },
+    {
+      "title": "Pegasus Results Viewer · Reconcile marker properties across two runs",
+      "lesson": "Pegasus Results Viewer supports parallel result tabs, rule and cell filters, and tables of marker properties where the deck supplies them. Compare records using a stable key and include the hierarchical occurrence. A marker index can change after a rerun. A marker that persists can also change severity. Save both the unfiltered records and the narrower review selection so the next reviewer can reconstruct the comparison.",
+      "evidence": "Synthetic property exports · all rows concern rule IO_SP\nRecord = run index instance edge_pair gap_nm required_nm\nA  1  U0  e7   24  30\nA  2  U1  e7   21  30\nA  3  U2  e8   26  30\nB  1  U1  e7   19  32\nB  2  U0  e7   25  32\nB  3  U3  e9   29  32\nKey = instance/edge_pair. Deficit = required − gap.\nReview filter retains deficits >= 7 nm. Exports are complete.",
+      "refs": [
+        13,
+        8
+      ],
+      "tasks": [
+        {
+          "ask": "Which key disappears from the unfiltered B export? Enter instance/edge_pair.",
+          "answer": [
+            "U2/e8"
+          ],
+          "why": "A contains U2/e8. The new row at index 3 belongs to U3/e9 and represents a different location.",
+          "deliverable": "Create a full outer join of the keys and assign added, persistent or absent status."
+        },
+        {
+          "ask": "For U1/e7, by how much did the deficit increase? Enter integer nm.",
+          "answer": [
+            "4"
+          ],
+          "why": "A has deficit 30 − 21 = 9. B has 32 − 19 = 13, an increase of 4.",
+          "deliverable": "Decompose that change into a requirement change and a measured gap change."
+        },
+        {
+          "ask": "Which existing key first enters the review filter in B? Enter instance/edge_pair.",
+          "answer": [
+            "U0/e7"
+          ],
+          "why": "U0/e7 moves from a deficit of 6 to exactly 7. U1/e7 already met the filter.",
+          "deliverable": "Compare the unfiltered and filtered status labels for each shared occurrence."
+        },
+        {
+          "ask": "How many distinct persistent keys vanish from the count if keys omit the instance? Enter an integer reduction.",
+          "answer": [
+            "1"
+          ],
+          "why": "Two persistent occurrences both use e7. Removing the path collapses the two into one.",
+          "deliverable": "Define a normalized identifier that also separates different rule names and layout tops."
+        },
+        {
+          "ask": "If B were evaluated at the old 30 nm requirement, how many B rows would still reach the review threshold? Enter an integer.",
+          "answer": [
+            "1"
+          ],
+          "why": "The recomputed deficits are 11, 5 and 1 nm. Only U1/e7 reaches seven.",
+          "deliverable": "Prepare a review note explaining why a new marker cannot alone establish that the layout regressed."
+        }
+      ]
+    },
+    {
+      "title": "IC Validator PXL · Bind labels to the intended connect database",
+      "lesson": "In IC Validator, text_options() controls input text handling and must precede assignment functions. text_net() applies selected text to layers in a particular connectivity database. Trace the input purpose, landing layer and database identity independently. Text may be visible in a layout even when the intended net has no attached name. The local fixture preserves all attached names for conflict inspection and makes no automatic name-based joins.",
+      "evidence": "PXL stage trace · pseudocode\nS1 assign M1 and M2 geometry\nS2 text_options() for pin text only\nS3 assign text from purpose PIN\nS4 build DB_FULL = {A-X-B},{C} and DB_CUT = {A-X},{B},{C}\nS5 text_net() target DB_CUT, landing M1\nM1 islands A B C, M2 island X. Goal = DB_FULL.\nPIN records A/VDD B/VSS X/CLK C/OUT. NOTE record C/DEBUG.\nFor label questions assume S2 already moved ahead of S1.\nCount a conflict whenever a component has two distinct retained names.",
+      "refs": [
+        14,
+        15,
+        16,
+        2
+      ],
+      "tasks": [
+        {
+          "ask": "Which stage must move ahead of the first assignment? Enter a stage ID.",
+          "answer": [
+            "S2"
+          ],
+          "why": "S2 controls text processing for the runset and needs to precede S1, the first assignment.",
+          "deliverable": "Draw a dependency diagram linking the global options, assignments, connect database and text binding."
+        },
+        {
+          "ask": "Which PIN name is excluded solely by the selected landing layer? Enter the name.",
+          "answer": [
+            "CLK"
+          ],
+          "why": "CLK lands on X, an M2 island. The M1 target excludes that record even though it uses the PIN purpose.",
+          "deliverable": "Add one M2-only attachment test that cannot be satisfied by an M1 record."
+        },
+        {
+          "ask": "After correcting only the ordering, how many distinct components receive a retained M1 name in DB_CUT? Enter an integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "A-X receives VDD, B receives VSS and C receives OUT. The NOTE record is excluded by purpose.",
+          "deliverable": "Create a layer-by-purpose matrix showing the rejection stage for every text record."
+        },
+        {
+          "ask": "Which database identifier belongs in S5 to meet the stated goal?",
+          "answer": [
+            "DB_FULL"
+          ],
+          "why": "S4 creates two databases. S5 currently targets the split version, which separates A from B.",
+          "deliverable": "Record the target database beside each text binding in a minimal PXL runset review checklist."
+        },
+        {
+          "ask": "After both corrections, which two names conflict? Enter alphabetically, separated by a comma.",
+          "answer": [
+            "VDD,VSS"
+          ],
+          "why": "A and B share one component through X in DB_FULL. Each carries a different retained name.",
+          "deliverable": "Trace the connection that exposes the conflict and specify one geometry test that could distinguish a short from a labeling error."
+        }
+      ]
+    },
+    {
+      "title": "IC Validator PXL · Separate edge intersections from shared intervals",
+      "lesson": "A polygon intersection, an edge crossing and a collinear overlap have different output dimensions. Preserve a point output for proper crossings and an interval output for shared segments. Apply endpoint policy explicitly, then deduplicate by coordinate only if the report represents physical locations. If downstream logic expects one incident edge per event, retain source identities as well. The example defines an exact integer-coordinate helper in pseudocode.",
+      "evidence": "PXL helper design · pseudocode · endpoints in nm\nR = (10,20) → (90,20)\na = (25,0) → (25,40)     b = (90,10) → (90,30)\nc = (55,20) → (110,20)   d = (30,10) → (50,30)\ne = (25,5) → (25,35)     f = (70,20) → (70,60)\nCompare R separately to each input. Keep input edges unmerged.\nProper = one transverse point strictly inside both segments.\nEndpoint = one point on a segment end. Collinear spans are separate.\nFor a slanted edge interpolate x linearly at y=20.",
+      "refs": [
+        14,
+        1
+      ],
+      "tasks": [
+        {
+          "ask": "What is the crossing x coordinate of d on R? Enter integer nm.",
+          "answer": [
+            "40"
+          ],
+          "why": "The target y is halfway between 10 and 30. Halfway from x = 30 to x = 50 gives 40.",
+          "deliverable": "Write the interpolation fraction and repeat it after reversing d."
+        },
+        {
+          "ask": "Which input IDs give endpoint-only contacts? Enter alphabetically with a comma.",
+          "answer": [
+            "b,f"
+          ],
+          "why": "b touches the right end of R. The lower endpoint of f lies on the interior of R.",
+          "deliverable": "Show which endpoint test fails for each contact and add a case where both endpoints coincide."
+        },
+        {
+          "ask": "How much length belongs in the collinear output? Enter integer nm.",
+          "answer": [
+            "35"
+          ],
+          "why": "Only c is collinear. Its common x range with R extends from 55 to 90.",
+          "deliverable": "Store the common interval with both source IDs and identify its two unmatched tails."
+        },
+        {
+          "ask": "How many proper edge-pair records exist before coordinate deduplication? Enter an integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "a and e both cross at x = 25 and d crosses at x = 40. All three events lie inside their segments.",
+          "deliverable": "Specify a return contract that preserves both edge identity and the computed point."
+        },
+        {
+          "ask": "If each proper location is reported only once, what is the sum of its distinct x coordinates? Enter integer nm.",
+          "answer": [
+            "65"
+          ],
+          "why": "Distinct proper x values are 25 and 40. Counting the coincident a and e separately would add 25.",
+          "deliverable": "Construct a unit test with coincident crossings whose source edges belong to different electrical nets."
+        }
+      ]
+    },
+    {
+      "title": "IC Validator PXL · Keep the winning limit attached to its candidate",
+      "lesson": "When a helper returns several neighbors, distance alone may select the wrong repair target. Carry the measured distance, required distance and source IDs in a record until all exceptions have been applied. Rank by the deficit relevant to the rule, specify a deterministic tie break and expose rejected records during debug. Parallel evaluation can change the order of candidates without changing the geometry.",
+      "evidence": "PXL review fixture · pseudocode · one source edge Z\nid   gap_nm   required_nm   net_relation  projected_nm\nA    9        18            same          50\nB    13       18            other         48\nC    18       30            other         24\nD    16       28            other         30\nE    10       35            other         19\nKeep other-net rows with projected >= 20. Deficit = required − gap.\nSelect largest positive deficit, then largest projection, then earliest ID.\nEach row carries a separate required value. Emit at most one row for Z.",
+      "refs": [
+        14,
+        1,
+        17
+      ],
+      "tasks": [
+        {
+          "ask": "Which ID would a nearest-gap reduction choose after applying both eligibility filters?",
+          "answer": [
+            "B"
+          ],
+          "why": "B, C and D qualify. B has the smallest gap among them at 13 nm.",
+          "deliverable": "List the raw, eligible and ranked orders so that each reduction has a visible input."
+        },
+        {
+          "ask": "Which ID wins the specified deficit ranking?",
+          "answer": [
+            "D"
+          ],
+          "why": "C and D both miss by 12 nm. D has 30 nm of projection compared with 24 for C.",
+          "deliverable": "Write a deterministic tuple sort key and test it against two permutations of the input."
+        },
+        {
+          "ask": "How much does nearest-gap selection understate the winning deficit? Enter integer nm.",
+          "answer": [
+            "7"
+          ],
+          "why": "B misses by 18 − 13 = 5 nm. The correct deficit is 12, a difference of 7.",
+          "deliverable": "Explain why assigning the maximum requirement to the minimum measured gap would also produce an invalid result."
+        },
+        {
+          "ask": "Keeping other values fixed, what is the smallest integer increase of E projection that changes the winner? Enter nm.",
+          "answer": [
+            "1"
+          ],
+          "why": "Moving E from 19 to 20 admits its 25 nm deficit, which outranks D.",
+          "deliverable": "Create a boundary trace for E that shows both the filter decision and the winner."
+        },
+        {
+          "ask": "If D projection falls to 24 nm, which ID wins using all three ranking keys?",
+          "answer": [
+            "C"
+          ],
+          "why": "The largest deficit and projection now tie for C and D. The final lexical rule favors C.",
+          "deliverable": "Design a repeated-run comparison that detects unstable winner IDs even when all reported distances agree."
+        }
+      ]
+    },
+    {
+      "title": "ICVWB and VUE · Trace the first lost layer across a rotated instance",
+      "lesson": "Use IC Validator WorkBench to understand the layout hierarchy and the VUE layer debugger to inspect intermediate geometry. Transform the suspected child edge into the top frame before comparing it with a parent feature. A reduced clip can preserve the child and lose the parent. Find the first differing intermediate layer in the two traces, then enlarge the clip enough to reproduce the complete local interaction.",
+      "evidence": "Synthetic ICVWB placement and VUE layer counts · nm\nTOP/U7 maps (x,y) to (500 − y, 200 + x)\nChild edge E = (20,40) → (80,40), facing local negative y\nParent edge P at top x=477, y=[230,270], facing negative x\nClip keeps top x=[420,470], y=[200,300], including boundaries\nStage          full  clip\nchild_edges      1     1\nparent_edges     1     0\nfacing_pairs     1     0\nFail gap < 20 and common projected span >= 35. Only E and P exist.",
+      "refs": [
+        17,
+        18,
+        24,
+        12
+      ],
+      "tasks": [
+        {
+          "ask": "After placement, what is the fixed top x coordinate of E? Enter integer nm.",
+          "answer": [
+            "460"
+          ],
+          "why": "Both endpoints have local y = 40. Their transformed x is 500 − 40 = 460.",
+          "deliverable": "Transform the edge normal as a vector and verify that it faces P."
+        },
+        {
+          "ask": "What projected y length is shared by the two top-frame edges? Enter integer nm.",
+          "answer": [
+            "40"
+          ],
+          "why": "E spans y from 220 to 280. Its intersection with the parent range is 230 through 270, or 40 nm.",
+          "deliverable": "Record a common-frame annotation containing both intervals, their overlap and the lateral gap."
+        },
+        {
+          "ask": "Which named intermediate is first to diverge in the clip trace? Enter its stage name.",
+          "answer": [
+            "parent_edges"
+          ],
+          "why": "Child counts agree and the parent edge disappears before pair generation. The missing pair follows from that loss.",
+          "deliverable": "Draft a layer-debug sequence that compares source geometry before inspecting the failed pair stage."
+        },
+        {
+          "ask": "How far must the clip right boundary move outward to admit the observed parent edge? Enter integer nm.",
+          "answer": [
+            "7"
+          ],
+          "why": "P lies at 477, seven units beyond the inclusive right limit of 470. Its full y span is already covered.",
+          "deliverable": "Redraw the minimal reproducer and explain why it still needs parent context."
+        },
+        {
+          "ask": "For every possible integer x of a parallel parent to the right that could violate the gap, what minimum right boundary suffices? Enter absolute x in nm.",
+          "answer": [
+            "479"
+          ],
+          "why": "The greatest violating integer gap is 19. Adding it to x = 460 yields 479, two units beyond the observed parent.",
+          "deliverable": "Design a limit probe at x = 480 and specify the extra clip width needed to retain that passing control."
+        }
+      ]
+    },
+    {
+      "title": "Calibre RVE · Reconcile capped output and a saved view",
+      "lesson": "An empty viewer selection is weak evidence about a rule. Separate which checks were requested, how many candidate markers existed, what reached the database and what the viewer currently displays. Calibre RVE supports filtering checks. Here a synthetic export policy limits records per rule before the viewer opens. A full reconciliation needs the independent run ledger and a known uncapped control for every truncated check.",
+      "evidence": "Exercise ledger · synthetic exporter and RVE view\nRequested rules = W4, S4, V4. A4 belongs only to the full suite.\nRule   candidate records in exporter order, grouped by path\nW4     U0×3  U1×5\nS4     U1×4  U2×2\nV4     U0×1  U2×2\nPolicy saves first 5 per requested rule, preserving the order above.\nRVE includes W4 and S4 only. Review spreadsheet then keeps U1 only.\nEach occurrence is a separate record. No waivers.",
+      "refs": [
+        19,
+        22,
+        0
+      ],
+      "tasks": [
+        {
+          "ask": "How many candidate records across the requested rules never reach the database? Enter an integer.",
+          "answer": [
+            "4"
+          ],
+          "why": "W4 loses three of eight, S4 loses one of six and V4 loses none of three.",
+          "deliverable": "Prepare a per-rule ledger of requested, produced, stored and dropped results."
+        },
+        {
+          "ask": "How many records remain in the U1 spreadsheet? Enter an integer.",
+          "answer": [
+            "6"
+          ],
+          "why": "W4 stores three U0 and two U1 markers. S4 stores four U1 and one U2. Six U1 rows survive.",
+          "deliverable": "Map each visible row back to its pre-cap occurrence index within the rule."
+        },
+        {
+          "ask": "Which requested rule has stored records hidden entirely by the RVE check filter? Enter its identifier.",
+          "answer": [
+            "V4"
+          ],
+          "why": "V4 produced and stored three records, but the saved view admits only W4 and S4.",
+          "deliverable": "Explain how a temporary all-checks view would distinguish hidden output from an unrequested rule."
+        },
+        {
+          "ask": "With the same filters and unlimited export, how many additional U1 records become visible? Enter an integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "Three missing W4 records belong to U1. The missing S4 record belongs to U2, so it remains absent.",
+          "deliverable": "Draft a rerun request that preserves the active rule roster and changes only the cap."
+        },
+        {
+          "ask": "What smallest common per-rule save limit preserves all requested candidates in this fixture? Enter an integer.",
+          "answer": [
+            "8"
+          ],
+          "why": "The largest per-rule candidate count is eight on W4. A cap of eight also covers S4 and V4.",
+          "deliverable": "Design an acceptance check that detects future truncation even when the current limit is adequate."
+        }
+      ]
+    },
+    {
+      "title": "PXL runset assembly · Resolve the dependency closure of a focused check",
+      "lesson": "IC Validator run_options() sets run inputs and variations, and focused runs can select specific checks. Maintain a separate assembly manifest that names each prerequisite, including mode-dependent connectivity. Walk from selected outputs to their inputs and keep shared prerequisites once. An edited include invalidates every dependent stage in the same profile. The cache and dependency policy below belong to an illustrative build wrapper.",
+      "evidence": "PXL build wrapper · pseudocode · node <- direct prerequisites\nCFG <- none        MAP <- CFG        TEXT <- CFG\nCUT <- MAP         NET <- CUT,MAP,TEXT\nPAIR <- MAP        NS <- PAIR,NET    LOCAL <- PAIR\nGUIDE <- MAP       ANT <- NET,GUIDE\nFocused target NS. Full targets NS, LOCAL, ANT.\nCost per node in seconds, run serially with no overhead\nCFG 1 MAP 3 TEXT 2 CUT 4 NET 9 PAIR 8 NS 3 LOCAL 2 GUIDE 5 ANT 6\nCache keys include direct input versions recursively. Same fixed profile.",
+      "refs": [
+        14,
+        20,
+        21,
+        17
+      ],
+      "tasks": [
+        {
+          "ask": "How many distinct nodes does a cold NS build require, including NS? Enter an integer.",
+          "answer": [
+            "7"
+          ],
+          "why": "NS needs PAIR and NET. Their dependencies add MAP, CUT, TEXT and CFG. Shared MAP and CFG each count once.",
+          "deliverable": "Write the resolved manifest in a valid prerequisite-first order with one entry per node."
+        },
+        {
+          "ask": "What is the serial cold runtime of NS in seconds? Enter an integer.",
+          "answer": [
+            "30"
+          ],
+          "why": "CFG, MAP, TEXT, CUT, NET, PAIR and NS cost 1 + 3 + 2 + 4 + 9 + 8 + 3 = 30.",
+          "deliverable": "Calculate the critical path with unlimited workers and compare it with the serial cost."
+        },
+        {
+          "ask": "With a fully warm cache, only TEXT changes. Which full-suite targets must be rebuilt? Enter alphabetically, comma-separated.",
+          "answer": [
+            "ANT,NS"
+          ],
+          "why": "TEXT feeds NET, which feeds ANT and NS. LOCAL depends on geometry through PAIR and remains reusable.",
+          "deliverable": "Draw the invalidation path from TEXT and explain why GUIDE remains valid."
+        },
+        {
+          "ask": "After that TEXT edit against the warm full cache, how many serial seconds does the full rebuild cost?",
+          "answer": [
+            "20"
+          ],
+          "why": "Only TEXT, NET, NS and ANT rerun. Their costs add to 2 + 9 + 3 + 6 = 20 seconds.",
+          "deliverable": "Construct an audit record for one reused stage and one recomputed stage with their input versions."
+        },
+        {
+          "ask": "Starting instead from a successful cold NS build alone, what extra serial time completes the full suite? Enter seconds.",
+          "answer": [
+            "13"
+          ],
+          "why": "LOCAL, GUIDE and ANT remain absent. The missing work costs 2 + 5 + 6 = 13 seconds.",
+          "deliverable": "Specify a promotion gate that distinguishes a clean focused check from a fully evaluated suite."
+        }
+      ]
+    },
+    {
+      "title": "Cross-tool translation · Isolate metric, comparator and projection changes",
+      "lesson": "Use small witnesses that vary one measurement condition at a time to identify semantic drift across translated decks. A corner distance and a normal projection can disagree even when both checks use the same threshold. Equal-distance probes isolate the comparator. Probes on either side of the projection cutoff isolate the length gate. Each column below represents a hypothetical adapter, with behavior defined locally and independent of vendor defaults.",
+      "evidence": "Qualification probes · hypothetical SVRF, PVL and PXL adapters\nFacing parallel segments. p = common projection, dx = normal gap in nm.\ndy = end separation when disjoint, else 0. Radial d² = dx² + dy².\nReference reports if p >= 10 AND dx < 20.\nAdapter S uses reference. P changes dx < 20 to dx <= 20.\nAdapter X removes projection gate and reports if d² < 400.\nID   dx  dy   p\na    20   0  12\nb    16   0   9\nc    12  15   0\nd    16  12   0\ne    19   0  10",
+      "refs": [
+        1,
+        11,
+        22
+      ],
+      "tasks": [
+        {
+          "ask": "Which probe uniquely distinguishes P from S? Enter one ID.",
+          "answer": [
+            "a"
+          ],
+          "why": "Only a has enough projection and a normal gap exactly at 20. The inclusive comparator admits it.",
+          "deliverable": "Draft an equality test that preserves projection when moving one edge by a grid step."
+        },
+        {
+          "ask": "For probe c, what squared radial distance drives X? Enter integer nm².",
+          "answer": [
+            "369"
+          ],
+          "why": "Using 12² + 15² gives 144 + 225 = 369. The projection is zero, so S still rejects it.",
+          "deliverable": "Draw the endpoint triangle and indicate the different decisions from projection and radial checks."
+        },
+        {
+          "ask": "List X-only reports relative to S in alphabetical order, comma-separated.",
+          "answer": [
+            "b,c"
+          ],
+          "why": "b has squared distance 256 with short projection. c has 369 with zero projection. d reaches 400 exactly, and e also qualifies under S.",
+          "deliverable": "Separate short-overlap discrepancies and end-to-end discrepancies into two diagnostic classes."
+        },
+        {
+          "ask": "Which existing probe catches a change from p >= 10 to p > 10 in S? Enter one ID.",
+          "answer": [
+            "e"
+          ],
+          "why": "Probe e lies exactly on the projection cutoff and its gap of 19 is strictly inside the distance threshold.",
+          "deliverable": "Produce a three-point projection sweep keeping the gap fixed at 19 nm."
+        },
+        {
+          "ask": "For probe d with dx held at 16 and p at zero, what largest integer dy makes X report? Enter nm.",
+          "answer": [
+            "11"
+          ],
+          "why": "The strict inequality requires dy² < 400 − 256 = 144. The largest nonnegative integer below 12 is 11.",
+          "deliverable": "Propose a mirrored pair of end-separation cases and state the expected invariance of each adapter."
+        }
+      ]
+    },
+    {
+      "title": "Cross-tool qualification · Match split evidence and enforce release coverage",
+      "lesson": "Normalize each result to the same instance, source pair and physical coordinates. A checker may split a failing span, reverse a symmetric pair or return duplicate points at a boundary. Merge touching intervals only inside each canonical key. Compare the resulting covered lengths and each key’s symmetric difference. A separate execution ledger must prove that mandatory negative tests ran. An empty export cannot establish their coverage.",
+      "evidence": "Synthetic qualification export · nm along one common axis\nSame symmetric spacing rule. Key = path plus unordered edge pair.\nReference U0/a-b [0,40]   U1/a-b [0,20]   U2/c-d [50,65]\nSVRF      U0/b-a [0,40]   U1/a-b [0,20]   U2/c-d [50,65]\nPVL       U0/a-b [0,22] [20,40]   U1/b-a [0,20]   U2/c-d [50,65]\nPXL       U0/a-b [0,40]   U1/a-b [2,22]   U2/c-d [50,65]\nRequired clean controls = C1 C2. Executed SVRF both, PVL C1, PXL both.\nEvery executed control returned zero. All listed positive tests ran.\nLength [a,b] = b − a. XOR length = len(A) + len(B) − 2×len(A AND B).\nRelease requires zero summed XOR and all clean controls per adapter.",
+      "refs": [
+        22,
+        13,
+        17,
+        19
+      ],
+      "tasks": [
+        {
+          "ask": "How many nm would a raw sum of PVL interval lengths overcount relative to its union? Enter an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "The U0 fragments share [20,22]. Their lengths sum to 42 while their union spans 40.",
+          "deliverable": "Write an interval merge algorithm that keeps U0 and U1 separate even when their pair labels are equal."
+        },
+        {
+          "ask": "After canonicalization, what is the total PVL union length across keys? Enter integer nm.",
+          "answer": [
+            "75"
+          ],
+          "why": "The three keys contribute 40, 20 and 15 nm. Reversing an unordered pair leaves its key unchanged.",
+          "deliverable": "Define a contrasting directional rule for which sorting the pair would lose information."
+        },
+        {
+          "ask": "What summed XOR length separates PXL from the reference? Enter integer nm.",
+          "answer": [
+            "4"
+          ],
+          "why": "Only U1 differs. The overlap is [2,20] of length 18, giving 20 + 20 − 2 × 18 = 4.",
+          "deliverable": "Record the exact missing and extra intervals separately to show why equal total lengths are insufficient."
+        },
+        {
+          "ask": "Which negative control must still run for PVL? Enter its ID.",
+          "answer": [
+            "C2"
+          ],
+          "why": "The PVL ledger records C1 alone. A zero marker count contains no evidence about execution of C2.",
+          "deliverable": "Draft a coverage manifest that records selection, completion and verdict independently for each control."
+        },
+        {
+          "ask": "Which adapter alone satisfies the stated release gate? Enter its language acronym.",
+          "answer": [
+            "SVRF"
+          ],
+          "why": "SVRF has zero geometric difference and both clean controls. PVL lacks a control and PXL differs on U1.",
+          "deliverable": "Prepare a release note assigning separate follow-up actions to the control gap and the spatial discrepancy."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "project": "masters",
+  "summary": "2 calls · 2 local definitions",
+  "flags": 0,
+  "evidence": [
+    [
+      "OK",
+      "BUF/X1 · L6",
+      "INV · 4 nodes · 4 pins"
+    ],
+    [
+      "OK",
+      "BUF/X2 · L7",
+      "INV · 4 nodes · 4 pins"
+    ]
+  ]
+}

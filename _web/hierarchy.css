@@ -1,0 +1,66 @@
+#hierarchyNav{--tint:#157c8e;font-weight:650}
+#hierarchyView{min-width:0;--warn10:#a13724;--warnBg10:#fff0e7}
+.night #hierarchyView{--warn10:#ffbf99;--warnBg10:#38261f}
+#hierarchyView h1{font-size:clamp(1.85rem,3.1vw,2.4rem);line-height:1.16;margin:0}
+#hierarchyView h2{font-size:1.12rem;letter-spacing:-.025em;margin:0}
+#hierarchyView .actions{flex-wrap:wrap;gap:12px}
+#hierarchyView small{font-size:.875rem;line-height:1.42;color:var(--muted)}
+#hierarchyView .textBtn{font-size:.9rem;overflow-wrap:anywhere;white-space:normal}
+#hierarchyView .rHeading>.actions:first-child{gap:16px}
+#hierarchyView .hPick10{justify-content:space-between;min-width:min(100%,300px);max-width:100%;white-space:normal;text-align:left}
+#hierarchyView .hPick10 .ico{color:var(--accent)}
+.hGrid10{display:grid;grid-template-columns:minmax(255px,.8fr) minmax(0,1.75fr);gap:18px;align-items:stretch}
+.hGrid10 .rPanel{display:flex;flex-direction:column;min-width:0;gap:15px}
+.hGrid10 .rPanelTop{margin:0}
+.hTreeList10{display:flex;flex-direction:column;position:relative;gap:3px;max-height:490px;overflow:auto;scrollbar-width:thin;padding:3px}
+.hNode10{position:relative;display:flex;width:100%;align-items:center;justify-content:space-between;gap:5px;min-height:44px;flex:none;padding:10px 10px 10px calc(12px + 16px * var(--level));border-radius:var(--control);font-size:.94rem;color:var(--body);text-align:left}
+.hNode10:hover{background:var(--hover)}
+.hNode10[aria-pressed=true]{background:var(--pale);color:var(--accent)}
+.hNode10:not(:first-child):before{content:"";position:absolute;left:calc(-3px + 16px * var(--level));top:-2px;height:54%;width:10px;border-bottom:1.5px solid var(--edge);border-left:1.5px solid var(--edge);border-radius:0 0 0 5px}
+.hNodeText10{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap;overflow-wrap:anywhere;line-height:1.25}
+.hNodeText10>span,.hBox10{font-size:.85rem;color:var(--muted)}
+.hNumber10,.hBox10{font-size:.84rem;padding:3px 8px;background:var(--field);border-radius:20px;font-weight:630}
+.hNumber10,.hChange10,.hTrace10.changed{background:var(--warnBg10);color:var(--warn10)}
+.hTitle10{overflow-wrap:anywhere;min-width:0}
+.hTitle10 small{display:block;margin-bottom:3px}
+.hTrace10{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,32%) minmax(0,1fr);gap:0;align-items:center;min-height:53px;background:var(--soft);border-radius:16px;padding:9px 16px;font-size:1rem;color:var(--body);overflow-wrap:anywhere}
+.hTrace10.inherited{color:var(--accent);background:var(--pale)}
+.hTrace10+.hTrace10{margin-top:6px}
+.hLegend10{background:none;font-size:.875rem;text-align:center;color:var(--muted);min-height:auto;padding-block:0 4px}
+.hLegend10 span:first-child{text-align:left}
+.hLegend10 span:last-child,.hPort10:nth-child(3){text-align:right}
+.hPort10 small{display:block;margin-top:1px}
+.hFlag10{grid-column:1/-1;text-align:center;font-weight:600}
+#hierarchyView .hFlag10,#hierarchyView .hChange10 .textBtn{color:inherit}
+.hSocket10{position:relative;text-align:center;display:flex;align-items:center;justify-content:center}
+.hSocket10:before,.hSocket10:after{content:"";flex:1;height:2px;min-width:8px;background:currentColor;opacity:.4}
+.hSocket10 span{display:inline-block;padding:5px 13px;border-radius:11px;color:inherit;background:var(--card);box-shadow:var(--lift);font-size:.92rem;font-weight:625}
+.hChange10{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px;padding:12px 15px;border-radius:16px;font-size:.94rem;line-height:1.4;overflow-wrap:anywhere}
+.hCoverage10{margin-bottom:15px}
+.hBottom10{margin-top:auto;display:grid;gap:15px}
+.hBottom10 .actions{justify-content:flex-end}
+.hBottom10 .actions>.textBtn{margin-right:auto}
+.hDetail10 .pdTableBox{max-height:430px;min-width:0}
+.hDetail10 .pdTable td{white-space:normal;overflow-wrap:anywhere;font-size:.9rem}
+.hDevice10{font-size:.89rem;line-height:1.65;white-space:pre-wrap}
+.hWarn10{color:var(--warn10)}
+.hEdit10 .v7source textarea{height:clamp(260px,48vh,520px);font-size:.89rem;line-height:1.62}
+.hEdit10 .rPanelTop{min-height:36px}
+#hierarchyView .pdFooter{margin-top:19px}
+@media(max-width:1150px){
+ .hGrid10{grid-template-columns:minmax(221px,.69fr) minmax(0,1.5fr);gap:14px}
+ .hNode10{padding-left:calc(9px + 12px * var(--level))}
+ .hNode10:not(:first-child):before{left:calc(-4px + 12px * var(--level))}
+}
+@media(max-width:760px){
+ .hGrid10{grid-template-columns:minmax(0,1fr)}
+ .hTreeList10{max-height:170px}
+ .hTree10>small{display:none}
+ .hTrace10{padding-inline:11px}
+ .hSocket10 span{padding-inline:9px}
+ #hierarchyView .rsGoal8{flex-direction:column;align-items:flex-start;gap:4px}
+ #hierarchyView .hPick10{width:100%}
+ .hBottom10 .actions{justify-content:flex-start}
+ #hierarchyView .actions{gap:9px}
+ .hGrid10 .rPanel{gap:12px}
+}

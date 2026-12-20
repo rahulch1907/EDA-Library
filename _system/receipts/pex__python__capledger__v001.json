@@ -1,0 +1,13 @@
+{
+  "key": "PEX__Python__CapLedger__v001",
+  "area": "PEX",
+  "tool": "Python",
+  "name": "CapLedger",
+  "version": "v001",
+  "path": "03_PEX/Python/CapLedger/PEX__Python__CapLedger__v001.zip",
+  "bytes": 4135,
+  "sha256": "2bf9e87e42ebbdc2fb3355e37d747929d4cadd88893b8581e7c6045dc0065349",
+  "added": "2026-12-18",
+  "description": "Add the declared percentage of mutual capacitance to ground capacitance, rounding down in aF. Return computed minus reported load.",
+  "source": "EDA Library v12"
+}

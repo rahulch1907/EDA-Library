@@ -1,0 +1,4 @@
+rule,case,expected,observed
+W1,exact,PASS,PASS
+S1,near,FAIL,PASS
+S1,far,PASS,PASS

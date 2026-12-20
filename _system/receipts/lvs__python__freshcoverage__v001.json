@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__FreshCoverage__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "FreshCoverage",
+  "version": "v001",
+  "path": "01_LVS/Python/FreshCoverage/LVS__Python__FreshCoverage__v001.zip",
+  "bytes": 4127,
+  "sha256": "35255be5acdc94cc64d6b7113309da9999cc9f4946e02276cefb90705e187700",
+  "added": "2026-12-18",
+  "description": "Return expected minus usable records. Stale and duplicate records overlap.",
+  "source": "EDA Library v12"
+}

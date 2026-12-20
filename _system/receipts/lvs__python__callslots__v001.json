@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__CallSlots__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "CallSlots",
+  "version": "v001",
+  "path": "01_LVS/Python/CallSlots/LVS__Python__CallSlots__v001.zip",
+  "bytes": 4134,
+  "sha256": "58fac14fb23eb07f58f89dce704fa8a4cc04517dada02c9ff533659500a4ba3b",
+  "added": "2026-12-18",
+  "description": "Every cell needs its signal and supply pins explicitly connected. Count missing actual positions across the array.",
+  "source": "EDA Library v12"
+}

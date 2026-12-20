@@ -1,0 +1,13 @@
+{
+  "key": "PDK__Python__ReleaseViews__v001",
+  "area": "PDK",
+  "tool": "Python",
+  "name": "ReleaseViews",
+  "version": "v001",
+  "path": "05_PDK/Python/ReleaseViews/PDK__Python__ReleaseViews__v001.zip",
+  "bytes": 2789,
+  "sha256": "3bc03492034e2035d74ed92bda89fe1ccc3b5dab54d0ca5fe85438b96b4230e5",
+  "added": "2026-12-16",
+  "description": "Compare qualified cell names against LEF and Liberty views. Exclude physical-only cells upstream.",
+  "source": "EDA Library v3"
+}

@@ -1,0 +1,1121 @@
+{
+  "sources": [
+    {
+      "title": "COMSOL • How to Calculate a Capacitance Matrix",
+      "url": "https://www.comsol.com/blogs/how-to-calculate-a-capacitance-matrix-in-comsol-multiphysics/"
+    },
+    {
+      "title": "Nabors and White • FastCap, a multipole-accelerated 3D capacitance extraction program",
+      "url": "https://www.rle.mit.edu/cpg/publications/pub19.pdf#page=1"
+    },
+    {
+      "title": "Synopsys • StarRC signoff parasitic extraction and Rapid3D",
+      "url": "https://www.synopsys.com/implementation-and-signoff/signoff/starrc.html"
+    },
+    {
+      "title": "Cadence • Quantus Extraction Solution data sheet",
+      "url": "https://login.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/digital-design-signoff/quantus-extraction-ds.pdf#page=1"
+    },
+    {
+      "title": "Siemens • Calibre xACT and xRC extraction FAQ",
+      "url": "https://www.siemens.com/en-gb/products/ic/calibre-design/circuit-verification/xact/"
+    },
+    {
+      "title": "OpenROAD • OpenRCX parasitic extraction and rule calibration",
+      "url": "https://openroad.readthedocs.io/en/latest/main/openroad/rcx/README.html"
+    },
+    {
+      "title": "Cadence • Using DSPF post-layout netlists in Spectre Circuit Simulator",
+      "url": "https://community.cadence.com/cadence_blogs_8/b/cic/posts/spectre-tech-tips-using-dspf-post-layout-netlists-in-spectre-circuit-simulator"
+    },
+    {
+      "title": "Boyd et al. • Digital circuit optimization, Section 4.1.1 on Elmore delay",
+      "url": "https://www.web.stanford.edu/~boyd/papers/pdf/gp_digital_ckt.pdf#page=23"
+    },
+    {
+      "title": "ASP-DAC • Equivalent circuit modeling of guard ring structures",
+      "url": "https://cecs.uci.edu/~papers/aspdac06/pdf/p677_7B-1.pdf#page=1"
+    },
+    {
+      "title": "MIT OpenCourseWare • 6.012 Lecture 17, MOSFET small-signal model",
+      "url": "https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2009/e99a2858fa78c976288c042e10b9a06c_MIT6_012F09_lec17.pdf#page=5"
+    },
+    {
+      "title": "UC Berkeley • Variability Modeling and Statistical Parameter Extraction, well proximity",
+      "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2015/Archive/EECS-2015-165.pdf#page=24"
+    },
+    {
+      "title": "University of Oslo • IN5220, Layout and technology, WPE and STI stress",
+      "url": "https://www.uio.no/studier/emner/matnat/ifi/IN5220/v22/timeplan/in5220_v22_11_layout.pdf#page=52"
+    },
+    {
+      "title": "UC San Diego • Standard cell and custom circuit optimization using dummy diffusions through STI width stress effect utilization",
+      "url": "https://cseweb.ucsd.edu/~rtopalog/pdf/c13.pdf#page=3"
+    },
+    {
+      "title": "Takagi et al. • On the universality of inversion layer mobility in Si MOSFETs, Part I",
+      "url": "https://www-inst.cs.berkeley.edu/~ee230/sp08/takagi%20universal%20mobility%20I%201994.pdf#page=4"
+    },
+    {
+      "title": "Stanford EE311 • Ohmic contacts and the transmission line model",
+      "url": "https://web.stanford.edu/class/ee311/NOTES/Ohmic_Contacts.pdf#page=15"
+    },
+    {
+      "title": "Harvey Mudd College • Lecture 4, Interconnect RC",
+      "url": "https://pages.hmc.edu/harris/class/hal/lect4.pdf#page=2"
+    },
+    {
+      "title": "Pelgrom, Duinmaijer and Welbers • Matching properties of MOS transistors",
+      "url": "https://hasler.ece.gatech.edu/Courses/ECE4430/Proj4/Matching_Pelgrom.pdf#page=1"
+    },
+    {
+      "title": "Cadence • Virtuoso Variation Option data sheet",
+      "url": "https://login.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/custom-ic-analog-rf-design/virtuoso-variation-option-ds.pdf#page=3"
+    },
+    {
+      "title": "NIST • Product and process comparisons, paired observations",
+      "url": "https://www.itl.nist.gov/div898/handbook/toolaids/pff/prc.pdf#page=70"
+    },
+    {
+      "title": "NIST • Exact binomial confidence limits",
+      "url": "https://itl.nist.gov/div898/software/dataplot/refman2/auxillar/exacbino.htm"
+    },
+    {
+      "title": "UC Berkeley BSIM Group • BSIM4 model overview",
+      "url": "https://bsim.berkeley.edu/models/bsim4/"
+    }
+  ],
+  "modules": [
+    {
+      "title": "From field-solver charges to a circuit netlist",
+      "lesson": "A field solver can excite each conductor in turn and integrate surface charge to build a Maxwell matrix M. With the reference conductor omitted, Q = MV, and one column corresponds to one unit excitation. Reciprocal electrostatics gives a symmetric matrix. The physical capacitor between distinct nodes i and j is −Mij. The row sum is the capacitance to the reference. Recover stored energy using E = ½ΣViQi. Here fF times V gives fC, and fC times V gives fJ.",
+      "evidence": "Synthetic three-conductor coupon above a ground plane\nMaxwell coefficients in fF\nrow      A      B      S\n A      31     -7     -4\n B      -7     26     -3\n S      -4     -3     17\nTest bias in V    A=0.8   B=0.2   S=0",
+      "refs": [
+        0,
+        1
+      ],
+      "tasks": [
+        {
+          "ask": "When B alone is excited to 1 V, what signed charge appears on S? Enter integer fC.",
+          "answer": [
+            "-3"
+          ],
+          "why": "Column B, row S is −3 fF. The unit excitation induces −3 fC on the grounded shield.",
+          "deliverable": "Sketch the unit-excitation fixture and identify the integration surface for the shield charge."
+        },
+        {
+          "ask": "What positive capacitor joins A and B in the equivalent netlist? Enter integer fF.",
+          "answer": [
+            "7"
+          ],
+          "why": "The off-diagonal entry is −7 fF, so the two-terminal branch has value 7 fF.",
+          "deliverable": "Write a six-capacitor circuit for A, B and S including each reference branch exactly once."
+        },
+        {
+          "ask": "What is the direct A-to-plane capacitance? Enter integer fF.",
+          "answer": [
+            "20"
+          ],
+          "why": "Summing row A gives 31 − 7 − 4 = 20 fF. Grounding both neighboring conductors during excitation would also load A through the two branches.",
+          "deliverable": "Compare the predicted A charge for a unit A excitation with the charge for all three nodes at 1 V."
+        },
+        {
+          "ask": "At the test bias what is the signed charge on A? Enter fC to one decimal place.",
+          "answer": [
+            "23.4"
+          ],
+          "why": "Row A gives 31 × 0.8 − 7 × 0.2 − 4 × 0 = 23.4 fC.",
+          "deliverable": "Compute the plane charge needed for charge conservation at this bias."
+        },
+        {
+          "ask": "How much energy is stored at the test bias? Enter fJ to two decimal places.",
+          "answer": [
+            "9.32"
+          ],
+          "why": "QB = −7 × 0.8 + 26 × 0.2 = −0.4 fC. Energy is (0.8 × 23.4 + 0.2 × (−0.4))/2 = 9.32 fJ. The shield term vanishes.",
+          "deliverable": "Recalculate energy from the squared voltage across every physical capacitor and reconcile the totals."
+        }
+      ]
+    },
+    {
+      "title": "Eliminating an isolated metal fill island",
+      "lesson": "Floating fill develops a potential by charge redistribution. For a neutral isolated island F, sum CFi(VF − Vi) over its neighbors, including ground, and set the sum to zero. Let D be the sum of all capacitances incident on F. Substituting the resulting VF into the terminal equations adds CFi CFj / D between each remaining pair, including the reference. Tying the island to a quiet rail changes both load and crosstalk. Recheck connectivity after fill insertion.",
+      "evidence": "Synthetic fill network, all branches in fF\nA to ground   18      B to ground   12\nA to B         2      F to ground    4\nA to F         8      B to F         4\nInitial voltages zero, F has no leakage\nStep A to 0.8 V, clamp B at 0 V unless released\nWhen B is released before the step, QB stays zero",
+      "refs": [
+        0,
+        1
+      ],
+      "tasks": [
+        {
+          "ask": "At the clamped step what voltage does F reach? Enter integer mV.",
+          "answer": [
+            "400"
+          ],
+          "why": "D = 8 + 4 + 4 = 16 fF. With B fixed, VF = 8 × 800/16 = 400 mV.",
+          "deliverable": "Draw the charge arrows on the three island faces and verify their signed sum."
+        },
+        {
+          "ask": "After eliminating F, what is the total A-to-B coupling? Enter integer fF.",
+          "answer": [
+            "4"
+          ],
+          "why": "The island contributes 8 × 4/16 = 2 fF in parallel with the original 2 fF.",
+          "deliverable": "Label the direct and island-mediated paths on a reduced schematic."
+        },
+        {
+          "ask": "In the reduced floating-fill network, what capacitance connects B directly to ground? Enter integer fF.",
+          "answer": [
+            "13"
+          ],
+          "why": "The B-to-ground branch gains 4 × 4/16 = 1 fF on top of 12 fF.",
+          "deliverable": "Derive the reduced two-node matrix and check that each row sum equals its ground branch."
+        },
+        {
+          "ask": "If B is released before the step, what peak voltage appears on B with F floating? Enter mV to two decimals.",
+          "answer": [
+            "188.24"
+          ],
+          "why": "The reduced B equation is 0 = (13 + 4)VB − 4 × 800 in fF and mV. This gives 188.24 mV.",
+          "deliverable": "Solve the unreduced pair of floating-node equations and compare both voltages."
+        },
+        {
+          "ask": "With B clamped, by how much does the input capacitance at A rise when F is grounded instead of floating? Enter integer fF.",
+          "answer": [
+            "4"
+          ],
+          "why": "Grounded F gives 18 + 2 + 8 = 28 fF. Floating F gives 18 + 8 × 4/16 + 4 = 24 fF. The increase is 4 fF.",
+          "deliverable": "Record one load penalty and one noise benefit to check before requesting a grounded fill change."
+        }
+      ]
+    },
+    {
+      "title": "Deterministic mesh refinement on a sensitive crossing",
+      "lesson": "Boundary-element extraction approximates a surface charge distribution with finite panels. Narrow gaps and metal edges can dominate errors on weak couplings. Compare each mesh against the next finer solution, then estimate residual error only where the convergence trend is stable. Synopsys describes Rapid3D in StarRC as a possible reference. Siemens describes Calibre xRC as rule based. A comparison between extraction methods needs identical geometry and boundary conditions. The exercise uses an illustrative panel model independent of either implementation.",
+      "evidence": "Teaching mesh study, fixed box and dielectric stack\nmesh   panel pitch nm   Cxy fF   seconds\nM1          80           1.520       3\nM2          40           1.880      11\nM3          20           1.970      42\nM4          10           1.9925    169\nUse C(h)=C∞ + k h^p, with h halved each time\n2^p = |C2−C1| / |C3−C2|\nC∞ = C4 + (C4−C3)/(2^p−1)\nTarget absolute relative error vs C∞ ≤ 1.6%\nIndependent table estimate at this crossing = 1.91 fF",
+      "refs": [
+        1,
+        2,
+        4
+      ],
+      "tasks": [
+        {
+          "ask": "What observed convergence order p follows from the first three meshes? Enter an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "Successive changes are 0.360 and 0.090 fF. Their ratio of four is 2².",
+          "deliverable": "Use the last three meshes to test whether the same order persists."
+        },
+        {
+          "ask": "What is the extrapolated zero-pitch capacitance? Enter fF to three decimals.",
+          "answer": [
+            "2.000"
+          ],
+          "why": "The last change is 0.0225 fF. Adding one third of it to 1.9925 gives 2.000 fF.",
+          "deliverable": "Plot the four points against pitch squared and mark the intercept."
+        },
+        {
+          "ask": "Which is the fastest mesh meeting the stated error target? Enter the mesh ID.",
+          "answer": [
+            "M3"
+          ],
+          "why": "M2 is 6% low and M3 is 1.5% low. M4 also qualifies but takes longer.",
+          "deliverable": "Allocate a 15-minute budget among identical crossings using the first qualifying mesh."
+        },
+        {
+          "ask": "How much extra runtime buys the final 0.0225 fF change? Enter integer seconds per crossing.",
+          "answer": [
+            "127"
+          ],
+          "why": "The incremental cost of using M4 instead of M3 is 169 − 42 = 127 seconds.",
+          "deliverable": "Estimate the extra CPU time if just the weakest ten crossings receive the final refinement."
+        },
+        {
+          "ask": "What is the signed table error, 100 × (estimate/C∞ − 1)? Enter percent to one decimal.",
+          "answer": [
+            "-4.5"
+          ],
+          "why": "Using the extrapolated 2.000 fF gives 100 × (1.91/2 − 1) = −4.5%. Mesh uncertainty should accompany this comparison.",
+          "deliverable": "Specify one new coupon that distinguishes a finite box error from a poor crossing rule."
+        }
+      ]
+    },
+    {
+      "title": "Random-walk precision for a weak coupling term",
+      "lesson": "Cadence describes Quantus FS as a random-walk field solver. For independent walks with finite variance, a sample mean has standard error proportional to 1/√N. Weak couplings can demand more sampling than total capacitance when relative precision matters. In this illustrative study, use a large-sample 95% interval of estimate ± 1.96 SE. Independent estimates of the same target may be combined with weights proportional to 1/SE². Increasing sample count leaves geometric or dielectric bias unresolved.",
+      "evidence": "Synthetic independent walk batches, teaching example\nbatch   walks     estimate_fF    SE_fF\nA       10000        0.480        0.020\nB       40000        0.510        0.010\nA diagonal term      24.00        0.060\nNew single batch target 95% half-width ≤ 0.0098 fF\nFor two independent means, SE(diff)=√(SE_A²+SE_B²)\nUse the observed scaling as exact for planning",
+      "refs": [
+        3,
+        19
+      ],
+      "tasks": [
+        {
+          "ask": "For batch A, how many times larger is the relative SE of coupling than that of the diagonal? Enter the ratio to two decimals.",
+          "answer": [
+            "16.67"
+          ],
+          "why": "The relative errors are 0.020/0.480 and 0.060/24. Their ratio is 16.67.",
+          "deliverable": "Rank three hypothetical victim nets by relative uncertainty and explain how a minimum absolute floor changes that order."
+        },
+        {
+          "ask": "What is the lower endpoint of B’s approximate 95% coupling interval? Enter fF to four decimals.",
+          "answer": [
+            "0.4904"
+          ],
+          "why": "The half-width is 1.96 × 0.010 = 0.0196 fF, which places the lower end at 0.4904 fF.",
+          "deliverable": "Draw both batch intervals and annotate which physical assumptions they share."
+        },
+        {
+          "ask": "How many walks must a fresh batch contain to meet the half-width target? Enter the minimum integer count.",
+          "answer": [
+            "160000"
+          ],
+          "why": "The target SE is 0.0098/1.96 = 0.005 fF. Halving the SE relative to B takes four times 40,000 walks.",
+          "deliverable": "Make a small compute budget for half, equal and double the target precision."
+        },
+        {
+          "ask": "What is the inverse-variance weighted mean for A and B? Enter fF to three decimals.",
+          "answer": [
+            "0.504"
+          ],
+          "why": "B has four times A’s statistical weight. The estimate is (0.480 + 4 × 0.510)/5 = 0.504 fF.",
+          "deliverable": "Derive the pooled estimate’s standard error and state the independence assumption in the report."
+        },
+        {
+          "ask": "How many combined standard errors separate A and B? Enter the absolute value to two decimals.",
+          "answer": [
+            "1.34"
+          ],
+          "why": "The separation is 0.030/√(0.020² + 0.010²) = 1.34. This comparison measures random scatter across batches.",
+          "deliverable": "Design a repeat using a changed dielectric thickness and identify which uncertainty the original repeats could miss."
+        }
+      ]
+    },
+    {
+      "title": "Calibrating line and end capacitance against held-out patterns",
+      "lesson": "Rule-based parasitic extraction (PEX) uses geometry and context to estimate capacitance efficiently. A useful calibration pattern separates the contribution per unit length from the two line ends. Hold the stack, spacing and neighborhood fixed while fitting C = aL + 2b, then test unseen lengths and different neighborhoods. An error concentrated in shielded patterns suggests adding a context variable before retuning a global coefficient. A solver comparison validates agreement with that reference. Silicon correlation is a separate experiment.",
+      "evidence": "Illustrative pattern bank, identical widths and lateral gaps\nID    use       upper metal   L_um   reference_fF\nT1    fit       open           20       5.4\nT2    fit       open           80      18.6\nH1    validate  open           50      12.0\nH2    validate  shield         50      15.0\nH3    validate  shield        100      27.4\nError = 100 × (prediction/reference − 1)\nFor a second fit use H2 and H3, retaining H1 as open validation\nShield model is a separate slope and end term",
+      "refs": [
+        5,
+        2,
+        4
+      ],
+      "tasks": [
+        {
+          "ask": "What open-context slope a follows from T1 and T2? Enter fF/µm to two decimals.",
+          "answer": [
+            "0.22"
+          ],
+          "why": "The common ends cancel. The slope is (18.6 − 5.4)/(80 − 20) = 0.22 fF/µm.",
+          "deliverable": "Draw the two calibration shapes and label the dimension that must stay unchanged at each end."
+        },
+        {
+          "ask": "What is b for one open line end? Enter fF to two decimals.",
+          "answer": [
+            "0.50"
+          ],
+          "why": "T1 has 5.4 − 0.22 × 20 = 1 fF shared by its two identical ends.",
+          "deliverable": "Predict a 5 µm open coupon and estimate the fraction due to its ends."
+        },
+        {
+          "ask": "How many fF of the H2 reference are missing from the open model at 50 µm? Enter a positive integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "The open prediction is 0.22 × 50 + 1 = 12 fF, matching H1. The shielded reference exceeds this by 3 fF.",
+          "deliverable": "Sketch a shielded cross-section and nominate a conductor pair for a targeted field solve."
+        },
+        {
+          "ask": "What signed percent error does the original open model give on H3? Enter percent to two decimals.",
+          "answer": [
+            "-16.06"
+          ],
+          "why": "H3 has a predicted 23 fF. Its error is 100 × (23/27.4 − 1) = −16.06%.",
+          "deliverable": "Tabulate signed and absolute residuals for the three original validation patterns."
+        },
+        {
+          "ask": "After the second fit, what capacitance is predicted for a 75 µm shielded line? Enter fF to one decimal.",
+          "answer": [
+            "21.2"
+          ],
+          "why": "The shield slope is (27.4 − 15)/50 = 0.248 fF/µm. Interpolation gives 15 + 25 × 0.248 = 21.2 fF.",
+          "deliverable": "Propose two fresh shielded validation lengths and a separate threshold for the shorter coupon."
+        }
+      ]
+    },
+    {
+      "title": "Separating contact, sheet and thermal resistance",
+      "lesson": "Use several line lengths to separate the ohms per square of a film from the term left at zero length. In this four-terminal test the voltage sense points include two identical contacts and exclude probe leads. Model R = Rsh L/W + 2Rc. Fit Rsh and Rc at each temperature. An extraction model that scales the whole path by one temperature coefficient can misestimate a short contact-dominated route even when it tracks long paths.",
+      "evidence": "Synthetic Kelvin structures, all lines W = 0.40 µm\nLength µm     R at 25 °C Ω    R at 125 °C Ω\n  8               2.40            3.12\n 28               6.40            8.72\nFor a trial model scale the full 25 °C path by 1.40\nUse α = (Rhot/Rcold − 1)/100 in reciprocal °C\nTest path length 4 µm, same two contacts and width\nAssume linear resistance between the two temperatures",
+      "refs": [
+        14,
+        15
+      ],
+      "tasks": [
+        {
+          "ask": "What is the sheet resistance at 25 °C? Enter integer milliohms per square.",
+          "answer": [
+            "80"
+          ],
+          "why": "The added 20 µm makes 50 squares. The added 4 Ω gives 0.08 Ω per square, or 80 mΩ per square.",
+          "deliverable": "Graph both measured lines with length expressed as number of squares."
+        },
+        {
+          "ask": "At 125 °C what resistance belongs to each contact? Enter Ω to two decimals.",
+          "answer": [
+            "0.44"
+          ],
+          "why": "The hot sheet value is (8.72 − 3.12)/50 = 0.112 Ω per square. The short line has 20 squares, leaving (3.12 − 2.24)/2 = 0.44 Ω per contact.",
+          "deliverable": "Mark both sense terminals and show which series elements would vanish if the probes moved inside the contacts."
+        },
+        {
+          "ask": "What linear temperature coefficient applies to a single contact? Enter integer ppm/°C, using 10⁶ ppm per unit.",
+          "answer": [
+            "1000"
+          ],
+          "why": "At 25 °C one contact is (2.40 − 20 × 0.08)/2 = 0.40 Ω. The coefficient is (0.44/0.40 − 1)/100 = 0.001 per °C.",
+          "deliverable": "Compare the contact and sheet coefficients in an annotated resistance budget."
+        },
+        {
+          "ask": "What is the fitted resistance of the test path at 75 °C? Enter Ω to two decimals.",
+          "answer": [
+            "1.80"
+          ],
+          "why": "The ten-square test path is 1.60 Ω cold and 2.00 Ω hot. Halfway between the two temperatures it reaches 1.80 Ω.",
+          "deliverable": "Draft a middle-temperature coupon measurement that would reveal a curved temperature response."
+        },
+        {
+          "ask": "What signed error does the trial model produce for the test path at 125 °C? Enter model minus fitted value in mΩ as an integer.",
+          "answer": [
+            "240"
+          ],
+          "why": "Scaling the entire cold path gives 1.40 × 1.60 = 2.24 Ω. Subtracting 2.00 Ω leaves +240 mΩ.",
+          "deliverable": "Calculate the minimum route length at which this absolute error falls below 3% of the fitted hot resistance."
+        }
+      ]
+    },
+    {
+      "title": "Parasitic ownership across a layout hierarchy",
+      "lesson": "Before simulating a detailed standard parasitic format (DSPF) view, establish which elements belong to each side of the hierarchy. A device model may already represent diffusion junctions. A parent extraction can also repeat a child coupling when both include the same boundary shapes. Map physical shape IDs and terminals before combining views. In this exercise all neighbor conductors are AC grounded, so each unique branch contributes its full capacitance to the observed node.",
+      "evidence": "Synthetic ownership ledger, no simulator syntax\nParent boundary pin P7 = child pin OUT = measured node N\nID  shape   owner       endpoints    value_fF\nJ1  diff3   model       N bulk          9\nJ2  diff3   child       N bulk          9\nW1  wire4   child       N ground       16\nX1  edge9   child       N REF           5\nX2  edge9   parent      P7 REF          5\nW2  wire8   parent      P7 ground       8\nPolicy keeps model for diff3, parent for edge9\nLumped driver R = 1.50 kΩ, time constant in ps = kΩ × fF",
+      "refs": [
+        6,
+        0,
+        20
+      ],
+      "tasks": [
+        {
+          "ask": "Which ledger ID must be removed to stop junction double counting? Enter one ID.",
+          "answer": [
+            "J2"
+          ],
+          "why": "The model owns diff3. J2 is the child entry for the same physical junction between the same two nodes.",
+          "deliverable": "Write an ownership rule for sidewall capacitance when a model already includes it."
+        },
+        {
+          "ask": "Which child element duplicates a parent coupling after mapping P7? Enter the ledger ID.",
+          "answer": [
+            "X1"
+          ],
+          "why": "X1 and X2 share shape edge9 and the same physical endpoints. The parent wins under this boundary policy.",
+          "deliverable": "Draw the parent and child boundaries with the retained coupling drawn on its owning side."
+        },
+        {
+          "ask": "What AC-grounded load does the unfiltered ledger present at N? Enter integer fF.",
+          "answer": [
+            "52"
+          ],
+          "why": "Before removing duplicates, the six values add to 9 + 9 + 16 + 5 + 5 + 8 = 52 fF.",
+          "deliverable": "Build a reconciliation table grouped by physical shape and original hierarchy."
+        },
+        {
+          "ask": "What fraction of the corrected load belongs to unique coupling with REF? Enter percent to two decimals.",
+          "answer": [
+            "13.16"
+          ],
+          "why": "Retaining J1, W1, X2 and W2 gives 38 fF. The REF branch contributes 100 × 5/38 = 13.16%.",
+          "deliverable": "Predict how the apparent load changes for an equal-slope REF transition in phase with N."
+        },
+        {
+          "ask": "How much excess time constant comes from counting both duplicates? Enter integer ps.",
+          "answer": [
+            "21"
+          ],
+          "why": "The excess capacitance is 9 + 5 = 14 fF. Multiplying by 1.50 kΩ gives a 21 ps penalty.",
+          "deliverable": "Describe a post-layout transient that separates load inflation from an accidental open boundary pin."
+        }
+      ]
+    },
+    {
+      "title": "Reducing a branched RC tree without losing the first moment",
+      "lesson": "An RC tree can have the right total capacitance and still deliver an incorrect delay. For a sink, sum R times downstream capacitance over every resistor on its path from the ideal source. This Elmore moment includes loads on side branches through shared resistors. A compact model can preserve that moment for a selected sink while losing information at another port. Validate the reduced network against transients when higher poles or branch loading matter.",
+      "evidence": "Illustrative extracted RC tree, capacitances to ground\nEdge     kΩ        Node    fF\nIN → A   0.30        A      12\nA  → B   0.50        B      18\nB  → Y   0.20        Y      30\nA  → Z   0.70        Z      20\nIN ideal, use 1 kΩ × 1 fF = 1 ps\nReduction removes B and places x fF of its 18 at Y\nThe remaining 18−x goes to A, A→Y becomes 0.70 kΩ\nKeep the Z branch intact",
+      "refs": [
+        7,
+        15
+      ],
+      "tasks": [
+        {
+          "ask": "Which capacitance weights the IN-to-A resistor for sink Y? Enter integer fF.",
+          "answer": [
+            "80"
+          ],
+          "why": "Every node lies downstream of the shared first resistor. Its weight is 12 + 18 + 30 + 20 = 80 fF.",
+          "deliverable": "Color the downstream capacitor set for each resistor on the Y path."
+        },
+        {
+          "ask": "What Elmore moment does the full network predict at Y? Enter integer ps.",
+          "answer": [
+            "54"
+          ],
+          "why": "The sum is 0.30 × 80 + 0.50 × 48 + 0.20 × 30 = 24 + 24 + 6 = 54 ps.",
+          "deliverable": "Find a resistor change that reduces this moment without changing the Z moment."
+        },
+        {
+          "ask": "What is the full-network difference in Elmore moments, Y minus Z? Enter signed integer ps.",
+          "answer": [
+            "16"
+          ],
+          "why": "The Z path has 0.30 × 80 + 0.70 × 20 = 38 ps. The Y path is 16 ps slower by this metric.",
+          "deliverable": "Annotate the shared path contribution and show why it cancels in this difference."
+        },
+        {
+          "ask": "How much of B’s capacitance must move to Y to preserve Y’s full moment? Enter x in fF to two decimals.",
+          "answer": [
+            "12.86"
+          ],
+          "why": "The shared term stays at 24 ps. Solving 0.70 × (30 + x) = 54 − 24 gives x = 12.8571 fF.",
+          "deliverable": "Write the three-node reduced network using the exact fraction and verify capacitance conservation."
+        },
+        {
+          "ask": "If all 18 fF move to Y, how much does the reduced Y moment exceed the original? Enter ps to one decimal.",
+          "answer": [
+            "3.6"
+          ],
+          "why": "Putting the entire load at Y gives 24 + 0.70 × 48 = 57.6 ps. This exceeds 54 ps by 3.6 ps.",
+          "deliverable": "Specify crossing-time and slew measurements for comparing the two reductions under a finite input ramp."
+        }
+      ]
+    },
+    {
+      "title": "Guard-ring return impedance in a substrate network",
+      "lesson": "Treat a low-frequency substrate extraction as a network of spreading resistances. A switching block injects current, and the receiving body sees the voltage across its local return. A guard contact diverts some of that current. Its effectiveness depends on the impedance of the entire return to a quiet reference. Combine parallel paths with R1R2/(R1 + R2), then compute the signed victim voltage by current division. Define isolation improvement in dB as 20 log₁₀(Vbefore/Vafter) for positive amplitudes.",
+      "evidence": "Illustrative low-frequency substrate network\nInjection +600 µA into aggressor substrate node A\nA to quiet ground       120 Ω\nA to ring location G     40 Ω\nG to victim body B       60 Ω\nB to quiet ground        20 Ω\nBaseline G has no direct connection to ground\nGuarded G to quiet ground via 12 Ω contact + 8 Ω lead\nFor a branch with R in parallel with S, I_R = I_total S/(R+S)\n1 µA × 1 Ω = 1 µV",
+      "refs": [
+        8,
+        9
+      ],
+      "tasks": [
+        {
+          "ask": "Without the guard contact, how much current flows from G to B? Enter integer µA.",
+          "answer": [
+            "300"
+          ],
+          "why": "The G path totals 40 + 60 + 20 = 120 Ω. It splits the injection equally with the other 120 Ω return.",
+          "deliverable": "Draw the baseline substrate path and mark the voltage at every internal node."
+        },
+        {
+          "ask": "What is the baseline transfer resistance VB/Iin? Enter integer Ω.",
+          "answer": [
+            "10"
+          ],
+          "why": "VB = 300 × 20 = 6000 µV. Dividing by the full 600 µA injection gives 10 Ω.",
+          "deliverable": "Build a transfer-resistance table for three different injection currents and check linearity."
+        },
+        {
+          "ask": "With the guard installed, what resistance does G see toward ground through the guard and victim branches together, excluding A? Enter integer Ω.",
+          "answer": [
+            "16"
+          ],
+          "why": "The guard is 20 Ω including its lead. The victim return is 80 Ω. In parallel they give 20 × 80/100 = 16 Ω.",
+          "deliverable": "Separate the guard contact and routing contributions in a resistance budget."
+        },
+        {
+          "ask": "What is the guarded body voltage VB? Enter mV to three decimals.",
+          "answer": [
+            "1.636"
+          ],
+          "why": "The A-to-G branch gets 600 × 120/(120 + 40 + 16) = 409.09 µA. One fifth flows toward B, giving 409.09 × 0.2 × 20 = 1636.36 µV.",
+          "deliverable": "Calculate the current through the ring contact and check current conservation at G."
+        },
+        {
+          "ask": "What isolation improvement follows from adding the guard? Enter dB to two decimals.",
+          "answer": [
+            "11.29"
+          ],
+          "why": "Using unrounded amplitudes gives 20 log₁₀(6/1.63636…) = 11.29 dB.",
+          "deliverable": "Repeat the calculation with 20 Ω of extra lead resistance and state which layout change protects the return path."
+        }
+      ]
+    },
+    {
+      "title": "Junction injection and a body-driven current spur",
+      "lesson": "A switching diffusion injects displacement current through its junction capacitance. For a small sinusoidal disturbance, the victim body return resistance and all capacitances attached to that body set the response. Use peak amplitudes consistently. The body transconductance gmb converts the resulting body voltage into a drain-current perturbation with other small-signal terminals fixed. A smaller body resistance lowers low-frequency coupling. At high frequency the capacitive divider sets a floor for isolation in this model.",
+      "evidence": "Synthetic AC substrate port at one DC bias\nDrive amplitude Vin = 80 mV, angular frequency ω = 2×10⁹ rad/s\nDrive to body Cj = 40 fF, body to ground Cb = 160 fF\nBody to ground Rb = 2.5 kΩ, gmb = 0.35 mS\nCt = Cj + Cb, u = ω Rb Ct, use Ω and F\nMagnitude H = (Cj/Ct) u / √(1+u²)\nPhase of H = 90° − atan(u) in degrees\nBody-current conversion in µA = gmb_mS × Vbody_mV\n1 fF = 10⁻¹⁵ F, 1 kΩ = 1000 Ω",
+      "refs": [
+        8,
+        9
+      ],
+      "tasks": [
+        {
+          "ask": "At the drive frequency what is the dimensionless pole ratio u? Enter an integer.",
+          "answer": [
+            "1"
+          ],
+          "why": "The load is 200 fF. Multiplying 2 × 10⁹ by 2500 and 200 × 10⁻¹⁵ gives unity.",
+          "deliverable": "Express this pole in hertz and flag a likely harmonic to include in an AC sweep."
+        },
+        {
+          "ask": "By how many degrees does the body voltage lead the applied drive? Enter integer degrees.",
+          "answer": [
+            "45"
+          ],
+          "why": "At u = 1 the arctangent is 45°. The phase lead is 90° − 45° = 45°.",
+          "deliverable": "Sketch the capacitive current and resistive return phasors at the pole."
+        },
+        {
+          "ask": "What is the peak drain-current spur at the given drive frequency? Enter µA to two decimals.",
+          "answer": [
+            "3.96"
+          ],
+          "why": "The body sees 80 × 0.2/√2 = 11.314 mV. Multiplying by 0.35 mS gives 3.96 µA.",
+          "deliverable": "Calculate the output voltage spur if this drain sees a 4 kΩ purely resistive small-signal load."
+        },
+        {
+          "ask": "For the same drive amplitude what body voltage does the model approach as ω grows without bound? Enter integer mV.",
+          "answer": [
+            "16"
+          ],
+          "why": "The factor u/√(1 + u²) tends to one. The remaining divider is 40/200, giving 16 mV.",
+          "deliverable": "Choose a physical change to Cj or Cb that would halve the asymptotic voltage and quantify it."
+        },
+        {
+          "ask": "At the original ω, what is the largest Rb that keeps the body peak at or below 8 mV? Enter Ω to one decimal.",
+          "answer": [
+            "1443.4"
+          ],
+          "why": "The target requires u/√(1 + u²) ≤ 0.5, hence u ≤ 1/√3. Dividing by ωCt gives 1443.38 Ω.",
+          "deliverable": "Translate the body-resistance target into a test of candidate tap placements using a fresh extraction."
+        }
+      ]
+    },
+    {
+      "title": "Well proximity across a fractured implant edge",
+      "lesson": "Implant scattering near a well-mask edge can change threshold voltage across a channel. A nearest-edge distance alone can miss how much of the channel sees that edge. To screen two layouts, split the channel into strips parallel to the current path. Average the strip shifts using their fractions of total width. The response below is a teaching fit to a hypothetical process. Obtain the actual distance convention, sign and coefficients from the approved model before interpreting real devices.",
+      "evidence": "Synthetic NMOS well proximity effect (WPE) study\nAll strips share the same gate length, total width per device 4 µm\nDevice   strip width µm    edge distance d in µm\nP              1                   0.20\nP              3                   0.60\nQ              4                   0.40\nShift per strip = 12/(1 + d/0.20) mV\nI imbalance in % ≈ −100 × (gm/ID) × (ΔVTP − ΔVTQ) in volts\ngm/ID = 15 V⁻¹, intrinsic thresholds identical\nECO moves only P’s 1 µm strip edge to d = 0.40 µm",
+      "refs": [
+        10,
+        11,
+        20
+      ],
+      "tasks": [
+        {
+          "ask": "How large a shift would using only P’s nearest edge assign to all of P? Enter integer mV.",
+          "answer": [
+            "6"
+          ],
+          "why": "The nearest distance is 0.20 µm. The strip law gives 12/(1 + 1) = 6 mV.",
+          "deliverable": "Draw the two edge segments beside the gate and annotate their affected widths."
+        },
+        {
+          "ask": "What is the original width-averaged P threshold shift? Enter mV to two decimals.",
+          "answer": [
+            "3.75"
+          ],
+          "why": "The distant strip contributes 3 mV per unit width. The average is (1 × 6 + 3 × 3)/4 = 3.75 mV.",
+          "deliverable": "Tabulate the contribution of each strip to the mean and check that the width fractions sum to unity."
+        },
+        {
+          "ask": "What is the original signed threshold difference P minus Q? Enter mV to two decimals.",
+          "answer": [
+            "-0.25"
+          ],
+          "why": "Q receives 12/3 = 4 mV uniformly. Subtracting this from 3.75 mV gives −0.25 mV.",
+          "deliverable": "Identify the two model-instance quantities to compare against the strip estimate after re-extraction."
+        },
+        {
+          "ask": "Using the original geometry, what signed current imbalance does the linearized model predict? Enter percent to three decimals.",
+          "answer": [
+            "0.375"
+          ],
+          "why": "The threshold difference is −0.00025 V. The product −100 × 15 × (−0.00025) gives +0.375%.",
+          "deliverable": "Plot predicted current imbalance against gm/ID for a bias sweep with fixed geometry."
+        },
+        {
+          "ask": "After the ECO, what is the absolute threshold mismatch? Enter mV to two decimals.",
+          "answer": [
+            "0.75"
+          ],
+          "why": "P now averages (4 + 3 × 3)/4 = 3.25 mV while Q remains at 4 mV. The absolute mismatch increases to 0.75 mV.",
+          "deliverable": "Solve for a uniform edge distance for both devices that would eliminate the modeled mismatch."
+        }
+      ]
+    },
+    {
+      "title": "Finger-dependent STI stress and length of diffusion",
+      "lesson": "Shallow trench isolation (STI) can stress adjacent active regions and alter mobility and threshold. Length of diffusion (LOD) is a useful descriptor, yet gates at different positions on a common active strip can see different stress. For each finger, measure both channel-center distances to the active edges. Use the reciprocal-distance proxy below to compare equal-width fingers. The signed mobility response is illustrative. Real coefficients depend on process, carrier type, orientation and nearby diffusion.",
+      "evidence": "Synthetic three-finger layout, distances in µm\nOriginal active edges xL=0, xR=3.00, gate length L=0.20\nFinger     F1       F2       F3\nCenter x  0.50     1.50     2.50\nSA = x − L/2 − xL, SB = xR − x − L/2\nS(x) = 1/(SA + L/2) + 1/(SB + L/2) in µm⁻¹\nΔµ/µ in % = −3 × (S − 1.00), distances entered in µm\nArray response = arithmetic mean of finger responses\nECO extends the active edges to −0.50 and 3.50, gates fixed",
+      "refs": [
+        11,
+        12,
+        20
+      ],
+      "tasks": [
+        {
+          "ask": "What is the gate-edge distance SB for F1 in the original layout? Enter µm to two decimals.",
+          "answer": [
+            "2.40"
+          ],
+          "why": "The right gate edge is 0.50 + 0.10 = 0.60 µm. Its gap to the active edge is 3.00 − 0.60 = 2.40 µm.",
+          "deliverable": "Annotate SA and SB on all three gates and check the mirror symmetry of the outside pair."
+        },
+        {
+          "ask": "What stress proxy applies to the original center finger? Enter inverse µm to three decimals.",
+          "answer": [
+            "1.333"
+          ],
+          "why": "Both channel-center distances are 1.50 µm, giving 2/1.50 = 1.3333… µm⁻¹.",
+          "deliverable": "Compare the reciprocal proxy with one based only on the total active length."
+        },
+        {
+          "ask": "Which original finger has the smallest absolute mobility shift? Enter its finger ID.",
+          "answer": [
+            "F2"
+          ],
+          "why": "The outer fingers see S = 2 + 0.4 = 2.4. F2 has S = 4/3, closest to the reference of 1.00.",
+          "deliverable": "Document why identical width and length do not ensure equivalent local stress."
+        },
+        {
+          "ask": "What signed mean mobility change does the original array experience? Enter percent to two decimals.",
+          "answer": [
+            "-3.13"
+          ],
+          "why": "F1 and F3 each shift by −4.2%. F2 shifts by −1%. The mean is −9.4/3 = −3.13%.",
+          "deliverable": "Estimate the current shift at fixed inversion charge under a mobility-proportional current model."
+        },
+        {
+          "ask": "How much does the ECO improve the array mean mobility shift? Enter the new minus original value in percentage points to two decimals.",
+          "answer": [
+            "2.47"
+          ],
+          "why": "The outer distances become 1 and 3 µm, giving −1% each. The center distances become 2 and 2 µm, giving zero. The mean rises by (9.4 − 2)/3 = 2.47 points.",
+          "deliverable": "List the additional junction areas and perimeters to remeasure before accepting the active extension."
+        }
+      ]
+    },
+    {
+      "title": "De-embedding access resistance from apparent mobility",
+      "lesson": "In the low drain-bias limit, channel conductance scales with mobility, inversion charge and width over length. Contact and diffusion resistance inflate the measured terminal resistance. Fit a family of channel lengths at fixed effective overdrive to remove the common access term. Repeat at another bias because the effective mobility can vary with vertical field. Keep channel-length definitions consistent and check for curvature before interpreting an intercept as a physical resistance.",
+      "evidence": "Synthetic linear-region measurements with VDS tending to zero\nCommon effective W = 4 µm, Cox = 0.010 F/m²\nL_um      R_Ω at Vov=0.20 V     R_Ω at Vov=0.50 V\n0.20              600                  350\n0.60             1600                  850\nRterminal = Raccess + (L/W)/(µ Cox Vov)\nUse equal length units in L/W, µ in m²/(V s)\n1 m²/(V s) = 10000 cm²/(V s)\nApparent µ is computed by assuming Raccess=0",
+      "refs": [
+        13,
+        14,
+        20
+      ],
+      "tasks": [
+        {
+          "ask": "What total series access resistance is indicated by the 0.20 V sweep? Enter integer Ω.",
+          "answer": [
+            "100"
+          ],
+          "why": "The slope is (1600 − 600)/0.40 = 2500 Ω/µm. Extrapolating the short device to zero length leaves 600 − 500 = 100 Ω.",
+          "deliverable": "Repeat the intercept extraction at 0.50 V and discuss how unequal intercepts would change the fit."
+        },
+        {
+          "ask": "At 0.20 V overdrive what mobility follows after de-embedding? Enter integer cm²/(V s).",
+          "answer": [
+            "500"
+          ],
+          "why": "For the short channel, L/W = 0.05 and Rchannel = 500 Ω. Mobility is 0.05/(500 × 0.010 × 0.20) = 0.05 m²/(V s), or 500 cm²/(V s).",
+          "deliverable": "Predict the conductance of a 0.40 µm channel and plot it against terminal conductance."
+        },
+        {
+          "ask": "What apparent mobility would a naive fit assign to the shortest device at 0.50 V? Enter cm²/(V s) to two decimals.",
+          "answer": [
+            "285.71"
+          ],
+          "why": "Using the terminal 350 Ω directly gives 10000 × 0.05/(350 × 0.010 × 0.50) = 285.71 cm²/(V s).",
+          "deliverable": "Estimate the fractional error in this apparent mobility for the longer device at the same bias."
+        },
+        {
+          "ask": "What signed percent change in corrected mobility occurs from 0.20 to 0.50 V? Enter integer percent relative to 0.20 V.",
+          "answer": [
+            "-20"
+          ],
+          "why": "At 0.50 V the channel term is 250 Ω for the short device, yielding 400 cm²/(V s). The shift from 500 is 100 × (400/500 − 1) = −20%.",
+          "deliverable": "Distinguish the predicted curvature from field-dependent mobility and from an unmodeled contact in a gate sweep."
+        },
+        {
+          "ask": "At 0.50 V, what minimum effective length makes access resistance at most 10% of total terminal resistance? Enter µm to two decimals.",
+          "answer": [
+            "0.72"
+          ],
+          "why": "The fitted high-overdrive line is 100 + 1250L Ω. Requiring 100/(100 + 1250L) ≤ 0.10 gives L ≥ 0.72 µm.",
+          "deliverable": "Select one extra length for validating extrapolation and describe a residual that would invalidate the straight-line model."
+        }
+      ]
+    },
+    {
+      "title": "Device and interconnect corners in a coupled path",
+      "lesson": "Consider each approved device, voltage, temperature and interconnect combination as a complete operating case. High wire resistance and high load capacitance may occur in different cases. A simultaneous transition on a neighboring wire also changes the charge demanded from the driver. For the illustrative lumped model use Ceff = Cg + (1 − k)Cc, where k is the neighbor-to-victim voltage change ratio over the edge. Rank the cases by their RC time constants, keeping the paired input data intact.",
+      "evidence": "Synthetic qualification matrix, only listed rows are allowed\nID   FET   V   °C    RC    Rd_kΩ  Rw_kΩ  Cg_fF Cc_fF   k\nA    TT  0.80   25   typ   0.60   0.20    32    8     0\nB    SS  0.72  125   Rhi   0.95   0.45    28    6    −1\nC    SS  0.72  125   Chi   0.95   0.25    36   12    −1\nD    FF  0.88  −20   Chi   0.40   0.20    36   12     1\nτ_ps = (Rd + Rw) × Ceff, limit 65 ps\nA proposed reroute on C adds 2 fF to Cg and leaves R fixed\nFor that reroute Cc can decrease in whole fF increments",
+      "refs": [
+        3,
+        5,
+        7
+      ],
+      "tasks": [
+        {
+          "ask": "In row D, what effective load does the driver see? Enter integer fF.",
+          "answer": [
+            "36"
+          ],
+          "why": "Equal simultaneous transitions give k = 1. The branch voltage stays fixed, leaving just 36 fF of ground load.",
+          "deliverable": "Sketch equal and opposite ramps and mark the voltage across the coupling capacitor in each case."
+        },
+        {
+          "ask": "What time constant does the highest-wire-resistance case produce? Enter integer ps.",
+          "answer": [
+            "56"
+          ],
+          "why": "B has Rw = 0.45 kΩ. Its effective load is 28 + 2 × 6 = 40 fF, so τ = 1.40 × 40 = 56 ps.",
+          "deliverable": "Calculate the delay error from mistakenly pairing B’s resistance with C’s effective load."
+        },
+        {
+          "ask": "Which case has the smallest margin to the time limit, using margin = limit − τ? Enter its ID.",
+          "answer": [
+            "C"
+          ],
+          "why": "The four time constants are 32, 56, 72 and 21.6 ps. C has the lowest margin, −7 ps.",
+          "deliverable": "Rank all cases by margin and annotate the independent factors behind the worst row."
+        },
+        {
+          "ask": "At C with the original geometry, how much does τ drop if the neighbor is quiet? Enter ps to one decimal.",
+          "answer": [
+            "14.4"
+          ],
+          "why": "Changing k from −1 to 0 removes one 12 fF coupling contribution, reducing τ by 1.20 × 12 = 14.4 ps.",
+          "deliverable": "Specify a transient sweep of relative edge displacement to test the lumped switching assumption."
+        },
+        {
+          "ask": "For C with k unchanged, what is the smallest whole-fF reduction of Cc that makes the proposed reroute pass? Enter integer fF.",
+          "answer": [
+            "4"
+          ],
+          "why": "Solve 1.2 × [38 + 2 × (12 − ΔC)] ≤ 65. The continuous minimum is 3.9167 fF, so at least 4 fF is needed.",
+          "deliverable": "Propose a reroute with a shield and list the new capacitive and resistive terms to extract before signoff."
+        }
+      ]
+    },
+    {
+      "title": "Centroid matching under a curved process gradient",
+      "lesson": "A common centroid cancels a linear spatial gradient for equally weighted devices with equal centroids. A quadratic gradient also depends on the mean squared coordinate. Check both moments using device weights that reflect actual unit contributions. A disconnected or partially enabled finger changes those weights and may reintroduce linear sensitivity. Here each coordinate is measured relative to the fixed process-field origin, and every reported difference uses group A minus group B.",
+      "evidence": "Illustrative matched array, coordinates in µm\nGroup   x positions        initial weights\nA      −3   −1   1    3     1  1  1  1\nB      −4   −2   2    4     1  1  1  1\nLocal threshold shift in mV = 0.30x + 0.04x²\nGroup shift = Σ(weight × local shift)/Σweight\nPerturbation disables the A unit at +3 only\nAlternative equal-weight placement interchanges A at ±3 with B at ±4\nAnalyze the perturbation and alternative separately",
+      "refs": [
+        16,
+        11
+      ],
+      "tasks": [
+        {
+          "ask": "What original linear-gradient mismatch survives averaging? Enter integer µV.",
+          "answer": [
+            "0"
+          ],
+          "why": "Each group has mean x = 0. Their linear terms therefore cancel exactly even though the unit coordinates differ.",
+          "deliverable": "Plot the two groups with separate markers for their original weighted centroids."
+        },
+        {
+          "ask": "What is the original A-minus-B difference in mean squared coordinate? Enter integer µm².",
+          "answer": [
+            "-5"
+          ],
+          "why": "For A the mean square is (9 + 1 + 1 + 9)/4 = 5. For B it is (16 + 4 + 4 + 16)/4 = 10. The difference is −5 µm².",
+          "deliverable": "Construct a placement whose two groups share both moments, allowing a second row."
+        },
+        {
+          "ask": "What original signed threshold mismatch does the full field produce? Enter integer µV.",
+          "answer": [
+            "-200"
+          ],
+          "why": "The linear term vanishes. The remaining shift is 0.04 × (−5) = −0.20 mV or −200 µV.",
+          "deliverable": "Estimate the quadratic coefficient from a hypothetical measured mismatch of −150 µV with the same geometry."
+        },
+        {
+          "ask": "After disabling A at +3, what is the signed full mismatch? Enter mV to three decimals.",
+          "answer": [
+            "-0.553"
+          ],
+          "why": "A now has mean x = −1 and mean square 11/3. Its shift is −0.30 + 0.04 × 11/3 mV. Subtracting B’s 0.40 mV gives −0.553 mV.",
+          "deliverable": "Create a unit-enable check that reports centroid and curvature sensitivity for every single missing unit."
+        },
+        {
+          "ask": "With all units enabled in the alternative placement, what signed mismatch remains? Enter integer µV.",
+          "answer": [
+            "80"
+          ],
+          "why": "The swapped mean squares are 8.5 for A and 6.5 for B. The linear terms vanish and 0.04 × 2 mV gives +80 µV.",
+          "deliverable": "Compare the original and alternative placements for routing symmetry and edge proximity before choosing between them."
+        }
+      ]
+    },
+    {
+      "title": "Sizing a matched pair with a residual variance floor",
+      "lesson": "State whether a mismatch coefficient describes one device or the difference of a pair. A pair coefficient already includes the random contribution from both sides. In an area model, independent local threshold contributions average down with total gate area per side. A separate random floor limits the benefit of scaling. Keep deterministic layout offsets in the mean. For this design, the acceptance band is a specified engineering rule expressed in terms of mean and standard deviation.",
+      "evidence": "Synthetic pair model, equal area A per side in µm²\nPair coefficient K = 3.6 mV·µm\nIndependent pair-level floor σf = 0.60 mV\nσpair = √(K²/A + σf²)\nFixed mean offset from layout b = −0.80 mV\nBudget condition |b| + 3σpair ≤ 4.40 mV\nEach side uses N parallel equal units, 2.5 µm² per unit\nInitial N=4 per side, ignore all other variation\nFor independent equal devices Var(X−Y)=2 Var(X)",
+      "refs": [
+        16,
+        17
+      ],
+      "tasks": [
+        {
+          "ask": "If the local pair term alone comes from two independent devices, what is the single-device area coefficient? Enter mV·µm to three decimals.",
+          "answer": [
+            "2.546"
+          ],
+          "why": "The pair variance is twice a single variance. Dividing 3.6 by √2 yields 2.546 mV·µm.",
+          "deliverable": "Write separate variance equations for a pair coefficient and a single-device coefficient to prevent an extra factor of two."
+        },
+        {
+          "ask": "For the initial size, what fraction of total random variance comes from the floor? Enter percent to two decimals.",
+          "answer": [
+            "21.74"
+          ],
+          "why": "The area per side is 10 µm². The total variance is 12.96/10 + 0.36 = 1.656 mV². The floor contributes 100 × 0.36/1.656 = 21.74%.",
+          "deliverable": "Draw variance versus inverse area and mark the intercept and the initial point."
+        },
+        {
+          "ask": "What maximum σpair is allowed with the fixed layout mean? Enter mV to two decimals.",
+          "answer": [
+            "1.20"
+          ],
+          "why": "The mean consumes 0.80 mV, leaving (4.40 − 0.80)/3 = 1.20 mV for one standard deviation.",
+          "deliverable": "Compare the allowed random spread before and after eliminating half of the layout mean."
+        },
+        {
+          "ask": "What is the minimum continuous gate area per side that meets the budget? Enter integer µm².",
+          "answer": [
+            "12"
+          ],
+          "why": "The local variance may reach 1.20² − 0.60² = 1.08 mV². Thus A must reach at least 3.6²/1.08 = 12 µm².",
+          "deliverable": "Calculate the area needed if the floor rises by 0.20 mV and evaluate sensitivity to that assumption."
+        },
+        {
+          "ask": "With the minimum whole number of units that pass, what headroom remains below 4.40 mV? Enter µV to one decimal.",
+          "answer": [
+            "54.4"
+          ],
+          "why": "Five units give 12.5 µm² per side. The remaining budget is 1000 × [4.40 − 0.80 − 3√(12.96/12.5 + 0.36)] = 54.4 µV.",
+          "deliverable": "Estimate the extra input capacitance from the added unit and define a speed check for the resized pair."
+        }
+      ]
+    },
+    {
+      "title": "Replaying correlated process and local mismatch draws",
+      "lesson": "Use a common process draw for devices on one simulated die. When their sensitivities differ, the shared shift can survive subtraction. Construct correlated local terms from independent standard normal draws using the desired correlation ρ and √(1 − ρ²). Store the draw-to-instance correspondence with each replay. Group coefficients of the same independent variable before squaring them for variance. A deterministic layout offset shifts the mean and contributes zero variance.",
+      "evidence": "Illustrative Monte Carlo equations in mV\ng, u, v are independent, mean zero and variance one\ng is global, u and v drive local variation\nX = 8g + 2u + 0.30\nY = 7g + 2(ρu + √(1−ρ²)v) − 0.20\nρ = 0.60, differential error D = X − Y\nReplay die 731    g=0.50    u=−1.00    v=0.75\nFor independent inputs, Var(ag + bu + cv) = a² + b² + c²\nCovariance of two outputs = sum of coefficient products",
+      "refs": [
+        16,
+        17,
+        10
+      ],
+      "tasks": [
+        {
+          "ask": "What signed local contribution enters Y for die 731? Enter integer mV.",
+          "answer": [
+            "0"
+          ],
+          "why": "The independent weight is √(1 − 0.60²) = 0.80. The two local terms give 2 × (−0.60 + 0.80 × 0.75) = 0 mV.",
+          "deliverable": "Record each random contribution by physical device ID in a replay ledger."
+        },
+        {
+          "ask": "What signed differential error does this replay produce? Enter mV to one decimal.",
+          "answer": [
+            "-1.0"
+          ],
+          "why": "X = 4 − 2 + 0.30 = 2.30 mV. Y = 3.5 + 0 − 0.20 = 3.30 mV. The difference is −1.0 mV.",
+          "deliverable": "Repeat the die calculation with matched global sensitivities and isolate the remaining differential error."
+        },
+        {
+          "ask": "Across the full population, what is Cov(X,Y)? Enter mV² to one decimal.",
+          "answer": [
+            "58.4"
+          ],
+          "why": "The shared global coefficient product is 8 × 7 = 56. The u product is 2 × 1.2 = 2.4, while v appears only in Y. The covariance totals 58.4 mV².",
+          "deliverable": "Assemble the symmetric two-by-two covariance matrix and check its determinant."
+        },
+        {
+          "ask": "What is the full standard deviation of D? Enter mV to three decimals.",
+          "answer": [
+            "2.049"
+          ],
+          "why": "Collecting terms yields D = g + 0.8u − 1.6v + 0.5. Its standard deviation is √(1 + 0.64 + 2.56) = 2.049 mV.",
+          "deliverable": "Verify the same variance using Var(X) + Var(Y) − 2Cov(X,Y)."
+        },
+        {
+          "ask": "How much would a mismatch-only simulation with g fixed understate full differential variance? Enter percent of full variance to two decimals.",
+          "answer": [
+            "23.81"
+          ],
+          "why": "Fixing g removes 1 mV² of the full 4.2 mV². The missing proportion is 100/4.2 = 23.81%.",
+          "deliverable": "Plan separate global-only and local-only runs and specify a check for double counting when combining them."
+        }
+      ]
+    },
+    {
+      "title": "Paired schematic and post-layout Monte Carlo correlation",
+      "lesson": "A matched sample means the same physical process and local draws reached corresponding devices in both views. Verify the mapping before pairing. A high Pearson correlation can coexist with a substantial systematic delay penalty. Use the per-die difference to quantify that penalty and estimate uncertainty from the sample variance of differences. A paired Student interval assumes independent dies and approximately normal differences. A tiny sample can expose a mapping problem but gives limited evidence about tails.",
+      "evidence": "Synthetic timing replays, instance draws verified identical per die\nDie          11    12    13    14    15\nSchematic X  10    12    14    16    18   ps\nPEX Y        11    14    17    18    20   ps\nD = Y − X, n = 5, bar denotes arithmetic mean\nSuv = Σ(ui − ubar)(vi − vbar)\nPearson r = Sxy/√(Sxx Syy)\nSample sD = √[Sdd/(n−1)]\n95% mean interval = Dbar ± 2.776 sD/√n\nCentered slope of Y on X = Sxy/Sxx",
+      "refs": [
+        17,
+        18,
+        6
+      ],
+      "tasks": [
+        {
+          "ask": "What is the paired mean delay change? Enter signed integer ps.",
+          "answer": [
+            "2"
+          ],
+          "why": "The paired differences are 1, 2, 3, 2 and 2 ps. Their sum is 10 ps over five dies.",
+          "deliverable": "Plot the paired differences against schematic delay and label the largest positive residual from their mean."
+        },
+        {
+          "ask": "What sample standard deviation describes the five delay changes? Enter ps to three decimals.",
+          "answer": [
+            "0.707"
+          ],
+          "why": "The centered changes are −1, 0, 1, 0, 0 ps. The squared sum is 2 ps². Dividing by four and taking the square root gives 0.707 ps.",
+          "deliverable": "Compare paired and independent-sample standard errors for these same two columns."
+        },
+        {
+          "ask": "What is the Pearson correlation between X and Y? Enter a dimensionless number to four decimals.",
+          "answer": [
+            "0.9839"
+          ],
+          "why": "The means are 14 and 16 ps. Centering gives Sxy = 44, Sxx = 40 and Syy = 50 ps². Thus r = 44/√2000 = 0.9839.",
+          "deliverable": "Overlay the equality line on a scatter plot and explain why a high correlation can coexist with positive delay bias."
+        },
+        {
+          "ask": "What fitted slope relates Y to X with an intercept included? Enter the slope to two decimals.",
+          "answer": [
+            "1.10"
+          ],
+          "why": "Dividing the centered cross-product 44 by X’s centered sum of squares 40 gives a slope of 1.10.",
+          "deliverable": "Calculate the fitted intercept and use it to predict a post-layout delay at X = 15 ps."
+        },
+        {
+          "ask": "What is the upper endpoint of the two-sided 95% interval for the mean penalty? Enter ps to three decimals.",
+          "answer": [
+            "2.878"
+          ],
+          "why": "The upper limit is 2 + 2.776 × √0.5/√5 = 2.878 ps. The interval concerns the mean penalty across dies.",
+          "deliverable": "Document whether a 2.5 ps mean-penalty target is resolved by this sample and what additional evidence would help."
+        }
+      ]
+    },
+    {
+      "title": "Joint corner yield and zero-failure confidence",
+      "lesson": "Define a die-level pass as meeting every required operating condition. Measurements on the same sampled die share process variables, so counting all corner evaluations as independent trials inflates confidence. Combine failure IDs by set union, retain unresolved runs explicitly, and compute pass bounds if a result is missing. For an independent random sample with no failing dies, an exact one-sided upper bound on failure probability follows by solving (1 − p)ⁿ = α.",
+      "evidence": "Synthetic yield audit, random independent dies within each revision\nRevision R1    200 dies evaluated at cold, room and hot\nCold fails     4  31  86\nRoom fails     31\nHot fails      31  52  99\nUnresolved hot evaluations only    14  16\nAll other completed evaluations pass\nRevision R2    600 fresh dies, all pass all three conditions\nOne-sided confidence 95%, α=0.05\nR2 qualification requires upper failure probability ≤ 0.002\nMinimum total zero-failure sample = ceil[ln(α)/ln(1−target)]",
+      "refs": [
+        19,
+        17
+      ],
+      "tasks": [
+        {
+          "ask": "How many distinct R1 dies are confirmed failures? Enter an integer count.",
+          "answer": [
+            "5"
+          ],
+          "why": "The union is {4, 31, 52, 86, 99}. Die 31 counts once even though it failed all three conditions.",
+          "deliverable": "Build a per-die failure matrix and highlight failures unique to a temperature."
+        },
+        {
+          "ask": "What is the conservative R1 pass fraction if both unresolved dies fail? Enter percent to one decimal.",
+          "answer": [
+            "96.5"
+          ],
+          "why": "There would be 200 − 5 − 2 = 193 passing dies. The conservative pass fraction is 193/200 = 96.5%.",
+          "deliverable": "Specify a convergence rerun policy that retains the original random draws and records solver changes."
+        },
+        {
+          "ask": "What is the width of the R1 yield range caused only by unresolved dies? Enter percentage points to one decimal.",
+          "answer": [
+            "1.0"
+          ],
+          "why": "Two undecided outcomes among 200 dies span 100 × 2/200 = 1.0 percentage point between the two possible extremes.",
+          "deliverable": "Describe how an unresolved result on an already failing die would affect this range."
+        },
+        {
+          "ask": "What exact one-sided upper failure bound does the R2 sample support? Enter percent to three decimals.",
+          "answer": [
+            "0.498"
+          ],
+          "why": "At 600 independent dies the upper bound is 100 × (1 − 0.05^(1/600)) = 0.498%. The three temperatures belong to the same die-level outcome.",
+          "deliverable": "Quantify the overstatement of confidence from incorrectly treating the 1800 corner evaluations as independent."
+        },
+        {
+          "ask": "How many additional independent R2 dies must all pass to meet qualification? Enter an integer count.",
+          "answer": [
+            "897"
+          ],
+          "why": "The required total is ceil[ln(0.05)/ln(0.998)] = 1497. With 600 complete dies, 897 additional clean trials are needed.",
+          "deliverable": "Set a fixed sample budget and document how one observed failure would change the interval calculation."
+        }
+      ]
+    },
+    {
+      "title": "Attributing a post-layout discrepancy with controlled reruns",
+      "lesson": "Compare a schematic, a layout-aware device view, an interconnect-only view and a combined view under the same stimulus and terminal definitions. Layout-dependent effects (LDE) can change drive strength and hence the delay sensitivity to routing. Four controlled views expose this interaction. For a final correlation check, remove independently characterized fixture delay from bench data. Use a separate validation structure to test any correction fitted on the first structure. Keep uncertainty and the valid geometry range visible.",
+      "evidence": "Illustrative four-view propagation delays in ps, aligned thresholds\nCell    schematic S   LDE L   wire RC W   full F   raw bench B\nU1          80          86       94        104       111\nU2         120         126      138        148       158\nBench fixture adds 5 ps per observation, exact for this case\nInteraction I = F − L − W + S\nAllocate half the interaction to each factor for reporting\nFit constant offset c = (B − 5) − F using U1 only\nValidation residual = F + c − (B − 5) on U2\nAllowed absolute validation residual ≤ 2 ps\nFor an ECO on U1, assume W−S and I both scale with wire C",
+      "refs": [
+        6,
+        11,
+        17,
+        18
+      ],
+      "tasks": [
+        {
+          "ask": "For U1 what signed interaction appears beyond the sum of isolated penalties? Enter integer ps.",
+          "answer": [
+            "4"
+          ],
+          "why": "The full delay is 104 ps. The additive estimate is 86 + 94 − 80 = 100 ps, leaving a 4 ps interaction.",
+          "deliverable": "Draw a four-view test matrix and name the model, geometry and stimulus checks needed to isolate each effect."
+        },
+        {
+          "ask": "Under the stated allocation rule, what share of U1’s total extracted penalty is assigned to wire RC? Enter percent to two decimals.",
+          "answer": [
+            "66.67"
+          ],
+          "why": "Wire RC receives (94 − 80) + 4/2 = 16 ps of the 104 − 80 = 24 ps total. Its share is 66.67%.",
+          "deliverable": "Show how the reported factor shares change if the interaction is assigned entirely to the altered drive strength."
+        },
+        {
+          "ask": "What signed calibration offset c follows from U1? Enter integer ps.",
+          "answer": [
+            "2"
+          ],
+          "why": "Removing the fixture leaves 111 − 5 = 106 ps. The full simulation gives 104 ps, requiring +2 ps under the constant-offset assumption.",
+          "deliverable": "List two fixture checks that should precede any change to the extraction model."
+        },
+        {
+          "ask": "By how many ps does the magnitude of the U2 validation residual exceed the allowed limit? Enter an integer.",
+          "answer": [
+            "1"
+          ],
+          "why": "The corrected prediction is 148 + 2 = 150 ps. The fixture-corrected observation is 158 − 5 = 153 ps. Its 3 ps absolute residual exceeds the limit by 1 ps.",
+          "deliverable": "Design a third independent structure to distinguish a fixed offset from an error proportional to interconnect load."
+        },
+        {
+          "ask": "For U1, what reduction in wire C makes the uncalibrated full delay exactly 99 ps, holding L fixed? Enter percent to two decimals.",
+          "answer": [
+            "27.78"
+          ],
+          "why": "The wire-sensitive contribution is (94 − 80) + 4 = 18 ps. With L fixed at 86 ps this must drop to 13 ps, requiring 100 × 5/18 = 27.78%.",
+          "deliverable": "Specify which four views to regenerate after the ECO and how to test the assumed scaling of the interaction."
+        }
+      ]
+    }
+  ]
+}

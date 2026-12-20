@@ -1,0 +1,15 @@
+B706, B708, B711, B712
+
+B705 → clear
+B706 → hold
+B707 → clear
+B708 → hold
+B709 → clear
+B710 → clear
+B711 → hold
+B712 → hold
+B713 → clear
+B714 → clear
+B715 → clear
+B716 → clear
+Full case PV48 uses 700 cells. Check the failing controls after repair.

@@ -1,0 +1,11 @@
+Recover a missing rail
+
+Both stages of the left lane see the wrong negative rail. Trace VN up to the first incorrect binding.
+
+Start at XU/XL/X1.
+
+Hint
+Both X1 and X2 inherit VN from XL. Compare the last two nets on the XL call.
+
+Explanation
+The child transistor cards were correct. A single VP in the VN slot changed every connected source and body in the left lane.

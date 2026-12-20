@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__BulkAudit__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "BulkAudit",
+  "version": "v001",
+  "path": "01_LVS/Python/BulkAudit/LVS__Python__BulkAudit__v001.zip",
+  "bytes": 2156,
+  "sha256": "6512f9b7e6c6866b8aafcdb6320d50f89c236a6cb8ae6ae5383989ec30ab70e0",
+  "added": "2026-12-16",
+  "description": "Flag MOS bodies that differ from an explicit supply policy.",
+  "source": "EDA Library v2"
+}

@@ -1,0 +1,3 @@
+M1 = 10/0
+Target area < 8202 nm²
+Use the training syntax // @area M1 < number

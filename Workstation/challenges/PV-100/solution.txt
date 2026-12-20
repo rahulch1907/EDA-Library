@@ -1,0 +1,7 @@
+cGA, vGA, vTN, vUpper
+
+vGA = Gate input via
+vTN = Substrate via
+cGA = Gate contact
+vUpper = Upper output via
+Restore the recorded rectangles and rerun extraction. Candidate Review · control Match.

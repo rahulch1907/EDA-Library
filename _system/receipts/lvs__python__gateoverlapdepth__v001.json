@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__GateOverlapDepth__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "GateOverlapDepth",
+  "version": "v001",
+  "path": "01_LVS/Python/GateOverlapDepth/LVS__Python__GateOverlapDepth__v001.zip",
+  "bytes": 4246,
+  "sha256": "e77b5111aab949fa089ffb2bb6b851f3d0fc28f2e9900ad3fc4c2ee5ea4f499a",
+  "added": "2026-12-18",
+  "description": "Compute the positive extension shortfall at the weaker vertical end. All coordinates use nm.",
+  "source": "EDA Library v12"
+}

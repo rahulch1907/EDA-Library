@@ -1,0 +1,7 @@
+cTN, cTP, mGA, vUpper
+
+cTN = Substrate contact
+vUpper = Upper output via
+cTP = Well contact
+mGA = Input landing metal
+Restore the recorded rectangles and rerun extraction. Candidate Review · control Match.

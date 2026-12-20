@@ -1,0 +1,11 @@
+B212, B213, B216
+
+B210 → clear
+B211 → clear
+B212 → hold
+B213 → hold
+B214 → clear
+B215 → clear
+B216 → hold
+B217 → clear
+Full case PV15 uses 550 cells. Check the failing controls after repair.

@@ -1,0 +1,9 @@
+B61, B63
+
+B60 → clear
+B61 → hold
+B62 → clear
+B63 → hold
+B64 → clear
+B65 → clear
+Full case PV05 uses 500 cells. Check the failing controls after repair.

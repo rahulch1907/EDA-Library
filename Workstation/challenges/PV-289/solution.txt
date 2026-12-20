@@ -1,0 +1,3 @@
+29
+
+3 × (4 × 2 + 1) + 2 = 29. A matching total alone cannot prove connectivity.

@@ -1,0 +1,8 @@
+Select whole interacting pins
+
+Use the studio @interact probe to return complete PIN rectangles having positive-area overlap with M1.
+
+Hint
+The candidate layer must come first. Edge contact alone is excluded.
+
+The partly covered rectangle extends beyond the plate. A clipped AND loses that extension, whereas the probe preserves the entire input pin.

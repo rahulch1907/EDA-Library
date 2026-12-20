@@ -1,0 +1,580 @@
+{
+  "sources": [
+    {
+      "title": "KLayout User Manual — LVS Compare",
+      "url": "https://www.klayout.de/doc/manual/lvs_compare.html"
+    },
+    {
+      "title": "KLayout User Manual — LVS Netlist Tweaks",
+      "url": "https://www.klayout.de/doc/manual/lvs_tweaks.html"
+    },
+    {
+      "title": "KLayout User Manual — LVS Connectivity",
+      "url": "https://www.klayout.de/doc/manual/lvs_connect.html"
+    },
+    {
+      "title": "KLayout User Manual — LVS Device Classes",
+      "url": "https://www.klayout.de/doc/manual/lvs_device_classes.html"
+    },
+    {
+      "title": "ngspice User’s Manual — .SUBCKT Subcircuits",
+      "url": "https://nmg.gitlab.io/ngspice-manual/circuitdescription/subcktsubcircuits.html"
+    },
+    {
+      "title": "GF180MCU PDK — Drawn layer definition and abbreviation",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_04_1.html"
+    },
+    {
+      "title": "GF180MCU PDK — Dnwell",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_07_03.html"
+    },
+    {
+      "title": "GF180MCU PDK — Lvpwell",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_07_04.html"
+    },
+    {
+      "title": "GF180MCU PDK — 10V LDPMOS rules",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_10_12_2.html"
+    },
+    {
+      "title": "Performance-Aware Common-Centroid Placement and Routing of Transistor Arrays in Analog Circuits",
+      "url": "https://experts.umn.edu/en/publications/performance-aware-common-centroid-placement-and-routing-of-transi/"
+    },
+    {
+      "title": "ngspice User’s Manual — Parallel multiplier",
+      "url": "https://ngspice.sourceforge.io/docs/ngspice-46-manual.pdf#page=73"
+    },
+    {
+      "title": "SkyWater SKY130 PDK — sky130_fd_sc_hd__a22oi",
+      "url": "https://skywater-pdk.readthedocs.io/en/main/contents/libraries/sky130_fd_sc_hd/cells/a22oi/README.html"
+    },
+    {
+      "title": "Analog Devices MT-014 — Basic DAC Architectures I, String DACs and Thermometer DACs",
+      "url": "https://www.analog.com/media/en/training-seminars/tutorials/mt-014.pdf"
+    }
+  ],
+  "modules": [
+    {
+      "title": "Localize a mismatch through nested wrappers",
+      "lesson": "Start hierarchical LVS at the lowest failing circuit whose children already have valid pin maps. Expand layout helpers that lack schematic counterparts, retaining each child's path for cross-probing. In a positional subcircuit call, substitute actual nets for the ordered formal ports at every boundary. Compare the resulting terminal sets before editing the shared cell. A local wiring error in one master can invalidate many parent comparisons, even when all other instances of its child are correct.",
+      "evidence": "Synthetic hierarchy audit | fixed port roles\nSCHEM   CHIP > BANK > SLICE > SWITCH\nLAYOUT  CHIP > BANK > SLICE > FOLD > SWITCH\nSTATUS  SWITCH matched | SLICE failed | BANK,CHIP blocked\nSWITCH  formal IN OUT EN BULK\nFOLD    formal SRC DST CTL BODY\n        XU SRC DST BODY CTL SWITCH\nSLICE   XF SAMP HOLD PHI VBN FOLD\nSCHEM   XS SAMP HOLD PHI VBN SWITCH\nBANK    X7 D7 Q7 PH7 NB SLICE\nSLICE   formal SAMP HOLD PHI VBN",
+      "refs": [
+        0,
+        1,
+        4
+      ],
+      "tasks": [
+        {
+          "ask": "Which layout master should be expanded to put SWITCH directly under its schematic parent? Return the master name.",
+          "answer": [
+            "FOLD"
+          ],
+          "why": "FOLD is the sole extra level between SLICE and SWITCH. Expanding it retains the SWITCH comparison.",
+          "deliverable": "Draw both trees and annotate the equivalent instance paths before and after expansion."
+        },
+        {
+          "ask": "Which circuit should be the first rerun target after correcting the wrapper and realigning the hierarchy? Return a circuit name.",
+          "answer": [
+            "SLICE"
+          ],
+          "why": "SWITCH already matches. SLICE is the first compared circuit that sees the incorrect connections.",
+          "deliverable": "Write the smallest reference and extracted cell pair that reproduces the parent failure."
+        },
+        {
+          "ask": "Which BANK net actually reaches the EN port of X7/XF/XU? Enter a net name.",
+          "answer": [
+            "NB"
+          ],
+          "why": "EN takes BODY from XU, which takes VBN from XF. X7 maps VBN to NB.",
+          "deliverable": "Trace the enable path through the three ordered port lists in a substitution table."
+        },
+        {
+          "ask": "Which BANK net drives the physical bulk of X7/XF/XU? Enter the net name.",
+          "answer": [
+            "PH7"
+          ],
+          "why": "The fourth XU actual is CTL. That resolves through PHI to PH7 in BANK.",
+          "deliverable": "Mark the affected bulk terminal and record what a body connectivity check would need to verify after repair."
+        },
+        {
+          "ask": "Keeping both formal lists and XF fixed, what are the corrected last two actual nets on XU in order? Use two space-separated names.",
+          "answer": [
+            "CTL BODY"
+          ],
+          "why": "The schematic requires PHI on EN and VBN on BULK. CTL and BODY carry those two nets inside FOLD.",
+          "deliverable": "Write the corrected XU call and audit a second caller of FOLD for compensation of the old swap."
+        }
+      ]
+    },
+    {
+      "title": "Audit a black-box SRAM integration",
+      "lesson": "A black-box comparison checks only the interface visible to its parent. Preserve independent evidence for the exact revision of the macro interior. Derive each expected signal from the released pin map, bind positional calls to the selected header, and compare that result against routed pins identified by physical location. Anonymous pins can admit unintended exchanges. Separate a stale header from a shifted label or a crossed route by checking each against the same released interface.",
+      "evidence": "Synthetic SRAM integration | fixed pad identities\nReleased macro R8 | site order west to east\nSite            p1   p2    p3    p4   p5   p6   p7\nR8 pin          CK   D0    D1    Q0   Q1   VP   VN\nLayout label    CK   D0    D1    -    -    VP   VN\nRequired net    CLK  DIN4  DIN5  Y4   Y5   VDD  VSS\nRouted net      CLK  DIN4  DIN5  Y5   Y4   VDD  VSS\nImported header .SUBCKT RAM CK D1 D0 Q0 Q1 VP VN\nParent call     XM CLK DIN4 DIN5 Y4 Y5 VDD VSS RAM\nTest harness treats both output pairs as anonymous\nInterior reports available | R6 full pass | R7 full pass",
+      "refs": [
+        0,
+        1,
+        4
+      ],
+      "tasks": [
+        {
+          "ask": "Which imported formal receives DIN4 when the current parent call is read positionally? Enter the pin name.",
+          "answer": [
+            "D1"
+          ],
+          "why": "The second actual DIN4 binds to the second formal D1. The R8 map requires DIN4 on D0.",
+          "deliverable": "Prepare a header diff that preserves the R8 site order and record the corrected input bindings."
+        },
+        {
+          "ask": "Which two imported header positions must exchange names to match R8 with the same call? Use ascending 1-based pin numbers separated by a space.",
+          "answer": [
+            "2 3"
+          ],
+          "why": "The input order is reversed between the released map and the imported definition. Positions 2 and 3 precede the unchanged outputs.",
+          "deliverable": "Create an automated check that compares ordered formal lists and prints the first differing position."
+        },
+        {
+          "ask": "After fixing the header, which released output pin physically carries Y4? Enter a pin name.",
+          "answer": [
+            "Q1"
+          ],
+          "why": "Y4 is routed to p5. The released map assigns p5 to Q1 regardless of the missing label.",
+          "deliverable": "Sketch the output traces and propose a reroute that restores the specified net on each fixed site."
+        },
+        {
+          "ask": "How many bijections of the anonymous output pair can the isolated harness try with every other pin fixed? Enter an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "Two distinct outputs can be paired directly or exchanged. Only one pairing respects the released identities.",
+          "deliverable": "Design a negative test that swaps only the two outputs and must fail after restoring their labels."
+        },
+        {
+          "ask": "Which macro revision still needs an interior report to justify the current abstraction? Enter its revision ID.",
+          "answer": [
+            "R8"
+          ],
+          "why": "Reports for R6 and R7 cover earlier interiors. A parent comparison cannot certify the hidden R8 devices.",
+          "deliverable": "Draft a release record linking the macro revision, layout digest, reference digest, run settings and interior report."
+        }
+      ]
+    },
+    {
+      "title": "Separate metal opens from weak well paths",
+      "lesson": "Build the low-resistance connectivity graph before considering body ties. A shared well can provide a high-resistance path between otherwise separate supply islands. Soft connectivity checks expose that condition. A repeated supply label may create an obligation for a higher level to complete the connection. Trace each obligation through the actual parent straps up to the final top. Verify the rail identity on both ends of every proposed repair, especially beside an independent retention supply.",
+      "evidence": "Synthetic top audit | paths are undirected\nLeaf         supply islands   taps to one shared well\nL0           a,b = AVDD       a-W0  b-W0\nL1           c,d = AVDD       c-W1  d-W1\nRET          e   = RVDD       e-W2\nHard edges   PAD_A-a  a-b  b-c  PAD_R-e\nWeak edges   through each W only\nOpen sites   J1 c-d   J2 d-e   J3 a-c\nTop rule     AVDD reaches PAD_A by metal, RVDD reaches PAD_R\nDiagnostic   W1 path c to d = 840 ohm | load at d = 120 uA",
+      "refs": [
+        2
+      ],
+      "tasks": [
+        {
+          "ask": "Which well touches distinct hard components that should already be one supply? Return the well ID.",
+          "answer": [
+            "W1"
+          ],
+          "why": "Metal joins a to b in W0. In W1, c reaches PAD_A while d lacks any hard edge. W2 has only e.",
+          "deliverable": "Color the metal components in the tap table, then overlay the well connections in a separate color."
+        },
+        {
+          "ask": "Which leaf still has an outstanding AVDD connection obligation at top? Return its leaf ID.",
+          "answer": [
+            "L1"
+          ],
+          "why": "Both islands of L0 reach PAD_A. L1 has no metal path from d to the pad.",
+          "deliverable": "Write one check per leaf that reports the pad reached from each supply access without virtual joins."
+        },
+        {
+          "ask": "Which single open site should be populated to satisfy both rail rules? Return its J identifier.",
+          "answer": [
+            "J1"
+          ],
+          "why": "J1 attaches d to c on AVDD. J2 takes d to RVDD and J3 merely adds a path within the existing AVDD component.",
+          "deliverable": "Mark the intended via stack at the repair site and list the two metal shapes it must overlap."
+        },
+        {
+          "ask": "If J1 and J2 are both populated, which second pad becomes reachable by metal from PAD_A? Enter the pad ID.",
+          "answer": [
+            "PAD_R"
+          ],
+          "why": "The path extends from c through d to e and onward to PAD_R, merging the two supplies.",
+          "deliverable": "Record a shortest hard path between the pads in the faulty variant and highlight the edge crossing supply domains."
+        },
+        {
+          "ask": "Using the diagnostic resistance as the only path, what drop would the stated load cause between c and d? Enter mV to one decimal place.",
+          "answer": [
+            "100.8"
+          ],
+          "why": "The estimated drop is 840 × 120 × 10⁻⁶ V, or 100.8 mV. This simple estimate illustrates the consequence of relying on the well.",
+          "deliverable": "Calculate the path resistance allowed by a 5 mV budget and contrast it with the diagnostic resistance."
+        }
+      ]
+    },
+    {
+      "title": "Reconstruct isolated body domains after abutment",
+      "lesson": "A four-terminal extraction assigns each MOS bulk to a physical body region. Reconstruct the well geometry after placement, then follow its tap contacts to metal. Separate P-wells enclosed by a deep N-well can retain individual biases. A P-well outside that isolation may share the substrate potential. Keep the enclosing well tie and outer substrate ring distinct. A geometric fix that restores isolation can still leave a bulk floating or connected to the wrong bias.",
+      "evidence": "Synthetic section, x in um | y enclosure already sufficient\nDN0 x=[0,48] tied to VISO | outer substrate ring x=75 tied to VSS\nP-well   x span    devices    target B    tap via -> rail\nPA       [4,13]    M1 M2      VBA         K1 -> VBA\nPB       [18,29]   M3 M4      VBB         K2 -> VBA\nPC       [52,61]   M5         VBC         K3 absent\nOutside DN0, body shares VSS. Inside, distinct wells are isolated.\nRepair trial extends DN0 right edge only | require 3 um enclosure\nUnwired sites on PB tap | K4 to VBB, K5 to VISO\nUnwired site on PC tap  | K3 to VBC",
+      "refs": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "tasks": [
+        {
+          "ask": "Which two devices have the wrong body bias despite lying inside DN0? Enter device IDs in numeric order separated by a space.",
+          "answer": [
+            "M3 M4"
+          ],
+          "why": "PB is inside DN0, but K2 carries VBA to a region intended for VBB. Both transistors in PB inherit that error.",
+          "deliverable": "Make a four-terminal discrepancy table grouped by physical well so that shared causes appear once."
+        },
+        {
+          "ask": "After removing K2, which replacement via connects PB to the specified body net? Give one via ID.",
+          "answer": [
+            "K4"
+          ],
+          "why": "K4 reaches VBB. K5 would connect the P-well to the enclosing deep well's bias.",
+          "deliverable": "Draw the two contact stacks and show the unintended path between bias rails if K2 remains in place."
+        },
+        {
+          "ask": "Which net is the body of M5 on before any repair? Return a net name.",
+          "answer": [
+            "VSS"
+          ],
+          "why": "The complete PC span lies beyond x = 48. Its body shares the substrate and the substrate ring reaches VSS.",
+          "deliverable": "Overlay the ring and PC on the original section and trace the path a premature K3 insertion would create."
+        },
+        {
+          "ask": "What minimum increase of DN0's right edge encloses PC under the trial rule? Enter an integer in um.",
+          "answer": [
+            "16"
+          ],
+          "why": "The new right edge must reach 61 + 3 = 64 um. Relative to x = 48 the extension is 16 um.",
+          "deliverable": "Dimension the modified section and list the guard-ring spacing and enclosure checks to repeat in two dimensions."
+        },
+        {
+          "ask": "After extending DN0 around PC with K3 still absent, what is the DC tap status of M5's body? Enter one adjective.",
+          "answer": [
+            "floating",
+            "untied",
+            "unconnected",
+            "open",
+            "isolated"
+          ],
+          "why": "Isolation removes the substrate path. PC has no contacted tap left to set its bias.",
+          "deliverable": "Write a repair sequence that includes both isolation and tap restoration, then specify the expected bulk net after each step."
+        }
+      ]
+    },
+    {
+      "title": "Diagnose model substitution and drain polarity",
+      "lesson": "Device recognition starts with geometric regions such as the gate crossing active, then uses process layers and markers to choose a class and identify terminals. Compare the shapes entering extraction against the authored layout. A lost datatype can change a model while preserving the transistor count. In an asymmetric device the drift region fixes the drain. Validate orientation only after resolving the device class. The following classification thresholds belong solely to the exercise.",
+      "evidence": "Synthetic recognition audit | all oxide and active checks passed\nRule on gate area covered by tag T | 0% = P, 100% = PX, else ERROR\nPX directional, drift side is D | P allows D/S exchange\nSite   desired   gate_nm2   T_nm2   drift   leftNet   rightNet\nF1     PX        90000      90000   right   HV        OUT\nF2     PX        90000          0   right   HV        OUT\nF3     PX        90000      76500   left    OUT       HV\nF4     PX        90000      90000   left    HV        OUT\nReference PX terminals | D=OUT S=HV\nTag reader accepts layer/datatype 81/4 only\nF2 authored T full | stream T full at 81/0\nF3 authored T rectangle clips gate | stream T at 81/4",
+      "refs": [
+        3,
+        5,
+        8
+      ],
+      "tasks": [
+        {
+          "ask": "Which class does F2 produce in the current extraction? Enter the class token.",
+          "answer": [
+            "P"
+          ],
+          "why": "The reader sees zero accepted tag area at F2. Under the exercise rule that selects P even though the authored tag was complete.",
+          "deliverable": "Prepare a per-class histogram for the authored, streamed and read-back views including recognition errors."
+        },
+        {
+          "ask": "To keep the reader unchanged, what stream destination should the F2 tag use? Enter layer/datatype.",
+          "answer": [
+            "81/4"
+          ],
+          "why": "The gate coverage was preserved on 81/0. Remapping the tag to 81/4 restores recognition by the specified reader.",
+          "deliverable": "Build a one-device stream round-trip test with a positive tag and an intentionally untagged control."
+        },
+        {
+          "ask": "What fraction of F3's gate area still needs tag coverage to reach PX? Enter an integer percent without the percent sign.",
+          "answer": [
+            "15"
+          ],
+          "why": "The uncovered portion is (90000 − 76500) / 90000 = 0.15. Partial coverage currently triggers an error.",
+          "deliverable": "Sketch a gate-minus-tag Boolean check and annotate its expected residual area in square nanometers."
+        },
+        {
+          "ask": "Which fully recognized PX has a directional terminal mismatch? Enter its site ID.",
+          "answer": [
+            "F4"
+          ],
+          "why": "The left drift region gives F4 a drain on HV. F1 has its drain on the right at OUT.",
+          "deliverable": "Write ordered terminal tuples for the two fully recognized devices and explain what an unrestricted terminal swap would hide."
+        },
+        {
+          "ask": "If every PX tag is made complete without moving metal, which net will be the source of F3? Enter a net name.",
+          "answer": [
+            "HV"
+          ],
+          "why": "The drift region fixes the left side as the drain, leaving the right side on HV as the source.",
+          "deliverable": "Annotate the post-repair source and drain on F3 and add a mirrored control that retains correct electrical polarity."
+        }
+      ]
+    },
+    {
+      "title": "Reconcile finger width, multiplicity and merge limits",
+      "lesson": "First establish whether the reference width already spans all fingers in an instance. A parallel multiplier duplicates that full width. In the extracted network, partition by device class, length, gate, body and the permitted source/drain ordering. Sum widths within each eligible partition. Apply the comparison tolerance only after reduction. In this exercise the allowable absolute error is a + r × |Wref|. A close total cannot rescue an incompatible body connection or length.",
+      "evidence": "Synthetic mirror branch | class N4, interchangeable S and D\nReference W=9.000 um per instance including nf=3 fingers, m=2\nReference L=180 nm | D=OUT G=BIAS S=VSS B=VSS\nGroup  count  W_each_um  L_nm   D     G     S     B\nG1       2      3.000    180    OUT   BIAS  VSS   VSS\nG2       2      3.005    180    VSS   BIAS  OUT   VSS\nG3       1      3.000    182    OUT   BIAS  VSS   VSS\nG4       1      3.045    180    OUT   BIAS  VSS   VBB\nMerge requires exact L and body equality\nW limit inclusive | a=0.020 um | r=0.002\nRepair trial changes only G3 L and G4 B to reference values",
+      "refs": [
+        0,
+        3,
+        10
+      ],
+      "tasks": [
+        {
+          "ask": "What aggregate reference width should the reducer target? Enter um to three decimals.",
+          "answer": [
+            "18.000"
+          ],
+          "why": "The multiplier creates two 9.000 um instances. The three fingers are already represented in each width.",
+          "deliverable": "Write conversions for both total-width and per-finger input conventions that yield the same aggregate target."
+        },
+        {
+          "ask": "Before the trial, what width is eligible for the reference partition? Enter um to three decimals.",
+          "answer": [
+            "12.010"
+          ],
+          "why": "G1 and G2 contribute 2 × 3.000 + 2 × 3.005 um. Exchanging S and D is permitted for N4.",
+          "deliverable": "Produce a canonical key for each group with sorted diffusion nets and the remaining terminals in fixed roles."
+        },
+        {
+          "ask": "If only the body mismatch is repaired, which group must still remain separate? Enter a group ID.",
+          "answer": [
+            "G3"
+          ],
+          "why": "G3 has a length of 182 nm. The merge key requires an exact match to 180 nm.",
+          "deliverable": "Annotate a gate measurement drawing with the two edges to inspect for the residual length error."
+        },
+        {
+          "ask": "After the full trial, what is the remaining headroom to the upper width limit? Enter an integer in nm.",
+          "answer": [
+            "1"
+          ],
+          "why": "The upper bound is 18 + 0.020 + 0.002 × 18 = 18.056 um. The six fingers contribute 18.055 um, leaving 1 nm.",
+          "deliverable": "Construct two boundary regression cases, one at the limit and one 1 nm beyond it."
+        },
+        {
+          "ask": "With the full trial applied, suppose each G2 finger widens by another 4 nm. By how much would the total exceed the upper limit? Enter an integer in nm.",
+          "answer": [
+            "7"
+          ],
+          "why": "Two fingers add 8 nm to the trial total. Subtracting 1 nm of available margin gives 7 nm of excess.",
+          "deliverable": "Create a sensitivity table for a 1 nm perturbation of each group, accounting for its multiplicity."
+        }
+      ]
+    },
+    {
+      "title": "Constrain coupled input permutations",
+      "lesson": "For a compound logic cell, identify operations that preserve whole product terms. Swapping two inputs inside one AND term leaves the term unchanged. Exchanging complete terms can preserve the output too, while exchanging isolated pins across terms can change the function. Encode only approved permutations in the interface audit. Use an input vector that distinguishes a suspect mapping from the reference. Boolean equivalence by itself says little about internal transistor matching or timing arcs.",
+      "evidence": "Synthetic AOI22 parent audit | each row is a separate copy\nZ = inverse of ((A AND B) OR (C AND D))\nApproved maps | reverse either pair, exchange both whole pairs, compose\n             A   B   C   D\nReference    p   q   r   s\nU1           q   p   s   r\nU2           s   r   q   p\nU3           p   r   q   s\nU4           r   s   p   q\nECO on U3 fixes position A in place, one transposition allowed\nVectors in binary order pqrs, starting 0000",
+      "refs": [
+        0,
+        11
+      ],
+      "tasks": [
+        {
+          "ask": "Which single instance fails the approved product-pair mapping? Return its instance ID.",
+          "answer": [
+            "U3"
+          ],
+          "why": "U3 creates {p,r} and {q,s}. Each other row retains the two reference pairs, possibly in reversed order.",
+          "deliverable": "Normalize each instance by sorting the members of both pairs and then sorting the two pairs."
+        },
+        {
+          "ask": "How many distinct pin orders can the approved operations generate from the reference? Enter an integer.",
+          "answer": [
+            "8"
+          ],
+          "why": "Each pair has two internal orders, and the two pairs have two placements. Their product is 2 × 2 × 2.",
+          "deliverable": "Enumerate the legal orders and classify them by whether the original first term moves to the second position."
+        },
+        {
+          "ask": "If an audit incorrectly treats all four pins as freely interchangeable, how many additional distinct orders does it allow? Enter an integer.",
+          "answer": [
+            "16"
+          ],
+          "why": "Four distinct nets yield 4! = 24 arbitrary orders. Only eight preserve the pair partition, leaving sixteen extra orders.",
+          "deliverable": "Generate the forbidden orders and group them by the incorrect product terms they create."
+        },
+        {
+          "ask": "What is the earliest vector in the given order for which U3 and the reference produce different outputs? Enter exactly four bits in pqrs order.",
+          "answer": [
+            "0011"
+          ],
+          "why": "With r and s high, the reference second product is true while both U3 products are false. Earlier vectors have at most one high input.",
+          "deliverable": "Build a truth table with reference Z, U3 Z and an exclusive-OR mismatch column."
+        },
+        {
+          "ask": "Which U3 pin positions should the ECO transpose to recover an approved order with A fixed? Enter two letters alphabetically with a space.",
+          "answer": [
+            "B C"
+          ],
+          "why": "The partner of p must be q. Exchanging B and C restores that pair and leaves r paired with s.",
+          "deliverable": "Show the repaired pin map and list the input timing arcs to revisit after the physical change."
+        }
+      ]
+    },
+    {
+      "title": "Distinguish split stacks from observable nodes",
+      "lesson": "Repeated transistor stacks can implement one wider series path while keeping their intermediate diffusions separate. Before authorizing a symmetry reduction, try exchanging complete branches with the boundary fixed. Match gate order, channel dimensions, body connections and every attachment to the candidate nodes. A probe, even one with negligible loading, adds a terminal the permutation must preserve. Keep a record of every virtual join so a reduced schematic match remains distinguishable from a physical metal connection.",
+      "evidence": "Synthetic pull-down network | all N4, L=160 nm, B=VSS\nPath format OUT -- upper gate,width -- mid -- lower gate,width -- VSS\nBranch    upper_um   mid    lower_um    extra attachment\nP1        A,1.20     n1     B,0.80      none\nP2        A,1.20     n2     B,0.80      none\nP3        A,1.20     n3     B,0.80      XMON.IN\nP4        B,0.80     n4     A,1.20      none\nP5        A,1.20     n5     B,0.82      none\nOUT VSS A B and XMON.IN fixed | exact dimensions\nJoin policy requires full branch exchange symmetry\nAll five midpoints physically distinct before reduction",
+      "refs": [
+        1,
+        3
+      ],
+      "tasks": [
+        {
+          "ask": "Which pair of midpoints qualifies for a symmetry join? Enter ascending node IDs separated by a space.",
+          "answer": [
+            "n1 n2"
+          ],
+          "why": "P1 and P2 preserve endpoint roles, gate order, dimensions and attachments under exchange. Every other branch breaks at least one condition.",
+          "deliverable": "Write the node and transistor permutation that swaps the valid pair and fixes every boundary net."
+        },
+        {
+          "ask": "Which external terminal prevents n3 from joining n1 despite identical stack dimensions? Enter instance.pin.",
+          "answer": [
+            "XMON.IN"
+          ],
+          "why": "The monitor attaches only to n3. Exchanging n3 and n1 would change that terminal's connectivity.",
+          "deliverable": "Draw the monitor input as an explicit graph edge and compare the two midpoint degrees."
+        },
+        {
+          "ask": "At which upper gate net does a trace from OUT into P4 first diverge from the gate sequence of P1? Enter the single net letter.",
+          "answer": [
+            "B"
+          ],
+          "why": "P4 reaches B first while P1 reaches A. The fixed endpoint at OUT prevents reversing the path.",
+          "deliverable": "Tabulate an ordered gate signature from each end for P1 and P4, then document why the fixed boundary matters."
+        },
+        {
+          "ask": "By how much must P5's lower width decrease to permit exchange with P1? Give an integer in nm.",
+          "answer": [
+            "20"
+          ],
+          "why": "The difference is 0.82 − 0.80 = 0.02 um, which equals 20 nm. All other branch attributes already match.",
+          "deliverable": "Create a strict comparison test that rejects this width variation even if a separate parameter report would round it away."
+        },
+        {
+          "ask": "With the original data, what lower width results from merging only the symmetry class containing P1? Enter um to two decimals.",
+          "answer": [
+            "1.60"
+          ],
+          "why": "Only P1 and P2 enter this class. Joining their midpoints lets the two B devices combine in parallel for 0.80 + 0.80 um.",
+          "deliverable": "Draw the reduced circuit beside the physical extraction and label each connection introduced solely by normalization."
+        }
+      ]
+    },
+    {
+      "title": "Find a mirror placement error hidden by LVS",
+      "lesson": "In a matched mirror, electrically identical unit transistors can trade drain straps and still produce the intended reduced graph. Use the extracted terminal map to reconstruct physical group membership. Compute each centroid from the mean unit coordinates for equal geometries. Under a linear variation field g(x,y) = ax + by, the difference in group means equals aΔx + bΔy. This estimates one systematic contribution. Local variation and routing parasitics require separate analysis.",
+      "evidence": "Synthetic 1:1 mirror | every unit W=2 um, L=0.5 um\nAll G=R, S=B=VSS | drain strap assigns group R or O\nColumn          1    2    3    4\nx_um           -3   -1    1    3\nT y=+2 design   R    O    R    O\nB y=-2 design   O    R    O    R\nT y=+2 actual   O    O    R    O\nB y=-2 actual   O    R    R    R\nSite ID = row letter then column number\nGradient model | g in ppm = 30 x_um + 90 y_um\nCompare reduces parallel devices and ignores placement",
+      "refs": [
+        1,
+        3,
+        9
+      ],
+      "tasks": [
+        {
+          "ask": "Which pair of actual sites must exchange drain straps to restore the design? Return the top site then the bottom site separated by a space.",
+          "answer": [
+            "T1 B3"
+          ],
+          "why": "T1 has moved from R to O and B3 from O to R. The remaining six sites agree.",
+          "deliverable": "Create a marked-up array with arrows for the two route changes and identify the layer on which you would first cross-probe each drain."
+        },
+        {
+          "ask": "What is the signed x coordinate of the actual R centroid? Give an integer in um.",
+          "answer": [
+            "1"
+          ],
+          "why": "R occupies T3, B2, B3 and B4. Their x coordinates average to (1 − 1 + 1 + 3) / 4 = 1 um.",
+          "deliverable": "Prepare a centroid calculation that derives membership from drain nets and excludes any future edge dummies."
+        },
+        {
+          "ask": "What is the actual vertical centroid separation, O minus R? Enter a signed integer in um.",
+          "answer": [
+            "2"
+          ],
+          "why": "O has three top units and one bottom unit, averaging +1 um. R averages −1 um, so the separation is +2 um.",
+          "deliverable": "Plot both centroid locations on a coordinate grid and draw the vector from R to O."
+        },
+        {
+          "ask": "Under the given field, what is the signed difference in mean variation, O minus R? Enter an integer in ppm.",
+          "answer": [
+            "120"
+          ],
+          "why": "O is centered at (−1,1) and R at (1,−1) um. The difference is 30 × (−2) + 90 × 2 = 120 ppm.",
+          "deliverable": "Compute the field at all eight sites, then average by extracted group to verify the centroid result independently."
+        },
+        {
+          "ask": "What reduced output-to-reference width ratio does the actual array present to LVS? Give the exact unitless number.",
+          "answer": [
+            "1"
+          ],
+          "why": "Both drains still collect four identical 2 um units. Each net reduces to 8 um, so the electrical ratio remains unity despite the spatial error.",
+          "deliverable": "Write a regression that records both reduced width ratio and centroid separation and demonstrates which check catches the swapped straps."
+        }
+      ]
+    },
+    {
+      "title": "Recover a miswired trim ladder from tap signatures",
+      "lesson": "To debug a tapped divider, anchor both rails and identify branches by their control pins. Use cumulative resistance from the low rail as a physical fingerprint for each tap. Only internal junctions with no other attachments may disappear in a series reduction. An endpoint resistance check can miss displaced contacts or exchanged decoder wires. For an unloaded string, predict Vtap = Vlow + (Vhigh − Vlow) × Rbelow / Rtotal and cross-check the sign of each code step.",
+      "evidence": "Synthetic trim DAC | series path n0 through n8\nn0 = 0.200 V | n8 = 1.700 V | all resistor bodies on VSS\nEdge       n0-n1 n1-n2 n2-n3 n3-n4 n4-n5 n5-n6 n6-n7 n7-n8\nR_ohm        250   370   380   420   580   250   310   440\nReference code       0     1     2     3\nRbelow target_ohm   620  1000  2000  2250\nFixed decoder line  EN0   EN1   EN2   EN3\nExtracted switch    SA    SC    SD    SB\nSwitch to tap       SA=n2   SB=n5   SC=n4   SD=n6\nOne enabled switch at a time | unloaded output, ideal switches\nEndpoint-only check passed | no other internal attachments",
+      "refs": [
+        0,
+        1,
+        3,
+        12
+      ],
+      "tasks": [
+        {
+          "ask": "Keeping the decoder fixed, which node should receive the tap contact for SC to restore its intended code? Enter a node ID.",
+          "answer": [
+            "n3"
+          ],
+          "why": "SC receives EN1, whose target is 1000 ohm above n0. The first three sections sum to 250 + 370 + 380 = 1000 ohm.",
+          "deliverable": "Create a cumulative resistance table with all nine nodes and flag every misplaced switch contact."
+        },
+        {
+          "ask": "Keeping the original tap contacts, which switches should EN2 and EN3 drive to recover their intended levels? Enter two switch IDs in EN2 then EN3 order, separated by a space.",
+          "answer": [
+            "SB SD"
+          ],
+          "why": "SB reaches n5 at 2000 ohm and SD reaches n6 at 2250 ohm. Assigning those switches to EN2 and EN3 respectively restores the target levels.",
+          "deliverable": "Draw the decoder-to-switch matrix before and after the control repair, preserving switch identities."
+        },
+        {
+          "ask": "With the original extraction, what is the code 1 voltage error, actual minus target? Enter a signed integer in mV.",
+          "answer": [
+            "210"
+          ],
+          "why": "SC is 420 ohm too high on a 3000 ohm string. The 1.500 V span gives 1500 × 420 / 3000 = +210 mV.",
+          "deliverable": "Predict the four output voltages before and after the contact repair and mark the residual code faults."
+        },
+        {
+          "ask": "Before repairs, what signed voltage step occurs from code 2 to code 3? Enter an integer in mV.",
+          "answer": [
+            "-125"
+          ],
+          "why": "The tap moves from 2250 to 2000 ohm. The step is 1500 × (2000 − 2250) / 3000 = −125 mV.",
+          "deliverable": "Specify a monotonicity test across adjacent codes and attach the failing input pair with its predicted voltages."
+        },
+        {
+          "ask": "Using the original extracted taps, what series resistance survives between the first two tapped nodes encountered from n0 after legal reduction? Enter an integer in ohm.",
+          "answer": [
+            "800"
+          ],
+          "why": "The first two tapped nodes are n2 and n4. Only n3 can disappear between them, combining 380 and 420 ohm into 800 ohm.",
+          "deliverable": "Write the reduced ladder as a netlist with all four switch branches retained and explain why the endpoint-only run passed."
+        }
+      ]
+    }
+  ]
+}

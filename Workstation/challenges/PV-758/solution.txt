@@ -1,0 +1,9 @@
+B105
+
+B105 → hold
+B106 → clear
+B107 → clear
+B108 → clear
+B109 → clear
+B110 → clear
+Full case PV08 uses 500 cells. Check the failing controls after repair.

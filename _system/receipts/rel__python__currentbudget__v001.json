@@ -1,0 +1,13 @@
+{
+  "key": "REL__Python__CurrentBudget__v001",
+  "area": "REL",
+  "tool": "Python",
+  "name": "CurrentBudget",
+  "version": "v001",
+  "path": "04_ESD_EMIR/Python/CurrentBudget/REL__Python__CurrentBudget__v001.zip",
+  "bytes": 2846,
+  "sha256": "9b8de70776d1a310f5a08eeecdb8166605976b6f896f17e9440a7a0c19f9f141",
+  "added": "2026-12-16",
+  "description": "Compare absolute current in \u00b5A against a line limit in \u00b5A per \u00b5m with widths in nm.",
+  "source": "EDA Library v3"
+}

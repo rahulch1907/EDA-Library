@@ -1,0 +1,14 @@
+name,layer,datatype,purpose
+NW,1,0,N-well
+OD,2,0,Active diffusion
+NP,3,0,N implant
+PP,4,0,P implant
+PO,5,0,Gate polysilicon
+HVO,6,0,Thick oxide marker
+RPO,7,0,Poly resistor body marker
+CA,8,0,Contact cut
+M1,10,0,Lower routing metal
+V1,11,0,Intermetal via cut
+M2,12,0,Upper routing metal
+MIM,13,0,Capacitor overlap marker
+OP,14,0,Passivation opening

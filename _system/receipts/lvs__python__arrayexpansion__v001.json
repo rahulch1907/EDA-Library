@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__ArrayExpansion__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "ArrayExpansion",
+  "version": "v001",
+  "path": "01_LVS/Python/ArrayExpansion/LVS__Python__ArrayExpansion__v001.zip",
+  "bytes": 4116,
+  "sha256": "4ce1457f011561c3abfaee355876b1023e58f3a1bbdff60dfb8e77d36d286f82",
+  "added": "2026-12-18",
+  "description": "Count missing leaves in a regular bank with additional direct leaf calls outside the array.",
+  "source": "EDA Library v12"
+}

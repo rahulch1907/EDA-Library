@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__AliasCollision__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "AliasCollision",
+  "version": "v001",
+  "path": "01_LVS/Python/AliasCollision/LVS__Python__AliasCollision__v001.zip",
+  "bytes": 2710,
+  "sha256": "ce04acaf22d69acdc64e6b2f15bc6974242b428f48d9436ace34357086467714",
+  "added": "2026-12-16",
+  "description": "Count duplicate canonical names among independent supply domains.",
+  "source": "EDA Library v3"
+}

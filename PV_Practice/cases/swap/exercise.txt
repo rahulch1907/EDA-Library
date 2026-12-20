@@ -1,0 +1,5 @@
+The four MOS terminals are ordered. Look at the NMOS orientation.
+
+Restore the ordered terminals. You can also try the D/S permutation option as a separate experiment if a symmetric model permits it.
+
+Options {}

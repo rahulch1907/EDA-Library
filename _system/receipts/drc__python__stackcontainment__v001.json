@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__StackContainment__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "StackContainment",
+  "version": "v001",
+  "path": "02_DRC/Python/StackContainment/DRC__Python__StackContainment__v001.zip",
+  "bytes": 4272,
+  "sha256": "77562e3396861506ebf9b2464aa157a9f3f2b78d53fd2d35e5b900b00a1bb905",
+  "added": "2026-12-18",
+  "description": "Project both landing intervals onto one axis. Find how much span is missing for a cut and two margins inside their intersection.",
+  "source": "EDA Library v12"
+}

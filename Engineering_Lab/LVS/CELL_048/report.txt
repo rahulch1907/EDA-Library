@@ -1,0 +1,6 @@
+CELL_048
+NOR2
+Match -> Review
+Short  A and Y share one physical conductor.
+Property  MN1 → MN1 · W 3.2e-7 → 2.7e-7
+Property  MN2 → MN2 · W 3.2e-7 → 2.7e-7

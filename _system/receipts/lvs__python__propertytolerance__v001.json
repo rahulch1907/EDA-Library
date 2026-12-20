@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__PropertyTolerance__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "PropertyTolerance",
+  "version": "v001",
+  "path": "01_LVS/Python/PropertyTolerance/LVS__Python__PropertyTolerance__v001.zip",
+  "bytes": 2316,
+  "sha256": "eb1043c0a786df28ef6ce4e15e32be485a487c6ff72e0bc9f63b86ca439ab74a",
+  "added": "2026-12-16",
+  "description": "Measure W and L deviations using a separate percentage tolerance per row.",
+  "source": "EDA Library v2"
+}

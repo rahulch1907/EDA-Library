@@ -1,0 +1,37 @@
+{
+  "project": "islands",
+  "summary": "4 aligned endpoints · two directions",
+  "flags": 0,
+  "evidence": [
+    [
+      "OK",
+      "Split test · OUT",
+      "N1 (U1.Y, U2.A)"
+    ],
+    [
+      "OK",
+      "Split test · S",
+      "N2 (U3.D)"
+    ],
+    [
+      "OK",
+      "Split test · T",
+      "N3 (U4.D)"
+    ],
+    [
+      "OK",
+      "Merge test · N1",
+      "OUT (U1.Y, U2.A)"
+    ],
+    [
+      "OK",
+      "Merge test · N2",
+      "S (U3.D)"
+    ],
+    [
+      "OK",
+      "Merge test · N3",
+      "T (U4.D)"
+    ]
+  ]
+}

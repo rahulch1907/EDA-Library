@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__ShortWitness__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "ShortWitness",
+  "version": "v001",
+  "path": "01_LVS/Python/ShortWitness/LVS__Python__ShortWitness__v001.zip",
+  "bytes": 2771,
+  "sha256": "0195d64ae64bfd2e3ab776901c144abd35994ad6ab3350af77cad66969ca9675",
+  "added": "2026-12-16",
+  "description": "Find extracted conductors with multiple distinct schematic labels. Resolve aliases first.",
+  "source": "EDA Library v3"
+}

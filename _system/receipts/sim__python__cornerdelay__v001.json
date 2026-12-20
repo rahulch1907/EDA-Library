@@ -1,0 +1,13 @@
+{
+  "key": "SIM__Python__CornerDelay__v001",
+  "area": "SIM",
+  "tool": "Python",
+  "name": "CornerDelay",
+  "version": "v001",
+  "path": "06_SPICE/Python/CornerDelay/SIM__Python__CornerDelay__v001.zip",
+  "bytes": 2327,
+  "sha256": "3c83910888b83be06a46871c1d7951ca670ede8c56d06b946186dde975303a73",
+  "added": "2026-12-16",
+  "description": "Rank propagation delays by process, supply and temperature and retain failed measurements.",
+  "source": "EDA Library v2"
+}

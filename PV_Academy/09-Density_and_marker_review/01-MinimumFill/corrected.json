@@ -1,0 +1,6 @@
+{
+  "window": 10000,
+  "excluded": 1000,
+  "metal": 3600,
+  "floor_pct": 40
+}

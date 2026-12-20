@@ -1,0 +1,5 @@
+cGA, mGA
+
+mGA = Input landing metal
+cGA = Gate contact
+Restore the recorded rectangles and rerun extraction. Candidate Review · control Match.

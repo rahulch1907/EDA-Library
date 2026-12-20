@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__AuditWaiversFlow__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "AuditWaiversFlow",
+  "version": "v001",
+  "path": "02_DRC/Python/AuditWaiversFlow/DRC__Python__AuditWaiversFlow__v001.zip",
+  "bytes": 4005,
+  "sha256": "4b34d81bac778bfacc46a98b260552932098c439defb0f340a3b9097f05c4d55",
+  "added": "2026-12-18",
+  "description": "Rows contain review and expiry dates in YYYYMMDD plus actual and approved rule IDs. Count expired or wrong-rule approvals.",
+  "source": "EDA Library v14"
+}

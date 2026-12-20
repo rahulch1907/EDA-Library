@@ -1,0 +1,752 @@
+[
+  {
+    "name": "WIDTH_0001",
+    "layers": {
+      "10/0": [
+        [
+          492,
+          275,
+          578,
+          594
+        ]
+      ]
+    },
+    "value": 86,
+    "expected": true
+  },
+  {
+    "name": "WIDTH_0002",
+    "layers": {
+      "10/0": [
+        [
+          402,
+          128,
+          502,
+          468
+        ]
+      ]
+    },
+    "value": 100,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0003",
+    "layers": {
+      "10/0": [
+        [
+          227,
+          132,
+          330,
+          513
+        ]
+      ]
+    },
+    "value": 103,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0004",
+    "layers": {
+      "10/0": [
+        [
+          186,
+          342,
+          285,
+          706
+        ]
+      ]
+    },
+    "value": 99,
+    "expected": true
+  },
+  {
+    "name": "WIDTH_0005",
+    "layers": {
+      "10/0": [
+        [
+          65,
+          476,
+          391,
+          577
+        ]
+      ]
+    },
+    "value": 101,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0006",
+    "layers": {
+      "10/0": [
+        [
+          103,
+          391,
+          193,
+          833
+        ]
+      ]
+    },
+    "value": 90,
+    "expected": true
+  },
+  {
+    "name": "WIDTH_0007",
+    "layers": {
+      "10/0": [
+        [
+          395,
+          448,
+          495,
+          788
+        ]
+      ]
+    },
+    "value": 100,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0008",
+    "layers": {
+      "10/0": [
+        [
+          102,
+          87,
+          437,
+          199
+        ]
+      ]
+    },
+    "value": 112,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0009",
+    "layers": {
+      "10/0": [
+        [
+          125,
+          64,
+          544,
+          163
+        ]
+      ]
+    },
+    "value": 99,
+    "expected": true
+  },
+  {
+    "name": "WIDTH_0010",
+    "layers": {
+      "10/0": [
+        [
+          506,
+          27,
+          607,
+          325
+        ]
+      ]
+    },
+    "value": 101,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0011",
+    "layers": {
+      "10/0": [
+        [
+          465,
+          454,
+          531,
+          811
+        ]
+      ]
+    },
+    "value": 66,
+    "expected": true
+  },
+  {
+    "name": "WIDTH_0012",
+    "layers": {
+      "10/0": [
+        [
+          495,
+          47,
+          897,
+          147
+        ]
+      ]
+    },
+    "value": 100,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0013",
+    "layers": {
+      "10/0": [
+        [
+          208,
+          84,
+          313,
+          385
+        ]
+      ]
+    },
+    "value": 105,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0014",
+    "layers": {
+      "10/0": [
+        [
+          382,
+          419,
+          481,
+          790
+        ]
+      ]
+    },
+    "value": 99,
+    "expected": true
+  },
+  {
+    "name": "WIDTH_0015",
+    "layers": {
+      "10/0": [
+        [
+          379,
+          185,
+          480,
+          506
+        ]
+      ]
+    },
+    "value": 101,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0016",
+    "layers": {
+      "10/0": [
+        [
+          515,
+          497,
+          613,
+          886
+        ]
+      ]
+    },
+    "value": 98,
+    "expected": true
+  },
+  {
+    "name": "WIDTH_0017",
+    "layers": {
+      "10/0": [
+        [
+          505,
+          331,
+          605,
+          785
+        ]
+      ]
+    },
+    "value": 100,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0018",
+    "layers": {
+      "10/0": [
+        [
+          68,
+          73,
+          475,
+          195
+        ]
+      ]
+    },
+    "value": 122,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0019",
+    "layers": {
+      "10/0": [
+        [
+          387,
+          361,
+          671,
+          460
+        ]
+      ]
+    },
+    "value": 99,
+    "expected": true
+  },
+  {
+    "name": "WIDTH_0020",
+    "layers": {
+      "10/0": [
+        [
+          442,
+          80,
+          743,
+          181
+        ]
+      ]
+    },
+    "value": 101,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0021",
+    "layers": {
+      "10/0": [
+        [
+          335,
+          343,
+          431,
+          806
+        ]
+      ]
+    },
+    "value": 96,
+    "expected": true
+  },
+  {
+    "name": "WIDTH_0022",
+    "layers": {
+      "10/0": [
+        [
+          275,
+          81,
+          375,
+          558
+        ]
+      ]
+    },
+    "value": 100,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0023",
+    "layers": {
+      "10/0": [
+        [
+          501,
+          322,
+          798,
+          466
+        ]
+      ]
+    },
+    "value": 144,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0024",
+    "layers": {
+      "10/0": [
+        [
+          110,
+          272,
+          411,
+          371
+        ]
+      ]
+    },
+    "value": 99,
+    "expected": true
+  },
+  {
+    "name": "WIDTH_0025",
+    "layers": {
+      "10/0": [
+        [
+          438,
+          559,
+          539,
+          995
+        ]
+      ]
+    },
+    "value": 101,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0026",
+    "layers": {
+      "10/0": [
+        [
+          451,
+          363,
+          888,
+          447
+        ]
+      ]
+    },
+    "value": 84,
+    "expected": true
+  },
+  {
+    "name": "WIDTH_0027",
+    "layers": {
+      "10/0": [
+        [
+          92,
+          17,
+          442,
+          117
+        ]
+      ]
+    },
+    "value": 100,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0028",
+    "layers": {
+      "10/0": [
+        [
+          536,
+          207,
+          641,
+          686
+        ]
+      ]
+    },
+    "value": 105,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0029",
+    "layers": {
+      "10/0": [
+        [
+          288,
+          205,
+          387,
+          612
+        ]
+      ]
+    },
+    "value": 99,
+    "expected": true
+  },
+  {
+    "name": "WIDTH_0030",
+    "layers": {
+      "10/0": [
+        [
+          584,
+          289,
+          685,
+          762
+        ]
+      ]
+    },
+    "value": 101,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0031",
+    "layers": {
+      "10/0": [
+        [
+          15,
+          281,
+          371,
+          338
+        ]
+      ]
+    },
+    "value": 57,
+    "expected": true
+  },
+  {
+    "name": "WIDTH_0032",
+    "layers": {
+      "10/0": [
+        [
+          140,
+          56,
+          619,
+          156
+        ]
+      ]
+    },
+    "value": 100,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0033",
+    "layers": {
+      "10/0": [
+        [
+          371,
+          28,
+          805,
+          167
+        ]
+      ]
+    },
+    "value": 139,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0034",
+    "layers": {
+      "10/0": [
+        [
+          329,
+          65,
+          718,
+          164
+        ]
+      ]
+    },
+    "value": 99,
+    "expected": true
+  },
+  {
+    "name": "WIDTH_0035",
+    "layers": {
+      "10/0": [
+        [
+          178,
+          595,
+          598,
+          696
+        ]
+      ]
+    },
+    "value": 101,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0036",
+    "layers": {
+      "10/0": [
+        [
+          478,
+          111,
+          565,
+          566
+        ]
+      ]
+    },
+    "value": 87,
+    "expected": true
+  },
+  {
+    "name": "WIDTH_0037",
+    "layers": {
+      "10/0": [
+        [
+          321,
+          124,
+          421,
+          411
+        ]
+      ]
+    },
+    "value": 100,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0038",
+    "layers": {
+      "10/0": [
+        [
+          245,
+          0,
+          664,
+          117
+        ]
+      ]
+    },
+    "value": 117,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0039",
+    "layers": {
+      "10/0": [
+        [
+          22,
+          256,
+          121,
+          552
+        ]
+      ]
+    },
+    "value": 99,
+    "expected": true
+  },
+  {
+    "name": "WIDTH_0040",
+    "layers": {
+      "10/0": [
+        [
+          598,
+          267,
+          699,
+          572
+        ]
+      ]
+    },
+    "value": 101,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0041",
+    "layers": {
+      "10/0": [
+        [
+          168,
+          78,
+          224,
+          499
+        ]
+      ]
+    },
+    "value": 56,
+    "expected": true
+  },
+  {
+    "name": "WIDTH_0042",
+    "layers": {
+      "10/0": [
+        [
+          524,
+          325,
+          624,
+          744
+        ]
+      ]
+    },
+    "value": 100,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0043",
+    "layers": {
+      "10/0": [
+        [
+          544,
+          33,
+          1003,
+          178
+        ]
+      ]
+    },
+    "value": 145,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0044",
+    "layers": {
+      "10/0": [
+        [
+          26,
+          546,
+          411,
+          645
+        ]
+      ]
+    },
+    "value": 99,
+    "expected": true
+  },
+  {
+    "name": "WIDTH_0045",
+    "layers": {
+      "10/0": [
+        [
+          91,
+          371,
+          562,
+          472
+        ]
+      ]
+    },
+    "value": 101,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0046",
+    "layers": {
+      "10/0": [
+        [
+          505,
+          190,
+          573,
+          511
+        ]
+      ]
+    },
+    "value": 68,
+    "expected": true
+  },
+  {
+    "name": "WIDTH_0047",
+    "layers": {
+      "10/0": [
+        [
+          29,
+          366,
+          129,
+          731
+        ]
+      ]
+    },
+    "value": 100,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0048",
+    "layers": {
+      "10/0": [
+        [
+          582,
+          470,
+          890,
+          606
+        ]
+      ]
+    },
+    "value": 136,
+    "expected": false
+  },
+  {
+    "name": "WIDTH_0049",
+    "layers": {
+      "10/0": [
+        [
+          220,
+          568,
+          319,
+          875
+        ]
+      ]
+    },
+    "value": 99,
+    "expected": true
+  },
+  {
+    "name": "WIDTH_0050",
+    "layers": {
+      "10/0": [
+        [
+          36,
+          6,
+          137,
+          452
+        ]
+      ]
+    },
+    "value": 101,
+    "expected": false
+  }
+]

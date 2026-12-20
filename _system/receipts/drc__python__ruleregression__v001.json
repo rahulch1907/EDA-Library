@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__RuleRegression__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "RuleRegression",
+  "version": "v001",
+  "path": "02_DRC/Python/RuleRegression/DRC__Python__RuleRegression__v001.zip",
+  "bytes": 2726,
+  "sha256": "367cc69051584173f4e7606da4d9f32c8d18ed5e2f7046b02e4649508d565a0f",
+  "added": "2026-12-16",
+  "description": "Subtract baseline from trial counts. Report only increases. No location matching.",
+  "source": "EDA Library v3"
+}

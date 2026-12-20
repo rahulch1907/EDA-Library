@@ -1,0 +1,13 @@
+{
+  "key": "STA__OpenROAD__MetricsVariant__v001",
+  "area": "STA",
+  "tool": "OpenROAD",
+  "name": "MetricsVariant",
+  "version": "v001",
+  "path": "09_STA_PPA/OpenROAD/MetricsVariant/STA__OpenROAD__MetricsVariant__v001.zip",
+  "bytes": 4223,
+  "sha256": "a28cc78249414a329e02cd4b14419e7eb6fa6a9f4137da6a32379d3e7b3edbdc",
+  "added": "2026-12-16",
+  "description": "Alternate saved parser and runner pair. Requires a matching experiment plan. Kept separate from ALUSweep.",
+  "source": "ALU16 project"
+}

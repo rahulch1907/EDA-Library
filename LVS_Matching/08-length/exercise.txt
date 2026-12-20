@@ -1,0 +1,11 @@
+Check unequal channel lengths
+
+Attempt a parallel reduction. Only exact lengths qualify for grouping in this exercise.
+
+W convention · total
+
+Hint
+The widths add up. Compare both L values.
+
+Explanation
+The length is part of the grouping key. Averaging the two lengths loses the original device properties. Restore M2 to 100 nm before grouping.

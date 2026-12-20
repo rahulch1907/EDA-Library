@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Bash__LaunchManifest__v001",
+  "area": "LVS",
+  "tool": "Bash",
+  "name": "LaunchManifest",
+  "version": "v001",
+  "path": "01_LVS/Bash/LaunchManifest/LVS__Bash__LaunchManifest__v001.zip",
+  "bytes": 1770,
+  "sha256": "ff70345790ed7064dbe25cdb86d61c2fc56bf5e60d47e60f4734f5c76e9075fd",
+  "added": "2026-12-16",
+  "description": "Catch missing setup fields and inconsistent top-cell names in a launch manifest.",
+  "source": "EDA Library v2"
+}

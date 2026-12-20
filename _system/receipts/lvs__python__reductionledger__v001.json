@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__ReductionLedger__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "ReductionLedger",
+  "version": "v001",
+  "path": "01_LVS/Python/ReductionLedger/LVS__Python__ReductionLedger__v001.zip",
+  "bytes": 2801,
+  "sha256": "ce17ea41f18e0a207b4b7a11c87587d0d01e3d9d85c2c407ccc1ba8ae738685a",
+  "added": "2026-12-17",
+  "description": "Return cells whose reported final count differs from raw minus absorbed devices. Rows give cell, raw count, absorbed count and final count.",
+  "source": "EDA Library v11"
+}

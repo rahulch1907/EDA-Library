@@ -1,0 +1,13 @@
+B406, B407, B408, B410, B411, B412, B413, B414
+
+B405 → clear
+B406 → hold
+B407 → hold
+B408 → hold
+B409 → clear
+B410 → hold
+B411 → hold
+B412 → hold
+B413 → hold
+B414 → hold
+Full case PV28 uses 600 cells. Check the failing controls after repair.

@@ -1,0 +1,7 @@
+mGA, spine, vTN, vTP
+
+spine = Output trunk
+vTP = Well tie via
+vTN = Substrate via
+mGA = Input landing metal
+Restore the recorded rectangles and rerun extraction. Candidate Review · control Match.

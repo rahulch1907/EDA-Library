@@ -1,0 +1,10 @@
+{
+  "start_a": 0,
+  "end_a": 300,
+  "start_b": 130,
+  "end_b": 330,
+  "threshold": 180,
+  "gap": 85,
+  "tight": 80,
+  "wide": 110
+}

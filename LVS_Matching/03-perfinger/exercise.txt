@@ -1,0 +1,11 @@
+Read W per finger
+
+In this pair W is the width of one finger. Fold NF before combining parallel branches.
+
+W convention · finger
+
+Hint
+Use both finger folding and parallel grouping.
+
+Explanation
+For this convention the effective width is W × NF × M. Folding NF changes the reference to a single 1 µm device. Four explicit branches then match it.

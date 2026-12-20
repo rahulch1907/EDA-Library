@@ -1,0 +1,5 @@
+The output and input are bridged. Identify which transistor terminals moved onto the same net.
+
+Reconnect both gate terminals to A while keeping both drains on Y. Inspect the gate strap in the layout.
+
+Options {}

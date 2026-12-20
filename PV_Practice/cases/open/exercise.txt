@@ -1,0 +1,5 @@
+The inverter output reaches one drain. Find the disconnected endpoint and inspect the missing via.
+
+MP.D and MN.D should both reach Y. Restore the via in the design and re-extract. In the exercise, change stub to Y on MP.
+
+Options {}

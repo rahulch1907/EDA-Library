@@ -1,0 +1,3 @@
+3
+
+Capacity = min(6, 3, 22) = 3. 7 waves × 156 s = 1092 s.

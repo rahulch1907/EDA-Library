@@ -1,0 +1,5 @@
+terminal,schematic,extracted
+U1.Y,OUT,N1
+U2.A,OUT,N1
+U3.D,S,N1
+U4.D,T,N1

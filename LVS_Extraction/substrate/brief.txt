@@ -1,0 +1,7 @@
+Recover substrate bias
+
+Trace both NMOS body terminals. Find the broken connection to VSS.
+
+Inspect the lower right P-implant tap. Look for a missing link to the VSS rail.
+
+A single substrate region serves both NMOS devices. One missing via can produce multiple body mismatches.

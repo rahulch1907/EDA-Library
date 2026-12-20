@@ -1,0 +1,6 @@
+mGA, vGA, vTN
+
+vGA = Gate input via
+vTN = Substrate via
+mGA = Input landing metal
+Restore the recorded rectangles and rerun extraction. Candidate Review · control Match.

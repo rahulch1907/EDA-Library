@@ -1,0 +1,6 @@
+cTN, cTP, vLower
+
+vLower = Lower output via
+cTP = Well contact
+cTN = Substrate contact
+Restore the recorded rectangles and rerun extraction. Candidate Review · control Match.

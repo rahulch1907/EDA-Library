@@ -1,0 +1,6 @@
+CELL_075
+NOR3
+Match -> Review
+Property  MN1 → MN1 · W 3.2e-7 → 2.7e-7
+Property  MN2 → MN2 · W 3.2e-7 → 2.7e-7
+Property  MN3 → MN3 · W 3.2e-7 → 2.7e-7

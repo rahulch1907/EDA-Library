@@ -1,0 +1,7 @@
+cGA, mGA, vGA, vUpper
+
+vUpper = Upper output via
+cGA = Gate contact
+mGA = Input landing metal
+vGA = Gate input via
+Restore the recorded rectangles and rerun extraction. Candidate Review · control Match.

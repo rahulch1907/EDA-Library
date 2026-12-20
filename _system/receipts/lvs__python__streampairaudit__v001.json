@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__StreamPairAudit__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "StreamPairAudit",
+  "version": "v001",
+  "path": "01_LVS/Python/StreamPairAudit/LVS__Python__StreamPairAudit__v001.zip",
+  "bytes": 2761,
+  "sha256": "9e4b1c58024c369e7f604c83cfead6b628239cc720447cd7d0e7db7a0ffdb74c",
+  "added": "2026-12-17",
+  "description": "Compare expected and actual layer and datatype for each named input.",
+  "source": "EDA Library v8"
+}

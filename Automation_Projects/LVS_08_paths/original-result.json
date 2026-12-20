@@ -1,0 +1,17 @@
+{
+  "project": "paths",
+  "summary": "3 scopes · flat comparison Mismatch",
+  "flags": 2,
+  "evidence": [
+    [
+      "Contract",
+      "X2 · Net on A",
+      "mid → Y · lines 7 / 7"
+    ],
+    [
+      "Contract",
+      "X2 · Net on Y",
+      "Y → mid · lines 7 / 7"
+    ]
+  ]
+}

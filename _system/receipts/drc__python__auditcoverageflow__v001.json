@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__AuditCoverageFlow__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "AuditCoverageFlow",
+  "version": "v001",
+  "path": "02_DRC/Python/AuditCoverageFlow/DRC__Python__AuditCoverageFlow__v001.zip",
+  "bytes": 3959,
+  "sha256": "c9b67bd78d7e3cda01dff609c41caa9e98edf2350ae9b8305076425408f059b6",
+  "added": "2026-12-18",
+  "description": "Rows contain rule ID and expected verdict. Count rules missing either PASS or FAIL examples.",
+  "source": "EDA Library v14"
+}

@@ -1,0 +1,11 @@
+Look inside a black box
+
+The INV interfaces agree. Expand the hidden devices and repair the NMOS body connection.
+
+Start at XU/XL/X1. Box INV first.
+
+Hint
+Switch to Full depth. Select either X1. The fourth MN terminal should follow the negative rail.
+
+Explanation
+The boundary check could see each INV pin but skipped all eight transistors. Full comparison exposed four wrong bulk connections from one shared line.

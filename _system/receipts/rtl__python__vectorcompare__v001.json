@@ -1,0 +1,13 @@
+{
+  "key": "RTL__Python__VectorCompare__v001",
+  "area": "RTL",
+  "tool": "Python",
+  "name": "VectorCompare",
+  "version": "v001",
+  "path": "07_RTL_DV/Python/VectorCompare/RTL__Python__VectorCompare__v001.zip",
+  "bytes": 2108,
+  "sha256": "a83969159a5ef5421407e9304cfe96f95c7747e4079c7f39da9f301a84946991",
+  "added": "2026-12-16",
+  "description": "Compare expected and observed binary vectors and distinguish unknown bits from definite mismatches.",
+  "source": "EDA Library v2"
+}

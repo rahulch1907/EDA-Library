@@ -1,0 +1,64 @@
+{
+  "case": "SENSOR_BRIDGE_A0",
+  "esd": {
+    "edges": {
+      "PU": {"src":"SIG", "dst":"AV", "device":"D_UP", "wire_mohm":95, "v0_mV":650, "dyn_mohm":100, "max_mA":1600},
+      "PC": {"src":"AV", "dst":"AG", "device":"CLAMP18", "wire_mohm":175, "v0_mV":2300, "dyn_mohm":200, "max_mA":1400},
+      "ND": {"src":"AG", "dst":"SIG", "device":"D_LOW", "wire_mohm":100, "v0_mV":640, "dyn_mohm":100, "max_mA":1400},
+      "AD": {"src":"AG", "dst":"DG", "device":"BRIDGE", "wire_mohm":140, "v0_mV":600, "dyn_mohm":90, "max_mA":1000},
+      "MON": {"src":"SIG", "dst":"DG", "device":"MONITOR", "wire_mohm":20, "v0_mV":200, "dyn_mohm":35, "max_mA":50}
+    },
+    "paths": {
+      "A_POS": {"src":"SIG","dst":"AG","via":["D_UP","CLAMP18"], "mA":1200,"wire_max_mohm":300,"ceiling_mV":4000},
+      "A_NEG": {"src":"AG","dst":"SIG","via":["D_LOW"], "mA":1200,"wire_max_mohm":150,"ceiling_mV":1100},
+      "X_POS": {"src":"SIG","dst":"DG","via":["D_UP","CLAMP18","BRIDGE"], "mA":1200,"wire_max_mohm":385,"ceiling_mV":4700},
+      "X_NEG": {"src":"DG","dst":"SIG","via":["BRIDGE","D_LOW"], "mA":1200,"wire_max_mohm":230,"ceiling_mV":2000}
+    }
+  },
+  "rings": {
+    "RA": {
+      "bias":"AG", "w_um":40, "h_um":16, "closed":true, "max_arc_um":12,
+      "contacts": {
+        "A1":{"s":0,"net":"AG"}, "A2":{"s":22,"net":"AG"}, "A3":{"s":44,"net":"AG"},
+        "A4":{"s":68,"net":null}, "A5":{"s":91,"net":"AG"}
+      }
+    },
+    "RD": {
+      "bias":"DG", "w_um":27, "h_um":15, "closed":true, "max_arc_um":11,
+      "contacts": {
+        "D1":{"s":4,"net":"DG"}, "D2":{"s":25,"net":"DG"},
+        "D3":{"s":46,"net":"DG"}, "D4":{"s":67,"net":"DG"}
+      }
+    }
+  },
+  "rails": {
+    "ADC": {
+      "nom_mV":1800, "floor_mV":1710,
+      "groups": {
+        "M4":{"side":"feed","R_mohm":{"wire":320},"mean_mA":65,"rms_mA":77,"peak_mA":130},
+        "V45":{"side":"feed","R_mohm":{"c1":400,"c2":480},"mean_mA":36,"rms_mA":46,"peak_mA":65},
+        "M5R":{"side":"return","R_mohm":{"wire":150},"mean_mA":65,"rms_mA":77,"peak_mA":130}
+      }
+    },
+    "CORE": {
+      "nom_mV":900, "floor_mV":825,
+      "groups": {
+        "M3":{"side":"feed","R_mohm":{"wire":380},"mean_mA":55,"rms_mA":70,"peak_mA":120},
+        "V34":{"side":"feed","R_mohm":{"c1":450,"c2":900},"mean_mA":20,"rms_mA":24,"peak_mA":48},
+        "M4R":{"side":"return","R_mohm":{"wire":250},"mean_mA":55,"rms_mA":70,"peak_mA":120}
+      }
+    }
+  },
+  "stack": {
+    "gate_mV":1000, "gate_pulse_mV":1150, "allow_ns":2, "drain_mV":1100,
+    "devices":{"U":{"g":"GU","d":"PAD","s":"X"},"L":{"g":"GL","d":"X","s":"ZERO"}}
+  },
+  "windows": {
+    "RUN":   {"ns":5, "ADC":14,  "CORE":28, "PAD":1800,"X":900,"GU":950,"GL":"CORE"},
+    "WAKE":  {"ns":1, "ADC":47,  "CORE":105,"PAD":1900,"X":850,"GU":900,"GL":"CORE"},
+    "EXIT":  {"ns":2, "ADC":105, "CORE":84, "PAD":1900,"X":780,"GU":820,"GL":0},
+    "SLEEP": {"ns":3, "ADC":38,  "CORE":24, "PAD":1900,"X":630,"GU":790,"GL":0},
+    "OFF":   {"ns":4, "ADC":4,   "CORE":0,  "PAD":1800,"X":900,"GU":900,"GL":0}
+  },
+  "order":["RUN","WAKE","EXIT","SLEEP","OFF"]
+}

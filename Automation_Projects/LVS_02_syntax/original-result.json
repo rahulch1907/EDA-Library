@@ -1,0 +1,12 @@
+{
+  "project": "syntax",
+  "summary": "Expansion stopped at the first error",
+  "flags": 1,
+  "evidence": [
+    [
+      "Parse",
+      "Input",
+      "Line 2 · Unsupported or duplicate parameter W=700n"
+    ]
+  ]
+}

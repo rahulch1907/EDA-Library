@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__ConnectivityDiff__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "ConnectivityDiff",
+  "version": "v001",
+  "path": "01_LVS/Python/ConnectivityDiff/LVS__Python__ConnectivityDiff__v001.zip",
+  "bytes": 2226,
+  "sha256": "eb5bc81288f5bf54c8a4a1ee7695038236e10d077d6a03e2e30507e39c3bb1b9",
+  "added": "2026-12-16",
+  "description": "Find opens and shorts by comparing the terminals that share each net.",
+  "source": "EDA Library v2"
+}

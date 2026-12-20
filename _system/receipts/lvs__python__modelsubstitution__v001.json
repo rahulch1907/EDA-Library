@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__ModelSubstitution__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "ModelSubstitution",
+  "version": "v001",
+  "path": "01_LVS/Python/ModelSubstitution/LVS__Python__ModelSubstitution__v001.zip",
+  "bytes": 2761,
+  "sha256": "0a0872f0c3830aad93549ecd428b16556d73c7405e92c83c8e16c27021c39b8d",
+  "added": "2026-12-17",
+  "description": "Compare explicit model names for previously matched MOS devices.",
+  "source": "EDA Library v7"
+}

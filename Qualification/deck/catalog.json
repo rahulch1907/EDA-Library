@@ -1,0 +1,362 @@
+[
+  {
+    "id": "NW_W",
+    "category": "Wells and implants",
+    "title": "N-well width",
+    "expression": "nw.width(1200.nm)",
+    "description": "Measure the internal gap between opposing NW edges. A narrow neck can fail even on a wide polygon.",
+    "limit": "≥ 1200 nm",
+    "probe": "Reduce the width of a 2400 nm long NW strip from 1240 to 1200, then 1199 nm. Only the last case should flag."
+  },
+  {
+    "id": "NW_S",
+    "category": "Wells and implants",
+    "title": "N-well isolation",
+    "expression": "nw.isolated(900.nm)",
+    "description": "Check distinct merged NW islands. A gap inside one island is a notch and escapes this check.",
+    "limit": "≥ 900 nm",
+    "probe": "Close the gap between two 1600 nm NW squares from 940 to 900, then 899 nm. Only the last case should flag."
+  },
+  {
+    "id": "OD_W",
+    "category": "Wells and implants",
+    "title": "Active width",
+    "expression": "od.width(300.nm)",
+    "description": "Measure the internal gap between opposing OD edges. A narrow neck can fail even on a wide polygon.",
+    "limit": "≥ 300 nm",
+    "probe": "Reduce the width of a 2400 nm long OD strip from 340 to 300, then 299 nm. Only the last case should flag."
+  },
+  {
+    "id": "OD_S",
+    "category": "Wells and implants",
+    "title": "Active isolation",
+    "expression": "od.isolated(320.nm)",
+    "description": "Check distinct merged OD islands. A gap inside one island is a notch and escapes this check.",
+    "limit": "≥ 320 nm",
+    "probe": "Close the gap between two 1600 nm OD squares from 360 to 320, then 319 nm. Only the last case should flag."
+  },
+  {
+    "id": "PO_W",
+    "category": "Transistors",
+    "title": "Poly width",
+    "expression": "po.width(160.nm)",
+    "description": "Measure the internal gap between opposing PO edges. A narrow neck can fail even on a wide polygon.",
+    "limit": "≥ 160 nm",
+    "probe": "Reduce the width of a 2400 nm long PO strip from 200 to 160, then 159 nm. Only the last case should flag."
+  },
+  {
+    "id": "PO_S",
+    "category": "Transistors",
+    "title": "Poly isolation",
+    "expression": "po.isolated(200.nm)",
+    "description": "Check distinct merged PO islands. A gap inside one island is a notch and escapes this check.",
+    "limit": "≥ 200 nm",
+    "probe": "Close the gap between two 1600 nm PO squares from 240 to 200, then 199 nm. Only the last case should flag."
+  },
+  {
+    "id": "M1_W",
+    "category": "Routing",
+    "title": "Metal 1 width",
+    "expression": "m1.width(200.nm)",
+    "description": "Measure the internal gap between opposing M1 edges. A narrow neck can fail even on a wide polygon.",
+    "limit": "≥ 200 nm",
+    "probe": "Reduce the width of a 2400 nm long M1 strip from 240 to 200, then 199 nm. Only the last case should flag."
+  },
+  {
+    "id": "M1_S",
+    "category": "Routing",
+    "title": "Metal 1 isolation",
+    "expression": "m1.isolated(220.nm)",
+    "description": "Check distinct merged M1 islands. A gap inside one island is a notch and escapes this check.",
+    "limit": "≥ 220 nm",
+    "probe": "Close the gap between two 1600 nm M1 squares from 260 to 220, then 219 nm. Only the last case should flag."
+  },
+  {
+    "id": "M2_W",
+    "category": "Routing",
+    "title": "Metal 2 width",
+    "expression": "m2.width(240.nm)",
+    "description": "Measure the internal gap between opposing M2 edges. A narrow neck can fail even on a wide polygon.",
+    "limit": "≥ 240 nm",
+    "probe": "Reduce the width of a 2400 nm long M2 strip from 280 to 240, then 239 nm. Only the last case should flag."
+  },
+  {
+    "id": "M2_S",
+    "category": "Routing",
+    "title": "Metal 2 isolation",
+    "expression": "m2.isolated(260.nm)",
+    "description": "Check distinct merged M2 islands. A gap inside one island is a notch and escapes this check.",
+    "limit": "≥ 260 nm",
+    "probe": "Close the gap between two 1600 nm M2 squares from 300 to 260, then 259 nm. Only the last case should flag."
+  },
+  {
+    "id": "M1_A",
+    "category": "Routing",
+    "title": "M1 island area",
+    "expression": "m1.with_area(nil, 0.080.um2)",
+    "description": "Flag tiny merged islands. The longest side changes while the short side stays on the legal width.",
+    "limit": "≥ 0.080 µm²",
+    "probe": "Keep height 200 nm and compare lengths 440, 400 and 399 nm."
+  },
+  {
+    "id": "M1_N",
+    "category": "Routing",
+    "title": "M1 notch",
+    "expression": "m1.notch(240.nm)",
+    "description": "Find inward gaps on one continuous U-shaped conductor. A split into two islands changes the applicable rule.",
+    "limit": "≥ 240 nm",
+    "probe": "Reduce the mouth of a 700 nm deep slot from 280 to 240, then 239 nm. Only the last case should flag."
+  },
+  {
+    "id": "M2_A",
+    "category": "Routing",
+    "title": "M2 island area",
+    "expression": "m2.with_area(nil, 0.120.um2)",
+    "description": "Flag tiny merged islands. The longest side changes while the short side stays on the legal width.",
+    "limit": "≥ 0.120 µm²",
+    "probe": "Keep height 240 nm and compare lengths 540, 500 and 499 nm."
+  },
+  {
+    "id": "M2_N",
+    "category": "Routing",
+    "title": "M2 notch",
+    "expression": "m2.notch(280.nm)",
+    "description": "Find inward gaps on one continuous U-shaped conductor. A split into two islands changes the applicable rule.",
+    "limit": "≥ 280 nm",
+    "probe": "Reduce the mouth of a 700 nm deep slot from 320 to 280, then 279 nm. Only the last case should flag."
+  },
+  {
+    "id": "CA_BOX",
+    "category": "Contacts and vias",
+    "title": "CA fixed cut",
+    "expression": "ca - ca.rectangles.with_bbox_width(160.nm).with_bbox_height(160.nm)",
+    "description": "Check the merged cut outline. A long rectangle, a square of the wrong size and abutting cuts all fail.",
+    "limit": "Exactly 160 × 160 nm",
+    "probe": "Compare two legal 160 nm cuts, one legal cut and one 161 × 160 nm cut."
+  },
+  {
+    "id": "CA_S",
+    "category": "Contacts and vias",
+    "title": "CA cut spacing",
+    "expression": "ca.isolated(180.nm)",
+    "description": "Compare two distinct cuts on a common landing. The distance is edge to edge, independent of net name.",
+    "limit": "≥ 180 nm",
+    "probe": "Reduce the gap between two 160 nm cuts from 220 to 180, then 179 nm. Only the last case should flag."
+  },
+  {
+    "id": "V1_BOX",
+    "category": "Contacts and vias",
+    "title": "V1 fixed cut",
+    "expression": "v1 - v1.rectangles.with_bbox_width(200.nm).with_bbox_height(200.nm)",
+    "description": "Check the merged cut outline. A long rectangle, a square of the wrong size and abutting cuts all fail.",
+    "limit": "Exactly 200 × 200 nm",
+    "probe": "Compare two legal 200 nm cuts, one legal cut and one 201 × 200 nm cut."
+  },
+  {
+    "id": "V1_S",
+    "category": "Contacts and vias",
+    "title": "V1 cut spacing",
+    "expression": "v1.isolated(220.nm)",
+    "description": "Compare two distinct cuts on a common landing. The distance is edge to edge, independent of net name.",
+    "limit": "≥ 220 nm",
+    "probe": "Reduce the gap between two 200 nm cuts from 260 to 220, then 219 nm. Only the last case should flag."
+  },
+  {
+    "id": "CA_BASE",
+    "category": "Contacts and vias",
+    "title": "Base enclosure of CA",
+    "expression": "ca.sized(80.nm) - (od | po)",
+    "description": "Use the union of active and poly as a geometric landing. Electrical isolation needs a separate connectivity check.",
+    "limit": "≥ 80 nm",
+    "probe": "Reduce only the left base margin from 120 to 80, then 79 nm. Only the last case should flag."
+  },
+  {
+    "id": "CA_M1",
+    "category": "Contacts and vias",
+    "title": "M1 enclosure of CA",
+    "expression": "ca.sized(60.nm) - m1",
+    "description": "The full expanded CA must be covered by M1. A missing landing also fails.",
+    "limit": "≥ 60 nm",
+    "probe": "Reduce only the left M1 margin from 100 to 60, then 59 nm. Only the last case should flag."
+  },
+  {
+    "id": "V1_M1",
+    "category": "Contacts and vias",
+    "title": "M1 enclosure of V1",
+    "expression": "v1.sized(70.nm) - m1",
+    "description": "The full expanded V1 must be covered by M1. A missing landing also fails.",
+    "limit": "≥ 70 nm",
+    "probe": "Reduce only the left M1 margin from 110 to 70, then 69 nm. Only the last case should flag."
+  },
+  {
+    "id": "V1_M2",
+    "category": "Contacts and vias",
+    "title": "M2 enclosure of V1",
+    "expression": "v1.sized(85.nm) - m2",
+    "description": "The full expanded V1 must be covered by M2. A missing landing also fails.",
+    "limit": "≥ 85 nm",
+    "probe": "Reduce only the left M2 margin from 125 to 85, then 84 nm. Only the last case should flag."
+  },
+  {
+    "id": "GATE_L",
+    "category": "Transistors",
+    "title": "Core channel length",
+    "expression": "gate.width(180.nm)",
+    "description": "Use the narrow dimension of the poly and active intersection. This model assumes a vertical gate and a longer channel width.",
+    "limit": "≥ 180 nm",
+    "probe": "Reduce the poly span across 660 nm active from 220 to 180, then 179 nm. Only the last case should flag."
+  },
+  {
+    "id": "HV_L",
+    "category": "Transistors",
+    "title": "Thick oxide channel length",
+    "expression": "hv_gate.width(320.nm)",
+    "description": "A gate touching the HVO marker must satisfy the stricter limit as well as the core limit.",
+    "limit": "≥ 320 nm",
+    "probe": "Shorten the marked channel from 360 to 320, then 319 nm. Only the last case should flag."
+  },
+  {
+    "id": "HV_ENC",
+    "category": "Transistors",
+    "title": "Oxide marker enclosure",
+    "expression": "hv_gate.sized(160.nm) - hvo",
+    "description": "Require full marker coverage around any gate selected by contact with HVO. A completely absent marker needs schematic review.",
+    "limit": "≥ 160 nm",
+    "probe": "Reduce the HVO halo from 200 to 160, then 159 nm. Only the last case should flag."
+  },
+  {
+    "id": "PO_END",
+    "category": "Transistors",
+    "title": "Poly endcap",
+    "expression": "gate.sized(0.nm, 150.nm) - po",
+    "description": "Extend the gate vertically and find material missing from poly at the field edge. Horizontal devices require a rotated check.",
+    "limit": "≥ 150 nm",
+    "probe": "Retract both ends of a vertical poly stripe from 190 to 150, then 149 nm. Only the last case should flag."
+  },
+  {
+    "id": "OD_END",
+    "category": "Transistors",
+    "title": "Diffusion beyond gate",
+    "expression": "gate.sized(220.nm, 0.nm) - od",
+    "description": "Check active coverage at both source and drain ends along the horizontal current direction.",
+    "limit": "≥ 220 nm",
+    "probe": "Reduce only the left diffusion reach from 260 to 220, then 219 nm. Only the last case should flag."
+  },
+  {
+    "id": "CA_GATE",
+    "category": "Contacts and vias",
+    "title": "Contact to gate keepout",
+    "expression": "ca.sized(120.nm) & gate",
+    "description": "Overlap of expanded contact and channel is forbidden. The square-corner halo includes diagonal corners.",
+    "limit": "≥ 120 nm",
+    "probe": "Move the contact toward the right gate edge from 160 to 120, then 119 nm. Only the last case should flag."
+  },
+  {
+    "id": "PP_WELL",
+    "category": "Wells and implants",
+    "title": "P-active well enclosure",
+    "expression": "(od & pp).sized(320.nm) - nw",
+    "description": "Assume every PP-covered active area is a PMOS diffusion. Substrate taps need a separate recognition layer in a real process.",
+    "limit": "≥ 320 nm",
+    "probe": "Reduce the well margin on the left from 360 to 320, then 319 nm. Only the last case should flag."
+  },
+  {
+    "id": "NP_ENC",
+    "category": "Wells and implants",
+    "title": "NP enclosure of active",
+    "expression": "od.interacting(np).sized(160.nm) - np",
+    "description": "Once NP touches a diffusion island it must cover its expanded outline. Unmarked active is allowed in this partial process.",
+    "limit": "≥ 160 nm",
+    "probe": "Reduce the left NP extension from 200 to 160, then 159 nm. Only the last case should flag."
+  },
+  {
+    "id": "PP_ENC",
+    "category": "Wells and implants",
+    "title": "PP enclosure of active",
+    "expression": "od.interacting(pp).sized(160.nm) - pp",
+    "description": "Once PP touches a diffusion island it must cover its expanded outline. Unmarked active is allowed in this partial process.",
+    "limit": "≥ 160 nm",
+    "probe": "Reduce the left PP extension from 200 to 160, then 159 nm. Only the last case should flag."
+  },
+  {
+    "id": "IMP_X",
+    "category": "Wells and implants",
+    "title": "Opposite implant overlap",
+    "expression": "np & pp",
+    "description": "Report positive area common to both implant masks. Coincident boundary edges alone are permitted.",
+    "limit": "No shared area",
+    "probe": "Compare a 40 nm gap, edge contact and 1 nm of overlap."
+  },
+  {
+    "id": "MIM_W",
+    "category": "Analog and pads",
+    "title": "Capacitor plate width",
+    "expression": "mim.width(600.nm)",
+    "description": "Check the dielectric marker before using it to define the intended plate footprint.",
+    "limit": "≥ 600 nm",
+    "probe": "Reduce the shorter side of a marked capacitor from 640 to 600, then 599 nm. Only the last case should flag."
+  },
+  {
+    "id": "MIM_M1",
+    "category": "Analog and pads",
+    "title": "M1 plate enclosure",
+    "expression": "mim.sized(180.nm) - m1",
+    "description": "Require M1 beneath the expanded marker everywhere. The two capacitor plates have different margins.",
+    "limit": "≥ 180 nm",
+    "probe": "Reduce the left M1 overhang from 220 to 180, then 179 nm. Only the last case should flag."
+  },
+  {
+    "id": "MIM_M2",
+    "category": "Analog and pads",
+    "title": "M2 plate enclosure",
+    "expression": "mim.sized(120.nm) - m2",
+    "description": "Require M2 beneath the expanded marker everywhere. The two capacitor plates have different margins.",
+    "limit": "≥ 120 nm",
+    "probe": "Reduce the left M2 overhang from 160 to 120, then 119 nm. Only the last case should flag."
+  },
+  {
+    "id": "MIM_V1",
+    "category": "Analog and pads",
+    "title": "Via to capacitor keepout",
+    "expression": "v1.sized(250.nm) & mim",
+    "description": "Keep vias outside the capacitor dielectric and its square-corner guard band. Connectivity of the plates is outside this check.",
+    "limit": "≥ 250 nm",
+    "probe": "Move the via toward the right capacitor edge from 290 to 250, then 249 nm. Only the last case should flag."
+  },
+  {
+    "id": "RPO_W",
+    "category": "Analog and pads",
+    "title": "Poly resistor body width",
+    "expression": "rpo.width(260.nm)",
+    "description": "The marker selects the resistive section of poly. Body width influences the number of squares.",
+    "limit": "≥ 260 nm",
+    "probe": "Reduce the marker width on a broad poly strip from 300 to 260, then 259 nm. Only the last case should flag."
+  },
+  {
+    "id": "RPO_PO",
+    "category": "Analog and pads",
+    "title": "Poly resistor coverage",
+    "expression": "rpo.sized(80.nm) - po",
+    "description": "Check poly continuity across the marked resistor body plus its margin. A contact model is needed for resistance extraction.",
+    "limit": "≥ 80 nm",
+    "probe": "Trim the left poly margin from 120 to 80, then 79 nm. Only the last case should flag."
+  },
+  {
+    "id": "OP_W",
+    "category": "Analog and pads",
+    "title": "Pad window width",
+    "expression": "op.width(1400.nm)",
+    "description": "Check the narrow side of a passivation opening before testing underlying top-metal coverage.",
+    "limit": "≥ 1400 nm",
+    "probe": "Reduce the opening width from 1440 to 1400, then 1399 nm. Only the last case should flag."
+  },
+  {
+    "id": "OP_M2",
+    "category": "Analog and pads",
+    "title": "Pad metal surround",
+    "expression": "op.sized(320.nm) - m2",
+    "description": "Check metal under the complete opening and surrounding border. This exercise omits pad stress and bond-wire rules.",
+    "limit": "≥ 320 nm",
+    "probe": "Trim the left pad metal from 360 to 320, then 319 nm. Only the last case should flag."
+  }
+]

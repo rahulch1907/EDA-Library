@@ -1,0 +1,5 @@
+Repair a area rule
+Correct the SVRF layer mapping and final training probe. The grader executes your fragment on visible and additional boundary cells.
+
+Hint
+Map the drawing layer before binding its name. The probe uses a strict inequality.

@@ -1,0 +1,13 @@
+{
+  "key": "REL__Python__ViaCurrentLoad__v001",
+  "area": "REL",
+  "tool": "Python",
+  "name": "ViaCurrentLoad",
+  "version": "v001",
+  "path": "04_ESD_EMIR/Python/ViaCurrentLoad/REL__Python__ViaCurrentLoad__v001.zip",
+  "bytes": 4435,
+  "sha256": "3e9fa6bed4c9656a797f696317e7efcd598ebe043a99ccb3bae41fae081bce3a",
+  "added": "2026-12-18",
+  "description": "Assume equal sharing. Derate the combined capacity of active cuts by the permitted utilization percentage, round down and report excess current.",
+  "source": "EDA Library v12"
+}

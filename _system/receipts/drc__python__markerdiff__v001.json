@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__MarkerDiff__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "MarkerDiff",
+  "version": "v001",
+  "path": "02_DRC/Python/MarkerDiff/DRC__Python__MarkerDiff__v001.zip",
+  "bytes": 2229,
+  "sha256": "ffe9abde9f96d816c70b8c4cdd476f0b98b73fd67b0fe5648de50dd63e3d5e9a",
+  "added": "2026-12-16",
+  "description": "Separate new, resolved and unchanged violation markers even when the overall count stays constant.",
+  "source": "EDA Library v2"
+}

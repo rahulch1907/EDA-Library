@@ -1,0 +1,5 @@
+Reconcile three tool exports
+List cells with conflicting verdicts or NONE. CLEAN, 0 and MATCH mean pass. These are normalized teaching exports.
+
+Hint
+Join on cell name before comparing statuses. Report order varies.

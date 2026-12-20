@@ -1,0 +1,17 @@
+{
+  "project": "batch",
+  "summary": "2 independent circuit comparisons",
+  "flags": 1,
+  "evidence": [
+    [
+      "Mismatch",
+      "JOB buf",
+      "X1/MP → X1/MP · W 6.6e-7 → 6e-7"
+    ],
+    [
+      "OK",
+      "JOB inv",
+      "Match"
+    ]
+  ]
+}

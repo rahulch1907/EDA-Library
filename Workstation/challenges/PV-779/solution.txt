@@ -1,0 +1,13 @@
+B421, B424, B425, B426, B427
+
+B420 → clear
+B421 → hold
+B422 → clear
+B423 → clear
+B424 → hold
+B425 → hold
+B426 → hold
+B427 → hold
+B428 → clear
+B429 → clear
+Full case PV29 uses 600 cells. Check the failing controls after repair.

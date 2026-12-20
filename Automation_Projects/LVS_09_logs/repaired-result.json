@@ -1,0 +1,27 @@
+{
+  "project": "logs",
+  "summary": "Calibre · 3 evidence lines · review only",
+  "flags": 0,
+  "evidence": [
+    [
+      "OK",
+      "L2 · Open",
+      "Opens = 0"
+    ],
+    [
+      "OK",
+      "L3 · Short",
+      "Shorts = 0"
+    ],
+    [
+      "OK",
+      "L4 · Comparison",
+      "RESULT PASS"
+    ],
+    [
+      "OK",
+      "Final verdict",
+      "Explicit training PASS"
+    ]
+  ]
+}

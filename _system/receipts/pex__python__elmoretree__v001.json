@@ -1,0 +1,13 @@
+{
+  "key": "PEX__Python__ElmoreTree__v001",
+  "area": "PEX",
+  "tool": "Python",
+  "name": "ElmoreTree",
+  "version": "v001",
+  "path": "03_PEX/Python/ElmoreTree/PEX__Python__ElmoreTree__v001.zip",
+  "bytes": 2286,
+  "sha256": "57901bff0ef720eab54c444b7ff95a5c291f097b895e812d4c800aae3c463919",
+  "added": "2026-12-16",
+  "description": "Calculate first-moment delay estimates for each node of a rooted RC tree.",
+  "source": "EDA Library v2"
+}

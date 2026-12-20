@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__BlackBoxPorts__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "BlackBoxPorts",
+  "version": "v001",
+  "path": "01_LVS/Python/BlackBoxPorts/LVS__Python__BlackBoxPorts__v001.zip",
+  "bytes": 2767,
+  "sha256": "76c7bdfa6d0b0105537d9e46794c77a4e95292cd2c83c761d2d7cc092cb0f574",
+  "added": "2026-12-16",
+  "description": "Compare each port position across equal-length symbol and abstract lists.",
+  "source": "EDA Library v3"
+}

@@ -1,0 +1,13 @@
+B469, B471, B472, B473
+
+B465 → clear
+B466 → clear
+B467 → clear
+B468 → clear
+B469 → hold
+B470 → clear
+B471 → hold
+B472 → hold
+B473 → hold
+B474 → clear
+Full case PV32 uses 650 cells. Check the failing controls after repair.

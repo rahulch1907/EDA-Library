@@ -1,0 +1,73 @@
+# Atlas 1.0 | Synthetic planar two-metal teaching process | KLayout DRC
+# Use -rd layout_file=... -rd report_file=... with the batch executable.
+source($layout_file || "fixtures/all_fail.gds")
+report("Atlas 1.0 training checks", $report_file || "atlas.lyrdb")
+
+# Drawn layer map
+nw = input(1, 0)   # N-well
+od = input(2, 0)   # Active diffusion
+np = input(3, 0)   # N implant
+pp = input(4, 0)   # P implant
+po = input(5, 0)   # Gate polysilicon
+hvo = input(6, 0)   # Thick oxide marker
+rpo = input(7, 0)   # Poly resistor body marker
+ca = input(8, 0)   # Contact cut
+m1 = input(10, 0)   # Lower routing metal
+v1 = input(11, 0)   # Intermetal via cut
+m2 = input(12, 0)   # Upper routing metal
+mim = input(13, 0)   # Capacitor overlap marker
+op = input(14, 0)   # Passivation opening
+
+# Gate recognition assumes vertical poly strips.
+gate = od & po
+hv_gate = gate.interacting(hvo)
+
+# Wells and implants
+(nw.width(1200.nm)).output("NW_W", "N-well width")
+(nw.isolated(900.nm)).output("NW_S", "N-well isolation")
+(od.width(300.nm)).output("OD_W", "Active width")
+(od.isolated(320.nm)).output("OD_S", "Active isolation")
+((od & pp).sized(320.nm) - nw).output("PP_WELL", "P-active well enclosure")
+(od.interacting(np).sized(160.nm) - np).output("NP_ENC", "NP enclosure of active")
+(od.interacting(pp).sized(160.nm) - pp).output("PP_ENC", "PP enclosure of active")
+(np & pp).output("IMP_X", "Opposite implant overlap")
+
+# Transistors
+(po.width(160.nm)).output("PO_W", "Poly width")
+(po.isolated(200.nm)).output("PO_S", "Poly isolation")
+(gate.width(180.nm)).output("GATE_L", "Core channel length")
+(hv_gate.width(320.nm)).output("HV_L", "Thick oxide channel length")
+(hv_gate.sized(160.nm) - hvo).output("HV_ENC", "Oxide marker enclosure")
+(gate.sized(0.nm, 150.nm) - po).output("PO_END", "Poly endcap")
+(gate.sized(220.nm, 0.nm) - od).output("OD_END", "Diffusion beyond gate")
+
+# Routing
+(m1.width(200.nm)).output("M1_W", "Metal 1 width")
+(m1.isolated(220.nm)).output("M1_S", "Metal 1 isolation")
+(m2.width(240.nm)).output("M2_W", "Metal 2 width")
+(m2.isolated(260.nm)).output("M2_S", "Metal 2 isolation")
+(m1.with_area(nil, 0.080.um2)).output("M1_A", "M1 island area")
+(m1.notch(240.nm)).output("M1_N", "M1 notch")
+(m2.with_area(nil, 0.120.um2)).output("M2_A", "M2 island area")
+(m2.notch(280.nm)).output("M2_N", "M2 notch")
+
+# Contacts and vias
+(ca - ca.rectangles.with_bbox_width(160.nm).with_bbox_height(160.nm)).output("CA_BOX", "CA fixed cut")
+(ca.isolated(180.nm)).output("CA_S", "CA cut spacing")
+(v1 - v1.rectangles.with_bbox_width(200.nm).with_bbox_height(200.nm)).output("V1_BOX", "V1 fixed cut")
+(v1.isolated(220.nm)).output("V1_S", "V1 cut spacing")
+(ca.sized(80.nm) - (od | po)).output("CA_BASE", "Base enclosure of CA")
+(ca.sized(60.nm) - m1).output("CA_M1", "M1 enclosure of CA")
+(v1.sized(70.nm) - m1).output("V1_M1", "M1 enclosure of V1")
+(v1.sized(85.nm) - m2).output("V1_M2", "M2 enclosure of V1")
+(ca.sized(120.nm) & gate).output("CA_GATE", "Contact to gate keepout")
+
+# Analog and pads
+(mim.width(600.nm)).output("MIM_W", "Capacitor plate width")
+(mim.sized(180.nm) - m1).output("MIM_M1", "M1 plate enclosure")
+(mim.sized(120.nm) - m2).output("MIM_M2", "M2 plate enclosure")
+(v1.sized(250.nm) & mim).output("MIM_V1", "Via to capacitor keepout")
+(rpo.width(260.nm)).output("RPO_W", "Poly resistor body width")
+(rpo.sized(80.nm) - po).output("RPO_PO", "Poly resistor coverage")
+(op.width(1400.nm)).output("OP_W", "Pad window width")
+(op.sized(320.nm) - m2).output("OP_M2", "Pad metal surround")

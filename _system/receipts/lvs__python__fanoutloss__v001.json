@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__FanoutLoss__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "FanoutLoss",
+  "version": "v001",
+  "path": "01_LVS/Python/FanoutLoss/LVS__Python__FanoutLoss__v001.zip",
+  "bytes": 4174,
+  "sha256": "090ec79fb4aa672fa9d537021b9326e493198bde503520e02370a8e00dd5fb56",
+  "added": "2026-12-18",
+  "description": "Count expected gate and monitor loads missing from the traced fanout of one driver.",
+  "source": "EDA Library v12"
+}

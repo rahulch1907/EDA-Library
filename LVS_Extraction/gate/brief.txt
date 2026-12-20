@@ -1,0 +1,7 @@
+Restore a floating input
+
+Both gates share a stripe. Connect it to A.
+
+Trace either gate to the POLY landing. Check which cut joins it to M1.
+
+A contact between POLY and M1 reconnects both gates. The input via to M2 was already present.

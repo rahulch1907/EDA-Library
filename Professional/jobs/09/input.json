@@ -1,0 +1,891 @@
+{
+  "project": 9,
+  "title": "Reconcile a sharded regression",
+  "brief": "Reconcile expected test IDs against unordered evidence. Reject stale revisions and unknown IDs first, counting such rows once. For each planned ID consider only the highest attempt number among retained rows. Count IDs with no rows, duplicate highest attempts, unique highest rows with a wrong result, and unique highest rows that match. A duplicate is never a pass.",
+  "fields": [
+    "discarded",
+    "missing",
+    "duplicate",
+    "wrong",
+    "passed"
+  ],
+  "deliverable": "Export a failed-only rerun plan. Preserve original attempts and demonstrate that stale evidence cannot close a release.",
+  "data": {
+    "columns": "id revision attempt result",
+    "release": "B",
+    "plan": {
+      "C0": "CLEAN",
+      "C1": "CLEAN",
+      "C2": "CLEAN",
+      "C3": "DIRTY",
+      "C4": "DIRTY",
+      "C5": "DIRTY",
+      "C6": "CLEAN",
+      "C7": "DIRTY",
+      "C8": "DIRTY",
+      "C9": "DIRTY",
+      "C10": "DIRTY",
+      "C11": "DIRTY",
+      "C12": "CLEAN",
+      "C13": "DIRTY",
+      "C14": "DIRTY",
+      "C15": "CLEAN",
+      "C16": "DIRTY",
+      "C17": "CLEAN",
+      "C18": "DIRTY",
+      "C19": "CLEAN",
+      "C20": "DIRTY",
+      "C21": "CLEAN",
+      "C22": "DIRTY",
+      "C23": "DIRTY",
+      "C24": "DIRTY",
+      "C25": "DIRTY",
+      "C26": "CLEAN",
+      "C27": "DIRTY",
+      "C28": "DIRTY",
+      "C29": "DIRTY",
+      "C30": "CLEAN",
+      "C31": "DIRTY",
+      "C32": "DIRTY",
+      "C33": "DIRTY",
+      "C34": "CLEAN",
+      "C35": "CLEAN",
+      "C36": "DIRTY",
+      "C37": "CLEAN",
+      "C38": "CLEAN",
+      "C39": "DIRTY",
+      "C40": "CLEAN",
+      "C41": "CLEAN",
+      "C42": "CLEAN",
+      "C43": "DIRTY",
+      "C44": "CLEAN",
+      "C45": "CLEAN",
+      "C46": "CLEAN",
+      "C47": "CLEAN",
+      "C48": "CLEAN",
+      "C49": "DIRTY",
+      "C50": "DIRTY",
+      "C51": "CLEAN",
+      "C52": "DIRTY",
+      "C53": "CLEAN",
+      "C54": "DIRTY",
+      "C55": "CLEAN",
+      "C56": "DIRTY",
+      "C57": "CLEAN",
+      "C58": "DIRTY",
+      "C59": "CLEAN",
+      "C60": "CLEAN",
+      "C61": "DIRTY",
+      "C62": "CLEAN",
+      "C63": "DIRTY",
+      "C64": "CLEAN",
+      "C65": "CLEAN",
+      "C66": "DIRTY",
+      "C67": "DIRTY",
+      "C68": "CLEAN",
+      "C69": "DIRTY",
+      "C70": "CLEAN",
+      "C71": "DIRTY",
+      "C72": "CLEAN",
+      "C73": "CLEAN",
+      "C74": "DIRTY",
+      "C75": "DIRTY",
+      "C76": "DIRTY",
+      "C77": "DIRTY",
+      "C78": "DIRTY",
+      "C79": "CLEAN",
+      "C80": "DIRTY",
+      "C81": "DIRTY",
+      "C82": "DIRTY",
+      "C83": "CLEAN",
+      "C84": "CLEAN",
+      "C85": "DIRTY",
+      "C86": "CLEAN",
+      "C87": "CLEAN",
+      "C88": "DIRTY",
+      "C89": "DIRTY"
+    },
+    "events": [
+      [
+        "C22",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C42",
+        "B",
+        2,
+        "ERROR"
+      ],
+      [
+        "C32",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C42",
+        "A",
+        3,
+        "CLEAN"
+      ],
+      [
+        "C11",
+        "A",
+        3,
+        "CLEAN"
+      ],
+      [
+        "C27",
+        "B",
+        2,
+        "ERROR"
+      ],
+      [
+        "C83",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C59",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C0",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C35",
+        "A",
+        3,
+        "CLEAN"
+      ],
+      [
+        "C59",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C63",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C15",
+        "B",
+        2,
+        "ERROR"
+      ],
+      [
+        "C71",
+        "B",
+        2,
+        "ERROR"
+      ],
+      [
+        "C67",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C57",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C17",
+        "B",
+        2,
+        "CLEAN"
+      ],
+      [
+        "C80",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C47",
+        "B",
+        2,
+        "CLEAN"
+      ],
+      [
+        "C42",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C74",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C27",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C15",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C52",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C12",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C2",
+        "A",
+        3,
+        "CLEAN"
+      ],
+      [
+        "C72",
+        "A",
+        3,
+        "CLEAN"
+      ],
+      [
+        "C68",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C4",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C13",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C51",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C55",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C58",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C75",
+        "A",
+        3,
+        "CLEAN"
+      ],
+      [
+        "C34",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C88",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C84",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C86",
+        "A",
+        3,
+        "CLEAN"
+      ],
+      [
+        "C8",
+        "A",
+        3,
+        "CLEAN"
+      ],
+      [
+        "C1",
+        "A",
+        3,
+        "CLEAN"
+      ],
+      [
+        "C73",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C65",
+        "B",
+        2,
+        "ERROR"
+      ],
+      [
+        "C68",
+        "B",
+        2,
+        "CLEAN"
+      ],
+      [
+        "C86",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C10",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C37",
+        "A",
+        3,
+        "CLEAN"
+      ],
+      [
+        "C71",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C80",
+        "A",
+        3,
+        "CLEAN"
+      ],
+      [
+        "C50",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C34",
+        "A",
+        3,
+        "CLEAN"
+      ],
+      [
+        "C41",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C3",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C87",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C9",
+        "B",
+        2,
+        "DIRTY"
+      ],
+      [
+        "C38",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C30",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C47",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C4",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C73",
+        "B",
+        2,
+        "CLEAN"
+      ],
+      [
+        "C33",
+        "B",
+        2,
+        "ERROR"
+      ],
+      [
+        "C43",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C3",
+        "B",
+        2,
+        "ERROR"
+      ],
+      [
+        "C74",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C48",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C81",
+        "A",
+        3,
+        "CLEAN"
+      ],
+      [
+        "C86",
+        "B",
+        2,
+        "CLEAN"
+      ],
+      [
+        "C45",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C37",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C56",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C41",
+        "B",
+        2,
+        "ERROR"
+      ],
+      [
+        "C7",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C49",
+        "A",
+        3,
+        "CLEAN"
+      ],
+      [
+        "C84",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C17",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C50",
+        "B",
+        2,
+        "DIRTY"
+      ],
+      [
+        "C81",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C19",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C46",
+        "A",
+        3,
+        "CLEAN"
+      ],
+      [
+        "C65",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C14",
+        "B",
+        2,
+        "DIRTY"
+      ],
+      [
+        "C66",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C61",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C6",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C16",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C2",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C54",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C42",
+        "B",
+        2,
+        "ERROR"
+      ],
+      [
+        "C75",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C49",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C57",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C32",
+        "B",
+        2,
+        "DIRTY"
+      ],
+      [
+        "C36",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C21",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C14",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C31",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C79",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C53",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C70",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C62",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C28",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C16",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C20",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C60",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C1",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C11",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C72",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C57",
+        "A",
+        3,
+        "CLEAN"
+      ],
+      [
+        "C17",
+        "B",
+        2,
+        "CLEAN"
+      ],
+      [
+        "C58",
+        "B",
+        2,
+        "ERROR"
+      ],
+      [
+        "C46",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C67",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C15",
+        "A",
+        3,
+        "CLEAN"
+      ],
+      [
+        "C49",
+        "B",
+        2,
+        "ERROR"
+      ],
+      [
+        "C40",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C20",
+        "B",
+        2,
+        "ERROR"
+      ],
+      [
+        "C78",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C33",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C6",
+        "A",
+        3,
+        "CLEAN"
+      ],
+      [
+        "C83",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C9",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C35",
+        "B",
+        1,
+        "CLEAN"
+      ],
+      [
+        "C24",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C81",
+        "B",
+        2,
+        "DIRTY"
+      ],
+      [
+        "C52",
+        "A",
+        3,
+        "CLEAN"
+      ],
+      [
+        "C5",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C8",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C29",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "C11",
+        "B",
+        2,
+        "DIRTY"
+      ],
+      [
+        "C85",
+        "B",
+        1,
+        "DIRTY"
+      ],
+      [
+        "foreign",
+        "B",
+        1,
+        "CLEAN"
+      ]
+    ]
+  }
+}

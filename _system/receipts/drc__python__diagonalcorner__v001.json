@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__DiagonalCorner__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "DiagonalCorner",
+  "version": "v001",
+  "path": "02_DRC/Python/DiagonalCorner/DRC__Python__DiagonalCorner__v001.zip",
+  "bytes": 2709,
+  "sha256": "fff9f6e8d09be65b36f47cd686f8f533f9608f4921389b1a78f0589f127cd7a7",
+  "added": "2026-12-16",
+  "description": "Compare squared Euclidean corner distance to squared minimum in nm\u00b2.",
+  "source": "EDA Library v3"
+}

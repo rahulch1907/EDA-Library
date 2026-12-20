@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__MosSignature__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "MosSignature",
+  "version": "v001",
+  "path": "01_LVS/Python/MosSignature/LVS__Python__MosSignature__v001.zip",
+  "bytes": 2923,
+  "sha256": "4a62d010a21bdb81788c34eb2876ae487f043562d7be47e464699e8a7d4b448f",
+  "added": "2026-12-17",
+  "description": "Compare gate, body, model and length before combining widths. D and S have already been matched.",
+  "source": "EDA Library v7"
+}

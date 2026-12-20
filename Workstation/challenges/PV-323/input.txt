@@ -1,0 +1,4 @@
+LEAF contains 3 MOS devices
+ROW contains 4 LEAF instances and 1 local MOS
+TOP contains 5 ROW instances, 2 local MOS and one SPARE of type ROW
+SPARE is a black box

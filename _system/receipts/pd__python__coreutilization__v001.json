@@ -1,0 +1,13 @@
+{
+  "key": "PD__Python__CoreUtilization__v001",
+  "area": "PD",
+  "tool": "Python",
+  "name": "CoreUtilization",
+  "version": "v001",
+  "path": "08_Physical_Design/Python/CoreUtilization/PD__Python__CoreUtilization__v001.zip",
+  "bytes": 2752,
+  "sha256": "30a84650cf30738c8a12c8115e5ab935004b87c37a6261af67b5121056973b23",
+  "added": "2026-12-16",
+  "description": "Floor placed area as percent of available area after nonoverlapping blockages in \u00b5m\u00b2.",
+  "source": "EDA Library v3"
+}

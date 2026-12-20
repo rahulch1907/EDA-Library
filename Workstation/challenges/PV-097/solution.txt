@@ -1,0 +1,7 @@
+cTN, cTP, vTP, vUpper
+
+vTP = Well tie via
+cTN = Substrate contact
+cTP = Well contact
+vUpper = Upper output via
+Restore the recorded rectangles and rerun extraction. Candidate Review · control Match.

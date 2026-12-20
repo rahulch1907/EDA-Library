@@ -1,0 +1,9 @@
+B121, B123, B125
+
+B120 → clear
+B121 → hold
+B122 → clear
+B123 → hold
+B124 → clear
+B125 → hold
+Full case PV09 uses 500 cells. Check the failing controls after repair.

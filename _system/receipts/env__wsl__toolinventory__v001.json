@@ -1,0 +1,13 @@
+{
+  "key": "ENV__WSL__ToolInventory__v001",
+  "area": "ENV",
+  "tool": "WSL",
+  "name": "ToolInventory",
+  "version": "v001",
+  "path": "11_Infrastructure/WSL/ToolInventory/ENV__WSL__ToolInventory__v001.py",
+  "bytes": 2000,
+  "sha256": "be254dd7b3e70a47e970f6e525e061925cd30c7f481e81046029419d4943156b",
+  "added": "2026-12-16",
+  "description": "Lists commands on PATH, PDK folders, Python environments and W drive space if mounted. No tools launched.",
+  "source": "New utility"
+}

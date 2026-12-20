@@ -1,0 +1,27 @@
+{
+  "project": "logs",
+  "summary": "Calibre · 3 evidence lines · review only",
+  "flags": 2,
+  "evidence": [
+    [
+      "OK",
+      "L2 · Open",
+      "Opens = 0"
+    ],
+    [
+      "Investigate",
+      "L3 · Short",
+      "Shorts = 2"
+    ],
+    [
+      "OK",
+      "L4 · Comparison",
+      "RESULT FAIL"
+    ],
+    [
+      "Incomplete",
+      "Final verdict",
+      "Require exactly one final RESULT PASS and reconcile earlier evidence."
+    ]
+  ]
+}

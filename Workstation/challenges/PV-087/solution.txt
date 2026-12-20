@@ -1,0 +1,7 @@
+cTP, mGA, vGA, vLower
+
+vGA = Gate input via
+vLower = Lower output via
+mGA = Input landing metal
+cTP = Well contact
+Restore the recorded rectangles and rerun extraction. Candidate Review · control Match.

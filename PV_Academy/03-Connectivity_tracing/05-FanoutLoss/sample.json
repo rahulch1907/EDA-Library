@@ -1,0 +1,7 @@
+{
+  "blocks": 4,
+  "loads_per_block": 6,
+  "local": 2,
+  "extra_sinks": 1,
+  "traced": 24
+}

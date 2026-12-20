@@ -1,0 +1,45 @@
+#side #finalNav{--tint:#6754da;--signal:#b5a3ff;font-weight:720}
+.f17.pro16 .qNav{grid-template-columns:1fr .78fr 1fr 1.23fr .78fr}
+.f17.pro16 .qNavBtn{line-height:1.3}
+.f17 .qTitle h1{font-size:clamp(2rem,2.7vw,2.9rem)}
+.f17 .zHero{background:radial-gradient(ellipse at 92% 20%,#22365477,transparent 60%),linear-gradient(116deg,#19172e,#0f1423 72%);grid-template-columns:1.13fr 1fr;gap:2%;padding:clamp(22px,2.25vw,38px);position:relative}
+.f17 .zHero .pOver{letter-spacing:.1em;line-height:1.6;font-size:.72rem}
+.f17 .zHero .pIntro{max-width:550px}
+#fieldView .f17 .zHero .pIntro h2{max-width:23ch;letter-spacing:-.035em;font-size:clamp(1.7rem,2.7vw,3.1rem);text-wrap:balance}
+.f17 .zHero .pIntro p{font-size:clamp(.94rem,1.14vw,1.06rem);line-height:1.58;color:#c9cce0;margin-bottom:3px}
+.zDie{width:100%;max-width:460px;margin:auto;overflow:visible}
+.zDie svg{display:block;width:100%;max-height:272px;overflow:visible}
+.zTracks{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.zTracks .pTrack{padding:clamp(15px,1.25vw,23px);gap:12px}
+.zTracks .pTrack .qMeta{font-size:.76rem}.zTracks .pTrack .qCopy{line-height:1.48;font-size:.91rem}.zTracks .pTrack strong{line-height:1.3}
+.zBooks,.zRubric{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.zRubric{grid-template-columns:repeat(5,minmax(0,1fr))}
+.zBook{display:flex;gap:12px;flex-direction:column;align-items:flex-start;padding:18px;background:var(--soft);border:1px solid var(--line);border-radius:18px}
+.zBook .qCopy{flex:1;font-size:.95rem}
+.f17 .qBox .zBook .btn{border:1px solid var(--line)}
+.zDef{padding:11px 14px;border-radius:14px;background:var(--soft)}
+.zDef strong{font-family:ui-monospace,Consolas,monospace;font-size:.94rem;color:var(--accent)}
+.zDef .qCopy{font-size:.94rem}
+.f17 .zPick{grid-template-columns:1.6fr 1fr auto}
+.f17 .zRange{display:grid;gap:8px;border-radius:16px;background:var(--soft);border:1px solid var(--line);padding:10px 14px}
+.f17 .zRange .qMeta{color:var(--body);font-weight:560}
+.f17 .zRange input[type=range]{cursor:pointer;margin:0;width:100%;height:24px;accent-color:var(--accent);border:none;padding:0}
+.f17 .zRange strong{color:var(--accent);font-variant-numeric:tabular-nums}
+.f17 .zPlot{background:#0b1422;border:1px solid #354258;border-radius:17px;padding:12px}
+.f17 .zPlot svg{width:100%;min-height:130px;display:block}
+.f17 .xStack:empty{display:none}.f17 .xStack{gap:16px}
+.f17 .qTable td{overflow-wrap:anywhere}
+.f17 .qTable .btn{font-size:.9rem}
+.f17 .qMeta{font-variant-numeric:tabular-nums}
+.f17.pro16 .qMetrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.f17 .qPair .qMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.f17 .qMetrics .qMetric{padding:13px}
+.f17 .qRow .v6field{flex:1 1 180px}
+.f17 .pPick>.v6field,.f17 .qPair .qBox>.v6field{width:100%}
+.f17 .qBox .xStack .qBox{box-shadow:none;padding:0}
+.f17 :is(.pStep,.qNavBtn,.pTrack,.btn):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:1440px){.zTracks{grid-template-columns:repeat(3,minmax(0,1fr))}.zTracks .pTrack:last-child{grid-column:span 3;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:18px}.zTracks .pTrack:last-child progress{max-width:65px}.zTracks .pTrack:last-child .qMeta{flex:none}.zTracks .pTrack:last-child .aSpread:first-child .qMeta{display:none}.zRubric{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1150px){.zTracks{grid-template-columns:repeat(2,minmax(0,1fr))}.zTracks .pTrack:last-child{display:flex;grid-column:auto;align-items:stretch;gap:12px}.zTracks .pTrack:last-child progress{max-width:none}.zTracks .pTrack:last-child .aSpread:first-child .qMeta{display:inline}.f17.pro16 .qNavBtn{font-size:.875rem}.zHero .btn{font-size:.84rem}.zBooks{grid-template-columns:1fr}.zBook{gap:8px}.f17 .qPair .qTable{font-size:.84rem}}
+@media(max-width:850px){.f17.pro16 .qNav{grid-template-columns:repeat(6,minmax(0,1fr))}.f17.pro16 .qNavBtn{grid-column:span 2}.f17.pro16 .qNavBtn:nth-child(n+4){grid-column:span 3}.f17.pro16 .qMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}.f17 .zPick{grid-template-columns:1fr}.f17 .zHero{grid-template-columns:1fr;gap:18px}.zDie svg{max-height:194px}.zRubric{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.zTracks{grid-template-columns:1fr}.f17 .zHero{padding:18px}.f17 .zHero .pIntro{gap:12px}.f17.pro16 .qNavBtn{font-size:.8rem}.f17 .zHero .qRow{width:100%}.zDie svg{max-height:180px}.f17 .qTableWrap{max-width:100%}.f17 .zHero .pOver{font-size:.67rem}.f17 .zHero .pIntro p{font-size:.92rem}}
+

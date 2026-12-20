@@ -1,0 +1,13 @@
+{
+  "key": "STA__Python__SetupMargin__v001",
+  "area": "STA",
+  "tool": "Python",
+  "name": "SetupMargin",
+  "version": "v001",
+  "path": "09_STA_PPA/Python/SetupMargin/STA__Python__SetupMargin__v001.zip",
+  "bytes": 2880,
+  "sha256": "980062921c1db71361c0a21e3bb8c96ab2b114f8be1be0d244ecb7eb5b901d59",
+  "added": "2026-12-17",
+  "description": "For each endpoint subtract arrival from required time in ps. Return the worst pair, including positive slack.",
+  "source": "EDA Library v6"
+}

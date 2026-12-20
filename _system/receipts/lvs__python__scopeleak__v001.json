@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__ScopeLeak__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "ScopeLeak",
+  "version": "v001",
+  "path": "01_LVS/Python/ScopeLeak/LVS__Python__ScopeLeak__v001.zip",
+  "bytes": 2771,
+  "sha256": "69595ae427c60c9fe4b267bc5b001fbb7d68e677be8551581f1c55c2e0eea028",
+  "added": "2026-12-17",
+  "description": "For rows [parent, resolved internal net], list the sorted unique nets used by more than one parent. Omit legitimate shared rails from the input.",
+  "source": "EDA Library v10"
+}

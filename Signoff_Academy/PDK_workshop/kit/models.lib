@@ -1,0 +1,14 @@
+* Rill 180 teaching curves only. Arbitrary coefficients with no silicon fit.
+.lib tt
+.model NMOS NMOS (LEVEL=1 VTO=0.46 KP=160u LAMBDA=0.04)
+.model PMOS PMOS (LEVEL=1 VTO=-0.48 KP=75u LAMBDA=0.05)
+.model NHV NMOS (LEVEL=1 VTO=0.68 KP=105u LAMBDA=0.03)
+.model PHV PMOS (LEVEL=1 VTO=-0.70 KP=48u LAMBDA=0.035)
+.endl tt
+
+.lib slow
+.model NMOS NMOS (LEVEL=1 VTO=0.51 KP=130u LAMBDA=0.04)
+.model PMOS PMOS (LEVEL=1 VTO=-0.53 KP=60u LAMBDA=0.05)
+.model NHV NMOS (LEVEL=1 VTO=0.73 KP=88u LAMBDA=0.03)
+.model PHV PMOS (LEVEL=1 VTO=-0.75 KP=40u LAMBDA=0.035)
+.endl slow

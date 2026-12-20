@@ -1,0 +1,8 @@
+ACTIVE = assign({{1, 0}});
+POLY = assign({{2, 0}});
+PIMP = assign({{5, 0}});
+NWELL = assign({{3, 0}});
+G = and(ACTIVE, POLY);
+P = and(G, PIMP);
+PG = and(P, NWELL);
+// @width G <= 100

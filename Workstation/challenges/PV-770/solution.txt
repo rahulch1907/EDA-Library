@@ -1,0 +1,11 @@
+B285, B286, B289, B290, B291, B292
+
+B285 → hold
+B286 → hold
+B287 → clear
+B288 → clear
+B289 → hold
+B290 → hold
+B291 → hold
+B292 → hold
+Full case PV20 uses 550 cells. Check the failing controls after repair.

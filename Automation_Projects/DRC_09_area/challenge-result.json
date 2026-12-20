@@ -1,0 +1,17 @@
+{
+  "project": "area",
+  "summary": "2 rectangles · limit 9000 nm²",
+  "flags": 2,
+  "evidence": [
+    [
+      "Small",
+      "0,0,89,100",
+      "8900 nm² · deficit 100"
+    ],
+    [
+      "Small",
+      "300,0,400,88",
+      "8800 nm² · deficit 200"
+    ]
+  ]
+}

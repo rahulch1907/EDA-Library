@@ -1,0 +1,510 @@
+{
+  "modules": [
+    {
+      "title": "Triage a 500-cell LVS release",
+      "lesson": "A new deck produces 1,842 mismatch records across 500 cells in the initial set. Join the run log to the cell manifest. Classify each mismatch by first divergence in this order — changed source hash, changed stream hash, changed recognition class, changed width, then connectivity. Count records in each category. Compare bytes as opaque strings. For other sets use the supplied row count.",
+      "refs": [
+        0
+      ],
+      "tasks": [
+        {
+          "ask": "For project 1 on input set 1, what number should the result field “source” contain?",
+          "answer": [
+            "98"
+          ],
+          "why": "Join cell IDs before counting, including repeat observations on the same cell.",
+          "deliverable": "Write down assumptions, tie rules and unknowns before coding."
+        },
+        {
+          "ask": "For project 1 on input set 1, what number should the result field “stream” contain?",
+          "answer": [
+            "74"
+          ],
+          "why": "Only count stream changes once the source pair agrees.",
+          "deliverable": "Retain a minimal input that exercises the second metric."
+        },
+        {
+          "ask": "For project 1 on input set 1, what number should the result field “model” contain?",
+          "answer": [
+            "532"
+          ],
+          "why": "Naming and recognition changes outrank dimensions in this policy.",
+          "deliverable": "Document a negative control with an independently predicted result."
+        },
+        {
+          "ask": "For project 1 on input set 1, what number should the result field “width” contain?",
+          "answer": [
+            "425"
+          ],
+          "why": "Filter to identical source, stream and model before testing width.",
+          "deliverable": "Compare one fresh seed to your hand calculation and explain the first disagreement."
+        },
+        {
+          "ask": "For project 1 on input set 1, what number should the result field “connection” contain?",
+          "answer": [
+            "713"
+          ],
+          "why": "The residual contains every row without an earlier divergence.",
+          "deliverable": "Isolate a failing leaf and one unaffected sibling. Name the first diverging input. Propose the smallest rollback and a retest list."
+        }
+      ],
+      "evidence": "Input set 1  •  cell -> oldSource newSource oldStream newStream | event -> cell device oldModel newModel oldWnm newWnm\ncells  500 records\nevents  1842 records\nOutput fields  source  stream  model  width  connection"
+    },
+    {
+      "title": "Normalize two netlists",
+      "lesson": "Handle flat M cards in D G S B model order, positive W/L using n or u suffixes, unordered parameters and leading * comments. Ignore case, spaces, device IDs and line order. For NMOS only, allow D/S exchange. Compare bags after unit conversion to integer nm. Count shared cards, surplus source and layout cards, layout lines including changed cards (excluding comments/blank lines), and total layout W in nm.",
+      "refs": [
+        0
+      ],
+      "tasks": [
+        {
+          "ask": "For project 2 on input set 1, what number should the result field “matched” contain?",
+          "answer": [
+            "25"
+          ],
+          "why": "Count the minimum multiplicity of each normalized card.",
+          "deliverable": "Write down assumptions, tie rules and unknowns before coding."
+        },
+        {
+          "ask": "For project 2 on input set 1, what number should the result field “sourceOnly” contain?",
+          "answer": [
+            "20"
+          ],
+          "why": "Subtract common multiplicity from the source bag.",
+          "deliverable": "Retain a minimal input that exercises the second metric."
+        },
+        {
+          "ask": "For project 2 on input set 1, what number should the result field “layoutOnly” contain?",
+          "answer": [
+            "18"
+          ],
+          "why": "Subtract common multiplicity from the extracted bag.",
+          "deliverable": "Document a negative control with an independently predicted result."
+        },
+        {
+          "ask": "For project 2 on input set 1, what number should the result field “layoutCount” contain?",
+          "answer": [
+            "43"
+          ],
+          "why": "Every non-comment extracted M card contributes once.",
+          "deliverable": "Compare one fresh seed to your hand calculation and explain the first disagreement."
+        },
+        {
+          "ask": "For project 2 on input set 1, what number should the result field “widthNm” contain?",
+          "answer": [
+            "47310"
+          ],
+          "why": "Sum integer widths weighted by layout multiplicity, including surplus cards.",
+          "deliverable": "Produce a per-model difference file. Include a directional device and a gate swap as negative controls."
+        }
+      ],
+      "evidence": "Input set 1  •  source, layout\nsource  46 lines\nlayout  44 lines\nOutput fields  matched  sourceOnly  layoutOnly  layoutCount  widthNm"
+    },
+    {
+      "title": "Generate rule boundary tests",
+      "lesson": "Create a boundary matrix on the integer nm grid. For every unique qualified rule ID, probe the limit minus one, exactly the limit and plus one. For min, only a value below fails. For max, only above fails. Treat repeated identical definitions as one. Return number of unique rules, total probes, dirty probes, clean probes and the sum of dirty probe values in nm.",
+      "refs": [
+        0
+      ],
+      "tasks": [
+        {
+          "ask": "For project 3 on input set 1, what number should the result field “rules” contain?",
+          "answer": [
+            "12"
+          ],
+          "why": "Deduplicate by the rule identifier before creating probes.",
+          "deliverable": "Write down assumptions, tie rules and unknowns before coding."
+        },
+        {
+          "ask": "For project 3 on input set 1, what number should the result field “probes” contain?",
+          "answer": [
+            "36"
+          ],
+          "why": "Use three probes for each distinct rule.",
+          "deliverable": "Retain a minimal input that exercises the second metric."
+        },
+        {
+          "ask": "For project 3 on input set 1, what number should the result field “dirty” contain?",
+          "answer": [
+            "12"
+          ],
+          "why": "Exactly one value crosses each strict boundary.",
+          "deliverable": "Document a negative control with an independently predicted result."
+        },
+        {
+          "ask": "For project 3 on input set 1, what number should the result field “clean” contain?",
+          "answer": [
+            "24"
+          ],
+          "why": "Equality and the legal side each supply a passing case.",
+          "deliverable": "Compare one fresh seed to your hand calculation and explain the first disagreement."
+        },
+        {
+          "ask": "For project 3 on input set 1, what number should the result field “sumNm” contain?",
+          "answer": [
+            "5403"
+          ],
+          "why": "Use limit−1 for minima and limit+1 for maxima.",
+          "deliverable": "Write a generator for the physical test shapes. Export the signed expected results and show a strict-to-inclusive mutation caught by your probes."
+        }
+      ],
+      "evidence": "Input set 1  •  rules\nrules  16 records\nOutput fields  rules  probes  dirty  clean  sumNm"
+    },
+    {
+      "title": "Audit changed markers and waivers",
+      "lesson": "Identity is the exact tuple of rule, hierarchy path, x and y. Deduplicate each run. Count unique existing, resolved and new markers before waivers. A waiver applies only to one exact new identity through the listed ISO date inclusive. Return the covered count and remaining new count. Coordinates are integer nm.",
+      "refs": [
+        0
+      ],
+      "tasks": [
+        {
+          "ask": "For project 4 on input set 1, what number should the result field “existing” contain?",
+          "answer": [
+            "65"
+          ],
+          "why": "Intersect full deduplicated marker tuples.",
+          "deliverable": "Write down assumptions, tie rules and unknowns before coding."
+        },
+        {
+          "ask": "For project 4 on input set 1, what number should the result field “resolved” contain?",
+          "answer": [
+            "34"
+          ],
+          "why": "Subtract the new set from the old one.",
+          "deliverable": "Retain a minimal input that exercises the second metric."
+        },
+        {
+          "ask": "For project 4 on input set 1, what number should the result field “new” contain?",
+          "answer": [
+            "55"
+          ],
+          "why": "Subtract the old set from the new one before applying waivers.",
+          "deliverable": "Document a negative control with an independently predicted result."
+        },
+        {
+          "ask": "For project 4 on input set 1, what number should the result field “waived” contain?",
+          "answer": [
+            "16"
+          ],
+          "why": "Keep exact new tuples with a nonexpired waiver.",
+          "deliverable": "Compare one fresh seed to your hand calculation and explain the first disagreement."
+        },
+        {
+          "ask": "For project 4 on input set 1, what number should the result field “open” contain?",
+          "answer": [
+            "39"
+          ],
+          "why": "Remove only the live waiver intersection from new markers.",
+          "deliverable": "Produce a CSV of unwaived changes. Test an expiry on the run date and a marker at the same coordinate in another instance."
+        }
+      ],
+      "evidence": "Input set 1  •  before, after, date, waivers\nbefore  100 records\nafter  130 records\ndate  2026-12-20\nwaivers  36 records\nOutput fields  existing  resolved  new  waived  open"
+    },
+    {
+      "title": "Correlate three verification engines",
+      "lesson": "Normalize each detector to canonical IDs with aliases. The manifest defines a positive or negative control at every site. Ignore duplicate hits from one tool. For each expected positive, count how many sites are missed per tool. For expected negatives count false positive tool-site pairs. Count sites with any disagreement among the three tools, irrespective of the expectation.",
+      "refs": [
+        0
+      ],
+      "tasks": [
+        {
+          "ask": "For project 5 on input set 1, what number should the result field “Calibre” contain?",
+          "answer": [
+            "4"
+          ],
+          "why": "Resolve Calibre aliases before subtracting hits from expected positives.",
+          "deliverable": "Write down assumptions, tie rules and unknowns before coding."
+        },
+        {
+          "ask": "For project 5 on input set 1, what number should the result field “Pegasus” contain?",
+          "answer": [
+            "6"
+          ],
+          "why": "Resolve Pegasus aliases, discarding duplicate hits.",
+          "deliverable": "Retain a minimal input that exercises the second metric."
+        },
+        {
+          "ask": "For project 5 on input set 1, what number should the result field “ICV” contain?",
+          "answer": [
+            "7"
+          ],
+          "why": "Map ICV hits to canonical site IDs first.",
+          "deliverable": "Document a negative control with an independently predicted result."
+        },
+        {
+          "ask": "For project 5 on input set 1, what number should the result field “falseHits” contain?",
+          "answer": [
+            "19"
+          ],
+          "why": "Sum the unexpected site counts per engine.",
+          "deliverable": "Compare one fresh seed to your hand calculation and explain the first disagreement."
+        },
+        {
+          "ask": "For project 5 on input set 1, what number should the result field “disagreements” contain?",
+          "answer": [
+            "32"
+          ],
+          "why": "Subtract the intersection of all tools from their union.",
+          "deliverable": "Separate a shared escape from a tool disagreement. Write a per-tool correlation matrix and explain how an alias can mask a failure."
+        }
+      ],
+      "evidence": "Input set 1  •  controls, aliases, hits\ncontrols  130 records\naliases  3 records\nhits  3 records\nOutput fields  Calibre  Pegasus  ICV  falseHits  disagreements"
+    },
+    {
+      "title": "Reduce a coupled RC tree",
+      "lesson": "Each row gives a parent, child, resistance in Ω, ground and coupled capacitance in fF. Reconstruct the tree rooted at IN. Use effective C = ground + factor × coupled. Return total ground, total coupling and effective load in fF. Also return the largest Elmore first moment in ps with this factor and with factor 0. Round only the two delays, to four decimal places.",
+      "refs": [
+        0
+      ],
+      "tasks": [
+        {
+          "ask": "For project 6 on input set 1, what number should the result field “groundFf” contain?",
+          "answer": [
+            "490"
+          ],
+          "why": "Sum only ground terms over all unique children.",
+          "deliverable": "Write down assumptions, tie rules and unknowns before coding."
+        },
+        {
+          "ask": "For project 6 on input set 1, what number should the result field “coupledFf” contain?",
+          "answer": [
+            "229"
+          ],
+          "why": "Sum each coupled term once.",
+          "deliverable": "Retain a minimal input that exercises the second metric."
+        },
+        {
+          "ask": "For project 6 on input set 1, what number should the result field “loadFf” contain?",
+          "answer": [
+            "948"
+          ],
+          "why": "Multiply only the coupled total by the factor.",
+          "deliverable": "Document a negative control with an independently predicted result."
+        },
+        {
+          "ask": "For project 6 on input set 1, what number should the result field “worstPs” contain?",
+          "answer": [
+            "320.713"
+          ],
+          "why": "Propagate downstream capacitance upward. Sum R × downstream fF / 1000 along each path in ps and take the maximum.",
+          "deliverable": "Compare one fresh seed to your hand calculation and explain the first disagreement."
+        },
+        {
+          "ask": "For project 6 on input set 1, what number should the result field “quietPs” contain?",
+          "answer": [
+            "164.783"
+          ],
+          "why": "Repeat the entire tree walk at factor zero. The critical endpoint may change.",
+          "deliverable": "Report the dominant segment and compare both factors with a reduced SPICE simulation. Explain the difference between a first moment and a crossing time."
+        }
+      ],
+      "evidence": "Input set 1  •  tree, factor\ntree  27 records\nfactor  2\nOutput fields  groundFf  coupledFf  loadFf  worstPs  quietPs"
+    },
+    {
+      "title": "Audit a shared supply rail",
+      "lesson": "A single supply trunk feeds independent branches. Each branch carries a specified mA through parallel identical vias and one wire. Use Rbranch = wire + via/count. The total differential loss is trunk drop plus branch drop plus local VSS bounce. Return total mA, trunk drop and peak differential loss in mV, number of branches strictly over the voltage budget, and number exceeding per-cut current. Round continuous outputs to four decimals.",
+      "refs": [
+        0
+      ],
+      "tasks": [
+        {
+          "ask": "For project 7 on input set 1, what number should the result field “totalMa” contain?",
+          "answer": [
+            "284"
+          ],
+          "why": "Sum all branch currents in mA.",
+          "deliverable": "Write down assumptions, tie rules and unknowns before coding."
+        },
+        {
+          "ask": "For project 7 on input set 1, what number should the result field “trunkMv” contain?",
+          "answer": [
+            "5.68"
+          ],
+          "why": "Multiply total current by the shared resistance.",
+          "deliverable": "Retain a minimal input that exercises the second metric."
+        },
+        {
+          "ask": "For project 7 on input set 1, what number should the result field “peakMv” contain?",
+          "answer": [
+            "46.28"
+          ],
+          "why": "Compute the shared term plus each wire, parallel vias and bounce, then take the worst.",
+          "deliverable": "Document a negative control with an independently predicted result."
+        },
+        {
+          "ask": "For project 7 on input set 1, what number should the result field “irFailures” contain?",
+          "answer": [
+            "11"
+          ],
+          "why": "Count strict over-budget values including bounce.",
+          "deliverable": "Compare one fresh seed to your hand calculation and explain the first disagreement."
+        },
+        {
+          "ask": "For project 7 on input set 1, what number should the result field “viaFailures” contain?",
+          "answer": [
+            "10"
+          ],
+          "why": "Compare per-cut current against its separate limit.",
+          "deliverable": "Identify the limiting branch. Compare adding vias with changing the shared trunk and document the change in both criteria."
+        }
+      ],
+      "evidence": "Input set 1  •  mA wireOhm viaOhm cuts bounceMv\ntrunk  0.02\nbudgetMv  24\nlimitMa  4\nbranches  36 records\nOutput fields  totalMa  trunkMv  peakMv  irFailures  viaFailures"
+    },
+    {
+      "title": "Schedule a constrained farm",
+      "lesson": "Dispatch FIFO jobs to identical slots under a shared RAM cap. At an event, release all completed jobs then launch from the head while both resources permit. Never backfill around a blocked head. A job that exceeds total memory is rejected before queueing. Return makespan in seconds, peak GB, peak active jobs, rejects and sum of all start times in seconds.",
+      "refs": [
+        0
+      ],
+      "tasks": [
+        {
+          "ask": "For project 8 on input set 1, what number should the result field “seconds” contain?",
+          "answer": [
+            "2668"
+          ],
+          "why": "Advance to the next finish until the last job completes.",
+          "deliverable": "Write down assumptions, tie rules and unknowns before coding."
+        },
+        {
+          "ask": "For project 8 on input set 1, what number should the result field “peakGb” contain?",
+          "answer": [
+            "16"
+          ],
+          "why": "Measure used memory after each group of launches.",
+          "deliverable": "Retain a minimal input that exercises the second metric."
+        },
+        {
+          "ask": "For project 8 on input set 1, what number should the result field “active” contain?",
+          "answer": [
+            "3"
+          ],
+          "why": "Count running jobs only, excluding blocked work.",
+          "deliverable": "Document a negative control with an independently predicted result."
+        },
+        {
+          "ask": "For project 8 on input set 1, what number should the result field “rejected” contain?",
+          "answer": [
+            "15"
+          ],
+          "why": "Reject only jobs too large to fit by themselves.",
+          "deliverable": "Compare one fresh seed to your hand calculation and explain the first disagreement."
+        },
+        {
+          "ask": "For project 8 on input set 1, what number should the result field “sumStarts” contain?",
+          "answer": [
+            "96401"
+          ],
+          "why": "Sum actual start instants, including simultaneous launches.",
+          "deliverable": "Chart occupancy and report lost slot seconds. Propose a different deterministic ordering and quantify its effect on makespan."
+        }
+      ],
+      "evidence": "Input set 1  •  durationSeconds requiredGb\nslots  5\nmemoryGb  16\nqueue  90 records\nOutput fields  seconds  peakGb  active  rejected  sumStarts"
+    },
+    {
+      "title": "Reconcile a sharded regression",
+      "lesson": "Reconcile expected test IDs against unordered evidence. Reject stale revisions and unknown IDs first, counting such rows once. For each planned ID consider only the highest attempt number among retained rows. Count IDs with no rows, duplicate highest attempts, unique highest rows with a wrong result, and unique highest rows that match. A duplicate is never a pass.",
+      "refs": [
+        0
+      ],
+      "tasks": [
+        {
+          "ask": "For project 9 on input set 1, what number should the result field “discarded” contain?",
+          "answer": [
+            "20"
+          ],
+          "why": "Count stale and unknown rows with one OR predicate.",
+          "deliverable": "Write down assumptions, tie rules and unknowns before coding."
+        },
+        {
+          "ask": "For project 9 on input set 1, what number should the result field “missing” contain?",
+          "answer": [
+            "12"
+          ],
+          "why": "Subtract the IDs with retained evidence from the plan.",
+          "deliverable": "Retain a minimal input that exercises the second metric."
+        },
+        {
+          "ask": "For project 9 on input set 1, what number should the result field “duplicate” contain?",
+          "answer": [
+            "10"
+          ],
+          "why": "Count terminal attempts that appear more than once, even if they agree.",
+          "deliverable": "Document a negative control with an independently predicted result."
+        },
+        {
+          "ask": "For project 9 on input set 1, what number should the result field “wrong” contain?",
+          "answer": [
+            "10"
+          ],
+          "why": "Compare the sole terminal result with the expected polarity.",
+          "deliverable": "Compare one fresh seed to your hand calculation and explain the first disagreement."
+        },
+        {
+          "ask": "For project 9 on input set 1, what number should the result field “passed” contain?",
+          "answer": [
+            "58"
+          ],
+          "why": "A unique deliberate DIRTY result can pass its control.",
+          "deliverable": "Export a failed-only rerun plan. Preserve original attempts and demonstrate that stale evidence cannot close a release."
+        }
+      ],
+      "evidence": "Input set 1  •  id revision attempt result\nrelease  B\nplan  90 records\nevents  130 records\nOutput fields  discarded  missing  duplicate  wrong  passed"
+    },
+    {
+      "title": "Qualify a timing ECO",
+      "lesson": "Compare paired endpoints by stable name. Count missing baseline endpoints in the candidate, new setup violations and new hold violations across common endpoints (nonnegative to negative in ps). Compute the worst candidate setup slack in ps including added endpoints, and the total candidate cell area in integer site units. A missing path is never treated as zero slack.",
+      "refs": [
+        0
+      ],
+      "tasks": [
+        {
+          "ask": "For project 10 on input set 1, what number should the result field “missing” contain?",
+          "answer": [
+            "11"
+          ],
+          "why": "Take baseline endpoint names absent from the candidate.",
+          "deliverable": "Write down assumptions, tie rules and unknowns before coding."
+        },
+        {
+          "ask": "For project 10 on input set 1, what number should the result field “setup” contain?",
+          "answer": [
+            "5"
+          ],
+          "why": "Filter common endpoints by baseline setup ≥ 0 and candidate setup < 0.",
+          "deliverable": "Retain a minimal input that exercises the second metric."
+        },
+        {
+          "ask": "For project 10 on input set 1, what number should the result field “hold” contain?",
+          "answer": [
+            "8"
+          ],
+          "why": "Apply the same crossing rule to hold alone.",
+          "deliverable": "Document a negative control with an independently predicted result."
+        },
+        {
+          "ask": "For project 10 on input set 1, what number should the result field “wnsPs” contain?",
+          "answer": [
+            "-22"
+          ],
+          "why": "Find the minimum setup over the whole candidate, including new endpoints.",
+          "deliverable": "Compare one fresh seed to your hand calculation and explain the first disagreement."
+        },
+        {
+          "ask": "For project 10 on input set 1, what number should the result field “area” contain?",
+          "answer": [
+            "1005"
+          ],
+          "why": "Sum the candidate cell list without deduplicating repeated sizes.",
+          "deliverable": "Review setup, hold, area and missing endpoints separately. State whether to release, constrain again, or revert with the evidence you need."
+        }
+      ],
+      "evidence": "Input set 1  •  endpoint -> setupPs holdPs\nbefore  95 records\nafter  85 records\ncells  225 records\nOutput fields  missing  setup  hold  wnsPs  area"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Python · JSON input and output",
+      "url": "https://docs.python.org/3/library/json.html"
+    }
+  ]
+}

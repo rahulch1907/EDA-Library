@@ -1,0 +1,681 @@
+{
+  "sources": [
+    {
+      "title": "KLayout User Manual · LVS Compare",
+      "url": "https://www.klayout.de/doc/manual/lvs_compare.html"
+    },
+    {
+      "title": "NetworkX · Isomorphism with node and edge attributes",
+      "url": "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.isomorphism.is_isomorphic.html"
+    },
+    {
+      "title": "KLayout User Manual · LVS Device Classes",
+      "url": "https://www.klayout.de/doc/manual/lvs_device_classes.html"
+    },
+    {
+      "title": "KLayout User Manual · LVS Device Extractors",
+      "url": "https://www.klayout.de/doc/manual/lvs_device_extractors.html"
+    },
+    {
+      "title": "KLayout LVS Reference · Netter object",
+      "url": "https://www.klayout.de/doc/about/lvs_ref_netter.html"
+    },
+    {
+      "title": "KLayout User Manual · LVS Netlist Tweaks",
+      "url": "https://www.klayout.de/doc/manual/lvs_tweaks.html"
+    },
+    {
+      "title": "KLayout User Manual · LVS Connectivity",
+      "url": "https://www.klayout.de/doc/manual/lvs_connect.html"
+    },
+    {
+      "title": "SkyWater SKY130 PDK · Layers Reference and LVS device tables",
+      "url": "https://skywater-pdk.readthedocs.io/en/main/rules/layers.html"
+    },
+    {
+      "title": "Open Circuit Design · Netgen 1.5 tutorial",
+      "url": "https://opencircuitdesign.com/netgen/tutorial/tutorial.html"
+    },
+    {
+      "title": "KLayout · Transformations in KLayout",
+      "url": "https://www.klayout.de/doc/about/transformations.html"
+    }
+  ],
+  "lessons": [
+    {
+      "n": 151,
+      "title": "A clamp that conducts the other way",
+      "concept": "For layout versus schematic (LVS), picture devices and nets as two kinds of graph nodes. Each connection carries a terminal role. An isomorphism pairs all nodes one to one while preserving those roles and the required device types.",
+      "evidence": "Fixed ports PAD, VDD, VSS. Identical diodes, listed anode → cathode.\nReference   D1 PAD → VDD   D2 VSS → PAD\nLayout      D8 VDD → PAD   D9 VSS → PAD",
+      "ask": "Which feature at PAD alone rules out a valid pairing?",
+      "choices": [
+        "It touches two devices of the same type",
+        "It has two cathodes instead of one of each role",
+        "It connects through D8 instead of D1",
+        "Its two neighbors are different supply nets"
+      ],
+      "answer": 1,
+      "why": "D1 contributes an anode at PAD and D2 a cathode. Both layout diodes contribute cathodes there. Even exchanging the device names leaves this difference at the fixed pad.",
+      "trap": "An undirected drawing with unlabeled diode ends preserves the wiring outline and loses polarity.",
+      "deliverable": "Draw both graphs with a letter on each terminal edge and circle the two edges that must change on D8.",
+      "refs": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "n": 152,
+      "title": "Which end of the channel can move?",
+      "concept": "Some transistor models allow exchanging source and drain during comparison. A device with a specially engineered drain can assign distinct roles to the two ends, so the allowed exchanges depend on the extraction model.",
+      "evidence": "Ports fixed. Rows list drain, gate, source, body. Sizes agree.\nN allows drain/source exchange. HV has a directional drain.\nRef N    Y A VSS VSS    Layout N    VSS A Y VSS\nRef HV   P E Y   VSS    Layout HV   Y E P VSS",
+      "ask": "Which terminal discrepancy survives the allowed exchanges?",
+      "choices": [
+        "Both rows fail because the first terminal changed",
+        "Only N fails because its source shared its body net",
+        "Both rows match after reversing each channel",
+        "Only HV fails because its drain moved from P to Y"
+      ],
+      "answer": 3,
+      "why": "Exchange the two channel ends on N to recover Y and VSS with A and the body unchanged. The HV drain must stay at P. Pairing P with Y instead would break the fixed port assignments.",
+      "trap": "A common transistor symbol does not establish which pins a given comparison model treats as interchangeable.",
+      "deliverable": "Write a third row where a gate and drain exchange defeats even the symmetric N model.",
+      "refs": [
+        2,
+        3,
+        8
+      ]
+    },
+    {
+      "n": 153,
+      "title": "Recover an internal net from its neighbors",
+      "concept": "An internal net can lose its name during extraction. Starting from fixed ports, propagate the pairing through device types and terminal roles until two independent paths identify the same internal net.",
+      "evidence": "Fixed IN, OUT, VSS. Arrows denote identical buffers from input to output.\nReference   IN → p → q → r → OUT    capacitor q–VSS\nLayout      k → z    m → k    IN → m    z → OUT    capacitor k–VSS\nNo reductions.",
+      "ask": "Which mapping satisfies both the directed paths and the capacitor connection?",
+      "choices": [
+        "p → m, q → k, r → z",
+        "p → z, q → k, r → m",
+        "p → m, q → z, r → k",
+        "p → k, q → m, r → z"
+      ],
+      "answer": 0,
+      "why": "The buffer driven by IN fixes p at m. Working back from OUT puts r at z. Following m forward or z backward gives k for q. The capacitor also lands on k as required.",
+      "trap": "The capacitor identifies q but cannot by itself distinguish the upstream net from the downstream net.",
+      "deliverable": "Move the layout capacitor to m and record the first contradiction when tracing backward from OUT.",
+      "refs": [
+        0,
+        1,
+        8
+      ]
+    },
+    {
+      "n": 154,
+      "title": "A tied gate hidden by terminal totals",
+      "concept": "One device may touch a net through more than one terminal. A useful comparison preserves which terminals belong to the same device, even when the total number of each terminal role agrees on every net.",
+      "evidence": "Identical transistors. Listed drain, gate. All sources and bodies at VSS.\nReference   M1 X X    M2 Y Y\nLayout      M7 X Y    M8 Y X\nX and Y are distinct. Either naming order is allowed.",
+      "ask": "Which observation disproves equivalence even if X and Y exchange names?",
+      "choices": [
+        "X drives one gate in each circuit",
+        "Both layout devices share their source net",
+        "Only the reference ties a gate to its own drain",
+        "The layout has one drain on each of X and Y"
+      ],
+      "answer": 2,
+      "why": "M1 and M2 each put two terminal edges on the same signal net. M7 and M8 each reach two distinct signal nets. A one-to-one relabeling cannot turn two different neighbors into one.",
+      "trap": "Summing gate and drain counts separately per net erases the difference between local ties and cross-coupling.",
+      "deliverable": "Make a device-by-net table that keeps all terminal letters within each occupied cell.",
+      "refs": [
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "n": 155,
+      "title": "Two resistor meshes with the same local view",
+      "concept": "A graph invariant is a feature that survives any legal renaming. When every net has the same local connections, following a closed path can expose a mismatch that repeated counts miss.",
+      "evidence": "Each pair denotes one equal resistor between two nets. No reductions or fixed names.\nReference   AB BC CA DE EF FD AD BE CF\nLayout      14 15 16 24 25 26 34 35 36\nBoth meshes are connected.",
+      "ask": "Which test separates the meshes without trying every net permutation?",
+      "choices": [
+        "Find a path between every pair of nets",
+        "Look for a loop of three resistors",
+        "Check for three resistors at each net",
+        "Search for a loop of four resistors"
+      ],
+      "answer": 1,
+      "why": "A–B–C–A closes after three resistors. In layout each step crosses between {1,2,3} and {4,5,6}, so return takes an even number of steps. Both have four-step loops, including A–B–E–D–A and 1–4–2–5–1.",
+      "trap": "Three resistors per net give indistinguishable immediate neighborhoods without fixing the global topology.",
+      "deliverable": "Draw the two groups of layout nets in separate columns and mark a four-resistor loop on each mesh.",
+      "refs": [
+        1,
+        0
+      ]
+    },
+    {
+      "n": 156,
+      "title": "Swap a complete lane",
+      "concept": "A symmetry is a rearrangement of a circuit that preserves all checked connections and fixed ports. Two stages may each have similar-looking nodes, yet the choices at those stages can depend on each other.",
+      "evidence": "Identical directed buffers. Ports CLK and VSS fixed. Internal names ignored.\nCLK → a → c    capacitor c–VSS\nCLK → b → d    capacitor d–VSS\nCapacitors equal. No other connections.",
+      "ask": "If a tentative pairing sends a to b, what must happen downstream?",
+      "choices": [
+        "Keep c and d fixed because both capacitors touch VSS",
+        "Map c to b and d to a by reversing the buffers",
+        "Exchange c and d as well as a and b",
+        "Map c and d to the same net because their loads agree"
+      ],
+      "answer": 2,
+      "why": "The buffer a → c must land on a buffer starting at b. That forces c to d, leaving a as the target of b and c as the target of d. Both capacitor connections survive.",
+      "trap": "Swapping one stage independently would require a buffer from b to c, which is absent.",
+      "deliverable": "Add a second load on d and list the remaining valid lane permutations.",
+      "refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "n": 157,
+      "title": "Backtrack from a convincing first pair",
+      "concept": "A matcher can try a plausible net pair, propagate its consequences, and undo that choice if a later constraint fails. A failed trial eliminates one branch of the search.",
+      "evidence": "Directed equal buffers. Ports I, O fixed. Only the shown loads differ.\nRef   I → a → p → O     I → b → q → O\nLayout I → u → x → O    I → v → y → O\nLoads to ground in fF    p 4    q 7    x 7    y 4\nTrial a → u. Exact capacitor comparison.",
+      "ask": "How should the matcher recover when p is forced to x?",
+      "choices": [
+        "Undo a → u and try a → v, which forces p → y",
+        "Keep a → u but assign p → y independently",
+        "Keep p → x and exchange the two layout buffer names",
+        "Reject both branches because the first trial failed"
+      ],
+      "answer": 0,
+      "why": "Following a → u fixes the 4 fF load at a 7 fF target. Retrying with v sends p to y at 4 fF. The other lane maps b to u and q to x at 7 fF, preserving both paths.",
+      "trap": "Repairing only the capacitor pairing would leave the required u → y buffer missing.",
+      "deliverable": "Write a two-branch search tree and mark the first failed edge or property on each rejected branch.",
+      "refs": [
+        0,
+        4
+      ]
+    },
+    {
+      "n": 158,
+      "title": "When a successful match swaps pad labels",
+      "concept": "A topology comparison may use names only to guide ambiguous choices. For a package interface, a separate check can require that each matched pad also carries the intended name.",
+      "evidence": "Two distinct paths to fixed ground. Exact resistance checks.\nReference pins    SENSE 10 kΩ    TEST 40 kΩ\nLayout labels     SENSE 40 kΩ    TEST 10 kΩ\nTopology passes. Both pins are explicitly declared and names are mandatory for release.",
+      "ask": "Which check exposes the issue while preserving internal naming freedom?",
+      "choices": [
+        "Verify both label sets contain SENSE and TEST",
+        "Tighten resistance tolerance on the two branches",
+        "Use the pad names only to break ties during search",
+        "Check each matched top pin against its layout label"
+      ],
+      "answer": 3,
+      "why": "The 10 kΩ branch maps schematic SENSE to layout TEST. The 40 kΩ branch forces the reverse. Both names exist, yet neither agrees with the matched pad. A pin-by-pin check catches both discrepancies.",
+      "trap": "Even a unique structural match can pair the wrong names when names are outside the acceptance criteria.",
+      "deliverable": "Make a table of intended pad, matched branch, and observed label, then identify what the package drawing must resolve.",
+      "refs": [
+        0,
+        4
+      ]
+    },
+    {
+      "n": 159,
+      "title": "A commutative gate with distinct pins",
+      "concept": "NAND logic gives the same output when its two inputs exchange places. In the transistor stack, one input controls the device next to the output and the other controls the device next to ground. A cell-level pin exchange changes which signal sees each position.",
+      "evidence": "Verified NAND cell. Pull-down path Y — gate A — mid — gate B — VSS.\nReference call   A=FAST   B=EN\nLayout call      A=EN     B=FAST\nParent fixes FAST and EN. Timing contract requires FAST at the upper device.",
+      "ask": "Which comparison policy tests this contract?",
+      "choices": [
+        "Allow A/B exchange if the cell truth table agrees",
+        "Keep A and B distinct and check the parent connections",
+        "Allow A/B exchange only for equal transistor widths",
+        "Treat FAST and EN as interchangeable parent nets"
+      ],
+      "answer": 1,
+      "why": "A controls the device next to Y. Reference places FAST there, while layout places it next to VSS. Fixed cell pins and fixed parent nets expose that exchange even with identical device widths.",
+      "trap": "A logic symmetry does not establish that a pin-specific timing requirement survives the exchange.",
+      "deliverable": "Trace each parent signal through both instance calls and mark which transistor it controls.",
+      "refs": [
+        0,
+        4
+      ]
+    },
+    {
+      "n": 160,
+      "title": "Budget the unresolved permutations",
+      "concept": "Repeated subcircuits can create a large search even when an exact pairing exists. Independently verified constraints shrink the candidate set. A cutoff alone leaves equivalence undecided.",
+      "evidence": "Teaching search enumerates all possible lane assignments before deeper checks.\nSix candidates match six reference lanes locally. Maximum 30 complete assignments.\nTwo independently traced pad connections each fix a different lane.\nOther lanes remain indistinguishable at this stage.",
+      "ask": "What worst-case search remains once those two pairings are verified and used?",
+      "choices": [
+        "16 assignments, within budget",
+        "120 assignments, above budget",
+        "24 assignments, within budget",
+        "36 assignments, above budget"
+      ],
+      "answer": 2,
+      "why": "Four lanes remain. The first can take any of four targets, followed by three, two and one. Their product is 24, down from 720. The budget now covers every remaining trial, but the deeper checks still decide the result.",
+      "trap": "Forcing an unverified correspondence can prune the only correct branch. Real tools also count search effort in different ways.",
+      "deliverable": "Calculate the remaining search with one verified pair and state whether the same budget guarantees completion.",
+      "refs": [
+        0,
+        4
+      ]
+    },
+    {
+      "n": 161,
+      "title": "Read the channel from the intersection",
+      "concept": "In a simple planar transistor, the gate is where polysilicon crosses active silicon. The edge touching a source or drain defines width W. The distance across the gate in the direction of current defines length L.",
+      "evidence": "Rectangles in µm, no sizing corrections or fingers.\nActive   x 2.0–6.0   y 3.0–4.2\nPoly     x 3.4–3.6   y 2.7–4.5\nSource to the left, drain to the right. Schematic W/L = 6.",
+      "ask": "Which dimensions should this extractor report, and how do they compare with the stated ratio?",
+      "choices": [
+        "W 1.80, L 0.20, above target",
+        "W 0.20, L 1.20, below target",
+        "W 4.00, L 0.20, above target",
+        "W 1.20, L 0.20, at target"
+      ],
+      "answer": 3,
+      "why": "The intersection spans y from 3.0 to 4.2, so each channel end is 1.20 µm long. Crossing from x 3.4 to 3.6 gives L = 0.20 µm. Their ratio is 6.",
+      "trap": "The polysilicon extending beyond active is part of the gate conductor but adds no channel width.",
+      "deliverable": "Rotate both rectangles by 90 degrees and annotate the source-facing edge and current direction.",
+      "refs": [
+        3,
+        2
+      ]
+    },
+    {
+      "n": 162,
+      "title": "One layer number, two different implants",
+      "concept": "A GDS layout file distinguishes polygons by both layer number and datatype. In SKY130, layer 125 carries the low-threshold NMOS marker on datatype 44 and a high-voltage implant on datatype 20. Losing that distinction can change extracted device classes.",
+      "evidence": "Teaching rule for eligible NMOS gates only. Full lvtn coverage selects low threshold.\nGate A covered only by (125,44). Gate B covered only by (125,20).\nImport treats every datatype on layer 125 as lvtn. All other checks separate.",
+      "ask": "Which error follows from this import rule?",
+      "choices": [
+        "Only A is incorrectly treated as standard threshold",
+        "B is falsely tagged low threshold while A is correctly tagged",
+        "Both gates lose the low-threshold marker",
+        "A and B both retain their intended classification"
+      ],
+      "answer": 1,
+      "why": "The imported set includes both polygons, so both gates satisfy the teaching predicate. Only A has the actual lvtn datatype. Filter the exact pair before evaluating coverage and recheck B.",
+      "trap": "A viewer color shared by both datatypes is weak evidence for device identity.",
+      "deliverable": "Build a three-row import test covering datatype 44, datatype 20, and an unmarked control.",
+      "refs": [
+        7,
+        3
+      ]
+    },
+    {
+      "n": 163,
+      "title": "A resistor with partly covered ends",
+      "concept": "A simple perimeter-based extractor estimates squares by dividing boundary length away from contacts by boundary length touching contacts. Full-width end contacts on a rectangle reproduce length divided by width. Partial contacts change the estimate.",
+      "evidence": "Resistor body 8 µm long by 2 µm wide. Sheet resistance 60 Ω per square.\nTwo end contacts each touch 1 µm of the short edge. No other contact.\nUse the perimeter approximation only, with no end correction.",
+      "ask": "What resistance does this extraction rule predict?",
+      "choices": [
+        "540 Ω",
+        "240 Ω",
+        "480 Ω",
+        "600 Ω"
+      ],
+      "answer": 0,
+      "why": "The perimeter is 20 µm. Contacted edges total 2 µm, leaving 18 µm uncontacted, including the uncovered ends. That gives 18/2 = 9 squares and 9 × 60 = 540 Ω.",
+      "trap": "The 240 Ω full-width estimate ignores where the contacts meet the boundary. Neither estimate is a field solution for current spreading.",
+      "deliverable": "Extend each contact to 1.6 µm of the short edge and recompute both perimeter terms.",
+      "refs": [
+        3
+      ]
+    },
+    {
+      "n": 164,
+      "title": "A recognized gate with no signal",
+      "concept": "A device extractor can use temporary layers to find a channel, then place terminal shapes on layers used for electrical connections. Channel dimensions alone cannot confirm that the terminals reach the routing network.",
+      "evidence": "Debug cell with one transistor. Width and length match.\nTrace from IN reaches poly across the gate via a valid contact.\nGate terminal lies on temporary layer G, absent from the connectivity rules.\nSource, drain and body trace correctly. No automatic links between layers.",
+      "ask": "Which single experiment most directly tests the terminal mapping?",
+      "choices": [
+        "Repeat extraction using a wider input contact",
+        "Join the gate layer to the unsplit active area",
+        "Place the gate terminal on the traced poly and extract again",
+        "Reduce the gate length until the device is reclassified"
+      ],
+      "answer": 2,
+      "why": "IN already reaches poly. The gate terminal sits on an isolated layer. Moving the terminal to poly should put the gate on IN without changing the geometry. Check the extracted gate net.",
+      "trap": "Overlap in the viewer can occur without an electrical link in the extraction rules.",
+      "deliverable": "Draw separate paths for geometry recognition and electrical connection, then mark where they should meet.",
+      "refs": [
+        3,
+        6
+      ]
+    },
+    {
+      "n": 165,
+      "title": "Which edge devices qualify as dummies?",
+      "concept": "Dummy transistors at the edge of a matched array may improve the fabrication environment. Excluding one from comparison discards evidence about its terminals. Check the exception against the raw extracted nets before any filtering.",
+      "evidence": "Exercise policy requires an edge marker and all four terminals on VSS.\nRows list marker, drain, gate, source, bulk. VSS and BIAS are distinct.\nD1   yes   VSS VSS  VSS VSS\nD2   yes   VSS BIAS VSS VSS\nD3   no    VSS VSS  VSS VSS",
+      "ask": "Which set can be omitted under this policy?",
+      "choices": [
+        "D1 and D2",
+        "D1 and D3",
+        "D1, D2 and D3",
+        "D1 alone"
+      ],
+      "answer": 3,
+      "why": "D1 meets both conditions. D2 touches BIAS through its gate and must stay visible for investigation. D3 has the electrical pattern but lacks the required marker. Record the exclusion against D1 only.",
+      "trap": "A gate connected to a bias signal can still load it even when both channel ends are grounded.",
+      "deliverable": "Write a two-condition audit that lists the failing condition for each retained device.",
+      "refs": [
+        8,
+        2
+      ]
+    },
+    {
+      "n": 166,
+      "title": "Sort the fingers before adding width",
+      "concept": "Parallel fingers of a four-terminal transistor can combine when device class, gate length, gate net, channel endpoints and body net agree. Widths then add. A common source rail does not prove that the bodies share a connection.",
+      "evidence": "Same class, length 0.18 µm, gate EN and channel Y–VSS on all rows.\nBodies B0 and B1 are separate. Widths in µm.\nLayout    F1 0.8 B0    F2 1.2 B0    F3 1.0 B1\nReference    3.0 B0",
+      "ask": "What remains after all legal parallel combinations?",
+      "choices": [
+        "2.0 on B0 and 1.0 on B1",
+        "3.0 on B0 with no remaining mismatch",
+        "1.8 on B0 and 1.2 on B1",
+        "Three separate devices because the widths differ"
+      ],
+      "answer": 0,
+      "why": "F1 and F2 share every required connection, so B0 receives 0.8 + 1.2 = 2.0 µm. F3 stays on B1. The overall 3.0 µm hides a body connection that must be traced.",
+      "trap": "Summing width by gate and channel alone can conceal a well connection error.",
+      "deliverable": "Build a grouping table and show how it changes if F2 instead has length 0.20 µm.",
+      "refs": [
+        2,
+        5
+      ]
+    },
+    {
+      "n": 167,
+      "title": "Keep a divider tap observable",
+      "concept": "An internal junction can disappear during series reduction only if nothing else needs it. A high-impedance gate can draw negligible steady current while still depending on the voltage of that junction.",
+      "evidence": "All resistors of one type. Only series reduction allowed.\nVIN — 2 kΩ — a — 3 kΩ — b — 5 kΩ — VSS\nA transistor gate senses b. Net a is unlabelled and has no other connection.\nVIN and VSS are fixed ports.",
+      "ask": "What is the smallest resistor network that preserves the sensed node under this rule?",
+      "choices": [
+        "One 10 kΩ resistor with the gate at VIN",
+        "2 kΩ and 8 kΩ with the gate at their junction",
+        "5 kΩ and 5 kΩ with the gate at their junction",
+        "All three resistors because a gate is present"
+      ],
+      "answer": 2,
+      "why": "Only a connects exactly two resistor terminals with no other use. Combining the adjacent 2 kΩ and 3 kΩ sections leaves 5 kΩ above b and 5 kΩ below. The gate still senses b.",
+      "trap": "An 8 kΩ lower section would move the tap from b to a even though the input resistance remains 10 kΩ.",
+      "deliverable": "Compute the unloaded gate voltage before and after the incorrect 2 kΩ and 8 kΩ reduction for VIN = 1.5 V.",
+      "refs": [
+        2,
+        5
+      ]
+    },
+    {
+      "n": 168,
+      "title": "Enable a geometry check on equal resistances",
+      "concept": "Checking only resistance can miss a geometry change that preserves the number of squares. Here the comparison adds an absolute allowance to a fraction of the schematic target for each enabled dimension.",
+      "evidence": "Both resistors 1 kΩ. Enable length L and width W in µm.\nReference    L 10.000    W 1.000\nLayout       L 10.250    W 1.025\nFor each dimension allow |difference| ≤ 0.01 µm + 2% of reference.",
+      "ask": "Which newly checked properties fail?",
+      "choices": [
+        "Neither length nor width",
+        "Length alone",
+        "Width alone",
+        "Both length and width"
+      ],
+      "answer": 1,
+      "why": "L differs by 0.25 µm against 0.01 + 0.20 = 0.21 µm allowed. W differs by 0.025 µm against 0.01 + 0.02 = 0.03 µm. Only L exceeds its limit, despite both dimensions growing by 2.5%.",
+      "trap": "Applying the relative term alone to both dimensions would produce two failures.",
+      "deliverable": "Solve for the largest common scale factor on L and W that passes both checks.",
+      "refs": [
+        0,
+        3
+      ]
+    },
+    {
+      "n": 169,
+      "title": "Filtering before a parallel sum",
+      "concept": "A size filter and a device combination can produce different results when their order changes. A small unit capacitor may belong to a much larger intentional array, so check the exact object to which a cutoff applies.",
+      "evidence": "Teaching flow applies the same operations to each side. Exact values.\nReference    one 0.48 fF capacitor between P and N\nLayout       four parallel 0.12 fF units between P and N\nFilter drops devices ≤ 0.15 fF. Combining adds all parallel units.",
+      "ask": "Which result follows from the two possible operation orders?",
+      "choices": [
+        "Both orders pass because total capacitance agrees",
+        "Both orders fail because every layout unit is small",
+        "Filtering first passes and combining first fails",
+        "Combining first passes and filtering first fails"
+      ],
+      "answer": 3,
+      "why": "Combining first yields 4 × 0.12 = 0.48 fF, above the cutoff on both sides. Filtering first removes all four units but leaves the schematic capacitor. The lost units cannot contribute to a later sum.",
+      "trap": "Identical filtering rules can affect the two netlists differently when one side uses unit devices.",
+      "deliverable": "Determine the entire range of nonnegative cutoffs where the two operation orders disagree.",
+      "refs": [
+        0,
+        5
+      ]
+    },
+    {
+      "n": 170,
+      "title": "Recover a split transistor stack",
+      "concept": "Identical transistor stacks can use separate intermediate diffusions. In a verified symmetric case, a comparison rule can join those internal nodes in the extracted model to expose parallel fingers.",
+      "evidence": "All units identical, W 1 µm, same length and body. Letters A and B are gate nets.\nLayout    Y — A — x — B — VSS    and    Y — A — z — B — VSS\nReference Y — A — m — B — VSS with both widths 2 µm.\nNo other loads. Split-stack recognition approved for this cell.",
+      "ask": "Which sequence yields the reference representation?",
+      "choices": [
+        "Join x and z in the model, then combine by gate",
+        "Combine by gate first, then join x and z without recombining",
+        "Combine both series devices in each branch by adding width",
+        "Treat A and B as equivalent and combine all four devices"
+      ],
+      "answer": 0,
+      "why": "Before joining, the A devices end on different nets and the B devices start on different nets. Joining x and z gives each pair common endpoints. Each pair then reduces to one 2 µm transistor.",
+      "trap": "An extra connection at x could break this symmetry, so the modeled join needs a fresh check after edits.",
+      "deliverable": "Attach a sense pin only at x and identify the exact connection that prevents exchanging x and z.",
+      "refs": [
+        5,
+        2,
+        4
+      ]
+    },
+    {
+      "n": 171,
+      "title": "Flatten a wrapper without reversing the path",
+      "concept": "A SPICE subcircuit call binds external nets to formal pins by position in the declaration. Flattening substitutes those bindings into the child devices. This lets a layout helper cell be compared against devices drawn directly in the schematic.",
+      "evidence": "Layout excerpt. BUF is a verified two-pin buffer ordered input, output.\n.SUBCKT PAIR Z A\nX1 A t BUF\nX2 t Z BUF\n.ENDS PAIR\nXU OUT IN PAIR\nReference IN → q → OUT. Local names may change.",
+      "ask": "Which path should appear after expanding only XU?",
+      "choices": [
+        "OUT → t → IN, failing direction",
+        "IN → OUT → t, moving the internal node",
+        "IN → t → OUT, matching the reference",
+        "OUT → IN → t, changing both stages"
+      ],
+      "answer": 2,
+      "why": "The first actual net OUT binds to Z and the second IN to A. X1 therefore takes IN to the local t, and X2 takes t to OUT. That t can pair with q.",
+      "trap": "Assuming every cell lists its input first reverses the wrapper even when its two buffer calls are correct.",
+      "deliverable": "Instantiate PAIR a second time with different external nets and assign distinct flattened names to both internal t nets.",
+      "refs": [
+        5,
+        8
+      ]
+    },
+    {
+      "n": 172,
+      "title": "Read a skipped parent correctly",
+      "concept": "A bottom-up comparison needs a child pin correspondence before it can check the parent wiring. A single failed child definition can therefore block several higher-level comparisons, regardless of how many copies are placed.",
+      "evidence": "Teaching run stops at an unresolved child pin map.\nSLICE     output pin Q has no counterpart\nBANK      uses 32 SLICE instances, skipped\nCTRL      matched\nCHIP      uses BANK and CTRL, skipped",
+      "ask": "Which debug sequence establishes coverage of CHIP?",
+      "choices": [
+        "Accept CHIP after checking the independent CTRL result",
+        "Fix and rematch SLICE, then check BANK and CHIP in order",
+        "Patch 32 parent routes before investigating the shared definition",
+        "Mark SLICE as empty and count its former contents as verified"
+      ],
+      "answer": 1,
+      "why": "Every SLICE instance depends on the same missing Q mapping. Restoring it permits a BANK comparison. Once BANK has a resolved interface, CHIP can be checked for any remaining integration errors.",
+      "trap": "A skipped circuit can have zero recorded mismatches because its comparison never ran.",
+      "deliverable": "Draw a dependency tree and mark the comparisons that must run again if CTRL changes independently.",
+      "refs": [
+        0,
+        8
+      ]
+    },
+    {
+      "n": 173,
+      "title": "A bias rail that stops at each instance",
+      "concept": "Local net names are scoped to an instance. A shared body bias must reach its parent through a formal connection or a supported global declaration. Explicit pins can preserve distinct bias domains elsewhere in the chip.",
+      "evidence": "Three copies of CELL. Reference importer treats internal nets as local.\nCELL pins A Y VSS. Body uses internal VB.\nReference expansion    U1/VB    U2/VB    U3/VB\nLayout bodies    U1 and U2 on BIAS_A    U3 on BIAS_B\nNo global bias permitted.",
+      "ask": "Which reference change expresses the intended sharing without collapsing domains?",
+      "choices": [
+        "Rename every internal VB to BIAS_A inside CELL",
+        "Make VB global across all three instances",
+        "Tie each body to its instance VSS pin",
+        "Add a body pin and bind U1/U2 to BIAS_A and U3 to BIAS_B"
+      ],
+      "answer": 3,
+      "why": "A body pin carries the local node into each parent call. The first two calls now resolve to one common net and the third to a different net. A shared spelling inside CELL alone leaves three local nodes.",
+      "trap": "A leaf can match in isolation while the parent disagrees about which bodies share a rail.",
+      "deliverable": "Write the three expanded body-net names before and after the explicit pin change.",
+      "refs": [
+        8,
+        0
+      ]
+    },
+    {
+      "n": 174,
+      "title": "A memory port vanishes into symmetry",
+      "concept": "A black box retains a circuit interface while omitting its internals. If unnamed pins are interchangeable, the comparison can choose a permutation that hides a connection to the wrong physical pin.",
+      "evidence": "Teaching comparator fixes named box pins and allows unnamed ones to swap.\nRAM spec    west pin D0    east pin D1\nReference   BIT0 → D0      BIT1 → D1\nLayout      BIT0 → east    BIT1 → west\nBoth layout data pins unnamed. BIT0 and BIT1 fixed.",
+      "ask": "Which change exposes the crossing while keeping RAM abstract?",
+      "choices": [
+        "Name west D0 and east D1 from the pin drawing and require exact matching",
+        "Name each RAM pin from the incoming wire it currently touches",
+        "Compare the number of data pins and the width of each wire",
+        "Keep both pins unnamed and fix the names of the two parent nets"
+      ],
+      "answer": 0,
+      "why": "The drawing fixes west to D0 and east to D1 independently of the routes. BIT0 then reaches D1 and BIT1 reaches D0. No legal exchange remains to hide the two errors.",
+      "trap": "Generating labels from the wires under test makes the supposed reference repeat the wiring error.",
+      "deliverable": "Record physical coordinate, specified pin and traced parent net for each RAM pin.",
+      "refs": [
+        5,
+        4
+      ]
+    },
+    {
+      "n": 175,
+      "title": "What changed inside the verified macro?",
+      "concept": "A pin-only macro hides its internal device properties from the parent comparison. To reuse a separate block result, identify the actual block contents in the parent even when the symbol and pins stay the same.",
+      "evidence": "Release requires exact internal widths and matching top wiring.\nParent PASS with AMP black-boxed, all pin names checked.\nBlock PASS used AMP revision 12, M7 width 6 µm.\nIntegrated AMP revision 13 has M7 width 5 µm. Reference still specifies 6 µm.",
+      "ask": "Which conclusion follows from both reports and the revision check?",
+      "choices": [
+        "Revision 13 inherits the pass because all pins agree",
+        "The parent result proves M7 was reduced to 6 µm",
+        "Parent wiring passed, but revision 13 needs a width fix and internal verification",
+        "Changing the parent pin order forces a width check"
+      ],
+      "answer": 2,
+      "why": "The parent saw only the AMP interface. The old internal result covered a different cell. Checking revision 13 against the target exposes a 1 µm shortfall that blocks release.",
+      "trap": "Identical cell names can refer to different geometry across releases.",
+      "deliverable": "Prepare a reuse record linking the integrated block and reference file digests to the internal comparison result.",
+      "refs": [
+        5,
+        0
+      ]
+    },
+    {
+      "n": 176,
+      "title": "Separate a layout edit from an import change",
+      "concept": "When layout and setup change together, run both layouts through both setups. An error that follows one variable across both runs helps isolate its cause.",
+      "evidence": "Same reference and tool. Entries give open nets and imported via cuts.\n                 Map A       Map B\nOld layout       0 / 240     12 / 228\nNew layout       1 / 240     13 / 228\nBoth files contain 240 valid cuts. The same 12 nets fail under B in both runs.",
+      "ask": "Which investigation accounts for both the repeated failures and the residual one?",
+      "choices": [
+        "Use A on the new layout and waive its remaining open as map noise",
+        "Repair 13 routes in the new layout before comparing import maps",
+        "Treat all opens as import errors because the raw cut totals agree",
+        "Audit the 12 dropped cuts in B and trace the new layout’s extra open under A"
+      ],
+      "answer": 3,
+      "why": "Map B loses 12 cuts and introduces the same 12 failures even on the old layout. The new layout also fails once under A with all 240 cuts present. Trace that open separately before editing geometry.",
+      "trap": "Imported shape counts alone cannot prove a via overlaps both intended metal shapes.",
+      "deliverable": "Specify one location-based comparison that ties each missing cut to a failing net.",
+      "refs": [
+        6,
+        7
+      ]
+    },
+    {
+      "n": 177,
+      "title": "Find an open and a bridge that cancel in the totals",
+      "concept": "Connectivity partitions device terminals into groups sharing a conductor. A break divides a group and a bridge unites groups. Matching the total number of nets can conceal both faults at once.",
+      "evidence": "Each letter identifies a verified terminal. Braces denote one net.\nReference    P {a,b,c}    Q {d,e}    R {f,g}\nLayout       u {a,b}      v {c}      w {d,e,f,g}\nAssume one split and one independent merge, no terminal swaps.",
+      "ask": "Which pair of traces should be investigated first?",
+      "choices": [
+        "Trace c away from {a,b} and check for a Q–R bridge",
+        "Trace d away from e and check for a P–Q bridge",
+        "Trace f away from g and check for a P–R bridge",
+        "Trace a away from b and check for a Q–R bridge"
+      ],
+      "answer": 0,
+      "why": "P intersects u and v, leaving c isolated from its two partners. Both Q and R are contained in w. The split adds one net while the merge removes one, restoring the original total of three.",
+      "trap": "Net names may change during extraction. The terminal groups provide stable evidence when names do not.",
+      "deliverable": "Draw a reference-by-layout matrix of shared terminal counts and highlight the split row and merged column.",
+      "refs": [
+        0,
+        6,
+        8
+      ]
+    },
+    {
+      "n": 178,
+      "title": "Trace a missing via in a mirrored placement",
+      "concept": "A cross-probe links a failing net back to layout geometry. Before checking a parent route against a child pin, transform the pin into the parent coordinates and verify that a via actually lands on both conductors.",
+      "evidence": "Coordinates in µm. Child metal 1 pin x 2–4, y 3–5.\nInstance transform X = 100 − x, Y = 40 + y.\nParent metal 2 stripe X 90–110, Y 43–45. Via centered at (103,44).\nThe 0.2 × 0.2 via must lie inside both metals. No other connection.",
+      "ask": "Where should the via move to reconnect the child pin?",
+      "choices": [
+        "(103,44)",
+        "(97,36)",
+        "(97,44)",
+        "(95,44)"
+      ],
+      "answer": 2,
+      "why": "Mirroring reverses the x endpoints to 98 and 96. The transformed rectangle covers X 96–98, Y 43–45. A via centered at (97,44) fits both metals. The existing via only reaches the stripe.",
+      "trap": "Adding the origin offset to local x without the mirror lands at the old via center.",
+      "deliverable": "Compute the full legal center range when the via also requires 0.1 µm metal enclosure on every side.",
+      "refs": [
+        6,
+        9
+      ]
+    },
+    {
+      "n": 179,
+      "title": "A supply connected only through the well",
+      "concept": "An ordinary connectivity graph can treat a resistive well as a path. A soft connection check tests whether metal branches touching that well also share a low-resistance path.",
+      "evidence": "Two p-channel sources each share metal with a local well tap.\nLeft metal reaches VDD. Right metal reaches only its tap. One continuous n-well.\nOrdinary connectivity passes. Soft check reports two metal islands.\nDesign requires both sources on the metal VDD grid.",
+      "ask": "Which repair and verification address the reported failure?",
+      "choices": [
+        "Add a second tap to the right island and repeat ordinary connectivity",
+        "Route right metal to the VDD grid and rerun the soft check and LVS",
+        "Label both islands VDD and compare their assigned names",
+        "Widen the well and verify that it still forms one polygon"
+      ],
+      "answer": 1,
+      "why": "The only path between the islands passes through the well. A metal route supplies an independent path. Verify the islands now trace together without the well and the full netlist still matches.",
+      "trap": "Another tap into the same well may change resistance while leaving the missing metal path unresolved.",
+      "deliverable": "Draw the two traces with well conduction enabled and disabled and mark the segment that fixes both.",
+      "refs": [
+        6
+      ]
+    },
+    {
+      "n": 180,
+      "title": "A bridge that hides two width errors",
+      "concept": "An unintended short can make devices appear parallel during reduction. Their combined width can hide the original allocation. Inspect raw terminals and properties before choosing a repair.",
+      "evidence": "Same class, length, gate EN, source and body VSS. Widths exact in µm.\nReference    drain P 2.0     drain Q 4.0\nRaw layout   P branch 3.0    Q branch 3.0\nOne bridge joins P and Q. Reduced layout width 6.0.\nP and Q are fixed, separate outputs.",
+      "ask": "What should a trial removal of only the bridge reveal on re-extraction?",
+      "choices": [
+        "A clean match because the 6.0 total width survives",
+        "One combined device because both gates remain on EN",
+        "A residual open because P and Q lose their common drain",
+        "Two devices, with P oversized by 1.0 and Q undersized by 1.0"
+      ],
+      "answer": 3,
+      "why": "Separate drain nets prevent the parallel merge. Each branch then reports 3.0, giving differences of +1.0 at P and −1.0 at Q. Correct the branch sizes and rerun extraction and comparison with both outputs checked.",
+      "trap": "Equal and opposite property errors can disappear into a correct aggregate width.",
+      "deliverable": "Write a three-run regression table for the original, bridge-only repair and fully corrected layout.",
+      "refs": [
+        2,
+        5,
+        6
+      ]
+    }
+  ]
+}

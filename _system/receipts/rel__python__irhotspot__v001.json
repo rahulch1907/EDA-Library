@@ -1,0 +1,13 @@
+{
+  "key": "REL__Python__IRHotspot__v001",
+  "area": "REL",
+  "tool": "Python",
+  "name": "IRHotspot",
+  "version": "v001",
+  "path": "04_ESD_EMIR/Python/IRHotspot/REL__Python__IRHotspot__v001.zip",
+  "bytes": 2816,
+  "sha256": "3811bd6482f07f2241db3cf7eb5b33783f22cc6b2d755f3652eb66899da45b16",
+  "added": "2026-12-16",
+  "description": "Select worst nominal minus observed mV in one domain. Ties use the first node.",
+  "source": "EDA Library v3"
+}

@@ -1,0 +1,9 @@
+RELEASE
+
+B180 → clear
+B181 → clear
+B182 → clear
+B183 → clear
+B184 → clear
+B185 → clear
+Full case PV13 uses 550 cells. Check the failing controls after repair.

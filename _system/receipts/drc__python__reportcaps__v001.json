@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__ReportCaps__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "ReportCaps",
+  "version": "v001",
+  "path": "02_DRC/Python/ReportCaps/DRC__Python__ReportCaps__v001.zip",
+  "bytes": 2749,
+  "sha256": "7966b2a659217367156a7320711e9df2b9de1b2796129c5e768633c200539d81",
+  "added": "2026-12-17",
+  "description": "Compare stored marker counts with original counts in a text results header.",
+  "source": "EDA Library v7"
+}

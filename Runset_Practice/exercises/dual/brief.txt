@@ -1,0 +1,8 @@
+Expose dual-implant gates
+
+Return only gate area carrying both NIMP and PIMP. Exclude routing poly and exposed diffusion.
+
+Hint
+Start with channel geometry. Intersect two implant masks before the final gate qualification.
+
+The abutment control should be empty. In the overlap case only a slice of the middle finger has two tags. Inspect the mask intersection before blaming extraction.

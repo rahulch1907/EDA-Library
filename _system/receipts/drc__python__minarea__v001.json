@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__MinArea__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "MinArea",
+  "version": "v001",
+  "path": "02_DRC/Python/MinArea/DRC__Python__MinArea__v001.zip",
+  "bytes": 2750,
+  "sha256": "76f310957473486862fea4d4a0ecc482c81ff85f5fc9c9a11ef07e7810e78681",
+  "added": "2026-12-16",
+  "description": "Use width times height in nm\u00b2 for isolated rectangles. No polygon union.",
+  "source": "EDA Library v3"
+}

@@ -1,0 +1,5 @@
+LAYER MAP 10 DATATYPE 0 101
+LAYER M1 101
+// @area M1 < 8023
+
+The sample contains below-limit, equality and above-limit controls. The // @ line is a browser training directive, not a commercial check.

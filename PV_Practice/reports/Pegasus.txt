@@ -1,0 +1,6 @@
+Synthetic training excerpt · Pegasus
+LVS comparison failed
+Incorrect device connections at X1/MN
+Property discrepancy W 2u vs 1.8u
+Net discrepancies: 1
+DRC rule CONT.S.1 markers: 2

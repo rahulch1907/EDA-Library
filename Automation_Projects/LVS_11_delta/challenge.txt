@@ -1,0 +1,12 @@
+cell,status
+INV,PASS
+BUF,FAIL
+MUX,PASS
+NOR,PASS
+---
+cell,status
+INV,PASS
+BUF,SKIP
+MUX,PASS
+NOR,PASS
+DEC,ERROR

@@ -1,0 +1,13 @@
+B390, B391, B394, B395, B396, B398, B399
+
+B390 → hold
+B391 → hold
+B392 → clear
+B393 → clear
+B394 → hold
+B395 → hold
+B396 → hold
+B397 → clear
+B398 → hold
+B399 → hold
+Full case PV27 uses 600 cells. Check the failing controls after repair.

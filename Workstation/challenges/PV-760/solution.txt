@@ -1,0 +1,9 @@
+B136, B138
+
+B135 → clear
+B136 → hold
+B137 → clear
+B138 → hold
+B139 → clear
+B140 → clear
+Full case PV10 uses 500 cells. Check the failing controls after repair.

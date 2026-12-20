@@ -1,0 +1,17 @@
+{
+  "project": "spacing",
+  "summary": "3 rectangles · limit 60 nm",
+  "flags": 1,
+  "evidence": [
+    [
+      "Space",
+      "M1 · 120,0,179,250",
+      "59 nm · margin to limit -1 nm"
+    ],
+    [
+      "OK",
+      "M1 · 25,250,95,310",
+      "60 nm · margin to limit 0 nm"
+    ]
+  ]
+}

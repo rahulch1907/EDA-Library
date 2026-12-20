@@ -1,0 +1,13 @@
+{
+  "key": "PDK__Python__PinAccess__v001",
+  "area": "PDK",
+  "tool": "Python",
+  "name": "PinAccess",
+  "version": "v001",
+  "path": "05_PDK/Python/PinAccess/PDK__Python__PinAccess__v001.zip",
+  "bytes": 2863,
+  "sha256": "2d44fb4fc2a43719f5e07fac10cf3427b1455bd67db7a41b4c925ec9633450cb",
+  "added": "2026-12-16",
+  "description": "Check if the centre of each named pin lies within its associated rectangle. Coordinates use one database grid.",
+  "source": "EDA Library v5"
+}

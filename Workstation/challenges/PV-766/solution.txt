@@ -1,0 +1,11 @@
+B226, B229, B231, B232
+
+B225 → clear
+B226 → hold
+B227 → clear
+B228 → clear
+B229 → hold
+B230 → clear
+B231 → hold
+B232 → hold
+Full case PV16 uses 550 cells. Check the failing controls after repair.

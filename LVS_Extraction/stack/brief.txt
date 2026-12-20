@@ -1,0 +1,7 @@
+Follow shared diffusion
+
+Keep the valid internal stack node. Connect the last drain to Y.
+
+MN1.D shares diffusion with MN2.S. Instead inspect the rightmost diffusion on the NMOS stripe.
+
+Internal series nodes can be unlabelled. The missing contact was on the outer drain.

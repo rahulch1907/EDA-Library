@@ -1,0 +1,19 @@
+SPACE_0005, SPACE_0016, SPACE_0012, SPACE_0009, SPACE_0017, SPACE_0007, SPACE_0015, SPACE_0002, SPACE_0001, SPACE_0014, SPACE_0008, SPACE_0010, SPACE_0011, SPACE_0003, SPACE_0004, SPACE_0006, SPACE_0013
+
+SPACE_0005 · 312 nm should pass
+SPACE_0016 · 257 nm should flag
+SPACE_0012 · 311 nm should pass
+SPACE_0009 · 310 nm should flag
+SPACE_0017 · 311 nm should pass
+SPACE_0007 · 311 nm should pass
+SPACE_0015 · 312 nm should pass
+SPACE_0002 · 311 nm should pass
+SPACE_0001 · 178 nm should flag
+SPACE_0014 · 310 nm should flag
+SPACE_0008 · 352 nm should pass
+SPACE_0010 · 312 nm should pass
+SPACE_0011 · 259 nm should flag
+SPACE_0003 · 407 nm should pass
+SPACE_0004 · 310 nm should flag
+SPACE_0006 · 201 nm should flag
+SPACE_0013 · 424 nm should pass

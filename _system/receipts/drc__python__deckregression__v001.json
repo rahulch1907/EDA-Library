@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__DeckRegression__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "DeckRegression",
+  "version": "v001",
+  "path": "02_DRC/Python/DeckRegression/DRC__Python__DeckRegression__v001.zip",
+  "bytes": 2776,
+  "sha256": "3672ea2a1c49a8a194af42f1a01a9569c8c8215159fde3003c35d099e0304247",
+  "added": "2026-12-17",
+  "description": "List tests with hit counts different from the expected counts, including negative controls.",
+  "source": "EDA Library v8"
+}

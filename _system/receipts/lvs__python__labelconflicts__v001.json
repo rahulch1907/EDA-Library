@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__LabelConflicts__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "LabelConflicts",
+  "version": "v001",
+  "path": "01_LVS/Python/LabelConflicts/LVS__Python__LabelConflicts__v001.zip",
+  "bytes": 2058,
+  "sha256": "d6ed21c06bfa21ca910fa2ef5eafa41ce4637b21bab0a2dd39f35b80386cd89c",
+  "added": "2026-12-16",
+  "description": "Locate different net names placed at the same layer, datatype and coordinate.",
+  "source": "EDA Library v2"
+}

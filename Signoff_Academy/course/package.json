@@ -1,0 +1,1149 @@
+{
+  "sources": [
+    {
+      "title": "OpenROAD · OpenDB placement halos and blockages",
+      "url": "https://openroad.readthedocs.io/en/latest/main/openroad/odb/README.html"
+    },
+    {
+      "title": "OpenROAD · Global routing capacity and antenna repair",
+      "url": "https://openroad.readthedocs.io/en/latest/main/openroad/grt/README.html"
+    },
+    {
+      "title": "OpenROAD · Clock tree synthesis and sink balancing",
+      "url": "https://openroad.readthedocs.io/en/latest/main/openroad/cts/README.html"
+    },
+    {
+      "title": "OpenROAD · Power domains, isolation and level shifters",
+      "url": "https://openroad.readthedocs.io/en/latest/main/openroad/upf/README.html"
+    },
+    {
+      "title": "OpenROAD · Timing and design repair",
+      "url": "https://openroad.readthedocs.io/en/latest/main/openroad/rsz/README.html"
+    },
+    {
+      "title": "OpenROAD · Detailed routing and pin access",
+      "url": "https://openroad.readthedocs.io/en/latest/main/openroad/drt/README.html"
+    },
+    {
+      "title": "OpenSTA · Timing graph, exceptions and delay checks",
+      "url": "https://github.com/The-OpenROAD-Project/OpenSTA/blob/master/README.md"
+    },
+    {
+      "title": "UCIe Consortium · Die-to-die interfaces and packaging",
+      "url": "https://www.uciexpress.org/specifications"
+    },
+    {
+      "title": "Google · Heterogeneous integration cost and yield modeling",
+      "url": "https://github.com/google/chiplets-cost-model"
+    },
+    {
+      "title": "OpenROAD · Flip-chip bump arrays and redistribution routing",
+      "url": "https://openroad.readthedocs.io/en/latest/main/openroad/pad/README.html"
+    },
+    {
+      "title": "OpenROAD · Chiplet world transforms",
+      "url": "https://openroad.readthedocs.io/en/latest/main/openroad/web/README.html"
+    },
+    {
+      "title": "TSMC · Interposer and redistribution technologies for CoWoS",
+      "url": "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm"
+    },
+    {
+      "title": "OpenROAD · Power grid sources and multi-die IR analysis",
+      "url": "https://openroad.readthedocs.io/en/latest/main/openroad/psm/README.html"
+    },
+    {
+      "title": "UT Austin · TSV keep-out zones and placement stress",
+      "url": "https://www.cerc.utexas.edu/utda/publications/iccad10b.pdf#page=1"
+    },
+    {
+      "title": "imec · Die-to-wafer hybrid bonding and overlay",
+      "url": "https://www.imec-int.com/en/press/imec-demonstrates-die-wafer-hybrid-bonding-cu-interconnect-pad-pitch-2mm"
+    },
+    {
+      "title": "EPFL · 3D-ICE thermal modeling of stacked ICs",
+      "url": "https://github.com/esl-epfl/3D-ICE"
+    },
+    {
+      "title": "MIT 6.004 · Transmission lines and communication channels",
+      "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c20/c20s1/"
+    },
+    {
+      "title": "Georgia Tech · Package impedance and power delivery",
+      "url": "https://epsilon.ece.gatech.edu/Members/Graduated_students/Dissertations/suzannehuh_phd.pdf#page=25"
+    },
+    {
+      "title": "IEEE 1838 · Test access for stacked ICs",
+      "url": "https://standards.ieee.org/ieee/1838/5073/"
+    },
+    {
+      "title": "TSMC · 3D integration technologies",
+      "url": "https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/3DFabric.htm"
+    },
+    {
+      "title": "Illinois ECE 329 · Transmission line bounce diagrams",
+      "url": "https://courses.grainger.illinois.edu/ece329/sp2021/Lecture_handouts/Lecture%2031%20handout.pdf#page=1"
+    },
+    {
+      "title": "Georgia Tech · Electrical modeling of through-silicon vias",
+      "url": "https://repository.gatech.edu/server/api/core/bitstreams/0bd349e1-bb3c-4ca9-836a-32097e455555/content#page=39"
+    },
+    {
+      "title": "UC Berkeley · Clock-driven planning and common path effects",
+      "url": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/Archive/EECS-2008-98.pdf#page=104"
+    },
+    {
+      "title": "Texas A&M · Forwarded clocks and jitter tracking",
+      "url": "https://people.engr.tamu.edu/spalermo/docs/rx_jitter_tracking_fwd_clk_ragab_jece_2011.pdf#page=2"
+    },
+    {
+      "title": "Materials · Microbump electromigration under current stress",
+      "url": "https://www.mdpi.com/1996-1944/16/3/1134"
+    },
+    {
+      "title": "OpenROAD · Antenna area checks",
+      "url": "https://openroad.readthedocs.io/en/latest/main/openroad/ant/README.html"
+    }
+  ],
+  "modules": [
+    {
+      "title": "Budget a macro channel for repeaters",
+      "lesson": "A floorplan channel can look generous while leaving too few contiguous sites for buffer banks. Start with facing macro edges, subtract hard placement halos, then align to the actual site lattice. Keep row fragments separate if a power corridor divides the usable area. Whole repeaters must fit within each fragment. Test the effect of moving a macro by one site before expanding the entire block.",
+      "evidence": "Teaching floorplan, x dimensions in µm\nSRAM_L right edge=100.0 with hard halo=2.1\nSRAM_R left edge=114.0 with hard halo=2.5\nPlacement grid x=0.4k for integral k. Rows span the full channel.\nHard power corridor excludes [105.6,107.2] in every row\nCells may touch a boundary. Round fragment starts up and ends down.\nRepeater width=4 sites. Six identical rows available.\nDemand=27 repeaters. Only SRAM_R may move in whole-site increments.",
+      "refs": [
+        0,
+        4,
+        1
+      ],
+      "tasks": [
+        {
+          "ask": "What continuous channel width remains after the two halos and before the power corridor, in µm?",
+          "answer": [
+            "9.4"
+          ],
+          "why": "The two halo boundaries are 102.1 and 111.5 µm. Their difference is 9.4 µm.",
+          "deliverable": "Draw the macro boundaries and distinguish the raw gap from the continuous placement gap."
+        },
+        {
+          "ask": "What is the first legal placement x coordinate in µm next to SRAM_L?",
+          "answer": [
+            "102.4"
+          ],
+          "why": "The first grid point at or above 102.1 is 0.4 × ceil(102.1/0.4) = 102.4 µm.",
+          "deliverable": "Compute the unused strip at both halo edges after aligning to the grid."
+        },
+        {
+          "ask": "How many whole placement sites remain to the right of the power corridor in one row?",
+          "answer": [
+            "10"
+          ],
+          "why": "The aligned right boundary is 111.2 µm. The fragment from 107.2 to 111.2 spans 4.0 µm, or ten sites.",
+          "deliverable": "Mark each legal repeater origin in the right fragment independent of other repeaters."
+        },
+        {
+          "ask": "How many repeaters fit across all six rows before a macro move?",
+          "answer": [
+            "24"
+          ],
+          "why": "The left fragment has eight sites and the right ten. Each fits two four-site cells, giving four per row and 24 overall.",
+          "deliverable": "Compare the realizable capacity with a calculation that incorrectly pools all unused sites."
+        },
+        {
+          "ask": "What minimum rightward move of SRAM_R in µm makes room for all 27 repeaters?",
+          "answer": [
+            "0.8"
+          ],
+          "why": "A third right-side repeater needs 12 sites, two more than available. Moving by 0.8 µm adds two sites in every row and raises capacity to 30.",
+          "deliverable": "Evaluate whether a different row count could meet demand without disturbing the macro boundary."
+        }
+      ]
+    },
+    {
+      "title": "Resolve a congested routing cut",
+      "lesson": "An aggregate track count can hide a layer-specific bottleneck. Derate each routing edge after subtracting fixed reservations, then honor restrictions that bind particular nets to a layer. Moving flexible nets may require new vias, so an apparently feasible reassignment must also pass a via-site budget. Keep the remaining overflow by layer to guide local pin moves and refine the global estimate with detailed routing.",
+      "evidence": "Illustrative cut across two horizontal routing layers\nLayer  raw tracks  reserved  retained fraction  demand\nM4        80          12          0.75           58\nM6        64           8          0.875          39\nCapacity=floor((raw−reserved)×retained fraction)\nOnly nine M4 nets may migrate to M6. Each uses one track there.\nEach migration costs two independent via sites, 12 sites free initially.\nAssume no other capacity or via constraints.",
+      "refs": [
+        1,
+        5
+      ],
+      "tasks": [
+        {
+          "ask": "What integer routing capacity remains on M4?",
+          "answer": [
+            "51"
+          ],
+          "why": "Subtracting 12 reservations leaves 68 tracks, of which 75% gives 51 usable tracks.",
+          "deliverable": "Add separate columns for fixed obstructions and modeled capacity reduction to a congestion ledger."
+        },
+        {
+          "ask": "How many tracks of total spare capacity exist across the cut before enforcing layer assignments?",
+          "answer": [
+            "3"
+          ],
+          "why": "M6 has 56 × 0.875 = 49 tracks. Total supply is 100 tracks against combined demand 97, leaving three.",
+          "deliverable": "Make a per-layer overflow map and show why positive aggregate headroom is insufficient."
+        },
+        {
+          "ask": "Ignoring via availability, how many migrations are required at minimum to clear M4?",
+          "answer": [
+            "7"
+          ],
+          "why": "M4 demand exceeds its 51-track capacity by seven. The nine flexible nets and ten spare M6 tracks can cover that deficit.",
+          "deliverable": "Choose migration candidates using a hypothetical timing priority and document the ranking rule."
+        },
+        {
+          "ask": "With the actual via sites, how many M4 tracks remain over capacity after the best reassignment?",
+          "answer": [
+            "1"
+          ],
+          "why": "Twelve sites support six migrations. M4 then carries 52 nets against capacity 51, leaving one track of overflow.",
+          "deliverable": "Sketch how a blocked via pair can invalidate an otherwise legal layer assignment."
+        },
+        {
+          "ask": "How many additional via sites are required to clear the cut with the minimum migrations?",
+          "answer": [
+            "2"
+          ],
+          "why": "Seven migrations require 14 sites. The available 12 leave a deficit of two sites.",
+          "deliverable": "Recompute both layer utilizations after the repair and specify a detailed-routing confirmation test."
+        }
+      ]
+    },
+    {
+      "title": "Balance skew across consecutive pipeline stages",
+      "lesson": "Clock tree synthesis changes launch and capture arrivals together across a pipeline. Delaying a middle register's clock gives an incoming setup path more time and takes time away from its outgoing setup path. Hold slack moves in the opposite direction. Use all four inequalities to bound the useful delay, then quantize the solution to available clock elements. Recheck the resulting arrivals under propagated clocks after routing.",
+      "evidence": "Synthetic propagated-clock slacks in ps for registers A → B → C\nInitial setup and hold on A→B = −11, 26\nInitial setup and hold on B→C = 24, −5\nOnly the B sink latency changes, by d ps\nUpdated A→B setup=−11+d and hold=26−d\nUpdated B→C setup=24−d and hold=−5+d\nTargets are ≥0 for each check. Legal d values are multiples of 4 ps.\nChoose the d maximizing the minimum of all four slacks.",
+      "refs": [
+        2,
+        6,
+        22
+      ],
+      "tasks": [
+        {
+          "ask": "Before quantization, what is the lowest feasible d in ps?",
+          "answer": [
+            "11"
+          ],
+          "why": "Incoming setup needs d ≥ 11 and outgoing hold needs d ≥ 5. The larger lower bound is 11 ps.",
+          "deliverable": "Identify the critical lower bound if the outgoing hold deficit increases to 15 ps."
+        },
+        {
+          "ask": "Which upper bound in ps is imposed by the tighter of the two checks that lose slack?",
+          "answer": [
+            "24"
+          ],
+          "why": "Incoming hold permits at most 26 ps while outgoing setup permits 24 ps. Both are satisfied through 24 ps.",
+          "deliverable": "Plot the two decreasing slack lines and mark where each crosses zero."
+        },
+        {
+          "ask": "How many discrete delay values satisfy all checks?",
+          "answer": [
+            "4"
+          ],
+          "why": "The multiples of four between 11 and 24 inclusive are 12, 16, 20 and 24 ps.",
+          "deliverable": "Build a discrete skew sweep containing all four updated checks for each delay."
+        },
+        {
+          "ask": "Which discrete d in ps maximizes the worst slack?",
+          "answer": [
+            "16"
+          ],
+          "why": "The minimum slacks for 12, 16, 20 and 24 ps are 1, 5, 4 and 0 ps respectively. The largest is at 16 ps.",
+          "deliverable": "Compare the best discrete delay with the intersection of the two limiting continuous slack lines."
+        },
+        {
+          "ask": "At that best setting, what is the B-to-C hold slack in ps?",
+          "answer": [
+            "11"
+          ],
+          "why": "The outgoing hold expression gives −5 + 16 = 11 ps once B launches later.",
+          "deliverable": "Add a fourth register fed by B and derive the extra bounds required before implementing this delay."
+        }
+      ]
+    },
+    {
+      "title": "Audit pessimism on a shared clock trunk",
+      "lesson": "Early and late clock analysis can assign inconsistent delays to a physical segment shared by launch and capture. When both paths use the same transition and the analysis policy permits it, common path pessimism removal credits that impossible difference once. Keep independent branch variation and explicit uncertainty in the calculation. Validate the common point on the actual clock tree, especially when a mux changes the active clock path.",
+      "evidence": "Teaching setup check, all quantities in ps\nSame clock transition, shared root-to-fork early=92 and late=116\nLaunch-only late branch=68. Capture-only early branch=44.\nMaximum data delay including clock-to-Q=427\nPeriod=480, setup=28 and independent uncertainty=12\nArrival=late shared+launch branch+data\nRequired=period+early shared+capture branch−setup−uncertainty\nRaw slack=required−arrival\nEligible shared credit=late shared−early shared, applied once to raw slack",
+      "refs": [
+        6,
+        22,
+        2
+      ],
+      "tasks": [
+        {
+          "ask": "What is the late data arrival time in ps?",
+          "answer": [
+            "611"
+          ],
+          "why": "The launch clock reaches its register at 116 + 68 = 184 ps. Adding 427 ps gives 611 ps.",
+          "deliverable": "Separate the common and exclusive arrival terms on a clock-and-data path diagram."
+        },
+        {
+          "ask": "What required arrival time in ps applies before the shared credit?",
+          "answer": [
+            "576"
+          ],
+          "why": "The closing edge occurs at 480 + 92 + 44 = 616 ps. Removing 28 ps setup and 12 ps uncertainty leaves 576 ps.",
+          "deliverable": "Reconcile required time with the capture edge using a signed line-item ledger."
+        },
+        {
+          "ask": "What is the raw setup slack in ps including its sign?",
+          "answer": [
+            "-35"
+          ],
+          "why": "The difference between the 576 ps requirement and 611 ps arrival is −35 ps.",
+          "deliverable": "Show which portion of the raw deficit comes solely from opposing derates on the shared trunk."
+        },
+        {
+          "ask": "What is the corrected setup slack in ps including its sign?",
+          "answer": [
+            "-11"
+          ],
+          "why": "The common delay difference is 116 − 92 = 24 ps. Crediting this once gives −35 + 24 = −11 ps.",
+          "deliverable": "Recompute slack by assigning the same nominal value to both shared segments as a cross-check."
+        },
+        {
+          "ask": "With the same branches and delays, what minimum period in ps gives zero corrected slack?",
+          "answer": [
+            "491"
+          ],
+          "why": "A period increase adds directly to setup slack. Recovering the residual 11 ps requires 480 + 11 = 491 ps.",
+          "deliverable": "Draft a review case where a clock mux moves the common point upstream and changes the eligible credit."
+        }
+      ]
+    },
+    {
+      "title": "Allocate a dual-rail boundary row",
+      "lesson": "A multivoltage boundary must accommodate both the logic policy and the physical resources needed to enforce it. Count distinct signals at the chosen insertion point, then classify each by source, destination and power state. A combined level shifter and isolation cell can reduce area, yet it still needs access to the specified supplies. Row fragmentation and missing secondary rails can constrain placement more tightly than total site count.",
+      "evidence": "Illustrative policy for a switchable 0.65 V island and always-on 0.85 V hub\n12 island-to-hub bits require shifting and isolation. Use combined cells.\n4 other island-to-hub bits need shifting only under the supplied policy.\n6 hub-to-island bits need down-shifting and no isolation.\nWidths in sites = combined 5, up-only 3, down-only 2\nAlternative split implementation per combined bit = up-only 3 + isolation 3\nAll shifters need dual rails, one cell per bit. Isolation-only can use hub rails.\nBoundary row has 100 sites. First 80 contiguous sites have dual rails.\nDual-rail region can be extended toward the right in blocks of 4 sites.",
+      "refs": [
+        3,
+        0,
+        12
+      ],
+      "tasks": [
+        {
+          "ask": "How many physical interface cells are needed using the combined implementation?",
+          "answer": [
+            "22"
+          ],
+          "why": "The three disjoint groups require 12 + 4 + 6 = 22 cells, each handling one bit.",
+          "deliverable": "Create a crossing inventory with columns for direction, voltage change, clamp and physical master."
+        },
+        {
+          "ask": "How many sites do the combined cells alone consume?",
+          "answer": [
+            "60"
+          ],
+          "why": "Each of the 12 qualifying bits uses one five-site cell, for 60 sites.",
+          "deliverable": "Draw a legal contiguous bank of the combined cells and identify each required supply connection."
+        },
+        {
+          "ask": "How many total row sites are saved by combining shift and isolation on the 12 affected bits?",
+          "answer": [
+            "12"
+          ],
+          "why": "A split pair costs six sites and a combined cell costs five. Saving one per bit frees 12 sites.",
+          "deliverable": "Compare the total area of the two implementations and record how many isolation-only sites could leave the dual-rail region."
+        },
+        {
+          "ask": "What is the initial shortage of dual-rail sites for the combined implementation?",
+          "answer": [
+            "4"
+          ],
+          "why": "The three cell groups demand 60 + 4 × 3 + 6 × 2 = 84 dual-rail sites. Only 80 exist.",
+          "deliverable": "Show a legal packing after extension and annotate the transition to the single-supply portion."
+        },
+        {
+          "ask": "After the minimum permitted rail extension, how many single-supply sites remain?",
+          "answer": [
+            "16"
+          ],
+          "why": "One four-site extension gives 84 dual-rail sites out of 100. The other 16 remain single-supply.",
+          "deliverable": "Define connectivity and power-state checks for the newly extended secondary rail."
+        }
+      ]
+    },
+    {
+      "title": "Choose a setup ECO across multiple views",
+      "lesson": "A late engineering change order can improve one failing path while weakening another through shared drivers, altered slew or displaced routing. Score each candidate against the same full scenario vector, including the fastest hold corner and an independently constrained test mode. Eliminate physically impossible edits before ranking timing. Treat local sensitivity estimates as a shortlist and repeat extraction, equivalence and timing analysis on the implemented change.",
+      "evidence": "Synthetic ECO matrix, all slack values and deltas in ps\nView order = slow setup, fast hold, scan setup\nInitial slacks = −18, 12, 7\nECO   delta vector        free sites used    added tracks\nA     +24, −15, −1              1                0\nB     +21,  −8, −3              2                1\nC     +28,  −7, −2              3                2\nD     +19,  −4, −8              1                1\nAvailable resources = 3 sites and 1 track. Apply exactly one ECO.\nUpdated slack = initial + delta. Each slack must be ≥0.",
+      "refs": [
+        4,
+        6,
+        1
+      ],
+      "tasks": [
+        {
+          "ask": "What is the fast hold slack in ps after ECO A? Include its sign.",
+          "answer": [
+            "-3"
+          ],
+          "why": "A consumes 15 ps from the available 12 ps, creating a −3 ps hold failure.",
+          "deliverable": "Record the hold cost per picosecond of setup improvement for A and B."
+        },
+        {
+          "ask": "Which ECO passes all timing views but violates routing capacity? Enter the ID.",
+          "answer": [
+            "C"
+          ],
+          "why": "C produces 10, 5 and 5 ps of slack. Its two added tracks exceed the one available track.",
+          "deliverable": "Identify a local route change that might free a track and list which views must then be re-extracted."
+        },
+        {
+          "ask": "What signed scan setup slack in ps rejects D despite its functional setup gain?",
+          "answer": [
+            "-1"
+          ],
+          "why": "The scan view starts at 7 ps. A loss of 8 ps gives −1 ps.",
+          "deliverable": "Write a scenario regression that would catch a functional timing improvement hiding test-mode degradation."
+        },
+        {
+          "ask": "Which ID meets the timing and physical requirements simultaneously?",
+          "answer": [
+            "B"
+          ],
+          "why": "B leaves slacks of 3, 4 and 4 ps while consuming two sites and one track. Each alternative fails at least one check.",
+          "deliverable": "Prepare an implementation checklist that includes neighboring nets affected by the B edit."
+        },
+        {
+          "ask": "How much uniform additional slack loss in ps can the accepted ECO tolerate before any view becomes negative?",
+          "answer": [
+            "3"
+          ],
+          "why": "The smallest remaining margin is 3 ps on slow setup. A uniform loss of 3 ps still meets the zero-slack target.",
+          "deliverable": "Allocate separate extraction and uncertainty allowances inside the remaining limiting budget."
+        }
+      ]
+    },
+    {
+      "title": "Qualify a jumper against an antenna limit",
+      "lesson": "An antenna check evaluates conducting material connected to a vulnerable gate during fabrication. A layer jumper can defer the connection of a long wire section until a later processing step. The final net remains continuous, so its delay and via count still matter. For this exercise use the simplified exposed-area rule supplied below. A production review also checks cumulative exposure, sidewalls and the applicable diffusion credits from the process deck.",
+      "evidence": "Teaching early-stage rule, all dimensions in µm\nGate area=0.040 µm². Limit=150 for exposed wire area / gate area\nM3 width=0.12 and initial connected length=78\nJumper J1 leaves 51 on the gate side, adds 2 vias\nJumper J2 leaves 46 on the gate side, adds 4 vias\nOnly the gate-side M3 area counts at this step. Area=width×length.\nBoth options pass later-stage checks in this example.\nEach added via costs 1.5 ps and original setup slack=8 ps.",
+      "refs": [
+        25,
+        1,
+        4
+      ],
+      "tasks": [
+        {
+          "ask": "What is the original dimensionless exposed-area ratio?",
+          "answer": [
+            "234"
+          ],
+          "why": "The exposed metal area is 0.12 × 78 = 9.36 µm². Dividing by 0.040 µm² gives 234.",
+          "deliverable": "Mark the fabrication step and conductor subset responsible for the original violation."
+        },
+        {
+          "ask": "What is the maximum gate-side M3 length in µm allowed at this stage?",
+          "answer": [
+            "50"
+          ],
+          "why": "The allowable area is 150 × 0.040 = 6 µm². Dividing by the 0.12 µm width gives 50 µm.",
+          "deliverable": "Derive the allowed-length expression as a function of gate area for a second receiver size."
+        },
+        {
+          "ask": "By how many ratio units does J1 still exceed the limit?",
+          "answer": [
+            "3"
+          ],
+          "why": "J1 produces 51 × 0.12 / 0.040 = 153, which exceeds 150 by three units.",
+          "deliverable": "Calculate the smallest gate-side shortening needed to salvage J1 under this rule."
+        },
+        {
+          "ask": "What is the early-stage antenna ratio after J2?",
+          "answer": [
+            "138"
+          ],
+          "why": "Only 46 µm remains connected at that stage, giving 46 × 0.12 / 0.040 = 138.",
+          "deliverable": "Draw a layer sequence showing when the deferred conductor rejoins the gate-side wire."
+        },
+        {
+          "ask": "What setup slack in ps remains for the qualifying jumper?",
+          "answer": [
+            "2"
+          ],
+          "why": "J2 consumes 4 × 1.5 = 6 ps of the 8 ps slack, leaving 2 ps.",
+          "deliverable": "Define a post-route comparison that checks the repaired net for via reliability, timing and cumulative antenna exposure."
+        }
+      ]
+    },
+    {
+      "title": "Close a coupled victim after detailed routing",
+      "lesson": "Routing closure should track the identity and overlap of aggressors alongside geometric violations. A long parallel segment matters differently when the switching windows overlap. Use the supplied screening model to estimate the cost of opposite transitions, compare a spacing repair with a shield, then budget the detour each edit introduces. Detailed extraction and waveform-aware analysis remain essential because the simple screening model omits driver and waveform interactions.",
+      "evidence": "Teaching victim V, base setup slack before listed penalties=22 ps\nAggressor   parallel µm   coupling fF/µm   switching relation\nA              120           0.08           opposite, overlaps\nB               75           0.06           quiet\nC               60           0.05           opposite, overlaps\nPenalty=1.0 ps/fF × sum(length × coupling × factor)\nFactor=2 for overlapping opposite edges and 1 for quiet\nSpacing S halves only A coupling and adds 3 ps route delay\nShield H replaces A with 5 fF quiet capacitance and adds 6 ps route delay\nEdits are mutually exclusive. Residual slack=base−penalty−route delay.",
+      "refs": [
+        5,
+        6,
+        1
+      ],
+      "tasks": [
+        {
+          "ask": "What raw coupling capacitance in fF does A contribute before switching factors?",
+          "answer": [
+            "9.6"
+          ],
+          "why": "The original overlap is 120 µm at 0.08 fF/µm, giving 9.6 fF.",
+          "deliverable": "Prepare a segment-level coupling report that keeps geometric and effective capacitance separate."
+        },
+        {
+          "ask": "What is the original total screening penalty in ps?",
+          "answer": [
+            "29.7"
+          ],
+          "why": "A contributes 19.2 ps, B contributes 4.5 ps and C contributes 6 ps. Their sum is 29.7 ps.",
+          "deliverable": "Identify the aggressor that deserves the first timing-window review and explain the ranking."
+        },
+        {
+          "ask": "What is the signed setup slack in ps after spacing edit S?",
+          "answer": [
+            "-1.1"
+          ],
+          "why": "Halving A brings its penalty to 9.6 ps. Slack is 22 − 9.6 − 4.5 − 6 − 3 = −1.1 ps.",
+          "deliverable": "Find the largest route delay S could add while still meeting setup."
+        },
+        {
+          "ask": "What signed setup slack in ps remains after shield H?",
+          "answer": [
+            "0.5",
+            "+0.5"
+          ],
+          "why": "The quiet shield adds 5 ps. Subtracting it, B, C and the detour gives 22 − 5 − 4.5 − 6 − 6 = 0.5 ps.",
+          "deliverable": "Document the supply connection and extraction checks that make a shield behave as a quiet conductor."
+        },
+        {
+          "ask": "If C becomes quiet while H stays in place, how much additional slack in ps is recovered?",
+          "answer": [
+            "3"
+          ],
+          "why": "C has 3 fF of raw coupling. Reducing its factor from two to one saves 3 ps.",
+          "deliverable": "Build a two-scenario timing table showing why a quiet-aggressor result alone cannot close the overlapping case."
+        }
+      ]
+    },
+    {
+      "title": "Size a chiplet link with lane repair",
+      "lesson": "Convert the workload into a sustained payload rate for each direction separately. For a binary link, the transfer rate times the active lane count gives the raw bit rate. Protocol overhead reduces the useful fraction, and spare lanes occupy physical resources without carrying normal traffic. Keep lane repair local to its assigned group when assessing faults. The exercise uses a hypothetical interface with its own grouping rules.",
+      "evidence": "Illustrative die-to-die link, one direction\nRequired payload=110 GB/s, decimal units, 8 bits per byte\nBinary signaling at 16 GT/s per active lane, 1 bit per transfer\nEach group has 16 active lanes plus 2 spare lanes\nPayload efficiency=90% of transmitted bits, even in degraded mode\nEach defective active lane consumes a spare within its own group\nRemaining unrepaired lanes are disabled individually\nFour-group fault counts on active lanes = 0, 1, 3, 0. All spares are good.",
+      "refs": [
+        7,
+        19,
+        9
+      ],
+      "tasks": [
+        {
+          "ask": "What payload rate in GB/s does one intact group provide?",
+          "answer": [
+            "28.8"
+          ],
+          "why": "The 16 active lanes provide 16 × 16 = 256 Gb/s raw. Applying 90% efficiency and dividing by eight gives 28.8 GB/s.",
+          "deliverable": "Separate the raw, encoding and usable payload terms in a one-direction bandwidth ledger."
+        },
+        {
+          "ask": "How many intact groups are needed at minimum for this workload?",
+          "answer": [
+            "4"
+          ],
+          "why": "The demand divided by group capacity is 110/28.8 = 3.8194. The provisioned group count must round up to four.",
+          "deliverable": "Extend the sizing calculation to a reverse direction with independently specified traffic."
+        },
+        {
+          "ask": "How many physical data and spare lanes does that minimum configuration occupy in one direction?",
+          "answer": [
+            "72"
+          ],
+          "why": "Each group occupies 18 physical lanes. Four groups take 72 lane positions including eight spares.",
+          "deliverable": "Prepare a bump-allocation list with data, spare, clock and control resources shown separately."
+        },
+        {
+          "ask": "How many active lanes remain unavailable after local repair of the listed fault pattern?",
+          "answer": [
+            "1"
+          ],
+          "why": "One spare covers the single fault in group two. Only two of the three faults in group three can use local spares, leaving one disabled.",
+          "deliverable": "Compare two four-fault patterns that produce different payload rates under group-local repair."
+        },
+        {
+          "ask": "What sustained payload headroom in GB/s remains after those faults?",
+          "answer": [
+            "3.4"
+          ],
+          "why": "The 63 usable lanes deliver 63 × 16 × 0.9 / 8 = 113.4 GB/s. Subtracting 110 leaves 3.4 GB/s.",
+          "deliverable": "Find the first unrepaired lane count that would put the application below its bandwidth target."
+        }
+      ]
+    },
+    {
+      "title": "Estimate screened-die assembly yield",
+      "lesson": "A screened die can still carry an undetected defect. Separate the probability of passing incoming test from the conditional probability that a passing die is functional. With an inventory of screened parts, those conditional probabilities and assembly yield determine outgoing success. Incoming screening yield still affects procurement volume. The simple independence assumption below is useful for sensitivity studies but can miss wafer-level and shared process correlations.",
+      "evidence": "Synthetic 2.5D assembly, two compute dice C and one I/O die I\nIncoming pass fractions C=0.80 and I=0.90\nProbability functional given pass C=0.98 and I=0.99\nAssembly survival=0.96, independent of die status\nA package succeeds only if all three dice function and assembly survives\nScreened die cost C=40 credits each and I=20 credits\nAssembly cost=20 credits per attempt, no salvage, unlimited screened inventory\nGood-unit cost=attempt cost / success probability. Use unrounded intermediates.",
+      "refs": [
+        8,
+        18,
+        19
+      ],
+      "tasks": [
+        {
+          "ask": "In the long-run average how many raw compute dice must be screened per assembly attempt?",
+          "answer": [
+            "2.5"
+          ],
+          "why": "Two passing C dice are needed. At a pass fraction of 0.80, the expected raw requirement is 2/0.80 = 2.5 dice.",
+          "deliverable": "Estimate screening volume by die type for 1000 assembly attempts."
+        },
+        {
+          "ask": "What percentage of screened compute pairs contain two functional dice? Give two decimals.",
+          "answer": [
+            "96.04"
+          ],
+          "why": "The independent conditional probabilities multiply to 0.98² = 0.9604, or 96.04%.",
+          "deliverable": "Quantify how the result changes if a third screened compute die joins the package."
+        },
+        {
+          "ask": "What is the complete package success probability in percent to three decimals?",
+          "answer": [
+            "91.276"
+          ],
+          "why": "The success probability is 0.98² × 0.99 × 0.96 = 0.91276416, or 91.276416%.",
+          "deliverable": "Build a loss tree separating residual compute, I/O and assembly defects without double counting."
+        },
+        {
+          "ask": "What is the expected cost per good package in credits to two decimals?",
+          "answer": [
+            "131.47"
+          ],
+          "why": "The attempt costs 2 × 40 + 20 + 20 = 120 credits. Dividing by 0.91276416 gives about 131.47 credits per good package.",
+          "deliverable": "Calculate the cost sensitivity to one extra credit of assembly cost per attempt."
+        },
+        {
+          "ask": "If compute screening became perfect among accepted dice, what maximum package success percentage would remain with I and assembly unchanged? Give two decimals.",
+          "answer": [
+            "95.04"
+          ],
+          "why": "The compute factor becomes one, leaving 0.99 × 0.96 = 0.9504. Residual I/O defects and assembly loss still apply.",
+          "deliverable": "Set a break-even price for improved compute screening using the original expected good-unit cost."
+        }
+      ]
+    },
+    {
+      "title": "Transform a face-down die into assembly coordinates",
+      "lesson": "Die maps may use a local face-up view while an interposer map uses a package top view. Record the origin, units, mirror and rotation order before matching coordinates. A mirror reverses handedness, so swapping it with a rotation can change lane order. Validate the transform with two identifiable pads and compare the resulting positions to the intended receiver pads before investigating physical overlay errors.",
+      "evidence": "Teaching map in µm. Die width W=800 and height H=500.\nLocal origin is lower left in the face-up view.\nFirst mirror horizontally, giving u=W−x and v=y.\nThen rotate 90° counterclockwise into a positive box, giving p=H−v and q=u.\nTranslate by (2000,3000) so global X=2000+p and Y=3000+q.\nLocal pads TX0=(140,70), TX1=(220,70), CLK=(180,110)\nInterposer targets RX0=(2430,3660), RX1=(2430,3582), CK=(2390,3620)\nPair TX0→RX0, TX1→RX1, CLK→CK. Allowed error ≤1 µm on each axis.",
+      "refs": [
+        9,
+        10,
+        19
+      ],
+      "tasks": [
+        {
+          "ask": "What is the global width in µm of the transformed bounding box?",
+          "answer": [
+            "500"
+          ],
+          "why": "The quarter turn puts the original height on the global X axis, so the box spans 500 µm.",
+          "deliverable": "List the four transformed die corners and check their bounding box."
+        },
+        {
+          "ask": "What global X in µm does TX0 reach after the complete transform?",
+          "answer": [
+            "2430"
+          ],
+          "why": "TX0 has v=70. Its rotated coordinate is p=500 − 70 = 430, giving X=2430 µm.",
+          "deliverable": "Show the mirror, rotation and translation as separate rows in a pad-coordinate ledger."
+        },
+        {
+          "ask": "What signed change in global Y in µm occurs from TX0 to TX1?",
+          "answer": [
+            "-80"
+          ],
+          "why": "Global Y is 3800 − x. Increasing local x from 140 to 220 moves Y from 3660 down to 3580 µm.",
+          "deliverable": "Add a lane-order arrow to the assembly view and identify how an omitted mirror would reverse it."
+        },
+        {
+          "ask": "Which transmitting pad fails the stated overlay screen? Give its local name.",
+          "answer": [
+            "TX1"
+          ],
+          "why": "TX1 maps to (2430,3580), two µm below RX1. TX0 and CLK land exactly on their targets.",
+          "deliverable": "Compute a signed overlay residual for every pair and separate systematic offsets from isolated discrepancies."
+        },
+        {
+          "ask": "What local x coordinate in µm would place TX1 exactly on the existing RX1 target with its y unchanged?",
+          "answer": [
+            "218"
+          ],
+          "why": "Inverting Y=3800−x at Y=3582 gives x=218 µm. The unchanged local y preserves X.",
+          "deliverable": "Write the inverse two-axis transform and test it against the clock pad as an independent anchor."
+        }
+      ]
+    },
+    {
+      "title": "Plan interposer redistribution escape",
+      "lesson": "A 2.5D interposer routes chiplet signals laterally through redistribution layers. Estimate escape capacity from the clearance between pad keepouts, accounting for signal width, spacing and any tracks reserved for returns. Each routing layer must support the desired direction and have reachable vias. The geometric upper bound can exceed usable capacity once transition sites, bus order and differential-pair restrictions enter the design.",
+      "evidence": "Illustrative 2.5D redistribution plan, dimensions in µm\nPad pitch=48. Each opposing pad has keepout radius=12 from its center.\nAvailable gap G=pitch−2×radius. Additional edge clearance e=2 per side.\nTrace width w=2 and spacing s=2\nn traces fit if n×w+(n−1)×s+2e ≤ G\nTwo horizontal redistribution layers, each with six independent gaps\nReserve one of the fitted traces in every gap on each layer for return\nRequired signal count=45. One transition site per signal, 42 sites available.",
+      "refs": [
+        9,
+        11,
+        19
+      ],
+      "tasks": [
+        {
+          "ask": "What is the clear gap G in µm between adjacent pad keepouts?",
+          "answer": [
+            "24"
+          ],
+          "why": "Two 12 µm keepout radii consume 24 µm of the 48 µm pitch, leaving 24 µm.",
+          "deliverable": "Sketch one pad-to-pad gap with keepout and extra trace-edge clearances shown separately."
+        },
+        {
+          "ask": "How many traces including the return fit in a single gap on one layer?",
+          "answer": [
+            "5"
+          ],
+          "why": "The width expression becomes 4n + 2 ≤ 24. Five traces occupy 22 µm and six would need 26 µm.",
+          "deliverable": "Identify the spare geometric margin after centering the maximum-width trace bundle."
+        },
+        {
+          "ask": "What is the aggregate signal-track capacity after all return reservations?",
+          "answer": [
+            "48"
+          ],
+          "why": "Each gap offers five traces minus one return. Four signals × six gaps × two layers gives 48 signal positions.",
+          "deliverable": "Produce a layer allocation for the 45 signals that preserves every reserved return path."
+        },
+        {
+          "ask": "How many additional transition sites are required to connect all requested signals?",
+          "answer": [
+            "3"
+          ],
+          "why": "Although 48 signal positions fit, 45 signals each need one transition and only 42 sites are present. Three more are needed.",
+          "deliverable": "Design a via-access audit that verifies the new sites are reachable from the intended pad rows."
+        },
+        {
+          "ask": "Keeping all other dimensions fixed, what minimum pad pitch in µm would fit six traces per gap including the return?",
+          "answer": [
+            "50"
+          ],
+          "why": "Six widths, five spaces and two edge margins total 12 + 10 + 4 = 26 µm. Adding the two radii gives a 50 µm pitch.",
+          "deliverable": "Compare the resulting die-edge span of a 40-pad row with the original pitch."
+        }
+      ]
+    },
+    {
+      "title": "Derate a microbump power array",
+      "lesson": "A power microbump array must tolerate both unequal current sharing and the loss of individual joints. Use a worst-joint multiplier to screen current and a separate parallel-resistance estimate for the mean rail drop. Include supply and return paths in the voltage budget. Local current density, temperature and joint construction require further reliability analysis. The current limit below is a design assumption for this exercise.",
+      "evidence": "Synthetic chiplet rail, load=3.6 A at steady state\n24 supply bumps, 24 return bumps, resistance per working joint=12 mΩ\nFault case removes 2 supply bumps and no returns\nPeak supply current per joint = 1.25 × load / working supply count\nScreen limit=200 mA per supply joint, 1000 mA/A\nMean bank resistance = joint resistance / working count\nLoop drop in mV = load in A × sum of supply and return bank mΩ\nNew design must tolerate two failed supply joints at the same peak factor.",
+      "refs": [
+        24,
+        12,
+        9
+      ],
+      "tasks": [
+        {
+          "ask": "What is the healthy average supply current per bump in mA?",
+          "answer": [
+            "150"
+          ],
+          "why": "The healthy load divides to 3.6/24 = 0.15 A, or 150 mA per supply bump.",
+          "deliverable": "Compare healthy average and estimated peak joint currents on a normalized array diagram."
+        },
+        {
+          "ask": "What is the estimated peak supply joint current in mA after the two failures? Round to two decimals.",
+          "answer": [
+            "204.55"
+          ],
+          "why": "There are 22 working supply joints. The estimated peak is 1.25 × 3600/22 = 204.545 mA.",
+          "deliverable": "Map the two missing joints on a supply grid and identify which neighboring joints need detailed current extraction."
+        },
+        {
+          "ask": "How many supply bumps must be installed at minimum to tolerate the two specified failures?",
+          "answer": [
+            "25"
+          ],
+          "why": "The working count must reach ceil(1.25 × 3600/200) = 23. Installing 25 leaves 23 after two opens.",
+          "deliverable": "Derive a closed-form bump-count rule for an arbitrary number of assumed opens."
+        },
+        {
+          "ask": "For the original fault case, what is the mean supply-plus-return drop in mV to three decimals?",
+          "answer": [
+            "3.764"
+          ],
+          "why": "The loop resistance is 12/22 + 12/24 mΩ. Multiplying by 3.6 A gives 3.763636 mV.",
+          "deliverable": "Break the loop drop into supply loss and ground rise, then identify the contribution of each failed joint."
+        },
+        {
+          "ask": "With 22 working supply joints, what maximum total load in A satisfies the peak screen?",
+          "answer": [
+            "3.52"
+          ],
+          "why": "Solving 1.25 × I/22 ≤ 0.2 A gives I ≤ 3.52 A.",
+          "deliverable": "Draft a degraded-mode current cap and state which additional thermal measurements would validate it."
+        }
+      ]
+    },
+    {
+      "title": "Co-design TSV resistance and placement keepout",
+      "lesson": "A through-silicon via provides vertical conduction at the expense of routing and device area. A larger copper cross section reduces ideal resistance, while the surrounding stress exclusion can consume more placement area. Compute conductor resistance and geometric exclusion independently, then combine them to compare options. The circular keepout model here approximates a layout policy. Actual stress effects also depend on position, orientation, materials and neighboring vias.",
+      "evidence": "Synthetic 3D stack via with circular conductor\nCopper radius r=2 µm, height h=50 µm, resistivity ρ=0.018 Ω·µm\nCore R=ρh/(πr²) in Ω. Use π=3.14159265.\nTwo contacts add 6 mΩ each. 1000 mΩ=1 Ω.\nForbidden device-center distance from via axis < r+4 µm\nArray pitch=20 µm on a square lattice. One circular exclusion per pitch square.\nArea fraction=π(r+4)² / pitch². No overlap at either candidate radius.\nAlternative radius=3 µm. Height, contacts and keepout extension stay fixed.",
+      "refs": [
+        13,
+        21,
+        19
+      ],
+      "tasks": [
+        {
+          "ask": "What is the original copper core resistance in mΩ to two decimals?",
+          "answer": [
+            "71.62"
+          ],
+          "why": "The conductor has 4π µm² of area. Its resistance is 1000 × 0.018 × 50/(4π) = 71.62 mΩ.",
+          "deliverable": "Create a via model that keeps bulk conductor and both contact resistances as separate elements."
+        },
+        {
+          "ask": "What is the complete original vertical path resistance in mΩ to two decimals?",
+          "answer": [
+            "83.62"
+          ],
+          "why": "The two contacts add 12 mΩ to the unrounded core resistance, giving 83.62 mΩ.",
+          "deliverable": "Estimate the contact share of the total resistance and how it changes for a larger radius."
+        },
+        {
+          "ask": "What minimum center-to-axis distance in µm permits a device next to the original via?",
+          "answer": [
+            "6"
+          ],
+          "why": "The policy excludes distances less than 2 + 4 = 6 µm and allows the boundary.",
+          "deliverable": "Mark legal and excluded device centers along a radial line at one-micrometer intervals."
+        },
+        {
+          "ask": "What percentage of an original pitch square is excluded? Round to two decimals.",
+          "answer": [
+            "28.27"
+          ],
+          "why": "The excluded disk occupies 36π µm² of the 400 µm² square, or 28.2743%.",
+          "deliverable": "Estimate total excluded area for a ten-by-ten array and list any edge assumptions."
+        },
+        {
+          "ask": "By how many percentage points does the area exclusion grow when the alternative radius is used? Round to two decimals.",
+          "answer": [
+            "10.21"
+          ],
+          "why": "The exclusion radius grows from six to seven µm. The added fraction is 100 × π × (49 − 36)/400 = 10.21 percentage points.",
+          "deliverable": "Plot total via resistance against excluded area for both radii and a third candidate between them."
+        }
+      ]
+    },
+    {
+      "title": "Screen hybrid bond overlay and overlap",
+      "lesson": "Hybrid bonding brings dielectric surfaces and embedded metal pads into direct contact. At fine pitch, overlay error can reduce the common metal area or bring a pad too close to the neighboring net. Screen both conditions with a signed displacement vector. Because orientation errors and local distortion vary across a die, sample several locations. Geometric acceptance alone leaves bond quality, contamination and electrical continuity to further verification.",
+      "evidence": "Illustrative equal square copper pads on opposing tiers\nSide a=1.20 µm and pitch P=2.00 µm, axes aligned\nCommon area=max(0,a−abs(dx)) × max(0,a−abs(dy))\nOverlap fraction=common area/a², minimum=70%\nMinimum projected gap to either axial neighbor=P−a−max(abs(dx),abs(dy))\nAllowed projected gap ≥0.45 µm, both tests required\nOverlay A=(+0.18,−0.12), B=(−0.36,+0.00), C=(+0.24,+0.24) in µm\nTreat contact footprints as ideal squares with no edge rounding.",
+      "refs": [
+        14,
+        19
+      ],
+      "tasks": [
+        {
+          "ask": "What common metal area in µm² does pad pair A retain? Give four decimal places.",
+          "answer": [
+            "1.1016"
+          ],
+          "why": "The retained widths are 1.20 − 0.18 = 1.02 and 1.20 − 0.12 = 1.08 µm. Their product is 1.1016 µm².",
+          "deliverable": "Draw the overlap rectangle for A and label the signed displacement vector."
+        },
+        {
+          "ask": "What percentage overlap does B retain? Enter a percent number.",
+          "answer": [
+            "70"
+          ],
+          "why": "Pair B retains (1.20 − 0.36) × 1.20 = 1.008 µm². Relative to 1.44 µm² this is exactly 70%.",
+          "deliverable": "Document a boundary test confirming that equality is accepted for the overlap criterion."
+        },
+        {
+          "ask": "How far below the projected gap requirement is B in µm?",
+          "answer": [
+            "0.01"
+          ],
+          "why": "The gap is 2.00 − 1.20 − 0.36 = 0.44 µm. The minimum is 0.45 µm, so the deficit is 0.01 µm.",
+          "deliverable": "Find the largest allowable pure x displacement when both criteria apply."
+        },
+        {
+          "ask": "Which pair fails the area requirement while still passing projected spacing? Give its ID.",
+          "answer": [
+            "C"
+          ],
+          "why": "C retains 0.96²/1.20² = 64% overlap, while its projected gap is 0.56 µm. A passes both tests and B passes area.",
+          "deliverable": "Prepare a two-axis pass map and mark the distinct failure mechanisms of B and C."
+        },
+        {
+          "ask": "For equal positive dx and dy, what is the maximum displacement per axis in µm satisfying both tests? Round to four decimals.",
+          "answer": [
+            "0.196"
+          ],
+          "why": "Area requires (1.2 − d)² ≥ 0.70 × 1.2², giving d ≤ 1.2 × (1 − √0.70) = 0.196008 µm. Spacing allows 0.35 µm, so area governs.",
+          "deliverable": "Compare the diagonal overlay tolerance with the single-axis tolerance and explain the difference geometrically."
+        }
+      ]
+    },
+    {
+      "title": "Solve a stacked-die thermal network",
+      "lesson": "A buried die can heat an upper tier even when the upper workload stays constant. In a one-dimensional steady-state thermal network, the heat carried by each resistance is the sum of powers below that point on the path to the cooler. Compute the shared temperature rise first, then the extra drop across the die-to-die interface. Use a spatial thermal model to check hotspots and spreading before setting operating limits.",
+      "evidence": "Teaching two-tier stack, all heat exits through the top cooler\nCoolant=35 °C, top-tier power Pt=18 W, bottom-tier power Pb=32 W\nTop to coolant thermal resistance Rt=0.60 K/W\nBottom to top interface Rb=0.75 K/W\nTop temperature Tt=35+(Pt+Pb)×Rt\nBottom temperature Tb=Tt+Pb×Rb. Temperature rises in K equal rises in °C.\nBottom operating limit=95 °C. Resistances and top power fixed unless stated.\nAlternative interface reduces Rb to 0.50 K/W.",
+      "refs": [
+        15,
+        19
+      ],
+      "tasks": [
+        {
+          "ask": "How many watts flow through the top-to-coolant path in the initial configuration?",
+          "answer": [
+            "50"
+          ],
+          "why": "Both tiers discharge through the same path, carrying 18 + 32 = 50 W.",
+          "deliverable": "Draw a thermal circuit with both power injections and an arrow for each segment's heat flow."
+        },
+        {
+          "ask": "What is the original top-tier temperature in °C?",
+          "answer": [
+            "65"
+          ],
+          "why": "The shared path raises the temperature by 50 × 0.60 = 30 K above 35 °C, giving 65 °C.",
+          "deliverable": "Check the units and boundary condition of each term in the shared temperature rise."
+        },
+        {
+          "ask": "What temperature margin in °C remains at the bottom tier initially?",
+          "answer": [
+            "6"
+          ],
+          "why": "The interface adds 32 × 0.75 = 24 K, so the bottom reaches 89 °C. The margin to 95 °C is 6 °C.",
+          "deliverable": "Map the inferred tier temperatures onto a stack cross section and flag where a lateral hotspot could matter."
+        },
+        {
+          "ask": "What maximum bottom power in W keeps the original stack at the limit? Round to two decimals.",
+          "answer": [
+            "36.44"
+          ],
+          "why": "The inequality is 35 + 18 × 0.60 + Pb × (0.60 + 0.75) ≤ 95. Solving gives Pb ≤ 49.2/1.35 = 36.44 W.",
+          "deliverable": "Derive a power-sharing envelope for the two tiers with the same bottom temperature limit."
+        },
+        {
+          "ask": "At the original workloads, how much does the alternative interface lower the bottom temperature in °C?",
+          "answer": [
+            "8"
+          ],
+          "why": "Only the interface term changes. The reduction is 32 × (0.75 − 0.50) = 8 K, also 8 °C.",
+          "deliverable": "Specify a transient workload test that could distinguish a steady-state interface gain from thermal capacitance effects."
+        }
+      ]
+    },
+    {
+      "title": "Trace reflections across a package channel",
+      "lesson": "For a fast edge on a long package trace, the receiver initially sees the incident wave and its local reflection. A source mismatch sends part of that reflected wave back to the load. Use a bounce diagram to keep the signed increments and arrival times separate. A source termination can suppress subsequent reflections, although changing the launch amplitude also changes the voltage first seen at the receiver.",
+      "evidence": "Ideal lossless interposer trace, 12 mm, flight delay=6 ps/mm\nSource step Vs=0.9 V, source resistance Rs=25 Ω\nCharacteristic impedance Z0=50 Ω, load resistance RL=100 Ω\nInitial forward wave F=Vs×Z0/(Rs+Z0)\nReflection coefficient at resistance R is Γ=(R−Z0)/(R+Z0)\nEach forward increment f changes the load by f×(1+ΓL)\nSuccessive forward increments obey f_next=f×ΓL×ΓS\nLaunch at t=0. Each traversal takes one flight delay. Initial line voltage=0.",
+      "refs": [
+        16,
+        20,
+        11
+      ],
+      "tasks": [
+        {
+          "ask": "What is the first forward voltage step in V launched onto the trace?",
+          "answer": [
+            "0.6"
+          ],
+          "why": "The source sees 50 Ω at launch, giving 0.9 × 50/(25 + 50) = 0.6 V.",
+          "deliverable": "Sketch the launch network and label the voltage before any reflection returns."
+        },
+        {
+          "ask": "What load voltage in V appears at the first arrival?",
+          "answer": [
+            "0.8"
+          ],
+          "why": "The load reflection coefficient is (100 − 50)/(100 + 50) = 1/3. The first load step is 0.6 × 4/3 = 0.8 V.",
+          "deliverable": "Mark incident and reflected components separately on a receiver voltage diagram."
+        },
+        {
+          "ask": "At what time in ps does the first source-reflected correction reach the load?",
+          "answer": [
+            "216"
+          ],
+          "why": "One flight takes 12 × 6 = 72 ps. The wave crosses to the load, returns to the source and travels to the load again, totaling 216 ps.",
+          "deliverable": "Draw a time-distance diagram through the fifth traversal and label all reflection events."
+        },
+        {
+          "ask": "What is the cumulative load voltage in V immediately after that correction? Round to four decimals.",
+          "answer": [
+            "0.7111"
+          ],
+          "why": "The source coefficient is −1/3. The next forward increment is 0.6 × (1/3) × (−1/3) V, giving a load correction of −0.088889 V and a total of 0.7111 V.",
+          "deliverable": "Check convergence of the first three receiver levels against the DC voltage divider."
+        },
+        {
+          "ask": "How much series resistance in Ω should be added at the source to eliminate source reflections?",
+          "answer": [
+            "25"
+          ],
+          "why": "A zero source coefficient requires the total source resistance to equal 50 Ω. The existing 25 Ω leaves 25 Ω to add.",
+          "deliverable": "Recompute the initial launch and first load level after source matching and compare them with the original transient."
+        }
+      ]
+    },
+    {
+      "title": "Budget shared inductance and local decoupling",
+      "lesson": "A package power network can meet static drop targets and still exceed its dynamic noise budget. Partition the allowed excursion into resistive, inductive and capacitor-discharge terms using an explicit current profile. A shared inductance persists even as more parallel paths are added. The additive peak estimate below is deliberately conservative. A full frequency-domain impedance sweep and transient simulation should then check resonances, damping and simultaneous switching.",
+      "evidence": "Teaching droop budget=60 mV for a 2 A step, return included\nIncremental loop resistance=5 mΩ. Resistive mV=ΔI in A × R in mΩ\nPackage current slew=2 A/ns. Inductive mV=L in pH × slew in A/ns\nFour equal uncoupled 40 pH paths in parallel plus 5 pH shared inductance\nEffective L=shared + branch L / path count\nLocal capacitor supplies a separate 2 A deficit for 0.25 ns\nCapacitive mV=1000 × deficit in A × duration in ns / capacitance in nF\nAdd the three peak terms for this screen. Neglect capacitor ESR and ESL.\nTarget impedance in mΩ=allowed mV / step in A",
+      "refs": [
+        17,
+        12,
+        11
+      ],
+      "tasks": [
+        {
+          "ask": "What target impedance in mΩ follows from the total droop allowance?",
+          "answer": [
+            "30"
+          ],
+          "why": "Dividing the 60 mV allowance by the 2 A load step gives 30 mΩ.",
+          "deliverable": "Define a frequency sweep and annotate the impedance target used for the first screening pass."
+        },
+        {
+          "ask": "What total effective loop inductance in pH remains with four parallel paths?",
+          "answer": [
+            "15"
+          ],
+          "why": "The parallel branches contribute 40/4 = 10 pH. The 5 pH common section remains in series, giving 15 pH.",
+          "deliverable": "Redraw the loop to show precisely which inductance is shared and which is replicated."
+        },
+        {
+          "ask": "How many mV remain for capacitor discharge after resistive and inductive terms?",
+          "answer": [
+            "20"
+          ],
+          "why": "Resistance costs 2 × 5 = 10 mV and inductance costs 15 × 2 = 30 mV. The remaining budget is 60 − 10 − 30 = 20 mV.",
+          "deliverable": "Create a voltage budget separating static drop, inductive excursion and local charge delivery."
+        },
+        {
+          "ask": "What minimum local capacitance in nF meets the additive budget with four paths?",
+          "answer": [
+            "25"
+          ],
+          "why": "The charge deficit requires 1000 × 2 × 0.25 / 20 = 25 nF to stay within the 20 mV allocation.",
+          "deliverable": "Estimate the extra nominal capacitance needed if bias reduces usable capacitance by 20%."
+        },
+        {
+          "ask": "If only 20 nF fits, how many parallel paths are needed in total at minimum?",
+          "answer": [
+            "6"
+          ],
+          "why": "The capacitor costs 25 mV and resistance 10 mV, leaving 25 mV for inductance. Solving 2 × (5 + 40/n) ≤ 25 gives n ≥ 5.333, hence six.",
+          "deliverable": "Compare path count and capacitance tradeoffs for three additional design points and mark the shared-inductance floor."
+        }
+      ]
+    },
+    {
+      "title": "Center a forwarded clock across chiplet lanes",
+      "lesson": "A source-synchronous receiver shares a sampling phase across several data lanes. Convert each bounded data-valid interval into a permissible clock-center interval by reserving receiver setup, receiver hold and the specified clock uncertainty. Intersect the intervals before quantizing to the available delay taps. A wide average eye can hide two edge lanes with little common margin, so identify which lane limits each side of the shared window.",
+      "evidence": "Illustrative forwarded-clock interface, times in ps from the same launch edge\nLane     latest valid start   earliest valid end\nD0              26                  101\nD1              34                  105\nD2              29                   92\nReceiver setup=9, hold=7, bounded clock uncertainty=4 on each side\nLegal center for lane i is [start_i+setup+4, end_i−hold−4]\nSampling phase = 3 + 8k ps, k a nonnegative integer\nShared margin = smaller distance from phase to either common boundary\nAfter an ECO, D2 end shifts 10 ps earlier. Other data stay unchanged.",
+      "refs": [
+        23,
+        7,
+        6
+      ],
+      "tasks": [
+        {
+          "ask": "Which lane sets the earliest permissible common sampling phase? Give the lane ID.",
+          "answer": [
+            "D1"
+          ],
+          "why": "D1 has the latest start at 34 ps. Adding 9 ps setup and 4 ps uncertainty establishes the lower bound of 47 ps.",
+          "deliverable": "Tabulate the setup-adjusted lower bound on every lane and identify its dominant contributor."
+        },
+        {
+          "ask": "What is the latest permissible common sampling phase in ps before the ECO?",
+          "answer": [
+            "81"
+          ],
+          "why": "D2 closes first at 92 ps. Removing the 7 ps hold and 4 ps uncertainty gives an upper bound of 81 ps.",
+          "deliverable": "Identify which receiver-side measurement would most directly validate the closing-edge bound."
+        },
+        {
+          "ask": "How many discrete phases fit the original common window?",
+          "answer": [
+            "4"
+          ],
+          "why": "The original intersection is [47,81] ps. The grid 3 + 8k admits 51, 59, 67 and 75 ps.",
+          "deliverable": "Draw the common window over the tap grid and annotate unusable partial tap intervals."
+        },
+        {
+          "ask": "Which original sampling phase in ps maximizes the shared margin?",
+          "answer": [
+            "67"
+          ],
+          "why": "The center of [47,81] is 64 ps. The nearest grid phase is 67 ps, yielding a minimum margin of 14 ps versus 12 ps at 59 ps.",
+          "deliverable": "Produce a phase sweep with separate setup and hold margins for each candidate tap."
+        },
+        {
+          "ask": "After the ECO, how much minimum margin in ps is recovered by retuning optimally instead of keeping the original best phase?",
+          "answer": [
+            "8"
+          ],
+          "why": "The new common window is [47,71] ps. Keeping 67 leaves 4 ps, while retuning to 59 gives 12 ps. The gain is 8 ps.",
+          "deliverable": "Add a training regression that recomputes the shared phase after a lane-specific delay change."
+        }
+      ]
+    },
+    {
+      "title": "Reconcile a cross-die assembly before release",
+      "lesson": "Cross-die qualification links intent, extracted package connectivity and test observability. Normalize endpoint names using the approved lane map, then check the receiving endpoint and the complete electrical component for every transmitting pin. Two swapped lanes can each have perfect point-to-point continuity. A bridge requires a different repair from an open, and an unobservable lane can leave a defect outside the test coverage even when the physical connection is correct.",
+      "evidence": "Synthetic two-chiplet assembly, lanes 0 through 5, no permitted remapping\nIntent = each A.Ti connects only to B.Ri for the same index i\nExtracted electrical components with two or more terminals\nC1={A.T0,B.R0}\nC2={A.T1,B.R2}\nC3={A.T2,B.R1}\nC4={A.T3,A.T4,B.R3,B.R4}\nA.T5 and B.R5 are isolated singletons\nTest can drive every T. It can observe R0, R1, R2, R3 and R5 only.\nCount a reciprocal swap as one repair, a bridged component as one and an open pair as one.\nRelease requires exact connectivity and an observable receiver on every lane.",
+      "refs": [
+        18,
+        9,
+        10,
+        7
+      ],
+      "tasks": [
+        {
+          "ask": "How many lanes already satisfy the exact physical intent before any repairs?",
+          "answer": [
+            "1"
+          ],
+          "why": "Only C1 contains exactly the intended transmitter and receiver. C2 and C3 are swapped, C4 is bridged and lane five is open.",
+          "deliverable": "Build an intent-versus-extraction matrix and mark which defects a continuity-only check would miss."
+        },
+        {
+          "ask": "Which receiver is currently reached by A.T1? Give its qualified name.",
+          "answer": [
+            "B.R2"
+          ],
+          "why": "The component C2 contains A.T1 and B.R2. C3 completes the reciprocal swap.",
+          "deliverable": "Specify a lane-distinct stimulus that distinguishes the swapped endpoints from two correctly routed links."
+        },
+        {
+          "ask": "Which extracted component requires a bridge repair? Give its component ID.",
+          "answer": [
+            "C4"
+          ],
+          "why": "C4 combines two transmitters and their corresponding receivers into one electrical net, violating both intended point-to-point memberships.",
+          "deliverable": "Draw the expected split of C4 and outline a safe structural check before any simultaneous drive test."
+        },
+        {
+          "ask": "How many distinct physical repairs are needed under the stated counting rule?",
+          "answer": [
+            "3"
+          ],
+          "why": "The reciprocal swap is one repair, splitting C4 is a second, and connecting the lane-five singletons is a third.",
+          "deliverable": "Write a connectivity regression that checks the component membership after each physical repair."
+        },
+        {
+          "ask": "After all physical repairs, which receiver still blocks test coverage? Give its qualified name.",
+          "answer": [
+            "B.R4"
+          ],
+          "why": "R4 is absent from the observation list. Fixing the interconnect leaves that verification gap unchanged.",
+          "deliverable": "Prepare a final acceptance matrix tying each repaired lane to its drive, observation and post-bond test evidence."
+        }
+      ]
+    }
+  ]
+}

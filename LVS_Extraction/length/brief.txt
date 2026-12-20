@@ -1,0 +1,7 @@
+Repair shared gate length
+
+Two transistors show a length error. Correct their shared physical cause.
+
+MP1 and MN1 use the same gate stripe. Compare its horizontal thickness against 100 nm.
+
+One POLY change restores both channel lengths. The shared diffusion connections remain intact.

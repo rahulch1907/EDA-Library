@@ -1,0 +1,6 @@
+CELL_070
+NOR3
+Match -> Review
+Bulk  MP1.B has no labelled body tie.
+Bulk  MP2.B has no labelled body tie.
+Bulk  MP3.B has no labelled body tie.

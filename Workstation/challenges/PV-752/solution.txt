@@ -1,0 +1,9 @@
+B15, B18, B20
+
+B15 → hold
+B16 → clear
+B17 → clear
+B18 → hold
+B19 → clear
+B20 → hold
+Full case PV02 uses 500 cells. Check the failing controls after repair.

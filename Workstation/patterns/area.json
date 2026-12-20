@@ -1,0 +1,752 @@
+[
+  {
+    "name": "AREA_0001",
+    "layers": {
+      "10/0": [
+        [
+          492,
+          275,
+          638,
+          453
+        ]
+      ]
+    },
+    "value": 25988,
+    "expected": true
+  },
+  {
+    "name": "AREA_0002",
+    "layers": {
+      "10/0": [
+        [
+          402,
+          128,
+          552,
+          328
+        ]
+      ]
+    },
+    "value": 30000,
+    "expected": false
+  },
+  {
+    "name": "AREA_0003",
+    "layers": {
+      "10/0": [
+        [
+          227,
+          132,
+          231,
+          7855
+        ]
+      ]
+    },
+    "value": 30892,
+    "expected": false
+  },
+  {
+    "name": "AREA_0004",
+    "layers": {
+      "10/0": [
+        [
+          186,
+          342,
+          317,
+          571
+        ]
+      ]
+    },
+    "value": 29999,
+    "expected": true
+  },
+  {
+    "name": "AREA_0005",
+    "layers": {
+      "10/0": [
+        [
+          65,
+          476,
+          1644,
+          495
+        ]
+      ]
+    },
+    "value": 30001,
+    "expected": false
+  },
+  {
+    "name": "AREA_0006",
+    "layers": {
+      "10/0": [
+        [
+          103,
+          391,
+          106,
+          9398
+        ]
+      ]
+    },
+    "value": 27021,
+    "expected": true
+  },
+  {
+    "name": "AREA_0007",
+    "layers": {
+      "10/0": [
+        [
+          395,
+          448,
+          545,
+          648
+        ]
+      ]
+    },
+    "value": 30000,
+    "expected": false
+  },
+  {
+    "name": "AREA_0008",
+    "layers": {
+      "10/0": [
+        [
+          102,
+          87,
+          5665,
+          93
+        ]
+      ]
+    },
+    "value": 33378,
+    "expected": false
+  },
+  {
+    "name": "AREA_0009",
+    "layers": {
+      "10/0": [
+        [
+          125,
+          64,
+          354,
+          195
+        ]
+      ]
+    },
+    "value": 29999,
+    "expected": true
+  },
+  {
+    "name": "AREA_0010",
+    "layers": {
+      "10/0": [
+        [
+          506,
+          27,
+          525,
+          1606
+        ]
+      ]
+    },
+    "value": 30001,
+    "expected": false
+  },
+  {
+    "name": "AREA_0011",
+    "layers": {
+      "10/0": [
+        [
+          465,
+          454,
+          588,
+          617
+        ]
+      ]
+    },
+    "value": 20049,
+    "expected": true
+  },
+  {
+    "name": "AREA_0012",
+    "layers": {
+      "10/0": [
+        [
+          495,
+          47,
+          695,
+          197
+        ]
+      ]
+    },
+    "value": 30000,
+    "expected": false
+  },
+  {
+    "name": "AREA_0013",
+    "layers": {
+      "10/0": [
+        [
+          208,
+          84,
+          349,
+          306
+        ]
+      ]
+    },
+    "value": 31302,
+    "expected": false
+  },
+  {
+    "name": "AREA_0014",
+    "layers": {
+      "10/0": [
+        [
+          382,
+          419,
+          513,
+          648
+        ]
+      ]
+    },
+    "value": 29999,
+    "expected": true
+  },
+  {
+    "name": "AREA_0015",
+    "layers": {
+      "10/0": [
+        [
+          379,
+          185,
+          398,
+          1764
+        ]
+      ]
+    },
+    "value": 30001,
+    "expected": false
+  },
+  {
+    "name": "AREA_0016",
+    "layers": {
+      "10/0": [
+        [
+          515,
+          497,
+          523,
+          4198
+        ]
+      ]
+    },
+    "value": 29608,
+    "expected": true
+  },
+  {
+    "name": "AREA_0017",
+    "layers": {
+      "10/0": [
+        [
+          505,
+          331,
+          655,
+          531
+        ]
+      ]
+    },
+    "value": 30000,
+    "expected": false
+  },
+  {
+    "name": "AREA_0018",
+    "layers": {
+      "10/0": [
+        [
+          68,
+          73,
+          18337,
+          75
+        ]
+      ]
+    },
+    "value": 36538,
+    "expected": false
+  },
+  {
+    "name": "AREA_0019",
+    "layers": {
+      "10/0": [
+        [
+          387,
+          361,
+          616,
+          492
+        ]
+      ]
+    },
+    "value": 29999,
+    "expected": true
+  },
+  {
+    "name": "AREA_0020",
+    "layers": {
+      "10/0": [
+        [
+          442,
+          80,
+          2021,
+          99
+        ]
+      ]
+    },
+    "value": 30001,
+    "expected": false
+  },
+  {
+    "name": "AREA_0021",
+    "layers": {
+      "10/0": [
+        [
+          335,
+          343,
+          487,
+          533
+        ]
+      ]
+    },
+    "value": 28880,
+    "expected": true
+  },
+  {
+    "name": "AREA_0022",
+    "layers": {
+      "10/0": [
+        [
+          275,
+          81,
+          425,
+          281
+        ]
+      ]
+    },
+    "value": 30000,
+    "expected": false
+  },
+  {
+    "name": "AREA_0023",
+    "layers": {
+      "10/0": [
+        [
+          501,
+          322,
+          22030,
+          324
+        ]
+      ]
+    },
+    "value": 43058,
+    "expected": false
+  },
+  {
+    "name": "AREA_0024",
+    "layers": {
+      "10/0": [
+        [
+          110,
+          272,
+          339,
+          403
+        ]
+      ]
+    },
+    "value": 29999,
+    "expected": true
+  },
+  {
+    "name": "AREA_0025",
+    "layers": {
+      "10/0": [
+        [
+          438,
+          559,
+          457,
+          2138
+        ]
+      ]
+    },
+    "value": 30001,
+    "expected": false
+  },
+  {
+    "name": "AREA_0026",
+    "layers": {
+      "10/0": [
+        [
+          451,
+          363,
+          636,
+          500
+        ]
+      ]
+    },
+    "value": 25345,
+    "expected": true
+  },
+  {
+    "name": "AREA_0027",
+    "layers": {
+      "10/0": [
+        [
+          92,
+          17,
+          292,
+          167
+        ]
+      ]
+    },
+    "value": 30000,
+    "expected": false
+  },
+  {
+    "name": "AREA_0028",
+    "layers": {
+      "10/0": [
+        [
+          536,
+          207,
+          710,
+          388
+        ]
+      ]
+    },
+    "value": 31494,
+    "expected": false
+  },
+  {
+    "name": "AREA_0029",
+    "layers": {
+      "10/0": [
+        [
+          288,
+          205,
+          419,
+          434
+        ]
+      ]
+    },
+    "value": 29999,
+    "expected": true
+  },
+  {
+    "name": "AREA_0030",
+    "layers": {
+      "10/0": [
+        [
+          584,
+          289,
+          603,
+          1868
+        ]
+      ]
+    },
+    "value": 30001,
+    "expected": false
+  },
+  {
+    "name": "AREA_0031",
+    "layers": {
+      "10/0": [
+        [
+          15,
+          281,
+          147,
+          412
+        ]
+      ]
+    },
+    "value": 17292,
+    "expected": true
+  },
+  {
+    "name": "AREA_0032",
+    "layers": {
+      "10/0": [
+        [
+          140,
+          56,
+          340,
+          206
+        ]
+      ]
+    },
+    "value": 30000,
+    "expected": false
+  },
+  {
+    "name": "AREA_0033",
+    "layers": {
+      "10/0": [
+        [
+          371,
+          28,
+          3334,
+          42
+        ]
+      ]
+    },
+    "value": 41482,
+    "expected": false
+  },
+  {
+    "name": "AREA_0034",
+    "layers": {
+      "10/0": [
+        [
+          329,
+          65,
+          558,
+          196
+        ]
+      ]
+    },
+    "value": 29999,
+    "expected": true
+  },
+  {
+    "name": "AREA_0035",
+    "layers": {
+      "10/0": [
+        [
+          178,
+          595,
+          1757,
+          614
+        ]
+      ]
+    },
+    "value": 30001,
+    "expected": false
+  },
+  {
+    "name": "AREA_0036",
+    "layers": {
+      "10/0": [
+        [
+          478,
+          111,
+          625,
+          289
+        ]
+      ]
+    },
+    "value": 26166,
+    "expected": true
+  },
+  {
+    "name": "AREA_0037",
+    "layers": {
+      "10/0": [
+        [
+          321,
+          124,
+          471,
+          324
+        ]
+      ]
+    },
+    "value": 30000,
+    "expected": false
+  },
+  {
+    "name": "AREA_0038",
+    "layers": {
+      "10/0": [
+        [
+          245,
+          0,
+          634,
+          90
+        ]
+      ]
+    },
+    "value": 35010,
+    "expected": false
+  },
+  {
+    "name": "AREA_0039",
+    "layers": {
+      "10/0": [
+        [
+          22,
+          256,
+          153,
+          485
+        ]
+      ]
+    },
+    "value": 29999,
+    "expected": true
+  },
+  {
+    "name": "AREA_0040",
+    "layers": {
+      "10/0": [
+        [
+          598,
+          267,
+          617,
+          1846
+        ]
+      ]
+    },
+    "value": 30001,
+    "expected": false
+  },
+  {
+    "name": "AREA_0041",
+    "layers": {
+      "10/0": [
+        [
+          168,
+          78,
+          211,
+          469
+        ]
+      ]
+    },
+    "value": 16813,
+    "expected": true
+  },
+  {
+    "name": "AREA_0042",
+    "layers": {
+      "10/0": [
+        [
+          524,
+          325,
+          674,
+          525
+        ]
+      ]
+    },
+    "value": 30000,
+    "expected": false
+  },
+  {
+    "name": "AREA_0043",
+    "layers": {
+      "10/0": [
+        [
+          544,
+          33,
+          3093,
+          50
+        ]
+      ]
+    },
+    "value": 43333,
+    "expected": false
+  },
+  {
+    "name": "AREA_0044",
+    "layers": {
+      "10/0": [
+        [
+          26,
+          546,
+          255,
+          677
+        ]
+      ]
+    },
+    "value": 29999,
+    "expected": true
+  },
+  {
+    "name": "AREA_0045",
+    "layers": {
+      "10/0": [
+        [
+          91,
+          371,
+          1670,
+          390
+        ]
+      ]
+    },
+    "value": 30001,
+    "expected": false
+  },
+  {
+    "name": "AREA_0046",
+    "layers": {
+      "10/0": [
+        [
+          505,
+          190,
+          581,
+          461
+        ]
+      ]
+    },
+    "value": 20596,
+    "expected": true
+  },
+  {
+    "name": "AREA_0047",
+    "layers": {
+      "10/0": [
+        [
+          29,
+          366,
+          179,
+          566
+        ]
+      ]
+    },
+    "value": 30000,
+    "expected": false
+  },
+  {
+    "name": "AREA_0048",
+    "layers": {
+      "10/0": [
+        [
+          582,
+          470,
+          10715,
+          474
+        ]
+      ]
+    },
+    "value": 40532,
+    "expected": false
+  },
+  {
+    "name": "AREA_0049",
+    "layers": {
+      "10/0": [
+        [
+          220,
+          568,
+          351,
+          797
+        ]
+      ]
+    },
+    "value": 29999,
+    "expected": true
+  },
+  {
+    "name": "AREA_0050",
+    "layers": {
+      "10/0": [
+        [
+          36,
+          6,
+          55,
+          1585
+        ]
+      ]
+    },
+    "value": 30001,
+    "expected": false
+  }
+]

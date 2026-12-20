@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__MarkerRebase__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "MarkerRebase",
+  "version": "v001",
+  "path": "02_DRC/Python/MarkerRebase/DRC__Python__MarkerRebase__v001.zip",
+  "bytes": 4139,
+  "sha256": "4816742d5bcc972e8edd881b68c91e4b2f4b8bb6b43011a2a747fcc5c5277934",
+  "added": "2026-12-18",
+  "description": "The baseline and current counts use unique marker keys. Return observed minus predicted current count.",
+  "source": "EDA Library v12"
+}

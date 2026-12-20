@@ -1,0 +1,17 @@
+{
+  "project": "release",
+  "summary": "Ledger balanced · verify scope separately",
+  "flags": 0,
+  "evidence": [
+    [
+      "OK",
+      "BUF / W1",
+      "7 current · 3 resolved"
+    ],
+    [
+      "OK",
+      "INV / S1",
+      "3 current · 1 resolved"
+    ]
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "project": "width",
+  "summary": "2 rectangles · limit 100 nm",
+  "flags": 1,
+  "evidence": [
+    [
+      "Width",
+      "M1 · 0,0,99,450",
+      "99 nm · margin to limit -1 nm"
+    ],
+    [
+      "OK",
+      "M1 · 400,0,900,101",
+      "101 nm · margin to limit 1 nm"
+    ]
+  ]
+}

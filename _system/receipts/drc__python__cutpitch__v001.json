@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__CutPitch__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "CutPitch",
+  "version": "v001",
+  "path": "02_DRC/Python/CutPitch/DRC__Python__CutPitch__v001.zip",
+  "bytes": 2701,
+  "sha256": "7bfd50f5f03baad777c95665774041af438555205a06cf6eb96582a8aeaf6740",
+  "added": "2026-12-16",
+  "description": "Find minimum adjacent centre pitch in nm on one row of uniform cuts.",
+  "source": "EDA Library v3"
+}

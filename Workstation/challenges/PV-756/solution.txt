@@ -1,0 +1,9 @@
+B76, B77, B78, B80
+
+B75 → clear
+B76 → hold
+B77 → hold
+B78 → hold
+B79 → clear
+B80 → hold
+Full case PV06 uses 500 cells. Check the failing controls after repair.

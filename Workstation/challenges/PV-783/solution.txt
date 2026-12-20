@@ -1,0 +1,13 @@
+B486, B488
+
+B480 → clear
+B481 → clear
+B482 → clear
+B483 → clear
+B484 → clear
+B485 → clear
+B486 → hold
+B487 → clear
+B488 → hold
+B489 → clear
+Full case PV33 uses 650 cells. Check the failing controls after repair.

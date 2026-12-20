@@ -1,0 +1,6 @@
+stream_layer,role,required
+44,Substrate via,VIA1
+45,Input landing metal,M1
+43,Gate input via,VIA1
+47,Gate contact,CONT
+46,Substrate contact,CONT

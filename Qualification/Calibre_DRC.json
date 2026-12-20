@@ -1,0 +1,38 @@
+{
+  "schema": "pvflow/1",
+  "profiles": {
+    "Calibre_DRC": {
+      "tool": "Calibre",
+      "argv": [
+        "calibre",
+        "-drc",
+        "-hier",
+        "{deck}"
+      ],
+      "slots": 1,
+      "timeout": 1800,
+      "release": "REPLACE",
+      "report": "summary.rpt",
+      "patterns": {
+        "complete": "REPLACE_complete",
+        "clean": "REPLACE_clean",
+        "dirty": "REPLACE_dirty",
+        "fatal": "REPLACE_fatal"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "Calibre_DRC_AMP",
+      "mode": "DRC",
+      "profile": "Calibre_DRC",
+      "expect": "CLEAN",
+      "files": {
+        "deck": "inputs/drc.svrf",
+        "layout": "inputs/amp.gds"
+      },
+      "top": "AMP",
+      "source_top": "AMP"
+    }
+  ]
+}

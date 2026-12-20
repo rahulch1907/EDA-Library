@@ -1,0 +1,5 @@
+CELL_028
+NOR2
+Match -> Review
+Possible open  Schematic Y splits into Y (MP2.D) · N_1 (MN2.D)
+Topology  No one-to-one mapping preserves the device connections. Witnesses use matching instance paths. Confirm them in the extraction viewer.

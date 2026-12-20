@@ -1,0 +1,11 @@
+Audit a mixed transistor bank
+
+W is per finger. Symmetric NMOS terminals may swap. Account for NF, M and parallel branches, then enforce the 1% band.
+
+W convention · finger
+
+Hint
+Use every permitted MOS option. There is no resistor chain to reduce.
+
+Explanation
+The reference is 200 × 3 × 2 = 1200 nm. The layout gives 300 × 2 + 306 × 2 = 1212 nm after D/S normalization. The 12 nm deviation sits exactly at the allowed boundary.

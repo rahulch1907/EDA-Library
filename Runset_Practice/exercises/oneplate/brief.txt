@@ -1,0 +1,8 @@
+Detect single-plate via area
+
+Return VIA1 fragments with coverage on exactly one of the two metal levels.
+
+Hint
+Compute the metal union minus the shared region. Intersect that difference with the cut layer.
+
+A cut straddling a plate edge can contribute both supported and unsupported areas. Marking the entire via would answer a different question.

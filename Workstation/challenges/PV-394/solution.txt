@@ -1,0 +1,6 @@
+AREA_0002, AREA_0010, AREA_0003, AREA_0007
+
+AREA_0002 · 8129 nm² should pass
+AREA_0010 · 8130 nm² should pass
+AREA_0003 · 11426 nm² should pass
+AREA_0007 · 8129 nm² should pass

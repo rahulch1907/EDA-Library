@@ -1,0 +1,4 @@
+ENCLOSE_0001, ENCLOSE_0007
+
+ENCLOSE_0001 · 32 nm should flag
+ENCLOSE_0007 · 48 nm should pass

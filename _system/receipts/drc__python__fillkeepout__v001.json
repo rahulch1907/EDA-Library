@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__FillKeepout__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "FillKeepout",
+  "version": "v001",
+  "path": "02_DRC/Python/FillKeepout/DRC__Python__FillKeepout__v001.zip",
+  "bytes": 4250,
+  "sha256": "75522f21523290a66170741b01eb9fc7adf46093f34dd8fbefaae07a50df2d22",
+  "added": "2026-12-18",
+  "description": "Subtract the union of keepouts and routed area outside keepouts. Return eligible area minus reported area.",
+  "source": "EDA Library v12"
+}

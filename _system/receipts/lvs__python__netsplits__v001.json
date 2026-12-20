@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__NetSplits__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "NetSplits",
+  "version": "v001",
+  "path": "01_LVS/Python/NetSplits/LVS__Python__NetSplits__v001.zip",
+  "bytes": 2773,
+  "sha256": "220f218d8f8c8b05b023630adefde32b8fd9670f794dd9283cdb08c3392f60c7",
+  "added": "2026-12-17",
+  "description": "Each row is schematic net and extracted conductor for a matched terminal. Find nets split over multiple conductors.",
+  "source": "EDA Library v7"
+}

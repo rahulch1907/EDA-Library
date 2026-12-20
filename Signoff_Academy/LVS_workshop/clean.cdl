@@ -1,0 +1,31 @@
+* SENSE project | synthetic structural CDL subset | clean
+* VC owns its well junction. Q order C B E SUB. MOS order D G S B.
+.subckt VC G W B
+CV G W 3e-14
+DWS B W DW
+.ends VC
+
+* Layout adapter reverses the two plate formals.
+.subckt ADAPT W G B
+XVAR G W B VC
+.ends ADAPT
+
+.subckt LANE OUT T CLK HV RET NB SUB
+MDRV OUT CLK RET SUB LDN W=8000n L=800n
+MREAD OUT T SNS NB NISO W=2u L=0.5u
+RSET SNS RET 2000
+QBIAS HV T SNS SUB VNPN
+XAD OUT T SUB ADAPT
+.ends LANE
+
+.subckt BANK P N T CLK HV RET NB SUB
+XP P T CLK HV RET NB SUB LANE
+XM N T CLK HV RET NB SUB LANE
+.ends BANK
+
+.subckt SENSE WP WN EP EN TW TE CLK HV RET BW BE SUB
+XW WP WN TW CLK HV RET BW SUB BANK
+XE EP EN TE CLK HV RET BE SUB BANK
+DGUARD SUB HV DW
+MEDGE RET RET RET RET EDGE_FILL W=1u L=0.5u
+.ends SENSE

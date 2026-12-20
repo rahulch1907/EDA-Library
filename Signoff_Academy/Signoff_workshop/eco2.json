@@ -1,0 +1,13 @@
+{
+  "from":"SENSOR_BRIDGE_A1",
+  "to":"SENSOR_BRIDGE_A2",
+  "intent":"Reinforce the core feed and hold the upper bias and midpoint through isolation.",
+  "changes":[
+    {"key":"rails.CORE.groups.M3.R_mohm.wire","old":380,"new":220},
+    {"key":"rails.CORE.groups.V34.R_mohm.c3","add":450},
+    {"key":"windows.EXIT.X","old":780,"new":900},
+    {"key":"windows.EXIT.GU","old":820,"new":900},
+    {"key":"windows.SLEEP.X","old":630,"new":900},
+    {"key":"windows.SLEEP.GU","old":790,"new":900}
+  ]
+}

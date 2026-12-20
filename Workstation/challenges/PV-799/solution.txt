@@ -1,0 +1,15 @@
+RELEASE
+
+B720 → clear
+B721 → clear
+B722 → clear
+B723 → clear
+B724 → clear
+B725 → clear
+B726 → clear
+B727 → clear
+B728 → clear
+B729 → clear
+B730 → clear
+B731 → clear
+Full case PV49 uses 700 cells. Check the failing controls after repair.

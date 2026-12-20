@@ -1,0 +1,11 @@
+* Synthetic training interfaces. No process models.
+.SUBCKT G18_INV A Y VP VN
+MP1 Y A VP VP PMOS W=2u L=1u
+MN1 Y A VN VN NMOS W=1u L=1u
+.ENDS G18_INV
+.SUBCKT G18_NAND2 A B Y VP VN
+MP1 Y A VP VP PMOS W=2u L=1u
+MP2 Y B VP VP PMOS W=2u L=1u
+MN1 Y A X VN NMOS W=1u L=1u
+MN2 X B VN VN NMOS W=1u L=1u
+.ENDS G18_NAND2

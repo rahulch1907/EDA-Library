@@ -1,0 +1,13 @@
+{
+  "key": "PD__Python__StageOrder__v001",
+  "area": "PD",
+  "tool": "Python",
+  "name": "StageOrder",
+  "version": "v001",
+  "path": "08_Physical_Design/Python/StageOrder/PD__Python__StageOrder__v001.zip",
+  "bytes": 2868,
+  "sha256": "2af2f436d93c12163b2c575ce14643a3f3d6d57da4dab02414ed12fea9ac9c5b",
+  "added": "2026-12-16",
+  "description": "Check first occurrences of required stages against recorded sequence.",
+  "source": "EDA Library v3"
+}

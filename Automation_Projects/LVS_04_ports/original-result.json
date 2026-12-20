@@ -1,0 +1,27 @@
+{
+  "project": "ports",
+  "summary": "Ordered root interfaces · INV and INV",
+  "flags": 2,
+  "evidence": [
+    [
+      "Order",
+      "Slot 1",
+      "A → Y"
+    ],
+    [
+      "Order",
+      "Slot 2",
+      "Y → A"
+    ],
+    [
+      "OK",
+      "Slot 3",
+      "VDD → VDD"
+    ],
+    [
+      "OK",
+      "Slot 4",
+      "VSS → VSS"
+    ]
+  ]
+}

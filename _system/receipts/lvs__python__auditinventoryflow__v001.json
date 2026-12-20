@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__AuditInventoryFlow__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "AuditInventoryFlow",
+  "version": "v001",
+  "path": "01_LVS/Python/AuditInventoryFlow/LVS__Python__AuditInventoryFlow__v001.zip",
+  "bytes": 4007,
+  "sha256": "240bc1f2421542c556c0b8be8485534528f83fa69f391aacd8e5f7cc6ec00313",
+  "added": "2026-12-18",
+  "description": "Count distinct models whose observed multiplicity differs from the required list. Each row is one card.",
+  "source": "EDA Library v13"
+}

@@ -1,0 +1,685 @@
+[
+  {
+    "chapter": 1,
+    "path": "01-Netlist_intake/01-IncludeClosure",
+    "name": "IncludeClosure",
+    "fields": [
+      "needed",
+      "bundled",
+      "imported",
+      "overlap"
+    ]
+  },
+  {
+    "chapter": 1,
+    "path": "01-Netlist_intake/02-PinExpansion",
+    "name": "PinExpansion",
+    "fields": [
+      "scalar",
+      "buses",
+      "bits",
+      "exported"
+    ]
+  },
+  {
+    "chapter": 1,
+    "path": "01-Netlist_intake/03-CallSlots",
+    "name": "CallSlots",
+    "fields": [
+      "instances",
+      "signals",
+      "supplies",
+      "actual"
+    ]
+  },
+  {
+    "chapter": 1,
+    "path": "01-Netlist_intake/04-SubcktBalance",
+    "name": "SubcktBalance",
+    "fields": [
+      "opened",
+      "closed",
+      "ignored"
+    ]
+  },
+  {
+    "chapter": 1,
+    "path": "01-Netlist_intake/05-RootIsolation",
+    "name": "RootIsolation",
+    "fields": [
+      "defined",
+      "called",
+      "test_roots",
+      "intended"
+    ]
+  },
+  {
+    "chapter": 1,
+    "path": "01-Netlist_intake/06-RevisionMix",
+    "name": "RevisionMix",
+    "fields": [
+      "calls",
+      "current",
+      "approved_legacy"
+    ]
+  },
+  {
+    "chapter": 2,
+    "path": "02-Device_recognition/01-CandidateMask",
+    "name": "CandidateMask",
+    "fields": [
+      "crossings",
+      "dummy",
+      "blocked",
+      "both",
+      "found"
+    ]
+  },
+  {
+    "chapter": 2,
+    "path": "02-Device_recognition/02-PolaritySplit",
+    "name": "PolaritySplit",
+    "fields": [
+      "active",
+      "n_tag",
+      "p_tag",
+      "dual"
+    ]
+  },
+  {
+    "chapter": 2,
+    "path": "02-Device_recognition/03-GateFragments",
+    "name": "GateFragments",
+    "fields": [
+      "pieces",
+      "accepted_joins",
+      "expected"
+    ]
+  },
+  {
+    "chapter": 2,
+    "path": "02-Device_recognition/04-EndInventory",
+    "name": "EndInventory",
+    "fields": [
+      "mos",
+      "shared",
+      "singles",
+      "isolated"
+    ]
+  },
+  {
+    "chapter": 2,
+    "path": "02-Device_recognition/05-GateOverlapDepth",
+    "name": "GateOverlapDepth",
+    "fields": [
+      "active_low",
+      "active_high",
+      "gate_low",
+      "gate_high",
+      "required"
+    ]
+  },
+  {
+    "chapter": 2,
+    "path": "02-Device_recognition/06-DummyLeak",
+    "name": "DummyLeak",
+    "fields": [
+      "rows",
+      "live_per_row",
+      "spare_live",
+      "extracted"
+    ]
+  },
+  {
+    "chapter": 3,
+    "path": "03-Connectivity_tracing/01-ConnectedComponents",
+    "name": "ConnectedComponents",
+    "fields": [
+      "pieces",
+      "contacts",
+      "redundant",
+      "target"
+    ]
+  },
+  {
+    "chapter": 3,
+    "path": "03-Connectivity_tracing/02-SplitWitness",
+    "name": "SplitWitness",
+    "fields": [
+      "whole",
+      "double_split",
+      "triple_split",
+      "observed"
+    ]
+  },
+  {
+    "chapter": 3,
+    "path": "03-Connectivity_tracing/03-ShortPairs",
+    "name": "ShortPairs",
+    "fields": [
+      "groups2",
+      "groups3",
+      "groups4"
+    ]
+  },
+  {
+    "chapter": 3,
+    "path": "03-Connectivity_tracing/04-AliasBudget",
+    "name": "AliasBudget",
+    "fields": [
+      "raw",
+      "approved_links",
+      "expected"
+    ]
+  },
+  {
+    "chapter": 3,
+    "path": "03-Connectivity_tracing/05-FanoutLoss",
+    "name": "FanoutLoss",
+    "fields": [
+      "blocks",
+      "loads_per_block",
+      "local",
+      "extra_sinks",
+      "traced"
+    ]
+  },
+  {
+    "chapter": 3,
+    "path": "03-Connectivity_tracing/06-AnchorIncidence",
+    "name": "AnchorIncidence",
+    "fields": [
+      "device_ends",
+      "external_ports",
+      "globals_count",
+      "visits",
+      "duplicates"
+    ]
+  },
+  {
+    "chapter": 4,
+    "path": "04-Hierarchy_and_scope/01-ArrayExpansion",
+    "name": "ArrayExpansion",
+    "fields": [
+      "banks",
+      "lanes",
+      "stages",
+      "direct",
+      "expanded"
+    ]
+  },
+  {
+    "chapter": 4,
+    "path": "04-Hierarchy_and_scope/02-ScopedNameCount",
+    "name": "ScopedNameCount",
+    "fields": [
+      "instances",
+      "private_per",
+      "shared",
+      "resolved"
+    ]
+  },
+  {
+    "chapter": 4,
+    "path": "04-Hierarchy_and_scope/03-BoxUnion",
+    "name": "BoxUnion",
+    "fields": [
+      "parent_hidden",
+      "nested_hidden",
+      "intersection",
+      "reported"
+    ]
+  },
+  {
+    "chapter": 4,
+    "path": "04-Hierarchy_and_scope/04-MasterBlastRadius",
+    "name": "MasterBlastRadius",
+    "fields": [
+      "instances",
+      "bad_pins",
+      "repaired",
+      "residual"
+    ]
+  },
+  {
+    "chapter": 4,
+    "path": "04-Hierarchy_and_scope/05-DepthCutoff",
+    "name": "DepthCutoff",
+    "fields": [
+      "frontier",
+      "children",
+      "leaves_per_child",
+      "visited"
+    ]
+  },
+  {
+    "chapter": 4,
+    "path": "04-Hierarchy_and_scope/06-PortPermutation",
+    "name": "PortPermutation",
+    "fields": [
+      "swapped_calls",
+      "other_positions",
+      "mismatched"
+    ]
+  },
+  {
+    "chapter": 5,
+    "path": "05-Device_properties/01-WidthPartition",
+    "name": "WidthPartition",
+    "fields": [
+      "full_fingers",
+      "full_nm",
+      "edge_fingers",
+      "edge_nm",
+      "target"
+    ]
+  },
+  {
+    "chapter": 5,
+    "path": "05-Device_properties/02-EffectiveLength",
+    "name": "EffectiveLength",
+    "fields": [
+      "drawn",
+      "left_trim",
+      "right_trim",
+      "reference"
+    ]
+  },
+  {
+    "chapter": 5,
+    "path": "05-Device_properties/03-DrainArea",
+    "name": "DrainArea",
+    "fields": [
+      "rect_w",
+      "rect_h",
+      "extra_w",
+      "extra_h",
+      "overlap",
+      "target"
+    ]
+  },
+  {
+    "chapter": 5,
+    "path": "05-Device_properties/04-JunctionBoundary",
+    "name": "JunctionBoundary",
+    "fields": [
+      "perim_a",
+      "perim_b",
+      "shared",
+      "target"
+    ]
+  },
+  {
+    "chapter": 5,
+    "path": "05-Device_properties/05-RelativeWindow",
+    "name": "RelativeWindow",
+    "fields": [
+      "nominal",
+      "measured",
+      "lower_margin",
+      "upper_margin"
+    ]
+  },
+  {
+    "chapter": 5,
+    "path": "05-Device_properties/06-PropertyInventory",
+    "name": "PropertyInventory",
+    "fields": [
+      "paired",
+      "required_per_device",
+      "fields_seen",
+      "optional_seen"
+    ]
+  },
+  {
+    "chapter": 6,
+    "path": "06-Regression_qualification/01-JobMatrix",
+    "name": "JobMatrix",
+    "fields": [
+      "cells",
+      "corners",
+      "modes",
+      "exclusions",
+      "completed"
+    ]
+  },
+  {
+    "chapter": 6,
+    "path": "06-Regression_qualification/02-FreshCoverage",
+    "name": "FreshCoverage",
+    "fields": [
+      "reports",
+      "stale",
+      "duplicate",
+      "both",
+      "expected"
+    ]
+  },
+  {
+    "chapter": 6,
+    "path": "06-Regression_qualification/03-MismatchChurn",
+    "name": "MismatchChurn",
+    "fields": [
+      "current",
+      "retained",
+      "approved_new"
+    ]
+  },
+  {
+    "chapter": 6,
+    "path": "06-Regression_qualification/04-WaiverExpiry",
+    "name": "WaiverExpiry",
+    "fields": [
+      "expired",
+      "wrong_scope",
+      "both",
+      "outstanding"
+    ]
+  },
+  {
+    "chapter": 6,
+    "path": "06-Regression_qualification/05-NetlistFingerprint",
+    "name": "NetlistFingerprint",
+    "fields": [
+      "added",
+      "removed",
+      "changed",
+      "explained"
+    ]
+  },
+  {
+    "chapter": 6,
+    "path": "06-Regression_qualification/06-VerdictLedger",
+    "name": "VerdictLedger",
+    "fields": [
+      "expected",
+      "passed",
+      "failed",
+      "inconclusive",
+      "skipped"
+    ]
+  },
+  {
+    "chapter": 7,
+    "path": "07-Geometric_measurements/01-ThinNeck",
+    "name": "ThinNeck",
+    "fields": [
+      "track",
+      "notch_top",
+      "notch_bottom",
+      "minimum"
+    ]
+  },
+  {
+    "chapter": 7,
+    "path": "07-Geometric_measurements/02-FacingEdges",
+    "name": "FacingEdges",
+    "fields": [
+      "left_edge",
+      "right_edge",
+      "left_bias",
+      "right_bias",
+      "limit"
+    ]
+  },
+  {
+    "chapter": 7,
+    "path": "07-Geometric_measurements/03-ParallelRun",
+    "name": "ParallelRun",
+    "fields": [
+      "start_a",
+      "end_a",
+      "start_b",
+      "end_b",
+      "threshold",
+      "gap",
+      "tight",
+      "wide"
+    ]
+  },
+  {
+    "chapter": 7,
+    "path": "07-Geometric_measurements/04-EndFace",
+    "name": "EndFace",
+    "fields": [
+      "tip",
+      "obstacle",
+      "extension",
+      "minimum"
+    ]
+  },
+  {
+    "chapter": 7,
+    "path": "07-Geometric_measurements/05-BoxAreaGate",
+    "name": "BoxAreaGate",
+    "fields": [
+      "box_w",
+      "box_h",
+      "hole_w",
+      "hole_h",
+      "min_area"
+    ]
+  },
+  {
+    "chapter": 7,
+    "path": "07-Geometric_measurements/06-NotchDepth",
+    "name": "NotchDepth",
+    "fields": [
+      "mouth",
+      "depth",
+      "trigger",
+      "shallow",
+      "deep"
+    ]
+  },
+  {
+    "chapter": 8,
+    "path": "08-Cuts_and_enclosure/01-LowerEnclosure",
+    "name": "LowerEnclosure",
+    "fields": [
+      "west",
+      "east",
+      "south",
+      "north",
+      "limit"
+    ]
+  },
+  {
+    "chapter": 8,
+    "path": "08-Cuts_and_enclosure/02-UpperAxis",
+    "name": "UpperAxis",
+    "fields": [
+      "west",
+      "east",
+      "south",
+      "north",
+      "req_x",
+      "req_y"
+    ]
+  },
+  {
+    "chapter": 8,
+    "path": "08-Cuts_and_enclosure/03-ArrayFootprint",
+    "name": "ArrayFootprint",
+    "fields": [
+      "count",
+      "cut",
+      "gap",
+      "enclosure",
+      "landing"
+    ]
+  },
+  {
+    "chapter": 8,
+    "path": "08-Cuts_and_enclosure/04-OffsetBudget",
+    "name": "OffsetBudget",
+    "fields": [
+      "nom_left",
+      "nom_right",
+      "shift_right",
+      "minimum"
+    ]
+  },
+  {
+    "chapter": 8,
+    "path": "08-Cuts_and_enclosure/05-CutGap",
+    "name": "CutGap",
+    "fields": [
+      "pitch",
+      "half_a",
+      "half_b",
+      "minimum"
+    ]
+  },
+  {
+    "chapter": 8,
+    "path": "08-Cuts_and_enclosure/06-StackContainment",
+    "name": "StackContainment",
+    "fields": [
+      "lo_a",
+      "hi_a",
+      "lo_b",
+      "hi_b",
+      "cut",
+      "margin"
+    ]
+  },
+  {
+    "chapter": 9,
+    "path": "09-Density_and_marker_review/01-MinimumFill",
+    "name": "MinimumFill",
+    "fields": [
+      "window",
+      "excluded",
+      "metal",
+      "floor_pct"
+    ]
+  },
+  {
+    "chapter": 9,
+    "path": "09-Density_and_marker_review/02-DensityCeiling",
+    "name": "DensityCeiling",
+    "fields": [
+      "usable",
+      "original",
+      "added",
+      "overlap",
+      "max_pct"
+    ]
+  },
+  {
+    "chapter": 9,
+    "path": "09-Density_and_marker_review/03-WindowGrid",
+    "name": "WindowGrid",
+    "fields": [
+      "width",
+      "height",
+      "span",
+      "step",
+      "scanned"
+    ]
+  },
+  {
+    "chapter": 9,
+    "path": "09-Density_and_marker_review/04-FillKeepout",
+    "name": "FillKeepout",
+    "fields": [
+      "window",
+      "keepout_a",
+      "keepout_b",
+      "common",
+      "routed",
+      "reported"
+    ]
+  },
+  {
+    "chapter": 9,
+    "path": "09-Density_and_marker_review/05-MarkerRebase",
+    "name": "MarkerRebase",
+    "fields": [
+      "baseline",
+      "removed",
+      "introduced",
+      "observed"
+    ]
+  },
+  {
+    "chapter": 9,
+    "path": "09-Density_and_marker_review/06-TileSeams",
+    "name": "TileSeams",
+    "fields": [
+      "raw",
+      "double_hits",
+      "triple_hits",
+      "expected"
+    ]
+  },
+  {
+    "chapter": 10,
+    "path": "10-Parasitics_and_reliability/01-CapLedger",
+    "name": "CapLedger",
+    "fields": [
+      "ground",
+      "mutual",
+      "allocated",
+      "total"
+    ]
+  },
+  {
+    "chapter": 10,
+    "path": "10-Parasitics_and_reliability/02-RChainBudget",
+    "name": "RChainBudget",
+    "fields": [
+      "segments",
+      "segment_mohm",
+      "vias",
+      "via_mohm",
+      "budget"
+    ]
+  },
+  {
+    "chapter": 10,
+    "path": "10-Parasitics_and_reliability/03-RCMoment",
+    "name": "RCMoment",
+    "fields": [
+      "trunk_ohm",
+      "leaf_ohm",
+      "near_ff",
+      "far_ff",
+      "target_fs"
+    ]
+  },
+  {
+    "chapter": 10,
+    "path": "10-Parasitics_and_reliability/04-PadProtection",
+    "name": "PadProtection",
+    "fields": [
+      "upper_only",
+      "lower_only",
+      "neither"
+    ]
+  },
+  {
+    "chapter": 10,
+    "path": "10-Parasitics_and_reliability/05-ViaCurrentLoad",
+    "name": "ViaCurrentLoad",
+    "fields": [
+      "cuts",
+      "unavailable",
+      "limit_ua",
+      "utilization_pct",
+      "demand_ua"
+    ]
+  },
+  {
+    "chapter": 10,
+    "path": "10-Parasitics_and_reliability/06-SupplyHeadroom",
+    "name": "SupplyHeadroom",
+    "fields": [
+      "current_ma",
+      "route_mohm",
+      "return_mohm",
+      "allowed_uv"
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+CELL_056
+INV
+Match -> Review
+Open  MP1.G and MN1.G have no input path.
+Pin  A reaches no MOS terminal.

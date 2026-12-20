@@ -1,0 +1,15 @@
+B573, B576, B577, B578, B579
+
+B570 → clear
+B571 → clear
+B572 → clear
+B573 → hold
+B574 → clear
+B575 → clear
+B576 → hold
+B577 → hold
+B578 → hold
+B579 → hold
+B580 → clear
+B581 → clear
+Full case PV39 uses 650 cells. Check the failing controls after repair.

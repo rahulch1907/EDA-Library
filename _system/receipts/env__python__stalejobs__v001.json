@@ -1,0 +1,13 @@
+{
+  "key": "ENV__Python__StaleJobs__v001",
+  "area": "ENV",
+  "tool": "Python",
+  "name": "StaleJobs",
+  "version": "v001",
+  "path": "11_Infrastructure/Python/StaleJobs/ENV__Python__StaleJobs__v001.zip",
+  "bytes": 2769,
+  "sha256": "58178324457fc4cbf9a47d21042dcc28759eb0692b42aaf02ef834751cea9003",
+  "added": "2026-12-16",
+  "description": "Use heartbeat age in seconds for jobs in running state.",
+  "source": "EDA Library v3"
+}

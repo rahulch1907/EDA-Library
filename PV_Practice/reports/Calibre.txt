@@ -1,0 +1,9 @@
+Synthetic training excerpt · Calibre
+OVERALL COMPARISON RESULTS
+INCORRECT
+Comparison summary
+Unmatched devices: 0
+Incorrect nets: 2
+Shorted nets A and Y at INV/MP.G
+Property mismatch on MP.W
+DRC rule M1.S.1 results: 3

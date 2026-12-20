@@ -1,0 +1,11 @@
+Keep model variants separate
+
+Group compatible parallel branches. Preserve the declared model names.
+
+W convention · total
+
+Hint
+Check the model token between B and W.
+
+Explanation
+NMOS and NMOS_LVT are distinct names. Equal dimensions and terminals cannot erase a model substitution. The corrected example restores the expected model.

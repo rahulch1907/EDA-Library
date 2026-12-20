@@ -1,0 +1,13 @@
+{
+  "key": "PDK__Python__SpiceInterface__v001",
+  "area": "PDK",
+  "tool": "Python",
+  "name": "SpiceInterface",
+  "version": "v001",
+  "path": "05_PDK/Python/SpiceInterface/PDK__Python__SpiceInterface__v001.zip",
+  "bytes": 2794,
+  "sha256": "a291ca44401c8a35dbe4fafce18d0efa229428090398df48806c1a4bc3ed24d1",
+  "added": "2026-12-16",
+  "description": "Find changed positions in an ordered released SPICE interface, including added or missing terminals.",
+  "source": "EDA Library v5"
+}

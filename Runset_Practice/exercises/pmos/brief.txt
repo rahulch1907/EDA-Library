@@ -1,0 +1,8 @@
+Qualify PMOS gates
+
+Restrict ACTIVE and POLY overlap to PIMP inside NWELL.
+
+Hint
+The implant alone is ambiguous in the three-finger cell.
+
+Every required mask must be present at the same point. Test mixed-implant layouts before trusting a device count.

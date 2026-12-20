@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__ConnectedComponents__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "ConnectedComponents",
+  "version": "v001",
+  "path": "01_LVS/Python/ConnectedComponents/LVS__Python__ConnectedComponents__v001.zip",
+  "bytes": 4098,
+  "sha256": "c81598a5c938eec1b227274660e8ae0e46a290969e849a2c0e206a67b014b5e0",
+  "added": "2026-12-18",
+  "description": "Compute remaining islands minus target. Redundant contacts connect endpoints already joined.",
+  "source": "EDA Library v12"
+}

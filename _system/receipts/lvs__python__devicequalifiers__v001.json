@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__DeviceQualifiers__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "DeviceQualifiers",
+  "version": "v001",
+  "path": "01_LVS/Python/DeviceQualifiers/LVS__Python__DeviceQualifiers__v001.zip",
+  "bytes": 2711,
+  "sha256": "5e366ddc74a0e8ed15fef289f7d79b031d61d76e418104744e77a63de7138fa7",
+  "added": "2026-12-17",
+  "description": "Select candidate IDs with gate and N implant, outside NWELL. Flags are integers.",
+  "source": "EDA Library v8"
+}

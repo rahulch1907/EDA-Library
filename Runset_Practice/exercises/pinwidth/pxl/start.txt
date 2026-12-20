@@ -1,0 +1,3 @@
+M1 = assign({{10, 0}});
+PIN = assign({{10, 1}});
+// @width PIN < 40

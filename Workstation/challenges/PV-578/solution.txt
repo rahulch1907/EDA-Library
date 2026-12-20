@@ -1,0 +1,14 @@
+U506, U510, U511, U513, U514, U515
+
+U505,Pass,Pass,Pass,Agree
+U506,Pass,Pass,Fail,Disagree
+U507,Fail,Fail,Fail,Agree
+U508,Pass,Pass,Pass,Agree
+U509,Fail,Fail,Fail,Agree
+U510,Pass,Fail,Fail,Disagree
+U511,Pass,Pass,Fail,Disagree
+U512,Fail,Fail,Fail,Agree
+U513,Fail,Pass,Pass,Disagree
+U514,Pass,Pass,Fail,Disagree
+U515,Fail,Fail,Pass,Disagree
+

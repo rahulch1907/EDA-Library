@@ -1,0 +1,13 @@
+B435, B436, B441, B442, B443
+
+B435 → hold
+B436 → hold
+B437 → clear
+B438 → clear
+B439 → clear
+B440 → clear
+B441 → hold
+B442 → hold
+B443 → hold
+B444 → clear
+Full case PV30 uses 600 cells. Check the failing controls after repair.

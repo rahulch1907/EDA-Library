@@ -1,0 +1,5 @@
+id,implant,poly_crosses_active,source,drain,nwell
+G220,N,1,0,1,0
+G221,P,1,1,1,0
+G222,N,0,0,0,0
+G223,P,1,1,1,1

@@ -1,0 +1,11 @@
+{
+  "from":"SENSOR_BRIDGE_A0",
+  "to":"SENSOR_BRIDGE_A1",
+  "intent":"Qualify both cross-domain discharge directions and land the missing analog ring contact.",
+  "changes":[
+    {"key":"esd.edges.AD.wire_mohm","old":140,"new":85},
+    {"key":"esd.edges.AD.max_mA","old":1000,"new":1400},
+    {"key":"esd.edges.DA","add":{"src":"DG","dst":"AG","device":"BRIDGE","wire_mohm":95,"v0_mV":600,"dyn_mohm":90,"max_mA":1400}},
+    {"key":"rings.RA.contacts.A4.net","old":null,"new":"AG"}
+  ]
+}

@@ -1,0 +1,11 @@
+Select the right master
+
+Assign the smaller inverter to the input and the larger one to the output. Keep both device definitions.
+
+Start at XU/XL/X2.
+
+Hint
+Both masters expose the same ports. Compare the last field of X1 and X2 and inspect MP in each variant.
+
+Explanation
+X2 calls INV2. Its wider devices differ from those in INV. The pin list alone cannot select the correct drive variant.

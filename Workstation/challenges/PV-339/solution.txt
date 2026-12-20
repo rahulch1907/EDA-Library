@@ -1,0 +1,3 @@
+130
+
+6 × (4 × 5 + 1) + 4 = 130. A matching total alone cannot prove connectivity.

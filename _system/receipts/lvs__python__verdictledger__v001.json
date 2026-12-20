@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__VerdictLedger__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "VerdictLedger",
+  "version": "v001",
+  "path": "01_LVS/Python/VerdictLedger/LVS__Python__VerdictLedger__v001.zip",
+  "bytes": 4209,
+  "sha256": "61f322d72b84686d0528d0bad3b7e362de302cbac38c3b0b2f433001ec1e14ec",
+  "added": "2026-12-18",
+  "description": "One exclusive status is expected for every job. Count jobs missing a verdict. Zero means complete accounting only.",
+  "source": "EDA Library v12"
+}

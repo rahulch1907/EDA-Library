@@ -1,0 +1,79 @@
+#fieldNav{--tint:#0d9084;font-weight:650}
+html.night #side #fieldNav{--signal:var(--aqua)}
+#fieldView h1{font-size:clamp(1.85rem,3.1vw,2.4rem);letter-spacing:-.045em;line-height:1.16;margin:0}
+#fieldView h2{font-size:1.15rem;line-height:1.3;letter-spacing:-.025em;margin:0;color:var(--ink);overflow-wrap:anywhere}
+#fieldView .actions{gap:13px;flex-wrap:wrap}
+#fieldView .textBtn{white-space:normal;font-size:.91rem;overflow-wrap:anywhere}
+#fieldView .xNav{margin:0 0 21px;flex-wrap:wrap;border-radius:22px;overflow:visible;padding:6px;gap:4px}
+#fieldView .xNav button{padding:11px 15px;border-radius:var(--pill)}
+#fieldView .xNav button[aria-pressed=true],#fieldView .xTraces button[aria-pressed=true]{background:var(--beam);color:#fff;box-shadow:var(--glow)}
+.xStack{display:flex;flex-direction:column;gap:15px;min-width:0}
+.xSplit,.xCards{display:grid;min-width:0;gap:18px;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.32fr)}
+#fieldView .xSplit:has(.xCheck),#fieldView .xSplit:has(.xGraph){grid-template-columns:minmax(0,1.38fr) minmax(0,1fr)}
+.xCards{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.xCards progress{width:100%;accent-color:var(--accent);height:8px;margin-top:auto}
+#fieldView .xPanel{min-width:0;gap:15px;padding:clamp(16px,1.5vw,25px);border:0;box-shadow:var(--shadow);border-radius:var(--panel)}
+#fieldView .xPanel .rsSegments8{align-self:flex-start;flex-wrap:wrap;overflow:visible;border-radius:18px}
+.xBanner{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:14px;padding:18px 23px;border-radius:var(--panel);background:linear-gradient(112deg,var(--pale),var(--card));box-shadow:var(--shadow)}
+.xBanner .xStack{gap:4px;flex:1 1 300px}
+.xBanner strong{font-size:1.09rem;letter-spacing:-.023em}
+.xHint,.xGuide{color:var(--muted);font-size:.89rem;line-height:1.5;overflow-wrap:anywhere}
+.xGuide{white-space:pre-wrap;font-size:.98rem;color:var(--body);padding:8px 0}
+.xStats{display:flex;flex-wrap:wrap;gap:8px}
+.xMetric{display:grid;gap:3px;background:var(--soft);padding:12px 14px;flex:1 1 90px;border-radius:17px}
+.xMetric strong{font-size:1.45rem;color:var(--ink);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.xFields,.xCheck{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.xInput{display:grid;min-width:0;gap:7px;font-size:.86rem;color:var(--muted);font-weight:550}
+.xInput :is(input,textarea){width:100%;min-width:0;display:block;box-sizing:border-box;color:var(--ink);border-radius:16px;background:var(--soft);font:inherit;border:0;padding:11px 13px;transition:box-shadow .2s}
+.xInput input{border-radius:var(--pill)}
+.xInput textarea{font: .87rem/1.65 ui-monospace,Consolas,monospace;resize:vertical;padding:14px;white-space:pre;overflow:auto}
+.xInput :is(input,textarea):focus{box-shadow:0 0 0 3px var(--pale),var(--glow)}
+.xCheck{align-items:stretch;gap:6px}
+.xCheck label{display:flex;align-items:center;cursor:pointer;font-size:.88rem;line-height:1.25;gap:8px;color:var(--body);border-radius:13px;padding:9px;transition:background .2s}
+.xCheck input{width:16px;height:16px;flex-shrink:0;accent-color:var(--accent);margin:0}
+.xCheck label:hover,.xFile:hover,.xLevel button:hover,.xTraces button:hover{background:var(--hover)}
+.xCheck label:has(:checked),.xFile[aria-pressed=true],.xLevel button.on{background:var(--pale);color:var(--accent)}
+.xGraph,.xBoard{background:var(--soft);border-radius:20px;overflow:auto;max-height:590px}
+.xBoard{background:#10141d;text-align:center}
+.xBoard svg{height:clamp(280px,33vw,450px);max-width:100%;vertical-align:middle}
+.xGraph svg{display:block;width:100%;min-width:445px}
+.xDevice{fill:var(--card)}
+.xGraph text{fill:var(--ink);font-weight:600;font-size:13px;letter-spacing:0}
+.xGraph .xSub{fill:var(--muted);font-size:11px;font-weight:500}
+.xGraph .xTerm{font:12px ui-monospace,monospace}
+.xGraph .xSymbol,.xGraph .xWire{fill:none;stroke:var(--muted);stroke-width:1.55;stroke-linejoin:round}
+.xGraph .xDot{fill:var(--muted)}
+.xGraph [data-wire]{cursor:pointer}
+.xGraph .xWire.lit{stroke:var(--accent);stroke-width:3}
+.xGraph .xTerm.lit,.xGraph .xDot.lit{fill:var(--accent);font-weight:800}
+.xTraces{display:flex;gap:6px;flex-wrap:wrap}
+.xTraces button{font: .85rem ui-monospace,monospace;border-radius:var(--pill);padding:8px 12px;background:var(--soft);overflow-wrap:anywhere;max-width:100%}
+.xTree{display:flex;overflow:auto;gap:9px;padding:8px 1px}
+.xLevel{display:flex;gap:10px;flex:1 0 110px;flex-direction:column}
+.xLevel button,.xFile{display:grid;gap:5px;background:var(--soft);color:var(--body);text-align:left;padding:13px;font-weight:650;border-radius:16px;font-size:.93rem;overflow-wrap:anywhere}
+.xLevel button.unused{background:#ea8a2526}
+.xLevel button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}
+.xFile small,.xLevel small{font-size:.8rem;font-weight:500}
+#fieldView .v6field,#fieldView .vsel{min-width:0;max-width:100%}
+#fieldView .v6msg:empty{display:none}
+#fieldView .snippet pre{max-height:440px}
+#fieldView .pdTableBox{max-width:100%;overflow:auto}
+@media(max-width:1190px){.xCheck{grid-template-columns:1fr}}
+@media(max-width:1060px){
+ #fieldView .xStack .xSplit,#fieldView .xSplit,#fieldView .xSplit:has(.xCheck),#fieldView .xSplit:has(.xGraph){grid-template-columns:minmax(0,1fr)}
+ .xCheck{grid-template-columns:1fr 1fr}
+ .xGraph svg{max-width:700px;margin:auto}
+}
+@media(max-width:680px){
+ .xCards{grid-template-columns:minmax(0,1fr)}
+ .xBanner{padding:17px}
+ #fieldView .xNav button{font-size:.84rem;padding:10px}
+ #fieldView .xPanel .actions{gap:11px}
+ .xCheck label{padding:7px 4px}
+ .xMetric{flex-basis:36%}
+}
+@media(max-width:390px){.xFields,.xCheck{grid-template-columns:1fr}}
+
+#fieldView .pdTable td .textBtn{white-space:nowrap;overflow-wrap:normal}
+#fieldView .xFields :is(.v6field,.xInput){gap:7px;font-size:.86rem;font-weight:550;color:var(--muted)}
+#fieldView .xFields :is(.vsel,input){height:43px;box-sizing:border-box}

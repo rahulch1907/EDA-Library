@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__RuleCountDelta__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "RuleCountDelta",
+  "version": "v001",
+  "path": "02_DRC/Python/RuleCountDelta/DRC__Python__RuleCountDelta__v001.zip",
+  "bytes": 2787,
+  "sha256": "99eb905491a78fb43f78a65ef736bdb0f34ddae4c883a50c8c3dd240e00ad558",
+  "added": "2026-12-17",
+  "description": "Compare the marker counts of matching cells and rules. List only rows with a count increase.",
+  "source": "EDA Library v7"
+}

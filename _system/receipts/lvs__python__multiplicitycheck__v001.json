@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__MultiplicityCheck__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "MultiplicityCheck",
+  "version": "v001",
+  "path": "01_LVS/Python/MultiplicityCheck/LVS__Python__MultiplicityCheck__v001.zip",
+  "bytes": 2833,
+  "sha256": "d5a42df69d51910b4a5dcc3cd1c0daced0f74f5d835144a1c15864ee0028f7d5",
+  "added": "2026-12-17",
+  "description": "Assume W is total device width per copy. Sum W times M in nm. NF is recorded separately.",
+  "source": "EDA Library v7"
+}

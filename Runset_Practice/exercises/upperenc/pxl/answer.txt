@@ -1,0 +1,4 @@
+VIA1 = assign({{11, 0}});
+M1 = assign({{10, 0}});
+M2 = assign({{12, 0}});
+// @enclose VIA1 M2 < 40

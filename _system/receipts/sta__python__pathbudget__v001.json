@@ -1,0 +1,13 @@
+{
+  "key": "STA__Python__PathBudget__v001",
+  "area": "STA",
+  "tool": "Python",
+  "name": "PathBudget",
+  "version": "v001",
+  "path": "09_STA_PPA/Python/PathBudget/STA__Python__PathBudget__v001.zip",
+  "bytes": 2931,
+  "sha256": "e99be5d0a775ee89563ad1767164d08e36bed77b91ad9a3308330b97aed11b07",
+  "added": "2026-12-16",
+  "description": "Use single-cycle times in ps with setup and uncertainty. Ignore derates and common path corrections.",
+  "source": "EDA Library v3"
+}

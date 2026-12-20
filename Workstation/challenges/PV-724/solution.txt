@@ -1,0 +1,3 @@
+755
+
+Capacity = min(5, 8, 6) = 5. 5 waves × 151 s = 755 s.

@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__RangeAudit__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "RangeAudit",
+  "version": "v001",
+  "path": "01_LVS/Python/RangeAudit/LVS__Python__RangeAudit__v001.zip",
+  "bytes": 2856,
+  "sha256": "1c48b522fe7312a5fe246df816ae8e7a2ce4d85cb01840a95909b22789fc8670",
+  "added": "2026-12-17",
+  "description": "Return [device, absolute error beyond allowance in nm] for violations. Rows give ID, nominal width, measured width and allowed error.",
+  "source": "EDA Library v11"
+}

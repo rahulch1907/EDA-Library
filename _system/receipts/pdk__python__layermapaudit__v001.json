@@ -1,0 +1,13 @@
+{
+  "key": "PDK__Python__LayerMapAudit__v001",
+  "area": "PDK",
+  "tool": "Python",
+  "name": "LayerMapAudit",
+  "version": "v001",
+  "path": "05_PDK/Python/LayerMapAudit/PDK__Python__LayerMapAudit__v001.zip",
+  "bytes": 2229,
+  "sha256": "4bdb8bbf9a5db6f160ad4e1dba88f5338685e3db157a20b582f113388736119c",
+  "added": "2026-12-16",
+  "description": "Check both directions of a layer-purpose to GDS layer-datatype map.",
+  "source": "EDA Library v2"
+}

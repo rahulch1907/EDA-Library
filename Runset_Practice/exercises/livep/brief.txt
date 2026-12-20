@@ -1,0 +1,8 @@
+Qualify live PMOS channels
+
+Keep ACTIVE and POLY crossings inside NWELL with PIMP, then remove NIMP conflicts and BLOCK portions.
+
+Hint
+A positive implant tag alone cannot exclude a dual-tagged gate.
+
+A partial block clips the channel in this exercise. Inspect the wide-conflict case before trusting the surviving width. A split region is not itself a device count.

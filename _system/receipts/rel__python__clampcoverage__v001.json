@@ -1,0 +1,13 @@
+{
+  "key": "REL__Python__ClampCoverage__v001",
+  "area": "REL",
+  "tool": "Python",
+  "name": "ClampCoverage",
+  "version": "v001",
+  "path": "04_ESD_EMIR/Python/ClampCoverage/REL__Python__ClampCoverage__v001.zip",
+  "bytes": 2834,
+  "sha256": "cca157425fc2f84615ab575730d455ec489e39f492da752e8e6780f8a789fd05",
+  "added": "2026-12-16",
+  "description": "Audit IO names against declared pad-to-clamp links. Inventory only.",
+  "source": "EDA Library v3"
+}

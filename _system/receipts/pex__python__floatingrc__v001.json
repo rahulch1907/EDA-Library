@@ -1,0 +1,13 @@
+{
+  "key": "PEX__Python__FloatingRC__v001",
+  "area": "PEX",
+  "tool": "Python",
+  "name": "FloatingRC",
+  "version": "v001",
+  "path": "03_PEX/Python/FloatingRC/PEX__Python__FloatingRC__v001.zip",
+  "bytes": 2808,
+  "sha256": "d209affd447e146bf56370911e96bf0be88d7bf6f0f5303cf28b607f698595dc",
+  "added": "2026-12-16",
+  "description": "Trace nodes reachable through resistive edges from a driver at DC.",
+  "source": "EDA Library v3"
+}

@@ -1,0 +1,7 @@
+Separate the NOR inputs
+
+Isolate A from B while keeping both gate paths intact.
+
+Follow A and B towards the left edge of M2.
+
+A bridge joined distinct inputs. Removing a gate contact would leave the short intact.

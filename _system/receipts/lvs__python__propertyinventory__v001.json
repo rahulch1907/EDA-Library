@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__PropertyInventory__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "PropertyInventory",
+  "version": "v001",
+  "path": "01_LVS/Python/PropertyInventory/LVS__Python__PropertyInventory__v001.zip",
+  "bytes": 4201,
+  "sha256": "59d4919b96f817ce15589981fd0a628e0da1ac485b9eb4c3d7559b4378e48008",
+  "added": "2026-12-18",
+  "description": "Calculate required values minus observed required values. The reported field count includes optional values.",
+  "source": "EDA Library v12"
+}

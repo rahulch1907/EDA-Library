@@ -1,0 +1,5 @@
+ACTIVE = assign({{1, 0}});
+POLY = assign({{2, 0}});
+BLOCK = assign({{7, 0}});
+G = and(ACTIVE, POLY);
+OUT = and(G, BLOCK);

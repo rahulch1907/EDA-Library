@@ -1,0 +1,13 @@
+{
+  "key": "PDK__Python__DelayTableShape__v001",
+  "area": "PDK",
+  "tool": "Python",
+  "name": "DelayTableShape",
+  "version": "v001",
+  "path": "05_PDK/Python/DelayTableShape/PDK__Python__DelayTableShape__v001.zip",
+  "bytes": 2814,
+  "sha256": "c1aa68abc0d96f90873f0dbd9b2755cab74c5edb6ae5de7be94fc4871c0d6808",
+  "added": "2026-12-16",
+  "description": "Match rows to the first index count and columns to the second. Supply the recorded size of each table.",
+  "source": "EDA Library v5"
+}

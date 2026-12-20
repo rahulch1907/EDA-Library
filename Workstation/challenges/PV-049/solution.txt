@@ -1,0 +1,5 @@
+spine, vLower
+
+vLower = Lower output via
+spine = Output trunk
+Restore the recorded rectangles and rerun extraction. Candidate Review · control Match.

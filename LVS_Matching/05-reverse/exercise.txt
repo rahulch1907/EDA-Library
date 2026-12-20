@@ -1,0 +1,11 @@
+Reverse a symmetric channel
+
+These training NMOS devices are symmetric. Test the drain and source permutation, keeping gate and body fixed.
+
+W convention · total
+
+Hint
+Read the first and third terminals of each line.
+
+Explanation
+The matcher exchanges D and S only. The gate still sees A and the body still sees VSS. Apply this option only when the device model permits it.

@@ -1,0 +1,5 @@
+Find incorrect space verdicts
+List every cell with a wrong tool verdict for space < 106 nm. Separate IDs with commas.
+
+Hint
+Check both missed violations and false alarms at the threshold.

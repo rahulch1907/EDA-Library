@@ -1,0 +1,11 @@
+B347, B350, B351, B352
+
+B345 → clear
+B346 → clear
+B347 → hold
+B348 → clear
+B349 → clear
+B350 → hold
+B351 → hold
+B352 → hold
+Full case PV24 uses 600 cells. Check the failing controls after repair.

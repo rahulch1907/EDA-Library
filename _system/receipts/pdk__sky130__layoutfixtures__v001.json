@@ -1,0 +1,13 @@
+{
+  "key": "PDK__SKY130__LayoutFixtures__v001",
+  "area": "PDK",
+  "tool": "SKY130",
+  "name": "LayoutFixtures",
+  "version": "v001",
+  "path": "05_PDK/SKY130/LayoutFixtures/PDK__SKY130__LayoutFixtures__v001.zip",
+  "bytes": 8559398,
+  "sha256": "2d373d044d14517a49cadd4faff6fe0d7ef5c5e393fb00738f16ddc0842b8b98",
+  "added": "2026-12-16",
+  "description": "Selected packaged cell layouts, device data, rule examples, licences and checksums from Layer Lab.",
+  "source": "Layer Lab v16"
+}

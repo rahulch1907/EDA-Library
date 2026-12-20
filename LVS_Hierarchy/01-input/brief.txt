@@ -1,0 +1,11 @@
+Trace a crossed input
+
+The right buffer follows D0. Make it follow D1 while keeping the left lane intact.
+
+Start at XU/XR.
+
+Hint
+Select XR in PAIR. Its first pin I takes its value from the first net after XR. Which PAIR input resolves to D1?
+
+Explanation
+XR needs B on I. B resolves to D1 through XU. Both lanes use the same BUF definition, so editing BUF would disturb the working lane.

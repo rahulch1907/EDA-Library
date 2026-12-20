@@ -1,0 +1,13 @@
+{
+  "key": "DRC__KLayout__MetalWidth__v001",
+  "area": "DRC",
+  "tool": "KLayout",
+  "name": "MetalWidth",
+  "version": "v001",
+  "path": "02_DRC/KLayout/MetalWidth/DRC__KLayout__MetalWidth__v001.zip",
+  "bytes": 902,
+  "sha256": "0fe20078470dbef5df8813dbe83b361003290cb5037e82c392643c31f06fec58",
+  "added": "2026-12-16",
+  "description": "A Python width regression with a matching GDS input. Requires the klayout Python package.",
+  "source": "Layer Lab v16"
+}

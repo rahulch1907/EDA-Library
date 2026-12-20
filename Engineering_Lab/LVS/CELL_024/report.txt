@@ -1,0 +1,7 @@
+CELL_024
+NAND3
+Match -> Review
+Bulk  MN1.B has no labelled body tie.
+Bulk  MN2.B has no labelled body tie.
+Bulk  MN3.B has no labelled body tie.
+Open  MN3.D is isolated on N_2.

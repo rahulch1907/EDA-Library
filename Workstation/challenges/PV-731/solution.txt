@@ -1,0 +1,3 @@
+4
+
+Capacity = min(12, 4, 7) = 4. 17 waves × 128 s = 2176 s.

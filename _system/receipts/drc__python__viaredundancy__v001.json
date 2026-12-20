@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__ViaRedundancy__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "ViaRedundancy",
+  "version": "v001",
+  "path": "02_DRC/Python/ViaRedundancy/DRC__Python__ViaRedundancy__v001.zip",
+  "bytes": 2801,
+  "sha256": "6899909e0b26346e424f8bbd140b627e7bbf15c50e629aa0810513d5fb28dc13",
+  "added": "2026-12-16",
+  "description": "Require parallel cuts on landings at or above the current threshold in \u00b5A.",
+  "source": "EDA Library v3"
+}

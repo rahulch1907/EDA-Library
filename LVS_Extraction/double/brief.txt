@@ -1,0 +1,7 @@
+Split a short and close an open
+
+Repair two independent faults while preserving the series NMOS connection.
+
+Separate A from the lower output track first. Then follow B to its POLY stripe.
+
+The extra M2 link shorted A to Y. A separate missing gate contact isolated the B devices.

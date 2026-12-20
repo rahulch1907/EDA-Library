@@ -1,0 +1,13 @@
+{
+  "key": "PDK__Python__LayerContract__v001",
+  "area": "PDK",
+  "tool": "Python",
+  "name": "LayerContract",
+  "version": "v001",
+  "path": "05_PDK/Python/LayerContract/PDK__Python__LayerContract__v001.zip",
+  "bytes": 2840,
+  "sha256": "22a8a62a5d45d612ce5d6bb9f909a55a4f9285ef8a2738af043fa71290488f99",
+  "added": "2026-12-16",
+  "description": "Compare each named drawing layer against its approved stream layer and datatype. Use one row per layer.",
+  "source": "EDA Library v5"
+}

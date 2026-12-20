@@ -1,0 +1,8 @@
+Measure facing-edge spacing
+
+Mark projected gaps between M1 rectangles strictly below 100 nm. Ignore diagonal corners.
+
+Hint
+Inspect the 99 nm gap and its facing edges.
+
+Two edges need positive common projection in this exercise. This model does not implement radial corner checks or notch detection.

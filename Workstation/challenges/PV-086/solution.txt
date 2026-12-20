@@ -1,0 +1,7 @@
+cGA, spine, vLower, vUpper
+
+spine = Output trunk
+vLower = Lower output via
+vUpper = Upper output via
+cGA = Gate contact
+Restore the recorded rectangles and rerun extraction. Candidate Review · control Match.

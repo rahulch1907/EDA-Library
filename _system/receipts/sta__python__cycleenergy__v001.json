@@ -1,0 +1,13 @@
+{
+  "key": "STA__Python__CycleEnergy__v001",
+  "area": "STA",
+  "tool": "Python",
+  "name": "CycleEnergy",
+  "version": "v001",
+  "path": "09_STA_PPA/Python/CycleEnergy/STA__Python__CycleEnergy__v001.zip",
+  "bytes": 2777,
+  "sha256": "2de95dfccb44cde9ef1d8da7ba026e0f13f2db1801405b43d8e0b1b7bb9dff6f",
+  "added": "2026-12-17",
+  "description": "Calculate whole femtojoules per cycle from microwatts and MHz. Round down. Assume one completed operation per cycle.",
+  "source": "EDA Library v6"
+}

@@ -1,0 +1,3 @@
+181
+
+5 × (7 × 5 + 1) + 1 = 181. A matching total alone cannot prove connectivity.

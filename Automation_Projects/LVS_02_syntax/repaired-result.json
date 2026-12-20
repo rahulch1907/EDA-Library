@@ -1,0 +1,17 @@
+{
+  "project": "syntax",
+  "summary": "Parsed INV · 2 leaf cards",
+  "flags": 0,
+  "evidence": [
+    [
+      "OK",
+      "MP",
+      "Line 2 · M Y A VDD VDD"
+    ],
+    [
+      "OK",
+      "MN",
+      "Line 3 · M Y A VSS VSS"
+    ]
+  ]
+}

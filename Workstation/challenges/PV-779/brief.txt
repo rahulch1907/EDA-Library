@@ -1,0 +1,5 @@
+PV29 · Release audit
+All four checks must pass for every block. List all blocking IDs, or RELEASE if none. Then use the linked full department case to validate a repaired deck.
+
+Hint
+Check every column. A missing replay blocks release even when LVS is clean.

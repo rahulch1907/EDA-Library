@@ -1,0 +1,29 @@
+Rahul’s Engineering Lab  ·  V15.10
+
+Start in Engineering lab → Assignments. Start the four-day clock when you are ready. Due dates are practice targets, with no lockouts. Grading checks results and cannot identify who wrote a solution. The site runs the exercises locally.
+
+01   Investigate the release
+The previous and current runs cover 120 synthetic cells. Their five CMOS topologies vary by channel length. Compare the two reports in Regressions, then open a red row. In LVS desk, trace a net through the highlighted terminals. Compare the extracted circuit with the schematic and check both layouts. Select a diagnosis and the smallest set of edits, then rerun. Orange markers indicate suggested edit locations. A passed ticket records your result and leaves the original batch unchanged for repeat practice.
+
+02   Check your automation
+In WSL, change to the extracted Engineering_Lab directory. Use a new output filename for each run.
+python3 triage.py candidate.csv > python-results.csv
+tclsh triage.tcl candidate.csv > tcl-results.csv
+bash triage.sh candidate.csv > bash-results.csv
+Use any available interpreter. Upload one output in Assignments. The input is an unquoted CSV with id,expected,observed. Each flag is 1 for a finding or 0 for clear. EXTRA means observed only. MISSING means expected only. These labels describe a discrepancy and leave the cause open for investigation.
+
+03   Qualify a rule
+In Patterns choose a distance in nm or area in nm². The independent target flags values strictly below the limit. Each group generates two orientations at five values, including one grid step below, exactly at, and one above the target. Toggle the boundary bug, qualify, inspect false alarms, then repair the probe. Compare the two runs in Regressions. In Dependencies, follow OUT back to its inputs and remove unused definitions. The teaching syntax supports selected layer statements and special // @ probes. Commercial tools treat these probes as comments.
+
+04   Run an independent KLayout check
+Extract the KLayout ZIP and work in the folder containing job.json, patterns.gds and klayout_check.py. The full kit also has four ready-made folders under Patterns. Use a fresh folder for each run. If Python already imports klayout.db, run python3 klayout_check.py. Otherwise, with Python venv and internet available once, run these commands in WSL.
+python3 -m venv ~/.venvs/rahul-pv
+~/.venvs/rahul-pv/bin/python -m pip install klayout
+~/.venvs/rahul-pv/bin/python klayout_check.py
+
+A KLayout desktop install with Python scripting can also run klayout -b -r klayout_check.py from this folder. The checker reads GDS geometry and evaluates the selected direct-layer check via KLayout Region operations. It refuses to overwrite an existing result. In Patterns, restore the same settings, language and text and import klayout-results.json. Any differences from the browser and the target are shown separately. The included jobs use SVRF profiles and 30 groups with the strict comparator. Only the supplied flat rectangles and direct probes are supported. Layers are M1 10/0 and VIA1 11/0. The grid is 1 nm.
+
+05   Keep your work
+Snapshot scripts and rule drafts in Repository. Revisions are stored in this browser for this page. Export your repository JSON, assignment record and library progress regularly to a separate location on your HDD. A new path, browser or device can have independent storage. A JSON file imported into the repository is treated as text. Review any script before running it yourself.
+
+Use public or synthetic examples. The simplified extraction model, training decks and example results are for practice. They cannot establish production signoff or reproduce a foundry technology.

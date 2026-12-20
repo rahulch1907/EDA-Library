@@ -1,0 +1,7 @@
+block,coverage_complete,LVS_clean,DRC_clean,replay_matches
+B0,YES,YES,YES,YES
+B1,YES,YES,YES,YES
+B2,YES,YES,YES,YES
+B3,YES,YES,YES,YES
+B4,YES,YES,YES,YES
+B5,YES,YES,YES,YES

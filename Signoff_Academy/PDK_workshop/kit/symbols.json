@@ -1,0 +1,11 @@
+{
+  "cell": "RILL",
+  "terminals": ["D","G","S","B"],
+  "width_parameter": "per_finger_nm",
+  "devices": {
+    "NMOS": {"implant":"NP","well":false,"hv":false,"polarity":"NMOS"},
+    "PMOS": {"implant":"PP","well":true,"hv":false,"polarity":"PMOS"},
+    "NHV":  {"implant":"NP","well":false,"hv":true,"polarity":"NMOS"},
+    "PHV":  {"implant":"PP","well":true,"hv":true,"polarity":"PMOS"}
+  }
+}

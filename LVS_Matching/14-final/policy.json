@@ -1,0 +1,9 @@
+{
+  "unit": "finger",
+  "enabled": [
+    "fold",
+    "parallel",
+    "swap",
+    "tol"
+  ]
+}

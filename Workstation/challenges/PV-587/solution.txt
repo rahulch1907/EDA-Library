@@ -1,0 +1,14 @@
+U640, U641, U642, U643, U645, U646, U650
+
+U640,Pass,Fail,Pass,Disagree
+U641,Pass,Fail,Fail,Disagree
+U642,Fail,Pass,Fail,Disagree
+U643,Pass,Pass,Fail,Disagree
+U644,Fail,Fail,Fail,Agree
+U645,Fail,Fail,Pass,Disagree
+U646,Fail,Fail,Pass,Disagree
+U647,Fail,Fail,Fail,Agree
+U648,Pass,Pass,Pass,Agree
+U649,Fail,Fail,Fail,Agree
+U650,Pass,Pass,Fail,Disagree
+

@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__ThinNeck__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "ThinNeck",
+  "version": "v001",
+  "path": "02_DRC/Python/ThinNeck/DRC__Python__ThinNeck__v001.zip",
+  "bytes": 4140,
+  "sha256": "4293af67151f50bb8a4d818a31e09e222d7441782330dcb013af1200b380b9b6",
+  "added": "2026-12-18",
+  "description": "Opposing notches overlap in projection. Find the width deficit at the narrowest remaining neck.",
+  "source": "EDA Library v12"
+}

@@ -1,0 +1,8 @@
+Isolate detached pins
+
+Use @disjoint to select whole PIN rectangles with no positive overlap on M1.
+
+Hint
+A sliver of unsupported pin is different from an entirely unsupported pin.
+
+Inspect the partial-pin and edge-only cells in succession. Subtracting metal clips a pin. A disjoint test instead makes one decision per original rectangle.

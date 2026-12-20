@@ -1,0 +1,49 @@
+{
+  "schema": "pvflow/1",
+  "profiles": {
+    "Pegasus_LVS": {
+      "tool": "Pegasus",
+      "argv": [
+        "pegasus",
+        "-lvs",
+        "-run_dir",
+        ".",
+        "-ui_data",
+        "-top_cell",
+        "{top}",
+        "-source_top_cell",
+        "{source_top}",
+        "-source_cdl",
+        "{source}",
+        "-gds",
+        "{layout}",
+        "{deck}"
+      ],
+      "slots": 1,
+      "timeout": 1800,
+      "release": "REPLACE",
+      "report": "summary.rpt",
+      "patterns": {
+        "complete": "REPLACE_complete",
+        "clean": "REPLACE_clean",
+        "dirty": "REPLACE_dirty",
+        "fatal": "REPLACE_fatal"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "Pegasus_LVS_AMP",
+      "mode": "LVS",
+      "profile": "Pegasus_LVS",
+      "expect": "CLEAN",
+      "files": {
+        "deck": "inputs/lvs.pvl",
+        "layout": "inputs/amp.gds",
+        "source": "inputs/amp.cdl"
+      },
+      "top": "AMP",
+      "source_top": "AMP"
+    }
+  ]
+}

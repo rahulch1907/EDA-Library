@@ -1,0 +1,1143 @@
+{
+  "sources": [
+    {
+      "title": "MIT 6.884 · CMOS gates and logical effort",
+      "url": "https://ocw.mit.edu/courses/6-884-complex-digital-systems-spring-2005/5db68ba6abd100ecc232604ccfeb9f46_l03_cmos_gates.pdf#page=31"
+    },
+    {
+      "title": "SkyWater · Standard cell families and site dimensions",
+      "url": "https://skywater-pdk.readthedocs.io/en/main/contents/libraries/foundry-provided.html"
+    },
+    {
+      "title": "Amrita · CMOS layout, stick diagrams and Euler paths",
+      "url": "https://webfiles.amrita.edu/2025/02/cvd-cmos-vlsi-design-course-dept-ece-ase-blr.pdf#page=188"
+    },
+    {
+      "title": "KLayout · Device extraction and layout versus schematic",
+      "url": "https://klayout.de/doc/manual/lvs_intro.html"
+    },
+    {
+      "title": "OpenROAD · Detailed routing and pin access",
+      "url": "https://openroad.readthedocs.io/en/latest/main/openroad/drt/README.html"
+    },
+    {
+      "title": "KLayout · Geometry checks and DRC",
+      "url": "https://klayout.de/doc/manual/drc_basic.html"
+    },
+    {
+      "title": "OpenROAD · Resistance and coupling extraction",
+      "url": "https://openroad.readthedocs.io/en/latest/main/openroad/rcx/README.html"
+    },
+    {
+      "title": "Penn State · Elmore delay and logic effort",
+      "url": "https://www.cse.psu.edu/~kxc104/class/cmpen411/14f/lec/C411L12LogicEffort.pdf#page=20"
+    },
+    {
+      "title": "LibreCell · Cell characterization with lctime",
+      "url": "https://pypi.org/project/lctime/"
+    },
+    {
+      "title": "liberty-db · Timing groups and constraints",
+      "url": "https://docs.rs/liberty-db/latest/liberty_db/timing/struct.Timing.html"
+    },
+    {
+      "title": "liberty-db · Timing sense and input polarity",
+      "url": "https://docs.rs/liberty-db/latest/liberty_db/timing/items/enum.TimingSenseType.html"
+    },
+    {
+      "title": "liberty-db · Library units, templates and thresholds",
+      "url": "https://docs.rs/liberty-db/latest/liberty_db/library/struct.Library.html"
+    },
+    {
+      "title": "liberty-db · Pin capacitance and transition limits",
+      "url": "https://docs.rs/liberty-db/latest/liberty_db/pin/struct.Pin.html"
+    },
+    {
+      "title": "liberty-db · Lookup table variables",
+      "url": "https://docs.rs/liberty-db/latest/liberty_db/table/enum.Variable.html"
+    },
+    {
+      "title": "OpenSTA · Internal power model implementation",
+      "url": "https://github.com/The-OpenROAD-Project/OpenSTA/blob/master/liberty/InternalPower.cc"
+    },
+    {
+      "title": "MIT 6.004 · CMOS switching and power",
+      "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c8/c8s1/"
+    },
+    {
+      "title": "liberty-db · Cell leakage and state groups",
+      "url": "https://docs.rs/liberty-db/latest/liberty_db/cell/struct.Cell.html"
+    },
+    {
+      "title": "liberty-db · Sequential timing types",
+      "url": "https://docs.rs/liberty-db/latest/liberty_db/timing/enum.TimingType.html"
+    },
+    {
+      "title": "Kahng and Lee · Setup, hold and clock-to-Q tradeoffs",
+      "url": "https://vlsicad.ucsd.edu/Publications/Conferences/308/c308.pdf#page=1"
+    },
+    {
+      "title": "SkyWater · Physical and logical cell file formats",
+      "url": "https://skywater-pdk.readthedocs.io/en/main/contents/file_types.html"
+    },
+    {
+      "title": "OpenSTA · Timing analysis inputs and checks",
+      "url": "https://github.com/The-OpenROAD-Project/OpenSTA/blob/master/README.md"
+    },
+    {
+      "title": "OpenSTA · Construction of timing arcs",
+      "url": "https://github.com/The-OpenROAD-Project/OpenSTA/blob/master/liberty/LibertyBuilder.cc"
+    }
+  ],
+  "modules": [
+    {
+      "title": "Derive an AOI21 from its transistor graph",
+      "lesson": "A static CMOS gate drives its output through complementary networks. Read a series chain of conducting nMOS devices as AND and parallel branches as OR. Negate that pull-down condition to get the output function. A pMOS conducts with a low gate voltage, so its parallel and series structure should implement the complement. Test each input with the other pins held at values that expose its effect at the output.",
+      "evidence": "Teaching switch list, columns = device gate endpoint1 endpoint2\nN1 A Y X\nN2 B X VSS\nN3 C Y VSS\nP1 A VDD Z\nP2 B VDD Z\nP3 C Z Y\nInput words use ABC order. VDD=1 and VSS=0.",
+      "refs": [
+        0,
+        3
+      ],
+      "tasks": [
+        {
+          "ask": "Which single device can pull Y low by itself? Give its ID.",
+          "answer": [
+            "N3"
+          ],
+          "why": "N3 directly joins Y to VSS when C is high. The other pull-down branch traverses X.",
+          "deliverable": "Draw both pull-down paths and label the node that holds internal charge."
+        },
+        {
+          "ask": "How many of the eight ABC words drive Y high? Give an integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "A high output requires C=0 and at least one of A and B low. The passing words are 000, 010 and 100.",
+          "deliverable": "Build an eight-row truth table and annotate the conducting pMOS in each high row."
+        },
+        {
+          "ask": "For ABC=100, which device supplies Z from VDD? Give its ID.",
+          "answer": [
+            "P2"
+          ],
+          "why": "A high turns P1 off. B low enables P2, and P3 passes the high level to Y.",
+          "deliverable": "Trace the complete conducting supply path for ABC=010 alongside this case."
+        },
+        {
+          "ask": "Which fixed BC word makes a rising A cause a falling Y? Give two bits.",
+          "answer": [
+            "10"
+          ],
+          "why": "B must enable N2 and C must disable the bypass branch. The transition then completes N1 in series with N2.",
+          "deliverable": "Write a two-vector stimulus that isolates the B-to-Y falling arc."
+        },
+        {
+          "ask": "If N3 is missing, what state does Y have for ABC=001? Answer with the standard one-letter logic symbol for a floating node.",
+          "answer": [
+            "Z"
+          ],
+          "why": "C high blocks P3 and both A and B are low. The missing N3 leaves Y without a path to either rail, giving high impedance in this switch model.",
+          "deliverable": "Add a fault column for a permanently open P3 and mark each newly floating output."
+        }
+      ]
+    },
+    {
+      "title": "Size a NAND3 against an inverter",
+      "lesson": "Normalize widths at a fixed channel length and compare the worst conducting path in each direction. Series resistances add, while the slowest rising transition of a NAND can use just one pMOS. Match each path to the reference before estimating logical effort. Rounding to a permitted transistor width changes both the resistance and the capacitance seen by the preceding stage. Recheck the electrical result with extracted waveforms before releasing a drive variant.",
+      "evidence": "Teaching model with widths in grid units\nReference INV has Wn=2 Wp=4\nRn=2/Wn and Rp=4/Wp in normalized resistance units\nNAND3 has three identical series nMOS and three parallel pMOS\nTarget worst resistance ≤1 in each direction\nCapacitance per input = (Wn+Wp) × 0.3 fF\nLogical effort = matched input capacitance / INV input capacitance\nOptional coarse grid allows widths 4, 8, 12, 16",
+      "refs": [
+        0,
+        7
+      ],
+      "tasks": [
+        {
+          "ask": "On a continuous grid, what minimum Wn per NAND device meets the fall target? Give grid units.",
+          "answer": [
+            "6"
+          ],
+          "why": "The stack has resistance 3 × 2/Wn. Setting it equal to 1 gives Wn=6.",
+          "deliverable": "Tabulate stack widths for matched NAND2, NAND3 and NAND4 variants."
+        },
+        {
+          "ask": "What minimum Wp handles the worst rise with only one branch active? Give grid units.",
+          "answer": [
+            "4"
+          ],
+          "why": "One pMOS must satisfy 4/Wp ≤ 1, so the minimum width is 4.",
+          "deliverable": "Sketch input histories that turn on one and three pull-up branches respectively."
+        },
+        {
+          "ask": "At matched continuous widths, how much capacitance does each NAND input present in fF?",
+          "answer": [
+            "3"
+          ],
+          "why": "Each input drives one width-6 nMOS and one width-4 pMOS. Their combined estimate is 10 × 0.3 = 3 fF.",
+          "deliverable": "Budget the ideal gate load of a driver feeding six of these inputs and two reference inverters."
+        },
+        {
+          "ask": "What is the continuous-width NAND3 logical effort to three decimals?",
+          "answer": [
+            "1.667"
+          ],
+          "why": "The reference input is 6 × 0.3 = 1.8 fF. The ratio 3/1.8 is 1.6667 before rounding.",
+          "deliverable": "Plot logical effort against input count using the same matched NAND sizing rule."
+        },
+        {
+          "ask": "With minimum compliant coarse-grid widths, by what percentage does input capacitance increase over the matched NAND? Enter a percent number.",
+          "answer": [
+            "20"
+          ],
+          "why": "Rounding Wn to 8 and keeping Wp at 4 gives 3.6 fF. The relative increase is 0.6/3 = 20%.",
+          "deliverable": "Compare the coarse-grid resistance gain with the added load on a weak upstream stage."
+        }
+      ]
+    },
+    {
+      "title": "Choose a shared diffusion order",
+      "lesson": "Treat each transistor as an undirected edge between diffusion nets, labeled by its gate. An Euler trail traverses every edge exactly once. Matching gate sequences in the two active rows can align poly columns and avoid diffusion breaks. A net repeated along a trail may still need a metal strap. The smallest continuous layout is only a candidate until contact placement, electrical equivalence and pin access have been checked.",
+      "evidence": "AOI21 teaching graph, edges shown as endpoint pairs\nn row   A=(Y,X)   B=(X,G)   C=(G,Y)\np row   A=(P,Z)   B=(P,Z)   C=(Z,Y)\nG=ground and P=supply\nFix the common gate order A B C, reading left to right\nUnbroken row cost = 3 gate pitches + 2 end margins\nPitch=96 nm, margin=40 nm each, extra break cost=72 nm\nSite pitch=80 nm, round occupied width up to whole sites",
+      "refs": [
+        2,
+        0
+      ],
+      "tasks": [
+        {
+          "ask": "What is the n-row sequence of four diffusion nodes for the fixed order? Concatenate the node letters.",
+          "answer": [
+            "YXGY"
+          ],
+          "why": "The common endpoint of A and B is X. B must then exit at G, where C returns to Y.",
+          "deliverable": "Draw the n-row diffusion strip and mark all contacts required to put both outer regions on Y."
+        },
+        {
+          "ask": "Which node must begin the p-row trail? Enter one letter.",
+          "answer": [
+            "Z"
+          ],
+          "why": "C must start at Z and finish at Y. Working backward makes B run P to Z and A run Z to P.",
+          "deliverable": "Label every p-row diffusion island and route a strap between the two Z regions."
+        },
+        {
+          "ask": "How many distinct n-row nets appear in more than one diffusion position? Give an integer.",
+          "answer": [
+            "1"
+          ],
+          "why": "Y occurs at both ends of YXGY. The other two nodes occur once each.",
+          "deliverable": "Show how breaking the n-row at X would change the required local connections."
+        },
+        {
+          "ask": "What is the continuous physical width before site rounding, in nm?",
+          "answer": [
+            "368"
+          ],
+          "why": "Three pitches and two margins consume 3 × 96 + 2 × 40 = 368 nm.",
+          "deliverable": "Place three gate centerlines on a dimensioned strip and account for the available end space."
+        },
+        {
+          "ask": "How many extra sites does a single break cost versus the unbroken cell? Enter a site count.",
+          "answer": [
+            "1"
+          ],
+          "why": "The unbroken width rounds to 5 sites. A break raises the raw width to 440 nm, which rounds to 6 sites.",
+          "deliverable": "Quantify how much additional width the unbroken cell can absorb before it needs another site."
+        }
+      ]
+    },
+    {
+      "title": "Fit a cell to alternating placement rows",
+      "lesson": "A site fixes the placement grid and a single-height cell occupies a whole number of sites. Power and well geometry must line up in every permitted row orientation. In this example, a vertical reflection of local coordinates exchanges the upper and lower edges while preserving left-to-right pin order. Transform both ends of each pin rectangle, then sort their coordinates. Use the same physical origin when comparing the abstract with layout.",
+      "evidence": "Illustrative placement contract in nm\nSite width=180, row height H=1440, raw layout span=965\nLocal rail centers VSS at y=0, VDD at y=1440\nLocal pin D spans x=[270,350] y=[250,470]\nLower row starts at y=0 with local coordinates unchanged\nUpper instance box lower left=(2160,1440)\nUpper transform x'=2160+x, y'=1440+H−y",
+      "refs": [
+        1,
+        3,
+        19
+      ],
+      "tasks": [
+        {
+          "ask": "What is the smallest legal abstract cell width in nm?",
+          "answer": [
+            "1080"
+          ],
+          "why": "The layout needs ceil(965/180) = 6 sites. Six times 180 gives 1080 nm.",
+          "deliverable": "Record the available padding if the active layout is centered inside the abstract."
+        },
+        {
+          "ask": "What global x coordinate in nm starts the next abutting cell to the right of the upper instance?",
+          "answer": [
+            "3240"
+          ],
+          "why": "The right boundary is 2160 + 1080 = 3240 nm after site rounding.",
+          "deliverable": "Draft a three-instance row and check that every left boundary falls on the site grid."
+        },
+        {
+          "ask": "Which rail is shared at y=1440? Give the supply net name.",
+          "answer": [
+            "VDD"
+          ],
+          "why": "The lower top rail is VDD. The upper transform sends local y=1440 to global y=1440, matching VDD there.",
+          "deliverable": "Draw the stacked rows and annotate the net at each of their three rail centerlines."
+        },
+        {
+          "ask": "What is the lower global y edge of D in nm after the upper transform?",
+          "answer": [
+            "2410"
+          ],
+          "why": "Reflection reverses the y ordering. The lower edge comes from local y=470, giving 2880 − 470 = 2410 nm.",
+          "deliverable": "Write the complete transformed D rectangle and test its height against the original."
+        },
+        {
+          "ask": "What is the upper instance pin D center x coordinate in nm?",
+          "answer": [
+            "2470"
+          ],
+          "why": "The local midpoint is (270 + 350)/2 = 310 nm. Adding the instance x origin gives 2470 nm.",
+          "deliverable": "Map the pin center back through the inverse transform and verify its local coordinates."
+        }
+      ]
+    },
+    {
+      "title": "Turn a pin rectangle into legal access points",
+      "lesson": "A pin that looks large in the abstract may accept very few legal vias. Shrink each rectangle by half the via cut plus its required enclosure to find possible center coordinates. Intersect that region with routing tracks and subtract keepouts created by nearby shapes. Count access options individually before checking whether neighboring nets can use their options simultaneously. A wider pin may improve access while increasing coupling to internal routes.",
+      "evidence": "Teaching access check, all dimensions in nm\nPin Y on M1 = [120,360] × [180,300]\nSquare cut side=40, required M1 enclosure=20 on every side\nUpper metal is clear except for the excluded centers below\nTrack x={120,180,240,300,360} and y={180,240,300}\nInternal blockage excludes x in [225,255] at every y\nLeft neighbor additionally excludes x<200\nTarget ≥2 distinct legal centers with neighbor present\nProposed ECO adds track x=320, with all other rules unchanged",
+      "refs": [
+        4,
+        5,
+        19
+      ],
+      "tasks": [
+        {
+          "ask": "What is the minimum legal via-center x coordinate in nm from enclosure alone?",
+          "answer": [
+            "160"
+          ],
+          "why": "The left cut edge must clear 120 by 20. Adding the 20 nm half-cut puts the center at 160 nm.",
+          "deliverable": "Dimension the enclosed region on all four sides of the Y rectangle."
+        },
+        {
+          "ask": "Which y track survives enclosure? Give its coordinate in nm.",
+          "answer": [
+            "240"
+          ],
+          "why": "The center window is [220,260] in y. Only the 240 nm track lies in that interval.",
+          "deliverable": "Find the minimum extension on each y edge needed to admit both outer tracks."
+        },
+        {
+          "ask": "How many original via locations remain after enclosure and the internal blockage, before adding a neighbor?",
+          "answer": [
+            "2"
+          ],
+          "why": "At y=240 the candidate x values are 180, 240 and 300. The blockage removes 240.",
+          "deliverable": "Make a coordinate list of the discarded points with the first rule each violates."
+        },
+        {
+          "ask": "With the left neighbor present, what x coordinate in nm is the sole surviving original option?",
+          "answer": [
+            "300"
+          ],
+          "why": "The neighbor removes x=180, leaving the point at (300,240).",
+          "deliverable": "Create a mirrored neighbor case and check if the same access point remains available."
+        },
+        {
+          "ask": "After adding the proposed track, what is the right M1 enclosure in nm at the new center?",
+          "answer": [
+            "20"
+          ],
+          "why": "The new cut extends to 320 + 20 = 340 nm. The pin reaches 360, so the 20 nm enclosure is exactly met.",
+          "deliverable": "Distinguish two alternative single-via choices from a legal two-via array by testing an added cut-spacing rule."
+        }
+      ]
+    },
+    {
+      "title": "Build a boundary DRC test matrix",
+      "lesson": "Design rule checking across cell boundaries depends on which edges face each other. For a quick screen, add the setbacks of opposing shapes that overlap in their vertical projection. A horizontal reversal exchanges the two setbacks. Preserve ordered pairs because a narrow right edge on one master can fail only against particular left edges. Repeat the geometric checks for every legal context, including fillers, row ends and reflected neighbors.",
+      "evidence": "Illustrative M1 edge setbacks in nm, different nets overlap in y\nMaster     left  right\nK           64     28\nL           46     62\nF           80     80\nNormal N keeps edges, horizontal reversal R swaps left and right\nSpacing = left instance right setback + right instance left setback\nMinimum spacing=88 nm, equality passes\nMatrix contains all ordered pairs with repetition and independent N or R",
+      "refs": [
+        3,
+        5,
+        4
+      ],
+      "tasks": [
+        {
+          "ask": "How many oriented test placements are in the full matrix? Give an integer.",
+          "answer": [
+            "36"
+          ],
+          "why": "Each position has 3 masters × 2 orientations. The ordered product is 6 × 6 = 36 placements.",
+          "deliverable": "Generate a six-by-six grid with the left instance on rows and right instance on columns."
+        },
+        {
+          "ask": "What spacing in nm occurs between K in N on the left and L in N on the right?",
+          "answer": [
+            "74"
+          ],
+          "why": "The facing edges have setbacks 28 and 46. Their sum is 74 nm.",
+          "deliverable": "Draw the violating pair and mark the spacing deficit against the minimum."
+        },
+        {
+          "ask": "For fixed K in N on the left, which L orientation clears the minimum? Enter its orientation code.",
+          "answer": [
+            "R"
+          ],
+          "why": "Reversing L exposes its 62 nm edge. The spacing becomes 28 + 62 = 90 nm.",
+          "deliverable": "Show how moving a pin on L could affect the two orientations differently."
+        },
+        {
+          "ask": "What is the smallest spacing in nm anywhere in the matrix?",
+          "answer": [
+            "56"
+          ],
+          "why": "K in N facing K in R places both 28 nm edges at the shared boundary, for 56 nm total.",
+          "deliverable": "Identify every pair attaining the minimum and record the exact facing edges."
+        },
+        {
+          "ask": "If only K's native right setback can grow, what minimum increase in nm clears every pair?",
+          "answer": [
+            "16"
+          ],
+          "why": "A repeated K pair needs 2 × (28 + increase) ≥ 88, giving 16 nm. All remaining edges have setbacks of at least 46 nm.",
+          "deliverable": "Recompute the matrix after the repair and flag pairs that now pass with zero margin."
+        }
+      ]
+    },
+    {
+      "title": "Debug a split net after device reduction",
+      "lesson": "Layout versus schematic comparison extracts devices and electrical networks, then compares them to a reference. Normalize equivalent parallel fingers under the permitted reduction rules before interpreting a count mismatch. Equal width alone cannot establish equivalence. Gate, body and conduction endpoints must agree. A single missing local connection can create an extra net and several comparison symptoms, so trace the terminals of each unexpected fragment before changing the schematic.",
+      "evidence": "Teaching LVS records = ID type gate diffusion1 diffusion2 body width\nREF P0 p A VDD Y VDD 8\nREF N0 n A Y VSS VSS 4\nLAY P1 p A VDD Y VDD 4\nLAY P2 p A VDD Y VDD 4\nLAY N1 n A Y1 VSS VSS 4\nAll lengths equal. Combine parallel devices with identical terminal nets.\nOnly Y is the intended output. Y1 is a separate contacted island.\nWidths use normalized units. External nets A, Y, VDD and VSS are fixed.",
+      "refs": [
+        3,
+        5
+      ],
+      "tasks": [
+        {
+          "ask": "What is the raw layout device count minus the reference count? Give an integer.",
+          "answer": [
+            "1"
+          ],
+          "why": "There are three layout transistor records and two reference records before reduction.",
+          "deliverable": "Create a raw device inventory grouped by transistor type and gate."
+        },
+        {
+          "ask": "What is the equivalent width of the reducible pMOS group in normalized units?",
+          "answer": [
+            "8"
+          ],
+          "why": "P1 and P2 share all terminal nets and length, so their widths add to 8.",
+          "deliverable": "Write the reduced pMOS record and compare each field with P0."
+        },
+        {
+          "ask": "After permitted reduction, how many transistor records remain on the layout side?",
+          "answer": [
+            "2"
+          ],
+          "why": "The parallel pMOS pair becomes one device. The separate nMOS remains one device.",
+          "deliverable": "Construct a comparison sheet showing the normalized count and total width for each type."
+        },
+        {
+          "ask": "Which unexpected net must be traced from N1 to locate the open? Give the net label.",
+          "answer": [
+            "Y1"
+          ],
+          "why": "N1 lands on Y1 where the reference expects Y. All other nMOS terminals already match.",
+          "deliverable": "Mark the two islands on a contact sketch and identify the missing connection that would join them."
+        },
+        {
+          "ask": "With A high and no external drive, what single-letter switch-level state occurs on Y before repair?",
+          "answer": [
+            "Z"
+          ],
+          "why": "Both pMOS fingers are off and the conducting nMOS reaches only Y1. Y is floating in this ideal model.",
+          "deliverable": "Propose an input sequence that could hide this open through retained charge, then a sequence that exposes it."
+        }
+      ]
+    },
+    {
+      "title": "Reduce an extracted output network",
+      "lesson": "Parasitic extraction adds interconnect resistance and capacitance to the device network. For an RC tree, the Elmore moment to a sink sums each path resistance times all capacitance downstream of that resistance. Use the lumped coupling multipliers below only for this screening estimate. The resulting moment helps rank layout changes. A transistor-level transient with realistic neighboring waveforms supplies the propagation delay used for characterization.",
+      "evidence": "Illustrative extracted path from ideal source S to pin Y\nS -- R1=0.60 kΩ -- X -- R2=0.25 kΩ -- Y\nGrounded capacitance at X=3 fF, at Y=4 fF\nExternal test load at Y=6 fF, included once\nCoupling from Y to aggressor A=2 fF\nMultiply coupling by 0 for identical edges, 1 for quiet A, 2 for opposite edges\nMoment T=R1×(Cx+Cy)+R2×Cy where kΩ × fF gives ps\nCandidate strap halves R2 and adds 0.5 fF grounded at Y",
+      "refs": [
+        6,
+        7,
+        8
+      ],
+      "tasks": [
+        {
+          "ask": "For a quiet aggressor, what is the total effective capacitance at Y in fF?",
+          "answer": [
+            "12"
+          ],
+          "why": "The pin has 4 fF grounded, 6 fF external and 2 fF effective coupling for a quiet neighbor.",
+          "deliverable": "Separate intrinsic, coupling and testbench capacitance in a load ledger."
+        },
+        {
+          "ask": "How much does R1 contribute to the original quiet-neighbor moment in ps?",
+          "answer": [
+            "9"
+          ],
+          "why": "R1 sees the 3 fF node X plus all 12 fF at Y. The product is 0.60 × 15 = 9 ps.",
+          "deliverable": "Annotate each resistor with its downstream capacitance and verify where the load enters."
+        },
+        {
+          "ask": "What is the original moment in ps for opposite simultaneous edges?",
+          "answer": [
+            "13.7"
+          ],
+          "why": "Opposite edges give Cy=14 fF. The moment is 0.60 × 17 + 0.25 × 14 = 13.7 ps.",
+          "deliverable": "Plot the three screening moments against the prescribed coupling multiplier."
+        },
+        {
+          "ask": "By how many ps does accidentally adding the 6 fF external load twice inflate the moment?",
+          "answer": [
+            "5.1"
+          ],
+          "why": "The extra capacitance is downstream of both resistors, adding (0.60 + 0.25) × 6 = 5.1 ps.",
+          "deliverable": "Draft a testbench consistency check to catch duplicate output loads after extraction."
+        },
+        {
+          "ask": "With a quiet aggressor, what is the moment reduction from the strap in ps? Give four decimal places.",
+          "answer": [
+            "1.1375"
+          ],
+          "why": "The original moment is 12 ps. The strap gives 0.60 × 15.5 + 0.125 × 12.5 = 10.8625 ps, saving 1.1375 ps.",
+          "deliverable": "Solve for the maximum added strap capacitance that would still improve the quiet-neighbor estimate."
+        }
+      ]
+    },
+    {
+      "title": "Measure propagation delay and slew from crossings",
+      "lesson": "Characterization uses the waveform at the cell input pin as the stimulus reference. Source resistance can distort a programmed ramp before it reaches that pin. Measure propagation delay between the selected input and output threshold crossings for the same event. Measure slew between two thresholds on one waveform, observing their order on a falling edge. Screen extra crossings and incomplete swings before storing any scalar measurement in a timing table.",
+      "evidence": "Synthetic inverter trace, VDD=0.80 V, times in ps\nPropagation thresholds=50% on both pins\nSlew window=20% to 80% of VDD, no slew derating\nSource ramp crosses 50% at 90\nPin A rising times at 20%, 50%, 80% = 82, 102, 124\nPin Y falling times at 80%, 50%, 20% = 131, 148, 169\nEvery threshold crosses once in the measurement window",
+      "refs": [
+        8,
+        11,
+        9
+      ],
+      "tasks": [
+        {
+          "ask": "At what voltage in V does the falling slew measurement start?",
+          "answer": [
+            "0.64"
+          ],
+          "why": "A falling waveform reaches the upper threshold first. It is 0.8 × 0.80 V = 0.64 V.",
+          "deliverable": "Draw horizontal guides for all three threshold voltages on a falling trace."
+        },
+        {
+          "ask": "What measured input slew in ps belongs on the timing table axis?",
+          "answer": [
+            "42"
+          ],
+          "why": "The input pin crosses the 20% and 80% thresholds at 82 ps and 124 ps, a 42 ps interval.",
+          "deliverable": "Compare the measured input slew with the full-swing ramp duration implied by a linear approximation."
+        },
+        {
+          "ask": "Which delay in ps should populate the cell_fall entry?",
+          "answer": [
+            "46"
+          ],
+          "why": "The falling output reaches 50% at 148 ps. Subtracting the rising input pin crossing at 102 ps gives 46 ps.",
+          "deliverable": "Write a measurement specification that identifies both crossing directions and the correct event index."
+        },
+        {
+          "ask": "What value in ps belongs in fall_transition for this sample?",
+          "answer": [
+            "38"
+          ],
+          "why": "The falling output takes 169 − 131 = 38 ps to move from 80% to 20%.",
+          "deliverable": "Overlay the fall_transition and cell_fall intervals on a common time axis."
+        },
+        {
+          "ask": "By how many ps would using the source threshold inflate the stored delay?",
+          "answer": [
+            "12"
+          ],
+          "why": "The source crosses 12 ps before the actual cell input. A source-based delay would be 58 ps instead of 46 ps.",
+          "deliverable": "Add a source-to-pin skew column to a characterization review sheet and define a warning threshold."
+        }
+      ]
+    },
+    {
+      "title": "Sensitize conditional multiplexer arcs",
+      "lesson": "A timing arc represents a particular input change reaching an output. Freeze all other inputs, evaluate both endpoint states and classify the direction of the resulting output change. A positive unate arc follows the input, while a negative unate arc reverses it. A multiplexer select can exhibit either relationship. Preserve its distinct conditions in the model and keep masked events available for separate power measurements.",
+      "evidence": "MUX2 teaching model, Y = D0 for S=0 and D1 for S=1\nOnly one input changes per trial\nSelect sweep records use fixed pair D0D1\nRecord A=00, B=01, C=10, D=11\nFor data sweeps the unselected data input stays fixed\nUse Liberty words positive_unate, negative_unate and non_unate\nPartition select timing by fixed pair and measure both S directions",
+      "refs": [
+        9,
+        10,
+        8
+      ],
+      "tasks": [
+        {
+          "ask": "Which record produces a falling Y when S rises? Give the record ID.",
+          "answer": [
+            "C"
+          ],
+          "why": "Pair 10 switches the selected value from D0=1 to D1=0 as S rises.",
+          "deliverable": "Prepare a two-step vector file for that record with a settled initial interval."
+        },
+        {
+          "ask": "What timing_sense describes the select arc in record B? Use the exact Liberty word.",
+          "answer": [
+            "positive_unate"
+          ],
+          "why": "Pair 01 makes Y equal S, so both transition directions preserve polarity.",
+          "deliverable": "Write the Boolean enable condition for the positive select branch in your chosen notation."
+        },
+        {
+          "ask": "What timing_sense describes S across all states without conditioning? Use the exact Liberty word.",
+          "answer": [
+            "non_unate"
+          ],
+          "why": "The same rising select drives Y up for pair 01 and down for pair 10, so a single polarity cannot cover both.",
+          "deliverable": "Construct the four-entry select sensitivity table and mark each polarity explicitly."
+        },
+        {
+          "ask": "How many select trials produce an output transition across the four records and both S directions?",
+          "answer": [
+            "4"
+          ],
+          "why": "Two unequal data pairs propagate select transitions. Each supports a rising and a falling select trial.",
+          "deliverable": "Separate the eight select trials into propagation and hidden-switching power groups."
+        },
+        {
+          "ask": "What logic level must S hold to characterize propagation from D0? Give one bit.",
+          "answer": [
+            "0"
+          ],
+          "why": "The D0 path is selected when S=0. At S=1 the output follows D1 regardless of D0.",
+          "deliverable": "Design a case where a toggling D0 is masked and state which power measurement still matters."
+        }
+      ]
+    },
+    {
+      "title": "Emit a Liberty table from raw points",
+      "lesson": "A Liberty writer must map measured quantities onto a declared template and convert units consistently. In the template here, each row represents one input slew and each column one output load. Sort coordinates and permute the measurements with them. Assign delay and transition surfaces by output direction. A round-trip read of one asymmetric point can reveal a transposed table even when the file parses and the dimensions agree.",
+      "evidence": "Illustrative serialization worksheet, pseudocode\ntime_unit = 1 ns, capacitance unit = 1 pF\nvariable_1 = input_net_transition\nvariable_2 = total_output_net_capacitance\nRows below are unsorted, fields = input_ps load_fF delay_ps slewOut_ps\n40  12  77  56\n10   3  23  18\n40   3  39  24\n10  12  54  46\nA rises, Y falls. Both axes must increase. 1000 ps/ns and 1000 fF/pF.",
+      "refs": [
+        9,
+        11,
+        13,
+        19
+      ],
+      "tasks": [
+        {
+          "ask": "What numeric value in ns starts index_1 after sorting?",
+          "answer": [
+            "0.01",
+            "0.010"
+          ],
+          "why": "The smaller input transition is 10 ps, which becomes 0.010 in ns units.",
+          "deliverable": "Write both sorted axes and retain the original row identifier beside each grid point."
+        },
+        {
+          "ask": "What numeric value in pF ends index_2 after conversion?",
+          "answer": [
+            "0.012"
+          ],
+          "why": "The larger output load is 12 fF. Dividing by 1000 yields 0.012 pF.",
+          "deliverable": "Add a unit test that round-trips the two capacitive loads back to fF."
+        },
+        {
+          "ask": "What is the delay at row 1, column 2 in ns using one-based sorted indices?",
+          "answer": [
+            "0.054"
+          ],
+          "why": "Row 1 is 10 ps input slew and column 2 is 12 fF. The source row has 54 ps delay, or 0.054 ns.",
+          "deliverable": "Export the complete two-by-two delay matrix with unit labels on both axes."
+        },
+        {
+          "ask": "Which Liberty group holds the output slew data? Give the exact group name.",
+          "answer": [
+            "fall_transition"
+          ],
+          "why": "Y falls, so its edge duration belongs in fall_transition. The delay goes in cell_fall.",
+          "deliverable": "Pair the four output slews with their corresponding cell_fall entries and check the polarity."
+        },
+        {
+          "ask": "A writer transposes only the delay matrix. How large is the absolute readback error at input 40 ps and load 3 fF, in ps?",
+          "answer": [
+            "15"
+          ],
+          "why": "The target delay is 39 ps. Transposition substitutes the other off-diagonal value, 54 ps, giving a 15 ps error.",
+          "deliverable": "Propose a regression that detects transposition when the two off-diagonal delays happen to match."
+        }
+      ]
+    },
+    {
+      "title": "Check off-grid delay and slew interpolation",
+      "lesson": "A nonlinear delay model samples a curved response at discrete coordinates. Inside one rectangle, bilinear interpolation first blends two loads along each row, then blends the resulting row values by input slew. Reuse the interpolation weights for transition time only if the axes match. Compare held-out circuit measurements with the interpolated values to decide where more samples are worthwhile. Keep those checks independent from points used to populate the model.",
+      "evidence": "Teaching NLDM surface, time in ps, load in fF\nColumn loads = 4, 16\nInput slew   cell_rise row   rise_transition row\n20            28   52          16   52\n60            44   80          24   72\nQuery = 30 ps input, 12 fF load\nFor axis x between a and b use weight w=(x−a)/(b−a)\nBlend lower×(1−w)+upper×w. Apply load first and slew second.\nHeld-out delay=52 ps. Error=100×abs(model−measured)/measured.",
+      "refs": [
+        13,
+        9,
+        8
+      ],
+      "tasks": [
+        {
+          "ask": "What is the dimensionless input slew weight at the query?",
+          "answer": [
+            "0.25"
+          ],
+          "why": "The input lies 10 ps into the 40 ps interval, giving 10/40 = 0.25.",
+          "deliverable": "Mark the query and its fractional distances on a sketch of the grid rectangle."
+        },
+        {
+          "ask": "At 20 ps input, what interpolated delay in ps corresponds to the query load?",
+          "answer": [
+            "44"
+          ],
+          "why": "The load fraction is (12 − 4)/(16 − 4) = 2/3. Blending 28 and 52 gives 44 ps.",
+          "deliverable": "Compute the load slope on each row and explain the difference in sensitivity."
+        },
+        {
+          "ask": "What is the fully interpolated cell_rise delay in ps?",
+          "answer": [
+            "50"
+          ],
+          "why": "The second delay row gives 44 + 36 × 2/3 = 68 ps. Combining 44 and 68 at weight 0.25 yields 50 ps.",
+          "deliverable": "Repeat the interpolation with the axes reversed to check that the two calculation paths agree."
+        },
+        {
+          "ask": "What rising slew in ps should the next cell receive?",
+          "answer": [
+            "44"
+          ],
+          "why": "The transition rows give 40 ps and 56 ps at 12 fF. Their blend is 40 + 0.25 × 16 = 44 ps.",
+          "deliverable": "Propagate this slew to a second hypothetical grid and document how its next bracket is selected."
+        },
+        {
+          "ask": "What is the absolute relative delay error in percent to two decimals?",
+          "answer": [
+            "3.85"
+          ],
+          "why": "The difference is 2 ps. Dividing by the held-out 52 ps and multiplying by 100 gives 3.846%, rounded to 3.85%.",
+          "deliverable": "Specify two additional off-grid test locations that distinguish load curvature from slew curvature."
+        }
+      ]
+    },
+    {
+      "title": "Qualify a drive variant under slew and load limits",
+      "lesson": "A sampled timing table can include loads outside the intended operating range. Check the declared capacitance ceiling and the transition limit across both output directions at the selected input slew. Include receiver pins and interconnect in the load calculation. When replacing a driver, account for the change in input capacitance on its own source. A local improvement can exhaust the previous stage's timing margin.",
+      "evidence": "Illustrative driver screen at a fixed input slew\nLoads in fF = 12, 24, 36. Interpolate linearly inside these intervals.\nX1 rise slew ps = 36, 66, 102\nX1 fall slew ps = 30, 54, 78\nX1 max capacitance=31 fF, allowed slew ≤75 ps either way\nNet = 8 fF wire plus identical receiver pins of 2.5 fF each\nX2 qualifies through 36 fF at this input slew\nInput caps X1=2.0 fF and X2=3.8 fF\nUpstream delay penalty=4 ps per added fF. Local X2 delay saving=11 ps.",
+      "refs": [
+        12,
+        13,
+        20
+      ],
+      "tasks": [
+        {
+          "ask": "What is the largest load in fF satisfying the X1 rising slew limit?",
+          "answer": [
+            "27"
+          ],
+          "why": "The slope above 24 fF is (102 − 66)/12 = 3 ps/fF. The remaining 9 ps allows 3 fF more.",
+          "deliverable": "Draw the rising slew curve and mark its intersection with the permitted limit."
+        },
+        {
+          "ask": "What is the falling slew in ps at the rise-limited load?",
+          "answer": [
+            "60"
+          ],
+          "why": "At 27 fF the fall curve is 3 fF into the upper segment. Its 2 ps/fF slope adds 6 ps to 54 ps.",
+          "deliverable": "Record separate rise and fall margin columns at 24, 27 and 31 fF."
+        },
+        {
+          "ask": "How many complete receivers can X1 drive on this wire while satisfying both slew and capacitance checks?",
+          "answer": [
+            "7"
+          ],
+          "why": "The effective ceiling is 27 fF. Removing the wire gives 19 fF for receivers, so floor(19/2.5) = 7.",
+          "deliverable": "Recalculate the fanout budget if routing adds 3 fF to the wire."
+        },
+        {
+          "ask": "At eight receivers, by how many ps does X1 violate the worst transition limit?",
+          "answer": [
+            "3"
+          ],
+          "why": "The load is 8 + 8 × 2.5 = 28 fF. Rising slew is 66 + 4 × 3 = 78 ps, exceeding 75 by 3 ps.",
+          "deliverable": "Document why a capacitance-only screen would miss this failing net."
+        },
+        {
+          "ask": "What net delay saving in ps remains after the upstream penalty when X2 replaces X1?",
+          "answer": [
+            "3.8"
+          ],
+          "why": "The source penalty is (3.8 − 2.0) × 4 = 7.2 ps, leaving 11 − 7.2 = 3.8 ps.",
+          "deliverable": "Draft a two-stage acceptance check that also remeasures the input slew after the swap."
+        }
+      ]
+    },
+    {
+      "title": "Separate internal energy from load charging",
+      "lesson": "Integrate supply current over a settled transition window and subtract the leakage baseline for that same window. An explicit energy convention prevents the external capacitive load from being counted twice. Here the supply pays the full load charging energy on the rising output. On discharge the stored energy leaves through the pull-down. Preserve the convention and direction when converting per-event internal energy to average power.",
+      "evidence": "Synthetic paired event measurements at constant VDD=0.8 V\nExternal load C=15 fF\nOutput rise supply charge=18 fC, baseline=1 fC\nOutput fall supply charge=5 fC, baseline=0.5 fC\nNet supply energy = VDD × (charge−baseline), V × fC = fJ\nSubtract C×VDD² on rise and zero on fall for internal energy\nEach complete cycle has one rise and one fall, rate=250 MHz\nAverage nW = energy in fJ per cycle × frequency in MHz",
+      "refs": [
+        14,
+        15,
+        8
+      ],
+      "tasks": [
+        {
+          "ask": "What net supply energy in fJ belongs to the rising event before removing load charging?",
+          "answer": [
+            "13.6"
+          ],
+          "why": "The corrected charge is 18 − 1 = 17 fC. At 0.8 V the supplied energy is 13.6 fJ.",
+          "deliverable": "Construct a signed charge ledger and specify the current probe orientation."
+        },
+        {
+          "ask": "How much external charging energy in fJ does one full cycle draw from this supply?",
+          "answer": [
+            "9.6"
+          ],
+          "why": "Only the rise draws the specified external term, 15 × 0.8² = 9.6 fJ.",
+          "deliverable": "Derive how much of this charging energy remains in the capacitor at the top of the swing."
+        },
+        {
+          "ask": "What internal energy in fJ should be associated with a rising Y under this convention?",
+          "answer": [
+            "4"
+          ],
+          "why": "The corrected rising energy is 13.6 fJ and the external contribution is 9.6 fJ. Their difference is 4 fJ.",
+          "deliverable": "Evaluate how an error of 1 fF in the assigned external load biases the inferred internal energy."
+        },
+        {
+          "ask": "What internal energy in fJ corresponds to the falling event?",
+          "answer": [
+            "3.6"
+          ],
+          "why": "The convention removes no external term on a fall. The corrected supply energy is 0.8 × (5 − 0.5) = 3.6 fJ.",
+          "deliverable": "Design a second discharge measurement with a longer window and a matching baseline to test convergence."
+        },
+        {
+          "ask": "What is the average internal dynamic power in nW for the cycle train?",
+          "answer": [
+            "1900"
+          ],
+          "why": "The cycle contributes 4 + 3.6 = 7.6 fJ internally. Multiplying by 250 MHz gives 1900 nW.",
+          "deliverable": "Reconcile total dynamic supply power against separate internal and external components in a spreadsheet."
+        }
+      ]
+    },
+    {
+      "title": "Audit state leakage and hidden switching",
+      "lesson": "Leakage can change with static input state because different transistor stacks conduct small currents. Weight each settled measurement by the fraction of time spent in that state. A masked input transition may consume internal dynamic energy while the output remains steady. Track these events separately from output switching and ensure mutually exclusive conditions cover the intended states. Joint input probabilities matter whenever data streams are correlated.",
+      "evidence": "Teaching NAND2, Y=!(A&B)\nAB       00    01    10    11\nTime %   40    10    20    30\nLeak nW   2     4     5     9\nA toggles with B=0 and Y stable at 1\nHidden energy A rise=0.8 fJ, A fall=0.4 fJ\nEach hidden direction occurs 12 million times per second\n1 fJ × 1 million events/s = 1 nW\nDraft leakage groups cover !A and B separately, each an independent predicate",
+      "refs": [
+        16,
+        14,
+        15
+      ],
+      "tasks": [
+        {
+          "ask": "What is the occupancy-weighted static leakage in nW?",
+          "answer": [
+            "4.9"
+          ],
+          "why": "The weighted sum is 0.4 × 2 + 0.1 × 4 + 0.2 × 5 + 0.3 × 9 = 4.9 nW.",
+          "deliverable": "Compare this weighted result with the equally weighted mean and explain the difference."
+        },
+        {
+          "ask": "What fraction of time in percent is spent in the state where Y is low?",
+          "answer": [
+            "30"
+          ],
+          "why": "A NAND output is low only at 11. Its supplied occupancy is 30%.",
+          "deliverable": "Calculate both input marginals and contrast their independence estimate for 11 with the observed occupancy."
+        },
+        {
+          "ask": "Which AB word satisfies both draft leakage predicates? Give two bits.",
+          "answer": [
+            "01"
+          ],
+          "why": "The predicate !A demands A=0 and B demands B=1. Their intersection is 01.",
+          "deliverable": "Replace the overlapping draft with a complete set of mutually exclusive state expressions."
+        },
+        {
+          "ask": "Which AB word satisfies neither of the two draft predicates? Give two bits.",
+          "answer": [
+            "10"
+          ],
+          "why": "Both predicates fail only when A=1 and B=0, which leaves 10 uncovered.",
+          "deliverable": "Quantify the missing state's contribution to the weighted leakage if that state were silently discarded."
+        },
+        {
+          "ask": "What average dynamic power in nW would be missed by ignoring the hidden A events?",
+          "answer": [
+            "14.4"
+          ],
+          "why": "Both directions occur at 12 million events per second. Their contributions sum to (0.8 + 0.4) × 12 = 14.4 nW.",
+          "deliverable": "Develop a separate event counter for masked B changes and specify how to exclude simultaneous toggles."
+        }
+      ]
+    },
+    {
+      "title": "Bracket a flip-flop setup boundary",
+      "lesson": "Sequential characterization first establishes clock-to-Q delay with data comfortably stable. Then reduce the separation between the data transition and the capture edge while holding other conditions fixed. A characterization policy can reject captures whose delay exceeds a chosen pushout even if the final logic value is correct. Keep the passing and failing endpoints of the search. Report the passing side when the specified bracket tolerance is reached.",
+      "evidence": "Illustrative rising-edge D flip-flop, Q initially 0\nD rises before CLK, separation s=tCLK−tD. All times in ps.\nClock 50% crossing=500, relaxed Q 50% crossing=540\nPass requires correct stable Q and clock-to-Q ≤110% of relaxed delay\nPilot data s / clock-to-Q / final Q\n12 / 48 / 1\n20 / 42 / 1\nAdditional samples 16 / 44 / 1 and 14 / 46 / 1\nUse monotone bisection starting at [12,20], stopping at width ≤2\nData remains high well beyond the edge. Slews and load are fixed.",
+      "refs": [
+        8,
+        17,
+        18,
+        21
+      ],
+      "tasks": [
+        {
+          "ask": "What is the relaxed clock-to-Q delay in ps?",
+          "answer": [
+            "40"
+          ],
+          "why": "The relaxed Q crossing at 540 ps follows the clock crossing at 500 ps by 40 ps.",
+          "deliverable": "Identify the clock and Q thresholds on a reference waveform and record the measured polarity."
+        },
+        {
+          "ask": "What is the largest allowed clock-to-Q delay in ps under the pushout rule?",
+          "answer": [
+            "44"
+          ],
+          "why": "The allowed value is 1.10 × 40 = 44 ps. Equality passes by definition.",
+          "deliverable": "Tabulate the allowed delays for 5%, 10% and 15% pushout policies."
+        },
+        {
+          "ask": "What data crossing time in ps generates the first bisection midpoint trial?",
+          "answer": [
+            "484"
+          ],
+          "why": "The midpoint is (12 + 20)/2 = 16 ps of separation. The data must cross at 500 − 16 = 484 ps.",
+          "deliverable": "Write a stimulus schedule that preserves the data slew while shifting the crossing time."
+        },
+        {
+          "ask": "At termination, what is the failing endpoint of the separation bracket in ps?",
+          "answer": [
+            "14"
+          ],
+          "why": "The 16 ps trial passes at 44 ps. The next midpoint, 14 ps, fails at 46 ps, leaving a 2 ps bracket.",
+          "deliverable": "Log each trial with its endpoint update and distinguish slow correct captures from logic errors."
+        },
+        {
+          "ask": "Which conservative setup value in ps should be published from this bracket?",
+          "answer": [
+            "16"
+          ],
+          "why": "The final bracket is [14,16] ps. The 16 ps endpoint is the smallest verified passing separation in these trials.",
+          "deliverable": "Plan the next midpoint trial and define a stopping rule if the waveform shows multiple Q crossings."
+        }
+      ]
+    },
+    {
+      "title": "Select a coupled setup and hold operating point",
+      "lesson": "Setup, hold and clock-to-Q can trade against each other near the sampling boundary. A sweep that gives the data generous hold time may admit a short setup separation that fails when hold is also tightened. Keep each measured triplet intact during screening. Here incoming setup slack, incoming hold slack and outgoing delay margin compete. Evaluate the worst margin of each candidate before choosing a characterization point for this specific application.",
+      "evidence": "Synthetic joint sweep, fixed slew pair and Q load, all units ps\nID   setup   hold   clock-to-Q\nJ1     12     14       48\nJ2     17      9       43\nJ3     22      4       41\nJ4     27      1       40\nAvailable setup=23, available hold=12, allowed clock-to-Q=47\nMargins = available or allowed value minus matching column\nFeasible means every margin ≥0. Score = smallest of the three margins.\nOnly the listed triplets have been characterized.",
+      "refs": [
+        18,
+        17,
+        8
+      ],
+      "tasks": [
+        {
+          "ask": "What is the hold margin in ps of the candidate requiring the least setup time? Include the sign if negative.",
+          "answer": [
+            "-2"
+          ],
+          "why": "J1 has the shortest setup at 12 ps, but requires 14 ps of hold against only 12 ps available, giving −2 ps.",
+          "deliverable": "Explain how selecting setup from J1 and hold from J4 would create an unverified operating point."
+        },
+        {
+          "ask": "How many listed candidates satisfy all three budgets?",
+          "answer": [
+            "2"
+          ],
+          "why": "J1 fails hold and outgoing delay. J4 fails setup. J2 and J3 satisfy every limit.",
+          "deliverable": "Prepare a three-column margin table with each limiting budget highlighted."
+        },
+        {
+          "ask": "What is the minimum of the three J2 margins in ps?",
+          "answer": [
+            "3"
+          ],
+          "why": "J2 gives margins 23 − 17 = 6, 12 − 9 = 3 and 47 − 43 = 4 ps. Hold limits its score to 3 ps.",
+          "deliverable": "Identify the smallest whole-ps change to one budget that would make outgoing delay the sole limiter for J2."
+        },
+        {
+          "ask": "Which candidate maximizes the score with the original budgets? Give the ID.",
+          "answer": [
+            "J2"
+          ],
+          "why": "J2 scores 3 ps, while J3 scores 1 ps because of setup. Both remaining points have negative scores.",
+          "deliverable": "Plot the feasible points on a setup-versus-hold graph and color them by outgoing delay."
+        },
+        {
+          "ask": "If the clock-to-Q budget tightens to 42 ps, which single ID remains feasible?",
+          "answer": [
+            "J3"
+          ],
+          "why": "J2 now exceeds the delay cap by 1 ps. J3 meets it with 1 ps spare and satisfies both other constraints. J4 still misses setup.",
+          "deliverable": "Specify a new joint sweep between J2 and J3 to investigate the tighter budget."
+        }
+      ]
+    },
+    {
+      "title": "Qualify asynchronous release and pulse widths",
+      "lesson": "An active-low asynchronous clear asserts on a falling edge and releases on a rising edge. For a rising-edge flip-flop, recovery constrains the release before a relevant clock edge, while removal constrains it after the preceding one. Select the timing check by the active clock edge and the constraint table by the clear transition. Separately test minimum pulse widths and apply the exact mode condition before reporting a violation.",
+      "evidence": "Synthetic constraint worksheet in ps for a positive-edge flip-flop\nRN is active-low asynchronous clear. Release checks apply only when TEST=0.\nCLK rising edges at 400 and 500, falling edge at 438\nRN falls at 365 and rises at 412, TEST=0 throughout\nRecovery ≥70 before next rise, removal ≥15 after previous rise\nCLK minimum high width=40, RN minimum low width=45\nSlack = observed interval − corresponding minimum\nLiberty check suffix uses the related CLK edge, constraint uses RN direction",
+      "refs": [
+        17,
+        21,
+        8
+      ],
+      "tasks": [
+        {
+          "ask": "Which Liberty timing_type names the recovery check against this clock? Give the exact identifier.",
+          "answer": [
+            "recovery_rising"
+          ],
+          "why": "The related capture edge is a rising CLK, so the recovery check is recovery_rising.",
+          "deliverable": "Record the corresponding removal identifier and the constrained transition for this active-low pin."
+        },
+        {
+          "ask": "Which constraint table describes the RN release direction? Give its Liberty group name.",
+          "answer": [
+            "rise_constraint"
+          ],
+          "why": "RN releases from 0 to 1. A rise_constraint table describes that constrained transition for both checks.",
+          "deliverable": "Sketch how an active-high clear changes the constraint table while the same clock edge remains active."
+        },
+        {
+          "ask": "What is the recovery slack in ps at the next active clock edge?",
+          "answer": [
+            "18"
+          ],
+          "why": "From RN release at 412 to CLK at 500 there are 88 ps, leaving 88 − 70 = 18 ps.",
+          "deliverable": "Derive the latest RN release time that meets recovery within this cycle."
+        },
+        {
+          "ask": "What is the signed removal slack in ps relative to the previous clock edge?",
+          "answer": [
+            "-3"
+          ],
+          "why": "Release occurs 12 ps after the edge at 400. The check requires 15 ps, so slack is −3 ps.",
+          "deliverable": "Calculate the complete allowed RN release window using both adjacent clock edges."
+        },
+        {
+          "ask": "Which pin violates its minimum pulse width? Enter the pin name.",
+          "answer": [
+            "CLK"
+          ],
+          "why": "CLK stays high for 38 ps against a 40 ps requirement. RN stays low for 47 ps against a 45 ps requirement.",
+          "deliverable": "Redraw the waveform with the smallest shift of the falling clock edge that clears the pulse check."
+        }
+      ]
+    },
+    {
+      "title": "Audit conditional coverage across characterization corners",
+      "lesson": "A coverage manifest should enumerate the intended corner, condition, input direction and grid coordinate independently of the generated files. Count unique valid records after checking the expected output polarity. A duplicate can mask a missing point in raw totals, and a misclassified polarity can populate the wrong timing surface. Reserve off-grid points for an independent circuit comparison and flag any disagreement beyond the stated qualification tolerance.",
+      "evidence": "Illustrative MUX select qualification, Y=D0 for S=0 and D1 for S=1\nRequired corners TT, SS, FF. Required D0D1 conditions 01 and 10.\nAt each pair run S rising and falling on 4 input slews × 5 loads\nOne record supplies delay and output slew. Key excludes measured polarity.\nRaw records=240. One key occurs twice with identical measurements.\nA different singleton has S rising, pair 10, recorded Y rising.\nAll keys are in scope. All remaining records have valid polarity and values.\nOff-grid SS delay model=81 ps and circuit=85 ps\nAcceptance requires absolute error ≤max(2 ps, 0.04 × circuit delay)",
+      "refs": [
+        9,
+        10,
+        11,
+        13,
+        8
+      ],
+      "tasks": [
+        {
+          "ask": "How many distinct grid keys must the manifest require?",
+          "answer": [
+            "240"
+          ],
+          "why": "Three corners × two conditions × two input directions × four slews × five loads gives 240 keys.",
+          "deliverable": "Specify a composite record key that also permits several cell strengths and input pins in one database."
+        },
+        {
+          "ask": "How many unique keys have a valid record after deduplication and polarity checks?",
+          "answer": [
+            "238"
+          ],
+          "why": "One redundant copy reduces 240 rows to 239 keys. Rejecting the distinct bad singleton leaves 238 covered keys.",
+          "deliverable": "Write a data audit that reports missing, duplicate and rejected keys in separate lists."
+        },
+        {
+          "ask": "Which output direction is physically required for the flagged singleton? Give the edge direction.",
+          "answer": [
+            "falling",
+            "fall",
+            "down",
+            "1 to 0",
+            "1->0"
+          ],
+          "why": "With D0D1=10, a rising S switches Y from D0=1 to D1=0, producing a falling edge.",
+          "deliverable": "Describe a waveform check that distinguishes a mislabeled edge from a genuinely incorrect functional result."
+        },
+        {
+          "ask": "How many new valid grid records are needed for full coverage after the rejected singleton is removed?",
+          "answer": [
+            "2"
+          ],
+          "why": "The manifest needs 240 unique valid points and 238 remain. One omitted key and one rejected key need measurements.",
+          "deliverable": "Prepare a minimal rerun list and a rule for verifying that regenerated points replace stale data."
+        },
+        {
+          "ask": "By how many ps does the held-out SS delay error exceed the permitted tolerance?",
+          "answer": [
+            "0.6"
+          ],
+          "why": "The discrepancy is 4 ps. The tolerance is max(2, 0.04 × 85) = 3.4 ps, so the excess is 0.6 ps.",
+          "deliverable": "Plan a local sweep around the failed point and decide what evidence would justify grid refinement."
+        }
+      ]
+    },
+    {
+      "title": "Gate a multi-view standard-cell release",
+      "lesson": "A release candidate links the schematic, extracted network, layout, routing abstract, logic model and timing views by cell identity and revision. Normalize units and pin naming before comparison. Passing local geometry checks cannot establish that an abstract is current or that timing reflects the released layout. An engineering change to internal routing may leave the Boolean function intact while invalidating extracted parasitics. Track every dependent artifact through the final qualification review.",
+      "evidence": "Synthetic NAND2 release manifest, target layout revision G8\nG8 boundary=1440 × 1800 database units, 1000 units per µm\nPlacement site width=0.18 µm. LEF width=1.26 µm, height=1.80 µm\nSchematic, layout and HDL signal ports = A B Y, Y=!(A&B)\nLEF signal ports = A B Y. Liberty signal ports = A BN Y, Y=!(A&BN)\nNo pin aliases allowed. DRC and LVS marked clean for G8.\nPEX P7 derived from G7. PEX P8 derived from G8.\nLiberty provenance TT=P8, SS=P7, FF=P7. All three corners required.\nRouting trial has 4 unresolved pin-access errors. Release requires zero.\nCount failures separately for size, pin set, each stale corner and access.",
+      "refs": [
+        19,
+        20,
+        3,
+        4,
+        8
+      ],
+      "tasks": [
+        {
+          "ask": "How many sites wide must the corrected LEF master be?",
+          "answer": [
+            "8"
+          ],
+          "why": "The G8 width is 1440/1000 = 1.44 µm. Dividing by 0.18 µm per site gives 8 sites.",
+          "deliverable": "Check the height and compute the area discrepancy between the old abstract and G8."
+        },
+        {
+          "ask": "What is the signed width correction in µm to add to LEF?",
+          "answer": [
+            "0.18",
+            "+0.18"
+          ],
+          "why": "The exact abstract width must increase from 1.26 to 1.44 µm, an addition of 0.18 µm.",
+          "deliverable": "Build a unit-normalized boundary check that also tests the abstract origin and rail offsets."
+        },
+        {
+          "ask": "Which Liberty signal identifier is absent from the canonical interface? Give the offending identifier.",
+          "answer": [
+            "BN"
+          ],
+          "why": "The canonical input set is A and B. Liberty uses BN instead of B, and the manifest permits no aliases.",
+          "deliverable": "List every Liberty expression, arc and power condition that must be checked after correcting the port."
+        },
+        {
+          "ask": "Which two corners require new timing measurements because of extraction provenance? Give the slow corner first followed by a comma and the fast corner.",
+          "answer": [
+            "SS,FF",
+            "SS, FF"
+          ],
+          "why": "Both SS and FF depend on P7 from G7. TT already traces to P8 from G8.",
+          "deliverable": "Draw the dependency chain for a change from G8 to G9 and mark which outputs require regeneration."
+        },
+        {
+          "ask": "How many independent failing release checks are present under the counting rule?",
+          "answer": [
+            "5"
+          ],
+          "why": "There is one width mismatch, one signal-set mismatch, two stale corners and one failed access check. The four access errors form one check.",
+          "deliverable": "Create a release checklist with a named evidence file for each failed gate and a separate integration retest."
+        }
+      ]
+    }
+  ]
+}

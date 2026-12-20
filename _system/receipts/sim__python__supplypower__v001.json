@@ -1,0 +1,13 @@
+{
+  "key": "SIM__Python__SupplyPower__v001",
+  "area": "SIM",
+  "tool": "Python",
+  "name": "SupplyPower",
+  "version": "v001",
+  "path": "06_SPICE/Python/SupplyPower/SIM__Python__SupplyPower__v001.zip",
+  "bytes": 2727,
+  "sha256": "cfb890cef531b77f904c585aacc540c82e0f31300508d6f7138900e3b147facc",
+  "added": "2026-12-16",
+  "description": "Use constant mV and equal-time \u00b5A samples, positive into the source. Floor delivered nW.",
+  "source": "EDA Library v3"
+}

@@ -1,0 +1,11 @@
+B302, B304, B305, B306, B307
+
+B300 → clear
+B301 → clear
+B302 → hold
+B303 → clear
+B304 → hold
+B305 → hold
+B306 → hold
+B307 → hold
+Full case PV21 uses 600 cells. Check the failing controls after repair.

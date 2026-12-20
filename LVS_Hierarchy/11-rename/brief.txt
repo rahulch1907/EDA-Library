@@ -1,0 +1,11 @@
+Distinguish a rename from an open
+
+The flat comparison passes. Restore the agreed internal net name in both BUF calls for a strict hierarchy match.
+
+Start at XU/XR/X1.
+
+Hint
+The output of X1 and input of X2 both use n17. The path audit expects mid in both places.
+
+Explanation
+Connectivity already matched because the rename was consistent. Reinstating the naming convention satisfies the stricter audit. No physical open was demonstrated.

@@ -1,0 +1,11 @@
+Find a fault outside the box
+
+BUF is boxed. Correct the visible output swap first. Then expand the cells and find the remaining property error.
+
+Start at XU. Box BUF first.
+
+Hint
+Compare both output positions on XU. After correcting that call, check the MP length in INV.
+
+Explanation
+The top-level swap was visible throughout. A second mismatch inside the excluded subtree only appears when the device cards are checked.

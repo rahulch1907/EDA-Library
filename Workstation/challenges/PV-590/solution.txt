@@ -1,0 +1,17 @@
+U686, U687, U689, U693, U695, U698
+
+U685,Fail,Fail,Fail,Agree
+U686,Pass,Pass,Fail,Disagree
+U687,Fail,Fail,Pass,Disagree
+U688,Pass,Pass,Pass,Agree
+U689,Fail,Pass,Fail,Disagree
+U690,Pass,Pass,Pass,Agree
+U691,Fail,Fail,Fail,Agree
+U692,Pass,Pass,Pass,Agree
+U693,Fail,Pass,Fail,Disagree
+U694,Fail,Fail,Fail,Agree
+U695,Pass,Fail,Pass,Disagree
+U696,Fail,Fail,Fail,Agree
+U697,Pass,Pass,Pass,Agree
+U698,Pass,Fail,Fail,Disagree
+

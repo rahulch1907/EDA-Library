@@ -1,0 +1,5 @@
+cTP, vTP
+
+cTP = Well contact
+vTP = Well tie via
+Restore the recorded rectangles and rerun extraction. Candidate Review · control Match.

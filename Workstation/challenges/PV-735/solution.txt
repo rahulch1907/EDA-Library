@@ -1,0 +1,3 @@
+6
+
+Capacity = min(10, 6, 13) = 6. 7 waves × 166 s = 1162 s.

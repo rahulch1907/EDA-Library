@@ -1,0 +1,13 @@
+{
+  "key": "PDK__Python__PinDirection__v001",
+  "area": "PDK",
+  "tool": "Python",
+  "name": "PinDirection",
+  "version": "v001",
+  "path": "05_PDK/Python/PinDirection/PDK__Python__PinDirection__v001.zip",
+  "bytes": 2860,
+  "sha256": "88d7f13f42bc73f547b653ce4311fddd5f0b0325c83c44ce40407b9a6fac8727",
+  "added": "2026-12-16",
+  "description": "Match signal pin directions across keyed LEF and Liberty exports after normalizing case.",
+  "source": "EDA Library v5"
+}

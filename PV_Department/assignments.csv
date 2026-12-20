@@ -1,0 +1,51 @@
+id,focus,level,cells,failed,hours
+PV01,Gate input via · Single omission,1,500,73,48
+PV02,Gate contact · Single omission,1,500,98,48
+PV03,Lower output via · Single omission,1,500,74,48
+PV04,Upper output via · Single omission,1,500,87,48
+PV05,Well tie via · Single omission,1,500,100,48
+PV06,Substrate contact · Single omission,1,500,76,48
+PV07,Well contact · Single omission,1,500,89,48
+PV08,Substrate via · Single omission,1,500,102,48
+PV09,Input landing metal · Single omission,1,500,78,48
+PV10,Output trunk · Single omission,1,500,91,48
+PV11,Gate input via · Paired faults,2,550,136,42
+PV12,Gate contact · Paired faults,2,550,112,42
+PV13,Lower output via · Paired faults,2,550,125,42
+PV14,Upper output via · Paired faults,2,550,138,42
+PV15,Well tie via · Paired faults,2,550,114,42
+PV16,Substrate contact · Paired faults,2,550,127,42
+PV17,Well contact · Paired faults,2,550,140,42
+PV18,Substrate via · Paired faults,2,550,116,42
+PV19,Input landing metal · Paired faults,2,550,129,42
+PV20,Output trunk · Paired faults,2,550,105,42
+PV21,Gate input via · Shared symptoms,3,600,150,36
+PV22,Gate contact · Shared symptoms,3,600,163,36
+PV23,Lower output via · Shared symptoms,3,600,139,36
+PV24,Upper output via · Shared symptoms,3,600,152,36
+PV25,Well tie via · Shared symptoms,3,600,165,36
+PV26,Substrate contact · Shared symptoms,3,600,141,36
+PV27,Well contact · Shared symptoms,3,600,154,36
+PV28,Substrate via · Shared symptoms,3,600,167,36
+PV29,Input landing metal · Shared symptoms,3,600,143,36
+PV30,Output trunk · Shared symptoms,3,600,156,36
+PV31,Gate input via · Four-way isolation,4,650,201,30
+PV32,Gate contact · Four-way isolation,4,650,177,30
+PV33,Lower output via · Four-way isolation,4,650,190,30
+PV34,Upper output via · Four-way isolation,4,650,203,30
+PV35,Well tie via · Four-way isolation,4,650,179,30
+PV36,Substrate contact · Four-way isolation,4,650,192,30
+PV37,Well contact · Four-way isolation,4,650,168,30
+PV38,Substrate via · Four-way isolation,4,650,181,30
+PV39,Input landing metal · Four-way isolation,4,650,194,30
+PV40,Output trunk · Four-way isolation,4,650,170,30
+PV41,Gate input via · Release audit,5,700,215,24
+PV42,Gate contact · Release audit,5,700,228,24
+PV43,Lower output via · Release audit,5,700,204,24
+PV44,Upper output via · Release audit,5,700,217,24
+PV45,Well tie via · Release audit,5,700,230,24
+PV46,Substrate contact · Release audit,5,700,206,24
+PV47,Well contact · Release audit,5,700,219,24
+PV48,Substrate via · Release audit,5,700,232,24
+PV49,Input landing metal · Release audit,5,700,208,24
+PV50,Output trunk · Release audit,5,700,221,24

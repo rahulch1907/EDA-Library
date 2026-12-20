@@ -1,0 +1,8 @@
+Exclude dummy poly
+
+Build gates from ACTIVE and POLY, then subtract regions marked BLOCK.
+
+Hint
+Subtract the exclusion mask from the gate layer. Keep uncovered parts of partly masked gates.
+
+A Boolean subtraction clips the overlap. Removing whole interacting shapes would behave differently for a partial block.

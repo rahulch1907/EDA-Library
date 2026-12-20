@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__GateStripe__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "GateStripe",
+  "version": "v001",
+  "path": "01_LVS/Python/GateStripe/LVS__Python__GateStripe__v001.zip",
+  "bytes": 2820,
+  "sha256": "aa7e0e5ac27269835ef5b114c703fa72d8f4ed8fb944df72bdeffe908c6ef6dd",
+  "added": "2026-12-17",
+  "description": "Count gates strictly inside the ACTIVE x limits which cover its full height.",
+  "source": "EDA Library v9"
+}

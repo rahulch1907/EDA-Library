@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__DensityCeiling__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "DensityCeiling",
+  "version": "v001",
+  "path": "02_DRC/Python/DensityCeiling/DRC__Python__DensityCeiling__v001.zip",
+  "bytes": 4297,
+  "sha256": "094e5b91ffee4927d5efff482acaa34f5ffbb06fb41d2055668f568ce0ad6cca",
+  "added": "2026-12-18",
+  "description": "Compute excess union area over the rounded-down maximum allowed fill area.",
+  "source": "EDA Library v12"
+}

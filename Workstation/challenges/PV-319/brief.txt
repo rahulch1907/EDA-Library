@@ -1,0 +1,5 @@
+Audit the flattened device count
+Count the visible MOS devices before reduction. Exclude black-box internals.
+
+Hint
+Expand ROW first. Count SPARE only if its internals are visible.

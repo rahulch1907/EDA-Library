@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__DrainArea__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "DrainArea",
+  "version": "v001",
+  "path": "01_LVS/Python/DrainArea/LVS__Python__DrainArea__v001.zip",
+  "bytes": 4271,
+  "sha256": "55d3cf6fd923ff8fd7026063e6517a9be5ff9c8f05c66a42c57fb073b43c61f6",
+  "added": "2026-12-18",
+  "description": "Find union area of two drain rectangles minus reported target. Overlap is already in square nm.",
+  "source": "EDA Library v12"
+}

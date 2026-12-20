@@ -1,0 +1,5 @@
+Verify the series resistors and parallel capacitors. Add a capacitor from t to B and recheck.
+
+The middle node t has exactly two resistor terminals. A third connection blocks the series reduction.
+
+Options {"parallel": true, "series": true}

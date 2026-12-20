@@ -1,0 +1,13 @@
+{
+  "key": "ENV__Python__ScratchSpace__v001",
+  "area": "ENV",
+  "tool": "Python",
+  "name": "ScratchSpace",
+  "version": "v001",
+  "path": "11_Infrastructure/Python/ScratchSpace/ENV__Python__ScratchSpace__v001.zip",
+  "bytes": 2694,
+  "sha256": "28e3b593bef0fe1fecb870dae64e04f4899df42859802aa331a7448d96245d6a",
+  "added": "2026-12-16",
+  "description": "Subtract concurrent peak budgets and reserve from free GiB.",
+  "source": "EDA Library v3"
+}

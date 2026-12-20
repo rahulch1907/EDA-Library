@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__TapDomain__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "TapDomain",
+  "version": "v001",
+  "path": "01_LVS/Python/TapDomain/LVS__Python__TapDomain__v001.zip",
+  "bytes": 2709,
+  "sha256": "cb569b7fb3e04c8681d50864675106578f535feb831413434bd8e07f1a8cb46b",
+  "added": "2026-12-16",
+  "description": "Compare each body net with its expected local well rail.",
+  "source": "EDA Library v3"
+}

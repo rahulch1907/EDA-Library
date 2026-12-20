@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__BoxUnion__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "BoxUnion",
+  "version": "v001",
+  "path": "01_LVS/Python/BoxUnion/LVS__Python__BoxUnion__v001.zip",
+  "bytes": 4221,
+  "sha256": "c418fa6660a8ae71365a059a8ebf2504defdd2322479e205d1443a7c662a3b74",
+  "added": "2026-12-18",
+  "description": "Calculate the unique hidden count minus the reported hidden count for two overlapping exclusion sets.",
+  "source": "EDA Library v12"
+}

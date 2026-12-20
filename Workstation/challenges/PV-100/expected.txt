@@ -1,0 +1,1 @@
+cGA, vGA, vTN, vUpper

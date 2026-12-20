@@ -1,0 +1,5 @@
+CELL_012
+NAND2
+Match -> Review
+Bulk  MP1.B has no labelled body tie.
+Bulk  MP2.B has no labelled body tie.

@@ -1,0 +1,5 @@
+cell,rule,layer,x1_nm,y1_nm,x2_nm,y2_nm
+BUF,W1,M1,0,0,20,20
+BUF,W1,M1,60,0,80,20
+BUF,W1,M1,120,0,140,20
+BUF,W1,M1,500,0,520,20

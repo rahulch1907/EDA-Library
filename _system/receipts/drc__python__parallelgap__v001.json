@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__ParallelGap__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "ParallelGap",
+  "version": "v001",
+  "path": "02_DRC/Python/ParallelGap/DRC__Python__ParallelGap__v001.zip",
+  "bytes": 2803,
+  "sha256": "2f553b4bd8f38d4eed97ad5363e90fadae16c1c3100a20f31a7d9d5803dd9cff",
+  "added": "2026-12-16",
+  "description": "Find horizontal gap for [left,bottom,right,top] rectangles in nm with positive vertical overlap.",
+  "source": "EDA Library v3"
+}

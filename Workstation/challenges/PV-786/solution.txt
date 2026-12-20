@@ -1,0 +1,13 @@
+B525, B526, B528, B529, B531, B532
+
+B525 → hold
+B526 → hold
+B527 → clear
+B528 → hold
+B529 → hold
+B530 → clear
+B531 → hold
+B532 → hold
+B533 → clear
+B534 → clear
+Full case PV36 uses 650 cells. Check the failing controls after repair.

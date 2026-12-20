@@ -1,0 +1,8 @@
+Qualify NMOS gates
+
+Intersect ACTIVE and POLY with NIMP. Exclude every part inside NWELL.
+
+Hint
+Start with the channel. Then use the implant and reject the well region.
+
+A channel crossing alone cannot distinguish device flavor. The second cell includes an N implant in the well to expose a missing exclusion.

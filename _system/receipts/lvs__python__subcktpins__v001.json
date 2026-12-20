@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__SubcktPins__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "SubcktPins",
+  "version": "v001",
+  "path": "01_LVS/Python/SubcktPins/LVS__Python__SubcktPins__v001.zip",
+  "bytes": 2254,
+  "sha256": "67009ec6a4cbf2b1f3dbe68bf1650ebce182d7a5e889e460d3081f3aa0934b64",
+  "added": "2026-12-16",
+  "description": "Compare two SPICE subcircuit headers and locate missing, extra and reordered ports.",
+  "source": "EDA Library v2"
+}

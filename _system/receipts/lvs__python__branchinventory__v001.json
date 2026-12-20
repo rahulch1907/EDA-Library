@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__BranchInventory__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "BranchInventory",
+  "version": "v001",
+  "path": "01_LVS/Python/BranchInventory/LVS__Python__BranchInventory__v001.zip",
+  "bytes": 2776,
+  "sha256": "830fd10cecf9008ce78ac1f1bcf871b96c4d77c36197320dc88e47e7f5887ad4",
+  "added": "2026-12-17",
+  "description": "For [device, NF, M] rows return total physical channel count minus the target. Assume one channel per finger per copy.",
+  "source": "EDA Library v11"
+}

@@ -1,0 +1,22 @@
+{
+  "project": "boundary",
+  "summary": "Strict minimum · equality passes",
+  "flags": 2,
+  "evidence": [
+    [
+      "Boundary",
+      "S1 · 79 nm",
+      "Expected FAIL · observed PASS"
+    ],
+    [
+      "OK",
+      "S1 · 80 nm",
+      "Expected PASS · observed PASS"
+    ],
+    [
+      "Missing",
+      "S1",
+      "81 nm control absent"
+    ]
+  ]
+}

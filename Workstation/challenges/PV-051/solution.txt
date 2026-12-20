@@ -1,0 +1,6 @@
+cGA, cTN, vTN
+
+cGA = Gate contact
+cTN = Substrate contact
+vTN = Substrate via
+Restore the recorded rectangles and rerun extraction. Candidate Review · control Match.

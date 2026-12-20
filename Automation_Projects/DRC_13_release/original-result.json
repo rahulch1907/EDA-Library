@@ -1,0 +1,17 @@
+{
+  "project": "release",
+  "summary": "Hold the comparison",
+  "flags": 2,
+  "evidence": [
+    [
+      "Hold",
+      "BUF / W1",
+      "1 new markers unreviewed"
+    ],
+    [
+      "Hold",
+      "INV / S1",
+      "baseline unbalanced"
+    ]
+  ]
+}

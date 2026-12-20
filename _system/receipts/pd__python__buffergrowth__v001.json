@@ -1,0 +1,13 @@
+{
+  "key": "PD__Python__BufferGrowth__v001",
+  "area": "PD",
+  "tool": "Python",
+  "name": "BufferGrowth",
+  "version": "v001",
+  "path": "08_Physical_Design/Python/BufferGrowth/PD__Python__BufferGrowth__v001.zip",
+  "bytes": 2789,
+  "sha256": "9e463b8eb6c000e6b217e4799c0bdd4e2aa8993703379e209ab8ae2bef1914a5",
+  "added": "2026-12-17",
+  "description": "Compute clock buffer area as a percentage of the original cell area in basis points. Round down.",
+  "source": "EDA Library v6"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "RTL__Verilog__ALU64__v001",
+  "area": "RTL",
+  "tool": "Verilog",
+  "name": "ALU64",
+  "version": "v001",
+  "path": "07_RTL_DV/Verilog/ALU64/RTL__Verilog__ALU64__v001.zip",
+  "bytes": 37901,
+  "sha256": "81bacbe94440f99e77bb1fa0d1e61a7abe3e6d35e9e4e04698f1b8b2e2d1e06c",
+  "added": "2026-12-16",
+  "description": "Modular ALU research sources, Makefile, Python preparation script and SystemVerilog tests.",
+  "source": "ALU_Research.zip"
+}

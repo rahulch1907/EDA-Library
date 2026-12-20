@@ -1,0 +1,11 @@
+RELEASE
+
+B360 → clear
+B361 → clear
+B362 → clear
+B363 → clear
+B364 → clear
+B365 → clear
+B366 → clear
+B367 → clear
+Full case PV25 uses 600 cells. Check the failing controls after repair.

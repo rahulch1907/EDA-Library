@@ -1,0 +1,8 @@
+Separate metal from pin shapes
+
+Read M1 drawing geometry on 10/0 into OUT. Ignore purpose 1.
+
+Hint
+Check the datatype in the stream mapping. The layer number is already correct.
+
+Pin geometry can sit on a different purpose even when the metal number agrees. The equal-count example distinguishes shape identity from a count.

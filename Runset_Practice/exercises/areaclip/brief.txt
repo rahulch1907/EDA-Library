@@ -1,0 +1,8 @@
+Measure clipped label area
+
+Intersect PIN with M1 first. Select the resulting rectangles strictly below 12000 nm² using @area.
+
+Hint
+The vertical strip is exactly 40 × 300 nm. Keep it out of the result.
+
+A pin extending over empty space has greater drawn area than supported area. Measure the clipped strip. These fixtures yield separated rectangular pieces.

@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__DummyLeak__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "DummyLeak",
+  "version": "v001",
+  "path": "01_LVS/Python/DummyLeak/LVS__Python__DummyLeak__v001.zip",
+  "bytes": 4136,
+  "sha256": "7c05a2255a50de6cee7bc07b35d3a0bfb88f75b8f30f37441996bd90a00259c7",
+  "added": "2026-12-18",
+  "description": "Find extracted minus intended live devices. Spare live devices are outside the rows.",
+  "source": "EDA Library v12"
+}

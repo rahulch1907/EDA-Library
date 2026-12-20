@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__CandidateMask__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "CandidateMask",
+  "version": "v001",
+  "path": "01_LVS/Python/CandidateMask/LVS__Python__CandidateMask__v001.zip",
+  "bytes": 4173,
+  "sha256": "36add10e3a21160d8c3d84fa3d18548ac1a1e3f8a1035149d595ab6ff5231643",
+  "added": "2026-12-18",
+  "description": "Compute eligible crossings minus recognized channels. Some dummy crossings are also blocked.",
+  "source": "EDA Library v12"
+}

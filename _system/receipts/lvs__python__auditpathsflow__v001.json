@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__AuditPathsFlow__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "AuditPathsFlow",
+  "version": "v001",
+  "path": "01_LVS/Python/AuditPathsFlow/LVS__Python__AuditPathsFlow__v001.zip",
+  "bytes": 3926,
+  "sha256": "f0126ca66efa10bc823d39e0d1ac2a7dff75f2c6a4d8519a5d165143c4ff4eef",
+  "added": "2026-12-18",
+  "description": "Rows hold a master name and a mismatched definition line. Count distinct source locations, even when many paths repeat them.",
+  "source": "EDA Library v13"
+}

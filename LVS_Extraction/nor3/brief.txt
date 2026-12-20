@@ -1,0 +1,7 @@
+Find the two broken paths
+
+The output and PMOS body need separate repairs. Check the three-device stack before grading.
+
+Follow MP3.D to the upper rail. Inspect the right-hand well tap.
+
+The missing drain contact and the missing well via interrupted separate paths. Both must be corrected.

@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__UnitNormalize__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "UnitNormalize",
+  "version": "v001",
+  "path": "01_LVS/Python/UnitNormalize/LVS__Python__UnitNormalize__v001.zip",
+  "bytes": 2705,
+  "sha256": "ed1d0df530b286551592b4da98229652a9aed63997b416d1a777943021ea647e",
+  "added": "2026-12-16",
+  "description": "Convert integer lengths with explicit nm or um units to nm and subtract.",
+  "source": "EDA Library v3"
+}

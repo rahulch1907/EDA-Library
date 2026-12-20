@@ -1,0 +1,8 @@
+Measure upper via enclosure
+
+Use @enclose to flag V1 cuts on VIA1 when M2 enclosure is below 40 nm.
+
+Hint
+Check the 39, 40 and 41 nm cells. Measure the upper plate.
+
+The lower plate extends farther left. Using M1 instead of M2 makes the near-limit violation disappear. An isolated uncovered cut fails even if another plate is large.

@@ -1,0 +1,106 @@
+// Atlas 1.0    *    SVRF    *    study fragment
+// Uncompiled. Review includes, units, layer bindings and output settings in your release.
+// Dimensions in micrometres. Spacing tests use distinct rectangular islands.
+// The PXL variant returns intermediate results. Bind to your local output flow.
+
+LAYER MAP 1 DATATYPE 0 101
+LAYER NW 101
+LAYER MAP 2 DATATYPE 0 102
+LAYER OD 102
+LAYER MAP 3 DATATYPE 0 103
+LAYER NP 103
+LAYER MAP 4 DATATYPE 0 104
+LAYER PP 104
+LAYER MAP 5 DATATYPE 0 105
+LAYER PO 105
+LAYER MAP 6 DATATYPE 0 106
+LAYER HVO 106
+LAYER MAP 7 DATATYPE 0 107
+LAYER RPO 107
+LAYER MAP 8 DATATYPE 0 108
+LAYER CA 108
+LAYER MAP 10 DATATYPE 0 110
+LAYER M1 110
+LAYER MAP 11 DATATYPE 0 111
+LAYER V1 111
+LAYER MAP 12 DATATYPE 0 112
+LAYER M2 112
+LAYER MAP 13 DATATYPE 0 113
+LAYER MIM 113
+LAYER MAP 14 DATATYPE 0 114
+LAYER OP 114
+
+// N-well width   >= 1200 nm
+NW_W {
+  INTERNAL NW < 1.200
+}
+
+// N-well isolation   >= 900 nm
+NW_S {
+  EXTERNAL NW < 0.900
+}
+
+// Active width   >= 300 nm
+OD_W {
+  INTERNAL OD < 0.300
+}
+
+// Active isolation   >= 320 nm
+OD_S {
+  EXTERNAL OD < 0.320
+}
+
+// Poly width   >= 160 nm
+PO_W {
+  INTERNAL PO < 0.160
+}
+
+// Poly isolation   >= 200 nm
+PO_S {
+  EXTERNAL PO < 0.200
+}
+
+// Metal 1 width   >= 200 nm
+M1_W {
+  INTERNAL M1 < 0.200
+}
+
+// Metal 1 isolation   >= 220 nm
+M1_S {
+  EXTERNAL M1 < 0.220
+}
+
+// Metal 2 width   >= 240 nm
+M2_W {
+  INTERNAL M2 < 0.240
+}
+
+// Metal 2 isolation   >= 260 nm
+M2_S {
+  EXTERNAL M2 < 0.260
+}
+
+// CA cut spacing   >= 180 nm
+CA_S {
+  EXTERNAL CA < 0.180
+}
+
+// V1 cut spacing   >= 220 nm
+V1_S {
+  EXTERNAL V1 < 0.220
+}
+
+// Capacitor plate width   >= 600 nm
+MIM_W {
+  INTERNAL MIM < 0.600
+}
+
+// Poly resistor body width   >= 260 nm
+RPO_W {
+  INTERNAL RPO < 0.260
+}
+
+// Pad window width   >= 1400 nm
+OP_W {
+  INTERNAL OP < 1.400
+}

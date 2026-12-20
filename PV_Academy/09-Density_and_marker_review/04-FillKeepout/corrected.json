@@ -1,0 +1,8 @@
+{
+  "window": 10000,
+  "keepout_a": 2200,
+  "keepout_b": 900,
+  "common": 300,
+  "routed": 3400,
+  "reported": 3800
+}

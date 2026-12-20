@@ -1,0 +1,200 @@
+001–005   Calibre SVRF · Audit a macro with two layer roles
+006–010   Calibre SVRF · Preserve source polygons across a Boolean mask
+011–015   Calibre SVRF · Recover connectivity after a via filter
+016–020   Calibre SVRF · Correlate compound predicates on the same edge pair
+021–025   Calibre eqDRC · Evaluate a measured spacing law on the grid
+026–030   Calibre TVF · Generate symmetric and directional families
+031–035   Calibre TVF · Resolve per-profile overrides before emission
+036–040   Calibre TVF · Separate generated limits from measured branches
+041–045   Pegasus PVL · Partition a layer before invoking rule macros
+046–050   Pegasus PVL · Check alternative opposite-side enclosures
+051–055   Pegasus PVL · Split a projected run at an intervening shield
+056–060   Pegasus Results Viewer · Reconcile marker properties across two runs
+061–065   IC Validator PXL · Bind labels to the intended connect database
+066–070   IC Validator PXL · Separate edge intersections from shared intervals
+071–075   IC Validator PXL · Keep the winning limit attached to its candidate
+076–080   ICVWB and VUE · Trace the first lost layer across a rotated instance
+081–085   Calibre RVE · Reconcile capped output and a saved view
+086–090   PXL runset assembly · Resolve the dependency closure of a focused check
+091–095   Cross-tool translation · Isolate metric, comparator and projection changes
+096–100   Cross-tool qualification · Match split evidence and enforce release coverage
+101–105   Derive LDNMOS polarity from a mirrored drift region
+106–110   Size an LDPMOS bank and audit both guard rings
+111–115   Read a reversed accumulation varactor from its tuning curve
+116–120   Locate a duplicated varactor junction across model boundaries
+121–125   Distinguish vertical NPN emitter bins with equal total area
+126–130   Trace a substrate PNP array into a PTAT error
+131–135   Diagnose a lost isolation mask at a hierarchy seam
+136–140   Quantify an NMOS body tie lost in a three-pin view
+141–145   Reconstruct a substrate return after a missing contact
+146–150   Separate salicide-block eligibility from contact legality
+151–155   Identify the wrong length operator in a poly resistor extractor
+156–160   Preserve Kelvin sense points through resistor reduction
+161–165   Find a switched MIM unit hidden by a common bottom plate
+166–170   Recover diode sidewalls lost to diffusion abutment
+171–175   Expand a mixed MOS wrapper without multiplying width twice
+176–180   Constrain exception filters around electrically active dummies
+181–185   Detect context-dependent device recognition in a reused leaf
+186–190   Cross-probe an on-disk disagreement without mixing runs
+191–195   Reconcile a KLayout and Netgen verdict with controlled replays
+196–200   Untangle a mixed-model regression after a stream change
+201–205   Turn a process brief into a PDK inventory
+206–210   Make a reversible stream map for geometry and text
+211–215   Compile technology definitions and audit display resources
+216–220   Resolve OpenAccess library, cell and view dependencies
+221–225   Bind symbol terminals to a simulation wrapper
+226–230   Pin model sections and qualify a corner matrix
+231–235   Define a SKILL PCell with typed geometric defaults
+236–240   Normalize PCell parameters before drawing fingers
+241–245   Keep CDF layout callbacks consistent with scripted edits
+246–250   Generate a multifinger active region and shared diffusions
+251–255   Fit and center a PCell contact array on the manufacturing grid
+256–260   Create electrical terminals and pin figures in a layout PCell
+261–265   Separate PCell submasters from placed instances
+266–270   Qualify SKILL loading in a fresh stream-out process
+271–275   Audit hierarchical stream export with a geometry round trip
+276–280   Translate a conditional design rule into boundary fixtures
+281–285   Recognize MOS devices and isolate an LVS body mismatch
+286–290   Calibrate an interconnect extraction corner against reference patterns
+291–295   Version the PDK interface and publish migration instructions
+296–300   Decide whether a PDK candidate is qualified for distribution
+301–305   From field-solver charges to a circuit netlist
+306–310   Eliminating an isolated metal fill island
+311–315   Deterministic mesh refinement on a sensitive crossing
+316–320   Random-walk precision for a weak coupling term
+321–325   Calibrating line and end capacitance against held-out patterns
+326–330   Separating contact, sheet and thermal resistance
+331–335   Parasitic ownership across a layout hierarchy
+336–340   Reducing a branched RC tree without losing the first moment
+341–345   Guard-ring return impedance in a substrate network
+346–350   Junction injection and a body-driven current spur
+351–355   Well proximity across a fractured implant edge
+356–360   Finger-dependent STI stress and length of diffusion
+361–365   De-embedding access resistance from apparent mobility
+366–370   Device and interconnect corners in a coupled path
+371–375   Centroid matching under a curved process gradient
+376–380   Sizing a matched pair with a residual variance floor
+381–385   Replaying correlated process and local mismatch draws
+386–390   Paired schematic and post-layout Monte Carlo correlation
+391–395   Joint corner yield and zero-failure confidence
+396–400   Attributing a post-layout discrepancy with controlled reruns
+401–405   Separating NBTI recovery from drift
+406–410   BTI occupancy under alternating modes
+411–415   Hot-carrier exposure across switching modes
+416–420   Aged clock skew and path qualification
+421–425   TDDB risk from oxide area and time
+426–430   Accelerated life and zero-failure confidence
+431–435   Self-heating with temperature-dependent leakage
+436–440   Thermal memory during repeated bursts
+441–445   Blech screening and diffusion boundaries
+446–450   Black’s equation across a mission profile
+451–455   Static IR and current redistribution after a cut opens
+456–460   Dynamic rail collapse at a clock aperture
+461–465   Sizing local decoupling for a finite current ramp
+466–470   Thermal-cycle fatigue in a solder joint
+471–475   TLP clamp slope and protected-node headroom
+476–480   Directed ESD paths across isolated domains
+481–485   Latch-up trigger and sustained conduction
+486–490   Guard-ring contact coverage around corners
+491–495   Mixed-voltage stack during rail collapse
+496–500   Back-power through multiple live inputs
+501–505   Slurm · Link array stages without crossing design identities
+506–510   License capacity · Admit a mixed verification workload
+511–515   Distributed regressions · Balance the tail across fixed workers
+516–520   Slurm and Bash · Bound checkpoint work before wall time
+521–525   Bash · Reap parallel children without losing the first failure
+526–530   Tcl · Preserve structured tool failures through cleanup
+531–535   Python · Bound geometry work waiting for ordered consumption
+536–540   Million-shape layout · Price an index and its exact predicate
+541–545   Tiled verification · Prove a boundary halo and unique owner
+546–550   Memory profiling · Reconcile Python traces with cgroup growth
+551–555   Slurm accounting · Correlate a memory kill with the right attempt
+556–560   Distributed workers · Reject stale publications after lease expiry
+561–565   Artifact publication · Make a multi-file handoff atomic
+566–570   OpenROAD variants · Invalidate only downstream actions with changed inputs
+571–575   Incremental geometry · Propagate dirty regions and electrical dependencies
+576–580   Reproducible runs · Separate metadata drift from design drift
+581–585   CI matrix · Reconcile tolerated steps with mandatory release coverage
+586–590   Fleet dashboards · Aggregate latency distributions and bound label counts
+591–595   Operations · Escalate sustained regression failures with two time windows
+596–600   Release engineering · Decide a canary using retries, timing and evidence
+601–605   Derive an AOI21 from its transistor graph
+606–610   Size a NAND3 against an inverter
+611–615   Choose a shared diffusion order
+616–620   Fit a cell to alternating placement rows
+621–625   Turn a pin rectangle into legal access points
+626–630   Build a boundary DRC test matrix
+631–635   Debug a split net after device reduction
+636–640   Reduce an extracted output network
+641–645   Measure propagation delay and slew from crossings
+646–650   Sensitize conditional multiplexer arcs
+651–655   Emit a Liberty table from raw points
+656–660   Check off-grid delay and slew interpolation
+661–665   Qualify a drive variant under slew and load limits
+666–670   Separate internal energy from load charging
+671–675   Audit state leakage and hidden switching
+676–680   Bracket a flip-flop setup boundary
+681–685   Select a coupled setup and hold operating point
+686–690   Qualify asynchronous release and pulse widths
+691–695   Audit conditional coverage across characterization corners
+696–700   Gate a multi-view standard-cell release
+701–705   Budget a macro channel for repeaters
+706–710   Resolve a congested routing cut
+711–715   Balance skew across consecutive pipeline stages
+716–720   Audit pessimism on a shared clock trunk
+721–725   Allocate a dual-rail boundary row
+726–730   Choose a setup ECO across multiple views
+731–735   Qualify a jumper against an antenna limit
+736–740   Close a coupled victim after detailed routing
+741–745   Size a chiplet link with lane repair
+746–750   Estimate screened-die assembly yield
+751–755   Transform a face-down die into assembly coordinates
+756–760   Plan interposer redistribution escape
+761–765   Derate a microbump power array
+766–770   Co-design TSV resistance and placement keepout
+771–775   Screen hybrid bond overlay and overlap
+776–780   Solve a stacked-die thermal network
+781–785   Trace reflections across a package channel
+786–790   Budget shared inductance and local decoupling
+791–795   Center a forwarded clock across chiplet lanes
+796–800   Reconcile a cross-die assembly before release
+801–805   Building a point-in-time verification dataset
+806–810   Freezing physical features and missing-value transforms
+811–815   Keeping design relatives and future runs out of training
+816–820   Failure classification when passes dominate
+821–825   Evaluating ranked failure queues with average precision
+826–830   Choosing a triage threshold under asymmetric costs
+831–835   Selecting a regression subset with mandatory tests
+836–840   Prioritizing distinct bug discoveries over duplicate failures
+841–845   Predicting routing runtime against a median baseline
+846–850   Runtime reservations with asymmetric quantile loss
+851–855   Split conformal intervals for timing estimates
+856–860   Rasterizing placement features for hotspot prediction
+861–865   Scoring hotspot maps by tile and by region
+866–870   Choosing diverse layout clips for expensive labeling
+871–875   Testing which features a routing model relies on
+876–880   Checking failure probabilities against observed frequencies
+881–885   Routing uncertain failure signatures to human review
+886–890   Replaying a scoring service before deployment
+891–895   Separating runtime drift from changes in the job mix
+896–900   Auditing the failures a regression policy would miss
+901–905   Trace a 4,500-error LVS release
+906–910   Reconcile Calibre and Pegasus markers
+911–915   Optimize a 12-hour ICV regression
+916–920   Implement a projection spacing check
+921–925   Qualify an analog PCell sweep
+926–930   Explain a post-layout bandwidth loss
+931–935   Detect unsafe device reductions
+936–940   Investigate a silent PDK view mismatch
+941–945   Calibrate a coupling table
+946–950   Screen a pulsed supply for EMIR
+951–955   Validate directed ESD escape paths
+956–960   Rebuild a timing arc table
+961–965   Isolate scan hold regressions
+966–970   Align a face-down chiplet
+971–975   Audit a thermal stack
+976–980   Catch leakage in a failure predictor
+981–985   Plan a risk-ranked nightly run
+986–990   Validate an incremental run cache
+991–995   Compress a million-shape review
+996–1000   Chair the tapeout release review

@@ -1,0 +1,987 @@
+{
+  "schema": "pv-project/1",
+  "project": 4,
+  "set": 1,
+  "title": "Review an extracted signal and its supply",
+  "task": "For the signal tree, fold coupling into ground using the specified factor, then apply the corner multipliers. Calculate the largest leaf Elmore first moment in ps. The supply starts fully charged. For each constant-current interval, evolve drop toward I·R with time constant R·C. Report the largest drop in mV. For the protection network, wires are bidirectional and other edges conduct forward only when on. Find a simple path from pad to return through at least one clamp, within the resistance budget. Return YES or NO.",
+  "format": {
+    "worstPs": "number",
+    "peakMv": "number",
+    "protected": "YES or NO"
+  },
+  "deliverable": "Draw the worst path. Give a reduction or routing change and quantify its effect on delay or peak drop.",
+  "cases": [
+    {
+      "id": "RUN_01",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 230 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 0,
+          "rScale": 1.25,
+          "cScale": 1.1
+        },
+        "grid": {
+          "wave": "50 8\n120 34\n100 10",
+          "vdd": 0.8,
+          "r": 0.9,
+          "cap": 133000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 1.1,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 off"
+        }
+      }
+    },
+    {
+      "id": "RUN_02",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 515 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 1,
+          "rScale": 0.8,
+          "cScale": 0.9
+        },
+        "grid": {
+          "wave": "50 8\n73 68\n100 10",
+          "vdd": 0.8,
+          "r": 2,
+          "cap": 61000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 1.6,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 on"
+        }
+      }
+    },
+    {
+      "id": "RUN_03",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 285 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 2,
+          "rScale": 1,
+          "cScale": 1
+        },
+        "grid": {
+          "wave": "50 8\n90 47\n100 10",
+          "vdd": 0.8,
+          "r": 1,
+          "cap": 20000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 0.9,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 off"
+        }
+      }
+    },
+    {
+      "id": "RUN_04",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 238 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 0,
+          "rScale": 1,
+          "cScale": 1
+        },
+        "grid": {
+          "wave": "50 8\n137 56\n100 10",
+          "vdd": 0.8,
+          "r": 2.1,
+          "cap": 144000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 0.6,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 on"
+        }
+      }
+    },
+    {
+      "id": "RUN_05",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 278 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 2,
+          "rScale": 1.25,
+          "cScale": 1
+        },
+        "grid": {
+          "wave": "50 8\n121 32\n100 10",
+          "vdd": 0.8,
+          "r": 1.9,
+          "cap": 163000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 0.7,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 on"
+        }
+      }
+    },
+    {
+      "id": "RUN_06",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 292 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 1,
+          "rScale": 1.25,
+          "cScale": 1
+        },
+        "grid": {
+          "wave": "50 8\n58 36\n100 10",
+          "vdd": 0.8,
+          "r": 1.5,
+          "cap": 168000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 1.3,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 off"
+        }
+      }
+    },
+    {
+      "id": "RUN_07",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 470 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 2,
+          "rScale": 1.25,
+          "cScale": 1
+        },
+        "grid": {
+          "wave": "50 8\n100 81\n100 10",
+          "vdd": 0.8,
+          "r": 2.2,
+          "cap": 69000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 1.2,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 on"
+        }
+      }
+    },
+    {
+      "id": "RUN_08",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 399 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 0,
+          "rScale": 0.8,
+          "cScale": 0.9
+        },
+        "grid": {
+          "wave": "50 8\n147 89\n100 10",
+          "vdd": 0.8,
+          "r": 1.4,
+          "cap": 130000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 1.5,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 on"
+        }
+      }
+    },
+    {
+      "id": "RUN_09",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 411 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 2,
+          "rScale": 1.25,
+          "cScale": 1
+        },
+        "grid": {
+          "wave": "50 8\n100 79\n100 10",
+          "vdd": 0.8,
+          "r": 2.3,
+          "cap": 70000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 1.3,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 off"
+        }
+      }
+    },
+    {
+      "id": "RUN_10",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 150 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 0,
+          "rScale": 0.8,
+          "cScale": 1
+        },
+        "grid": {
+          "wave": "50 8\n81 43\n100 10",
+          "vdd": 0.8,
+          "r": 1.1,
+          "cap": 26000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 1.7,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 on"
+        }
+      }
+    },
+    {
+      "id": "RUN_11",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 524 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 1,
+          "rScale": 0.8,
+          "cScale": 1
+        },
+        "grid": {
+          "wave": "50 8\n142 43\n100 10",
+          "vdd": 0.8,
+          "r": 0.9,
+          "cap": 20000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 0.6,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 off"
+        }
+      }
+    },
+    {
+      "id": "RUN_12",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 340 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 0,
+          "rScale": 0.8,
+          "cScale": 0.9
+        },
+        "grid": {
+          "wave": "50 8\n127 79\n100 10",
+          "vdd": 0.8,
+          "r": 2.2,
+          "cap": 116000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 1.7,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 on"
+        }
+      }
+    },
+    {
+      "id": "RUN_13",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 373 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 2,
+          "rScale": 1.25,
+          "cScale": 1.1
+        },
+        "grid": {
+          "wave": "50 8\n125 33\n100 10",
+          "vdd": 0.8,
+          "r": 1,
+          "cap": 52000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 1.7,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 on"
+        }
+      }
+    },
+    {
+      "id": "RUN_14",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 554 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 1,
+          "rScale": 0.8,
+          "cScale": 0.9
+        },
+        "grid": {
+          "wave": "50 8\n150 36\n100 10",
+          "vdd": 0.8,
+          "r": 1.1,
+          "cap": 73000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 1.3,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 off"
+        }
+      }
+    },
+    {
+      "id": "RUN_15",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 534 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 0,
+          "rScale": 1.25,
+          "cScale": 1.1
+        },
+        "grid": {
+          "wave": "50 8\n143 84\n100 10",
+          "vdd": 0.8,
+          "r": 1,
+          "cap": 166000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 0.7,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 off"
+        }
+      }
+    },
+    {
+      "id": "RUN_16",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 217 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 0,
+          "rScale": 1,
+          "cScale": 1.1
+        },
+        "grid": {
+          "wave": "50 8\n76 39\n100 10",
+          "vdd": 0.8,
+          "r": 0.9,
+          "cap": 132000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 0.6,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 off"
+        }
+      }
+    },
+    {
+      "id": "RUN_17",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 524 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 0,
+          "rScale": 1,
+          "cScale": 0.9
+        },
+        "grid": {
+          "wave": "50 8\n65 73\n100 10",
+          "vdd": 0.8,
+          "r": 0.8,
+          "cap": 153000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 1,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 off"
+        }
+      }
+    },
+    {
+      "id": "RUN_18",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 404 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 1,
+          "rScale": 1.25,
+          "cScale": 1
+        },
+        "grid": {
+          "wave": "50 8\n137 66\n100 10",
+          "vdd": 0.8,
+          "r": 1.3,
+          "cap": 46000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 0.8,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 on"
+        }
+      }
+    },
+    {
+      "id": "RUN_19",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 409 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 1,
+          "rScale": 1,
+          "cScale": 0.9
+        },
+        "grid": {
+          "wave": "50 8\n98 62\n100 10",
+          "vdd": 0.8,
+          "r": 2.4,
+          "cap": 165000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 0.6,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 off"
+        }
+      }
+    },
+    {
+      "id": "RUN_20",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 202 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 1,
+          "rScale": 1,
+          "cScale": 1
+        },
+        "grid": {
+          "wave": "50 8\n98 64\n100 10",
+          "vdd": 0.8,
+          "r": 1.9,
+          "cap": 75000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 1.3,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 off"
+        }
+      }
+    },
+    {
+      "id": "RUN_21",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 598 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 0,
+          "rScale": 1,
+          "cScale": 1.1
+        },
+        "grid": {
+          "wave": "50 8\n137 62\n100 10",
+          "vdd": 0.8,
+          "r": 1,
+          "cap": 43000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 1,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 on"
+        }
+      }
+    },
+    {
+      "id": "RUN_22",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 152 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 2,
+          "rScale": 1,
+          "cScale": 1.1
+        },
+        "grid": {
+          "wave": "50 8\n127 59\n100 10",
+          "vdd": 0.8,
+          "r": 1.4,
+          "cap": 51000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 1.6,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 off"
+        }
+      }
+    },
+    {
+      "id": "RUN_23",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 362 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 2,
+          "rScale": 0.8,
+          "cScale": 0.9
+        },
+        "grid": {
+          "wave": "50 8\n125 57\n100 10",
+          "vdd": 0.8,
+          "r": 1.5,
+          "cap": 49000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 1.5,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 off"
+        }
+      }
+    },
+    {
+      "id": "RUN_24",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 434 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 2,
+          "rScale": 1,
+          "cScale": 1.1
+        },
+        "grid": {
+          "wave": "50 8\n59 71\n100 10",
+          "vdd": 0.8,
+          "r": 1.1,
+          "cap": 80000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 0.6,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 off"
+        }
+      }
+    },
+    {
+      "id": "RUN_25",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 316 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 1,
+          "rScale": 1.25,
+          "cScale": 1.1
+        },
+        "grid": {
+          "wave": "50 8\n70 60\n100 10",
+          "vdd": 0.8,
+          "r": 1.7,
+          "cap": 132000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 1.7,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 on"
+        }
+      }
+    },
+    {
+      "id": "RUN_26",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 172 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 1,
+          "rScale": 1,
+          "cScale": 0.9
+        },
+        "grid": {
+          "wave": "50 8\n83 54\n100 10",
+          "vdd": 0.8,
+          "r": 1.4,
+          "cap": 20000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 1.3,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 off"
+        }
+      }
+    },
+    {
+      "id": "RUN_27",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 507 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 1,
+          "rScale": 1.25,
+          "cScale": 1
+        },
+        "grid": {
+          "wave": "50 8\n101 60\n100 10",
+          "vdd": 0.8,
+          "r": 2.2,
+          "cap": 156000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 1.5,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 on"
+        }
+      }
+    },
+    {
+      "id": "RUN_28",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 309 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 0,
+          "rScale": 0.8,
+          "cScale": 1.1
+        },
+        "grid": {
+          "wave": "50 8\n95 62\n100 10",
+          "vdd": 0.8,
+          "r": 2.1,
+          "cap": 47000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 1.3,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 on"
+        }
+      }
+    },
+    {
+      "id": "RUN_29",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 478 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 0,
+          "rScale": 0.8,
+          "cScale": 0.9
+        },
+        "grid": {
+          "wave": "50 8\n53 55\n100 10",
+          "vdd": 0.8,
+          "r": 1.1,
+          "cap": 96000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 0.8,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 off"
+        }
+      }
+    },
+    {
+      "id": "RUN_30",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 292 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 1,
+          "rScale": 1,
+          "cScale": 1
+        },
+        "grid": {
+          "wave": "50 8\n46 38\n100 10",
+          "vdd": 0.8,
+          "r": 2.7,
+          "cap": 119000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 1.2,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 off"
+        }
+      }
+    },
+    {
+      "id": "RUN_31",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 486 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 1,
+          "rScale": 0.8,
+          "cScale": 1.1
+        },
+        "grid": {
+          "wave": "50 8\n112 84\n100 10",
+          "vdd": 0.8,
+          "r": 2.6,
+          "cap": 137000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 0.8,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 off"
+        }
+      }
+    },
+    {
+      "id": "RUN_32",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 310 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 1,
+          "rScale": 1.25,
+          "cScale": 1
+        },
+        "grid": {
+          "wave": "50 8\n111 61\n100 10",
+          "vdd": 0.8,
+          "r": 2.7,
+          "cap": 108000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 1.6,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 on"
+        }
+      }
+    },
+    {
+      "id": "RUN_33",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 438 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 1,
+          "rScale": 0.8,
+          "cScale": 0.9
+        },
+        "grid": {
+          "wave": "50 8\n76 58\n100 10",
+          "vdd": 0.8,
+          "r": 2.3,
+          "cap": 84000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 1.4,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 off"
+        }
+      }
+    },
+    {
+      "id": "RUN_34",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 501 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 2,
+          "rScale": 1.25,
+          "cScale": 1
+        },
+        "grid": {
+          "wave": "50 8\n94 67\n100 10",
+          "vdd": 0.8,
+          "r": 2.7,
+          "cap": 156000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 0.9,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 off"
+        }
+      }
+    },
+    {
+      "id": "RUN_35",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 496 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 2,
+          "rScale": 1.25,
+          "cScale": 1.1
+        },
+        "grid": {
+          "wave": "50 8\n53 38\n100 10",
+          "vdd": 0.8,
+          "r": 2,
+          "cap": 28000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 0.7,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 off"
+        }
+      }
+    },
+    {
+      "id": "RUN_36",
+      "input": {
+        "rc": {
+          "tree": "IN N1 120 8 4\nN1 OUT1 438 14 6\nN1 N2 95 6 1\nN2 OUT2 320 10 8",
+          "factor": 0,
+          "rScale": 0.8,
+          "cScale": 1.1
+        },
+        "grid": {
+          "wave": "50 8\n145 80\n100 10",
+          "vdd": 0.8,
+          "r": 1.5,
+          "cap": 90000,
+          "area": 0.008,
+          "crowd": 1.4,
+          "em": 350,
+          "maxDrop": 40
+        },
+        "discharge": {
+          "pad": "PAD",
+          "returnNet": "VSS",
+          "budget": 1.1,
+          "links": "PAD CL_IN wire 0.4 on\nCL_IN VDD diode 0.15 on\nVDD VSS clamp 0.9 on\nPAD NEAR wire 0.12 on\nNEAR VSS clamp 0.6 on"
+        }
+      }
+    }
+  ]
+}

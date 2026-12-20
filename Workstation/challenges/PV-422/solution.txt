@@ -1,0 +1,9 @@
+AREA_0010, AREA_0002, AREA_0001, AREA_0008, AREA_0014, AREA_0012, AREA_0004
+
+AREA_0010 · 8214 nm² should pass
+AREA_0002 · 8213 nm² should pass
+AREA_0001 · 7145 nm² should flag
+AREA_0008 · 8661 nm² should pass
+AREA_0014 · 8212 nm² should flag
+AREA_0012 · 8213 nm² should pass
+AREA_0004 · 8212 nm² should flag

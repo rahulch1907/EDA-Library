@@ -1,0 +1,8 @@
+Recognize an N-well tap
+
+Keep CONT over NIMP and ACTIVE inside NWELL. Remove any part overlapping POLY.
+
+Hint
+The lower diffusion is also N-implanted. Use the well to reject it.
+
+A geometrically valid tap still needs connectivity to the intended supply. Test the well tie separately in PV studio.

@@ -1,0 +1,9 @@
+B30, B31, B32, B33, B35
+
+B30 → hold
+B31 → hold
+B32 → hold
+B33 → hold
+B34 → clear
+B35 → hold
+Full case PV03 uses 500 cells. Check the failing controls after repair.

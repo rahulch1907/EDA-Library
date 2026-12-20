@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__DirectedPair__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "DirectedPair",
+  "version": "v001",
+  "path": "01_LVS/Python/DirectedPair/LVS__Python__DirectedPair__v001.zip",
+  "bytes": 2924,
+  "sha256": "c5ae8fb16ba16c93ca2e984929e4f092beab6d168d746042b14409bfc2d20b76",
+  "added": "2026-12-17",
+  "description": "Rows give device, model, actual D, actual S. Return devices that violate the reference orientation. Only listed models may swap.",
+  "source": "EDA Library v11"
+}

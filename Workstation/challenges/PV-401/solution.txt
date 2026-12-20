@@ -1,0 +1,9 @@
+ENCLOSE_0002, ENCLOSE_0001, ENCLOSE_0014, ENCLOSE_0007, ENCLOSE_0006, ENCLOSE_0005, ENCLOSE_0008
+
+ENCLOSE_0002 · 193 nm should pass
+ENCLOSE_0001 · 149 nm should flag
+ENCLOSE_0014 · 192 nm should flag
+ENCLOSE_0007 · 193 nm should pass
+ENCLOSE_0006 · 175 nm should flag
+ENCLOSE_0005 · 194 nm should pass
+ENCLOSE_0008 · 215 nm should pass

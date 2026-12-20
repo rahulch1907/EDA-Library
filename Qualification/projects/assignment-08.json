@@ -1,0 +1,2024 @@
+{
+  "title": "Regression quarantine",
+  "brief": "Ignore expired waivers. Hold any case with an infrastructure failure or a flaky retry even when its final result is clean. A dirty final result can be waived only for the same deck and rule through the inclusive expiry day.",
+  "format": "PASS \u00b7 HOLD \u00b7 WAIVED",
+  "variant": 1,
+  "records": [
+    {
+      "id": "Q001",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": true,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 16
+      }
+    },
+    {
+      "id": "Q002",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 10
+      }
+    },
+    {
+      "id": "Q003",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": true,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 10
+      }
+    },
+    {
+      "id": "Q004",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": true,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 14
+      }
+    },
+    {
+      "id": "Q005",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": true,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 11
+      }
+    },
+    {
+      "id": "Q006",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 13
+      }
+    },
+    {
+      "id": "Q007",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 5,
+        "until": 11
+      }
+    },
+    {
+      "id": "Q008",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q009",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": true,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 13
+      }
+    },
+    {
+      "id": "Q010",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 12
+      }
+    },
+    {
+      "id": "Q011",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": true,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 5,
+        "until": 14
+      }
+    },
+    {
+      "id": "Q012",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q013",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 14
+      }
+    },
+    {
+      "id": "Q014",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 13
+      }
+    },
+    {
+      "id": "Q015",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": true,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q016",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": true,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 10
+      }
+    },
+    {
+      "id": "Q017",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 14
+      }
+    },
+    {
+      "id": "Q018",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 13
+      }
+    },
+    {
+      "id": "Q019",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 12
+      }
+    },
+    {
+      "id": "Q020",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 12
+      }
+    },
+    {
+      "id": "Q021",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 11
+      }
+    },
+    {
+      "id": "Q022",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 14
+      }
+    },
+    {
+      "id": "Q023",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 11
+      }
+    },
+    {
+      "id": "Q024",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": true,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 11
+      }
+    },
+    {
+      "id": "Q025",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 5,
+        "until": 10
+      }
+    },
+    {
+      "id": "Q026",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q027",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 5,
+        "until": 12
+      }
+    },
+    {
+      "id": "Q028",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 5,
+        "until": 13
+      }
+    },
+    {
+      "id": "Q029",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": true,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 13
+      }
+    },
+    {
+      "id": "Q030",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 5,
+        "until": 14
+      }
+    },
+    {
+      "id": "Q031",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 5,
+        "until": 11
+      }
+    },
+    {
+      "id": "Q032",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q033",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 14
+      }
+    },
+    {
+      "id": "Q034",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q035",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q036",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q037",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 14
+      }
+    },
+    {
+      "id": "Q038",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 16
+      }
+    },
+    {
+      "id": "Q039",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 14
+      }
+    },
+    {
+      "id": "Q040",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 11
+      }
+    },
+    {
+      "id": "Q041",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 10
+      }
+    },
+    {
+      "id": "Q042",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 13
+      }
+    },
+    {
+      "id": "Q043",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": true,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q044",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 5,
+        "until": 13
+      }
+    },
+    {
+      "id": "Q045",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 13
+      }
+    },
+    {
+      "id": "Q046",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 5,
+        "until": 11
+      }
+    },
+    {
+      "id": "Q047",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": true,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 14
+      }
+    },
+    {
+      "id": "Q048",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 13
+      }
+    },
+    {
+      "id": "Q049",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 10
+      }
+    },
+    {
+      "id": "Q050",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 13
+      }
+    },
+    {
+      "id": "Q051",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": true,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 14
+      }
+    },
+    {
+      "id": "Q052",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q053",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 12
+      }
+    },
+    {
+      "id": "Q054",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 16
+      }
+    },
+    {
+      "id": "Q055",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": true,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 12
+      }
+    },
+    {
+      "id": "Q056",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 5,
+        "until": 12
+      }
+    },
+    {
+      "id": "Q057",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 11
+      }
+    },
+    {
+      "id": "Q058",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 5,
+        "until": 12
+      }
+    },
+    {
+      "id": "Q059",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 11
+      }
+    },
+    {
+      "id": "Q060",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 14
+      }
+    },
+    {
+      "id": "Q061",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 5,
+        "until": 10
+      }
+    },
+    {
+      "id": "Q062",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 5,
+        "until": 10
+      }
+    },
+    {
+      "id": "Q063",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 11
+      }
+    },
+    {
+      "id": "Q064",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 12
+      }
+    },
+    {
+      "id": "Q065",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": true,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 16
+      }
+    },
+    {
+      "id": "Q066",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 5,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q067",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 5,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q068",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 5,
+        "until": 14
+      }
+    },
+    {
+      "id": "Q069",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 13
+      }
+    },
+    {
+      "id": "Q070",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": true,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q071",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 5,
+        "until": 16
+      }
+    },
+    {
+      "id": "Q072",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": true,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 5,
+        "until": 13
+      }
+    },
+    {
+      "id": "Q073",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 5,
+        "until": 11
+      }
+    },
+    {
+      "id": "Q074",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": true,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 5,
+        "until": 13
+      }
+    },
+    {
+      "id": "Q075",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 5,
+        "until": 14
+      }
+    },
+    {
+      "id": "Q076",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 11
+      }
+    },
+    {
+      "id": "Q077",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": true,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q078",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 5,
+        "until": 13
+      }
+    },
+    {
+      "id": "Q079",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 16
+      }
+    },
+    {
+      "id": "Q080",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 16
+      }
+    },
+    {
+      "id": "Q081",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 11
+      }
+    },
+    {
+      "id": "Q082",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": true,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q083",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q084",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 10
+      }
+    },
+    {
+      "id": "Q085",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q086",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 13
+      }
+    },
+    {
+      "id": "Q087",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 13
+      }
+    },
+    {
+      "id": "Q088",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 10
+      }
+    },
+    {
+      "id": "Q089",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q090",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 13
+      }
+    },
+    {
+      "id": "Q091",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 5,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q092",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 16
+      }
+    },
+    {
+      "id": "Q093",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": true,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 13
+      }
+    },
+    {
+      "id": "Q094",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 11
+      }
+    },
+    {
+      "id": "Q095",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 10
+      }
+    },
+    {
+      "id": "Q096",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": true,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 5,
+        "until": 14
+      }
+    },
+    {
+      "id": "Q097",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 14
+      }
+    },
+    {
+      "id": "Q098",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 5,
+        "until": 12
+      }
+    },
+    {
+      "id": "Q099",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 5,
+        "until": 16
+      }
+    },
+    {
+      "id": "Q100",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": true,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 13
+      }
+    },
+    {
+      "id": "Q101",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": true,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 5,
+        "until": 10
+      }
+    },
+    {
+      "id": "Q102",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 14
+      }
+    },
+    {
+      "id": "Q103",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q104",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q105",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 12
+      }
+    },
+    {
+      "id": "Q106",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 16
+      }
+    },
+    {
+      "id": "Q107",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": true,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 5,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q108",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 12
+      }
+    },
+    {
+      "id": "Q109",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": true,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 5,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q110",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 10
+      }
+    },
+    {
+      "id": "Q111",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 16
+      }
+    },
+    {
+      "id": "Q112",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 5,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q113",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 16
+      }
+    },
+    {
+      "id": "Q114",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": true,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 10
+      }
+    },
+    {
+      "id": "Q115",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 5,
+        "until": 11
+      }
+    },
+    {
+      "id": "Q116",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": true,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q117",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q118",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q119",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 14
+      }
+    },
+    {
+      "id": "Q120",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 12
+      }
+    },
+    {
+      "id": "Q121",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 12
+      }
+    },
+    {
+      "id": "Q122",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q123",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 16
+      }
+    },
+    {
+      "id": "Q124",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 11
+      }
+    },
+    {
+      "id": "Q125",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 5,
+        "until": 12
+      }
+    },
+    {
+      "id": "Q126",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 5,
+        "until": 10
+      }
+    },
+    {
+      "id": "Q127",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 5,
+        "until": 10
+      }
+    },
+    {
+      "id": "Q128",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q129",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": true,
+      "infra": true,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 14
+      }
+    },
+    {
+      "id": "Q130",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 10
+      }
+    },
+    {
+      "id": "Q131",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 15
+      }
+    },
+    {
+      "id": "Q132",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 11
+      }
+    },
+    {
+      "id": "Q133",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": true,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 13
+      }
+    },
+    {
+      "id": "Q134",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 10
+      }
+    },
+    {
+      "id": "Q135",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 5,
+        "until": 14
+      }
+    },
+    {
+      "id": "Q136",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 12
+      }
+    },
+    {
+      "id": "Q137",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 5,
+        "until": 10
+      }
+    },
+    {
+      "id": "Q138",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "V1_S",
+        "deck": 4,
+        "until": 12
+      }
+    },
+    {
+      "id": "Q139",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": true,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 12
+      }
+    },
+    {
+      "id": "Q140",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 16
+      }
+    },
+    {
+      "id": "Q141",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": true,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 14
+      }
+    },
+    {
+      "id": "Q142",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "CLEAN",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 13
+      }
+    },
+    {
+      "id": "Q143",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 5,
+        "until": 12
+      }
+    },
+    {
+      "id": "Q144",
+      "rule": "M1_W",
+      "deck": 4,
+      "day": 13,
+      "result": "DIRTY",
+      "flaky": false,
+      "infra": false,
+      "waiver": {
+        "rule": "M1_W",
+        "deck": 4,
+        "until": 10
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+B150, B151, B153
+
+B150 → hold
+B151 → hold
+B152 → clear
+B153 → hold
+B154 → clear
+B155 → clear
+Full case PV11 uses 550 cells. Check the failing controls after repair.

@@ -1,0 +1,13 @@
+{
+  "key": "STA__Python__PowerBreakdown__v001",
+  "area": "STA",
+  "tool": "Python",
+  "name": "PowerBreakdown",
+  "version": "v001",
+  "path": "09_STA_PPA/Python/PowerBreakdown/STA__Python__PowerBreakdown__v001.zip",
+  "bytes": 2788,
+  "sha256": "5f88b79fa031afc310bf632a02a84293c90f26a3b01e141c3aad31ed03021ab0",
+  "added": "2026-12-17",
+  "description": "Subtract the reported total from the sum of internal, switching and leakage power, all in microwatts.",
+  "source": "EDA Library v6"
+}

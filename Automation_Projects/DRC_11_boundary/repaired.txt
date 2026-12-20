@@ -1,0 +1,4 @@
+rule,limit,measured,observed
+S1,80,79,FAIL
+S1,80,80,PASS
+S1,80,81,PASS

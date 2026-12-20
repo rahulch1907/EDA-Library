@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__BusExpansion__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "BusExpansion",
+  "version": "v001",
+  "path": "01_LVS/Python/BusExpansion/LVS__Python__BusExpansion__v001.zip",
+  "bytes": 2777,
+  "sha256": "6da0fc9b2a6c1e4482ed72cee026809071ba9ef8f576863c8b846f55a55c962d",
+  "added": "2026-12-16",
+  "description": "Compare extracted bits with the inclusive declared range. Keep the vector length fixed.",
+  "source": "EDA Library v3"
+}

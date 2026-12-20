@@ -1,0 +1,3 @@
+61
+
+3 × (9 × 2 + 1) + 4 = 61. A matching total alone cannot prove connectivity.

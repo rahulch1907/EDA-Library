@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__SplitWitness__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "SplitWitness",
+  "version": "v001",
+  "path": "01_LVS/Python/SplitWitness/LVS__Python__SplitWitness__v001.zip",
+  "bytes": 4175,
+  "sha256": "11e480b0a74c52476838a054ee13abf25310a476029228b095c884a9a3f6bb47",
+  "added": "2026-12-18",
+  "description": "Each category counts original nets in a fixed inventory. Subtract original net count from current fragments, even after repair.",
+  "source": "EDA Library v12"
+}

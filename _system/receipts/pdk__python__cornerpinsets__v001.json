@@ -1,0 +1,13 @@
+{
+  "key": "PDK__Python__CornerPinSets__v001",
+  "area": "PDK",
+  "tool": "Python",
+  "name": "CornerPinSets",
+  "version": "v001",
+  "path": "05_PDK/Python/CornerPinSets/PDK__Python__CornerPinSets__v001.zip",
+  "bytes": 2856,
+  "sha256": "51cc3ba3ab4b68cfbf01b18fad9449273f332c07f140bba6788ea8e7f51a9e0b",
+  "added": "2026-12-16",
+  "description": "For each normalized corner and comma-separated pin list, require the same exact names as the reference.",
+  "source": "EDA Library v5"
+}

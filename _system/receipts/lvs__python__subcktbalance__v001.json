@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__SubcktBalance__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "SubcktBalance",
+  "version": "v001",
+  "path": "01_LVS/Python/SubcktBalance/LVS__Python__SubcktBalance__v001.zip",
+  "bytes": 4031,
+  "sha256": "f0f2a8e60f479afd52cc3b4d8a00e7c1b78b6960e2021eb71656f6872ed960e7",
+  "added": "2026-12-18",
+  "description": "Only the open count includes commented headers. Return active openings minus active endings.",
+  "source": "EDA Library v12"
+}

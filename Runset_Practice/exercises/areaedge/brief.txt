@@ -1,0 +1,8 @@
+Test minimum metal area
+
+Use @area to select M1 rectangles strictly below 30000 nm². Inspect both orientations.
+
+Hint
+Compare the product of the two dimensions with the limit.
+
+The below-limit cell contains 99 × 300 nm rectangles. Their 29700 nm² fails while 30000 nm² passes. An inclusive comparison wrongly flags the equality control.

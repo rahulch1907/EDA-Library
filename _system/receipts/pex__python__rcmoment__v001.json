@@ -1,0 +1,13 @@
+{
+  "key": "PEX__Python__RCMoment__v001",
+  "area": "PEX",
+  "tool": "Python",
+  "name": "RCMoment",
+  "version": "v001",
+  "path": "03_PEX/Python/RCMoment/PEX__Python__RCMoment__v001.zip",
+  "bytes": 4217,
+  "sha256": "3b9914397984ff7883690c11f9eb0b72e246b28cc0ca85d22204b4814a641ba8",
+  "added": "2026-12-18",
+  "description": "Two resistors form a ladder. Return the far-node Elmore first moment minus target. Ohms times fF give fs.",
+  "source": "EDA Library v12"
+}

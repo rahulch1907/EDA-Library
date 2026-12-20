@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__ParallelWidths__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "ParallelWidths",
+  "version": "v001",
+  "path": "01_LVS/Python/ParallelWidths/LVS__Python__ParallelWidths__v001.zip",
+  "bytes": 2248,
+  "sha256": "a39fa347b2a0fc918af6fad619b749a37c8d80459b05b3e88909f856d4d08760",
+  "added": "2026-12-16",
+  "description": "Group candidate parallel devices and calculate total effective width in nanometres.",
+  "source": "EDA Library v2"
+}

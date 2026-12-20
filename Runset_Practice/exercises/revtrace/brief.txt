@@ -1,0 +1,8 @@
+Trace from upper to lower
+
+Start the @trace walk on M2 and return all reachable M2 geometry through VIA1 and M1.
+
+Hint
+Trace returns geometry on the first metal argument. Reverse the order of the two metal levels.
+
+The upper geometry includes two intersecting rectangles. A lower-only seed in the Other seed cell reaches no starting plate. Check the seed layer before inspecting the vias.

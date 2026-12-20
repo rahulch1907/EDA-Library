@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__PortCollapse__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "PortCollapse",
+  "version": "v001",
+  "path": "01_LVS/Python/PortCollapse/LVS__Python__PortCollapse__v001.zip",
+  "bytes": 2802,
+  "sha256": "104c254377da975918b31bb621ff20a62713053496f39b05047b29b589df720e",
+  "added": "2026-12-17",
+  "description": "Given [expected output, observed net] rows for independent outputs, report every expected output that shares an observed net with another output.",
+  "source": "EDA Library v10"
+}

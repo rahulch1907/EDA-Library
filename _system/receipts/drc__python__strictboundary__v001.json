@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__StrictBoundary__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "StrictBoundary",
+  "version": "v001",
+  "path": "02_DRC/Python/StrictBoundary/DRC__Python__StrictBoundary__v001.zip",
+  "bytes": 2739,
+  "sha256": "1c73c96a2ff0e4bd6d2698b86f93d20f552bada1491f4956fd46c8f1278d9d71",
+  "added": "2026-12-17",
+  "description": "Identify measured widths that were flagged even though they meet the minimum.",
+  "source": "EDA Library v8"
+}

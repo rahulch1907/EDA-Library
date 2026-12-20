@@ -1,0 +1,9 @@
+B46, B49
+
+B45 → clear
+B46 → hold
+B47 → clear
+B48 → clear
+B49 → hold
+B50 → clear
+Full case PV04 uses 500 cells. Check the failing controls after repair.

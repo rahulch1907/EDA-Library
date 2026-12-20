@@ -1,0 +1,13 @@
+{
+  "key": "REL__Python__PadProtection__v001",
+  "area": "REL",
+  "tool": "Python",
+  "name": "PadProtection",
+  "version": "v001",
+  "path": "04_ESD_EMIR/Python/PadProtection/REL__Python__PadProtection__v001.zip",
+  "bytes": 4048,
+  "sha256": "f82621be906a822ae3a5eb897b63b34f391479c92e9eb68807921f2eb060b9a1",
+  "added": "2026-12-18",
+  "description": "Every signal pad in the exercise needs both reviewed paths. Find pads without a complete pair. The three counters are disjoint.",
+  "source": "EDA Library v12"
+}

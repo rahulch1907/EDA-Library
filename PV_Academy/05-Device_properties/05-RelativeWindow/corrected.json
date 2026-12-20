@@ -1,0 +1,6 @@
+{
+  "nominal": 500,
+  "measured": 512,
+  "lower_margin": 10,
+  "upper_margin": 12
+}

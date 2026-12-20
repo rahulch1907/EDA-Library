@@ -1,0 +1,17 @@
+U670, U671, U674, U675, U678, U680, U681
+
+U670,Pass,Fail,Fail,Disagree
+U671,Fail,Pass,Fail,Disagree
+U672,Pass,Pass,Pass,Agree
+U673,Fail,Fail,Fail,Agree
+U674,Fail,Pass,Pass,Disagree
+U675,Pass,Fail,Fail,Disagree
+U676,Fail,Fail,Fail,Agree
+U677,Pass,Pass,Pass,Agree
+U678,Fail,Pass,Fail,Disagree
+U679,Fail,Fail,Fail,Agree
+U680,Fail,Fail,Pass,Disagree
+U681,Fail,Pass,Pass,Disagree
+U682,Fail,Fail,Fail,Agree
+U683,Fail,Fail,Fail,Agree
+

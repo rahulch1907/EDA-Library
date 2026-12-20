@@ -1,0 +1,706 @@
+{
+  "sources": [
+    {
+      "title": "D. Z. Pan, UT Austin · Interconnects in CMOS Technology",
+      "url": "https://users.ece.utexas.edu/~dpan/2009Spring_EE382M/lectures/10-interconnect.pdf"
+    },
+    {
+      "title": "OpenROAD · Parasitics Extraction with OpenRCX",
+      "url": "https://openroad.readthedocs.io/en/latest/main/openroad/rcx/README.html"
+    },
+    {
+      "title": "Montana State University · CMOS Switching Characteristics and Elmore Delay",
+      "url": "https://www.montana.edu/aolson/eele414/lecture_notes/eele414_module_05_inverter.pdf"
+    },
+    {
+      "title": "Synopsys · HSPICE User Guide, Simulation and Analysis, SPEF file structure",
+      "url": "https://cseweb.ucsd.edu/classes/wi10/cse241a/assign/hspice_sa.pdf#page=125"
+    },
+    {
+      "title": "Analog Devices · ESD Protection for Bipolar Integrated Circuits",
+      "url": "https://www.analog.com/en/resources/technical-articles/hfta160-esd-protection-for-bipolar-integrated-circuits.html"
+    },
+    {
+      "title": "Siemens · Reducing ESD Verification Complexity",
+      "url": "https://blogs.sw.siemens.com/calibre/2023/02/09/help-im-not-an-esd-expert-reducing-esd-verification-complexity/"
+    },
+    {
+      "title": "EOS/ESD Association · HBM Pin Combinations",
+      "url": "https://www.esda.org/news/hbm-pin-combinations-1/"
+    },
+    {
+      "title": "Texas Instruments · Reading and Understanding an ESD Protection Data Sheet",
+      "url": "https://www.ti.com/lit/ug/slla305a/slla305a.pdf"
+    },
+    {
+      "title": "Siemens · Electrical Overstress Detection and Debugging",
+      "url": "https://blogs.sw.siemens.com/calibre/2015/09/29/electrical-overstress-detection-and-debugging/"
+    },
+    {
+      "title": "Texas Instruments · Eliminate Power Sequencing With Powered-Off Protection Signal Switches",
+      "url": "https://www.ti.com/document-viewer/lit/html/SCDA015"
+    },
+    {
+      "title": "GlobalFoundries GF180MCU · Core Latch-up Rules and Guidelines",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_14_3_1.html"
+    },
+    {
+      "title": "Texas Instruments · Latch-Up, ESD, and Other Phenomena",
+      "url": "https://www.ti.com/lit/an/slya014a/slya014a.pdf"
+    },
+    {
+      "title": "GlobalFoundries GF180MCU · Layout Practices for Latch-up Prevention",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_14_3_4.html"
+    },
+    {
+      "title": "GlobalFoundries GF180MCU · Electromigration Rules",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_14_2.html"
+    },
+    {
+      "title": "Banerjee et al. · On Thermal Effects in Deep Sub-Micron VLSI Interconnects",
+      "url": "https://cecs.uci.edu/~papers/compendium94-03/papers/1999/dac99/pdffiles/49_2.pdf"
+    },
+    {
+      "title": "Mishra et al. · Incorporating the Role of Stress on Electromigration in Power Grids with Via Arrays",
+      "url": "https://www.ece.umn.edu/users/sachin/conf/dac17vm.pdf"
+    },
+    {
+      "title": "OpenROAD · Static IR drop and source models",
+      "url": "https://openroad.readthedocs.io/en/latest/main/openroad/psm/README.html"
+    },
+    {
+      "title": "Power supply noise analysis methodology · DAC",
+      "url": "https://www.cecs.uci.edu/~papers/compendium94-03/papers/1997/dac97/pdffiles/40_3.pdf"
+    },
+    {
+      "title": "UC Riverside · On-chip power delivery and decoupling",
+      "url": "https://intra.ece.ucr.edu/~stan/papers/iccd07_stsdecap.pdf"
+    }
+  ],
+  "lessons": [
+    {
+      "n": 241,
+      "title": "Check a resistance report by counting squares",
+      "concept": "Sheet resistance gives the resistance between opposite sides of a square of film, regardless of the square’s size. A rectangular wire contains L/W such squares in series. Via cuts sharing the same two equipotential plates conduct in parallel.",
+      "evidence": "Sense net, nominal extraction\nM3 length 150 µm, width 0.30 µm, sheet resistance 80 mΩ/□\nEntry array of four 6 Ω cuts, exit through one 6 Ω cut\nIgnore end effects and other metal. No bypass exists.",
+      "ask": "What end-to-end resistance should the report show?",
+      "choices": [
+        "40.0 Ω",
+        "41.2 Ω",
+        "47.5 Ω",
+        "70.0 Ω"
+      ],
+      "answer": 2,
+      "why": "The wire has 150/0.30 = 500 squares. Its resistance is 500 × 0.080 = 40 Ω. The entry adds 6/4 = 1.5 Ω and the exit adds 6 Ω, giving 47.5 Ω.",
+      "trap": "Combining all five cuts in parallel assumes both arrays bridge the same two nodes. Here all current must cross the wire between them.",
+      "deliverable": "Sketch the equivalent circuit and compute the saving from adding a second identical exit cut.",
+      "refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "n": 242,
+      "title": "Find the capacitance added by a neighboring route",
+      "concept": "An extractor models electric fields between a wire and nearby conductors. Two stretches of equal width can therefore have different capacitance per unit length. The neighboring track matters only where its geometry changes the field.",
+      "evidence": "Route length 300 µm, unchanged width and corner\nBefore reroute, total wire capacitance 0.16 fF/µm everywhere\nAfter reroute, middle 180 µm at 0.23 fF/µm and remainder unchanged\nAssume quiet neighbors, fixed 8 fF receiver, negligible end effects.",
+      "ask": "How much does the total load seen by the driver increase?",
+      "choices": [
+        "12.6 fF",
+        "21.0 fF",
+        "41.4 fF",
+        "60.6 fF"
+      ],
+      "answer": 0,
+      "why": "Only 180 µm changes. The added load is 180 × (0.23 − 0.16) = 12.6 fF. The full load rises from 48 + 8 = 56 fF to 41.4 + 19.2 + 8 = 68.6 fF.",
+      "trap": "Applying the higher rate to the entire route silently extends the neighboring track by 120 µm.",
+      "deliverable": "Make a segment table and find the longest overlap allowed by a total load budget of 63 fF.",
+      "refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "n": 243,
+      "title": "Trace delay through a forked RC network",
+      "concept": "The Elmore time constant of a sink in a resistance–capacitance tree is the sum of each resistance on its path times all capacitance downstream of that resistance. A sibling load can slow the sink through shared metal. This first moment need not equal the time to reach half supply.",
+      "evidence": "Ideal step source → 120 Ω → fork F\nF → 80 Ω → sink A, F → 200 Ω → sink B\nCapacitances to ground at F, A and B are 10, 25 and 15 fF respectively. No other elements.",
+      "ask": "What is the Elmore time constant at A?",
+      "choices": [
+        "5.0 ps",
+        "6.2 ps",
+        "11.0 ps",
+        "8.0 ps"
+      ],
+      "answer": 3,
+      "why": "The trunk charges all 50 fF. The A branch charges only 25 fF. Thus τA = 120 × 50 + 80 × 25 = 8,000 Ω·fF = 8.0 ps, since 1 Ω·fF is 1 fs.",
+      "trap": "Adding the 200 Ω branch term counts a voltage drop outside A’s path. Dropping B’s capacitance entirely misses the shared trunk current.",
+      "deliverable": "Repeat the path calculation for B and label the shared contribution on a circuit sketch.",
+      "refs": [
+        2
+      ]
+    },
+    {
+      "n": 244,
+      "title": "Rank interconnect corners with a loaded driver",
+      "concept": "A process corner supplies a consistent set of resistance and capacitance values. In a wire π model, half the wire capacitance sits at each end. Driver resistance weights the full wire capacitance while wire resistance weights the far half plus the sink.",
+      "evidence": "One driver of 300 Ω, sink of 20 fF, no branches\nCorner P has wire R = 400 Ω and C = 40 fF\nCorner Q has wire R = 200 Ω and C = 80 fF\nUse a single π section and grounded capacitances.",
+      "ask": "Which result gives the larger Elmore time constant across these two allowed corners?",
+      "choices": [
+        "P at 34 ps",
+        "Q at 42 ps",
+        "Tie at 16 ps",
+        "Q at 54 ps"
+      ],
+      "answer": 1,
+      "why": "Use τ = Rd(Cw + CL) + Rw(Cw/2 + CL). P gives 300 × 60 + 400 × 40 = 34,000 fs. Q gives 300 × 100 + 200 × 60 = 42,000 fs. Q’s larger driver term dominates.",
+      "trap": "Both wires have RwCw = 16 ps. Ranking that product alone discards driver and receiver contributions.",
+      "deliverable": "Solve for the driver resistance at which these two corners exchange rank.",
+      "refs": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "n": 245,
+      "title": "Audit the corner behind a timing regression",
+      "concept": "A corner label on an output file can survive a stale extraction run. Independent resistance and capacitance checks help identify the model that actually produced the numbers. A mismatch on both checks warrants tracing the run inputs before editing layout.",
+      "evidence": "Fixed monitor wire of 600 squares and 240 µm length, no pins or vias\nModel A uses 0.09 Ω/□ and 0.18 fF/µm\nModel B uses 0.12 Ω/□ and 0.15 fF/µm\nFile labeled B reports 54.1 Ω and 43.1 fF. Only A and B are approved. Both values must match within 1%.",
+      "ask": "What should the reviewer record?",
+      "choices": [
+        "B matches both checks",
+        "R matches A and C matches B",
+        "Both values match A, so verify the corner mapping",
+        "Neither model fits, so inspect wire width first"
+      ],
+      "answer": 2,
+      "why": "A predicts 54 Ω and 43.2 fF, both within 0.3% of the report. B predicts 72 Ω and 36 fF. Check the extraction model index, input file and output timestamp before regenerating B.",
+      "trap": "A higher resistance corner need not also have higher capacitance. Combining maxima would invent a third model.",
+      "deliverable": "Create a two-row audit table showing signed percentage error against each model and the pass decision.",
+      "refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "n": 246,
+      "title": "Read the units before tracing a SPEF node",
+      "concept": "Standard Parasitic Exchange Format (SPEF) files use a header to define units and a name map to compress repeated identifiers. In a capacitance entry, the first number is a record ID. A single node followed by a value describes a capacitor to ground.",
+      "evidence": "Selected SPEF lines\n*DELIMITER :\n*C_UNIT 1 PF\n*R_UNIT 1 OHM\n*NAME_MAP\n*17 sense\n*18 ready\n*D_NET *17 0.024\n*CAP\n1 *17:2 0.006\n2 *17:3 0.018",
+      "ask": "Which grounded capacitor belongs at internal node 3 of sense?",
+      "choices": [
+        "0.018 fF",
+        "18 fF",
+        "24 fF",
+        "6 fF"
+      ],
+      "answer": 1,
+      "why": "The map expands *17 to sense. The suffix 3 identifies the node in the second record. Its value is 0.018 pF × 1,000 fF/pF = 18 fF. Together the two nodes account for the declared 24 fF.",
+      "trap": "Reading the net total as another component would double the total capacitance of this network.",
+      "deliverable": "Rewrite the excerpt with a 1 FF header and verify that each node retains the same physical load.",
+      "refs": [
+        3
+      ]
+    },
+    {
+      "n": 247,
+      "title": "Reconcile mirrored coupling entries",
+      "concept": "A coupling capacitor joins two nodes and stores charge according to their voltage difference. Some exports list that same component under both nets. For a physical inventory, match both endpoint names and account for the exporter’s convention.",
+      "evidence": "Decoded SPEF capacitance entries in fF\nNet A lists A1–B1 2.4, A2–B1 1.6 and A1–ground 3.0\nNet B lists B1–A1 2.4, B1–A2 1.6 and B1–ground 5.0\nEach mutual element appears once per net. No parallel duplicates.",
+      "ask": "What unique coupling capacitance connects A and B, and how many distinct elements provide it?",
+      "choices": [
+        "8.0 fF in four",
+        "12.0 fF in four",
+        "2.4 fF in one",
+        "4.0 fF in two"
+      ],
+      "answer": 3,
+      "why": "Pair each entry with its reverse. A1–B1 contributes 2.4 fF and A2–B1 contributes 1.6 fF, for 4.0 fF. Neither grounded element connects A to B.",
+      "trap": "Deduplicating by net names alone collapses distinct node pairs. That loses the location of the coupling along the resistive wire.",
+      "deliverable": "Make a table of unordered node pairs and flag a missing mirror after deleting B1–A2.",
+      "refs": [
+        0,
+        3
+      ]
+    },
+    {
+      "n": 248,
+      "title": "Track capacitance across an extraction threshold",
+      "concept": "A reduction threshold can replace small mutual capacitances with grounded loads. This keeps the victim’s loading when its neighbors are stationary, but a grounded element cannot inject a signal from its former neighbor. Check both grounded and mutual totals.",
+      "evidence": "Victim V before reduction, grounded 2.40 fF\nSeparate couplings to neighbors A, B, C and D are 0.06, 0.09, 0.10 and 0.35 fF\nFor this run, ground the full value at V for each coupling strictly below 0.10 fF.",
+      "ask": "What grounded and explicit mutual totals should V show after reduction, in that order?",
+      "choices": [
+        "2.55 fF and 0.45 fF",
+        "2.65 fF and 0.35 fF",
+        "2.40 fF and 0.45 fF",
+        "2.55 fF and 0.60 fF"
+      ],
+      "answer": 0,
+      "why": "A and B add 0.06 + 0.09 = 0.15 fF to ground. C and D remain explicit at 0.10 + 0.35 = 0.45 fF. The stationary-neighbor total stays at 3.00 fF.",
+      "trap": "Using a less-than-or-equal test removes the element exactly at the threshold and changes the set of possible noise sources.",
+      "deliverable": "Raise the threshold to 0.11 fF and identify which additional switching neighbor disappears from the model.",
+      "refs": [
+        1,
+        0
+      ]
+    },
+    {
+      "n": 249,
+      "title": "Translate switching directions into effective load",
+      "concept": "A mutual capacitor draws charge ΔQ = Cc(ΔVv − ΔVa) from the victim driver, where v is the victim and a its neighbor. Divide by ΔVv to express that charge as an effective load. This simple model assumes aligned ramps with proportional slopes.",
+      "evidence": "Grounded load 18 fF\nVictim rises 0.8 V while neighbor A falls 0.8 V and neighbor B rises 0.4 V\nCoupling to A is 5 fF and to B is 4 fF. All ramps share start and end times.",
+      "ask": "What total effective capacitance must the victim driver charge during this edge?",
+      "choices": [
+        "27 fF",
+        "28 fF",
+        "30 fF",
+        "36 fF"
+      ],
+      "answer": 2,
+      "why": "A contributes 5 × [1 − (−0.8/0.8)] = 10 fF. B contributes 4 × (1 − 0.4/0.8) = 2 fF. Adding 18 fF gives 30 fF, equivalent to 24 fC drawn from the driver.",
+      "trap": "Same-direction switching cancels a mutual load only for matching voltage changes. B moves through half the victim swing.",
+      "deliverable": "Tabulate the charge drawn if B instead stays quiet or follows the full 0.8 V rise.",
+      "refs": [
+        0
+      ]
+    },
+    {
+      "n": 250,
+      "title": "Check a sampled noise pulse after coupling reduction",
+      "concept": "A very fast aggressor step shares charge with a quiet victim before its weak driver can respond. The driver then discharges the total capacitance exponentially. Replacing the mutual capacitor with a grounded one can preserve the decay constant while hiding the initial pulse.",
+      "evidence": "Victim starts at 0 V with 12 fF to ground and a 5 kΩ pull-down\nAggressor steps up 0.8 V through 4 fF coupling and stays high\nIgnore leakage and wire resistance. Sample 40 ps later against a 0.10 V maximum.",
+      "ask": "What does the unreduced network predict at the sample?",
+      "choices": [
+        "0.200 V, fail",
+        "0.121 V, fail",
+        "0.074 V, pass",
+        "0 V, pass"
+      ],
+      "answer": 1,
+      "why": "The step lifts the victim to 0.8 × 4/(12 + 4) = 0.20 V. With the aggressor held fixed, τ = 5 kΩ × 16 fF = 80 ps. At 40 ps the pulse is 0.20 exp(−40/80) ≈ 0.121 V.",
+      "trap": "A zero reading in the grounded model only shows that the injection path is missing. It cannot clear the original pulse.",
+      "deliverable": "Calculate the earliest sample time that meets the limit and mark it on a hand-drawn decay curve.",
+      "refs": [
+        0,
+        1
+      ]
+    },
+    {
+      "n": 251,
+      "title": "Trace conventional current for a negative pad strike",
+      "concept": "An electrostatic discharge (ESD) check needs a complete path between the stressed pin and its reference pin. A forward-biased steering diode carries conventional current from anode to cathode. A negative strike pulls the pad below the reference, reversing the external current direction.",
+      "evidence": "Unpowered chip, PAD stressed negative relative to VDD\nAllowed forward paths only\nUpper diode PAD → VDD\nLower diode VSS → PAD\nTriggered rail clamp VDD → VSS\nOther pins float. Ignore reverse breakdown.",
+      "ask": "Which sequence conducts from the reference pin to the stressed pad?",
+      "choices": [
+        "PAD → upper diode → VDD",
+        "VDD → upper diode → PAD",
+        "PAD → lower diode → VSS → clamp → VDD",
+        "VDD → clamp → VSS → lower diode → PAD"
+      ],
+      "answer": 3,
+      "why": "Current enters VDD, crosses the conducting clamp to VSS and leaves via the lower diode into PAD. The upper diode sees its cathode above its anode, so it blocks this polarity.",
+      "trap": "A net connectivity graph that treats every diode as bidirectional can report a short path that cannot conduct the specified stress.",
+      "deliverable": "Draw the conventional current path for a positive strike on PAD with VSS as the reference.",
+      "refs": [
+        4,
+        6
+      ]
+    },
+    {
+      "n": 252,
+      "title": "Estimate the discharge current from a charged source",
+      "concept": "The human body model (HBM) represents a charged person with a capacitor and series resistance. The resistor limits the initial discharge current, while both components determine its decay. An ideal RC estimate alone cannot establish test compliance.",
+      "evidence": "Teaching model with 100 pF charged to +1.5 kV\nSeries resistance 1.5 kΩ, protection path approximated as a short\nIgnore inductance, finite rise time and fixture parasitics.",
+      "ask": "Which pair gives initial current and the time for current to fall to 1/e of that value?",
+      "choices": [
+        "1.0 A and 150 ns",
+        "1.0 A and 15 ns",
+        "1.5 A and 100 ns",
+        "0.67 A and 150 ns"
+      ],
+      "answer": 0,
+      "why": "I(0) = 1,500 V / 1,500 Ω = 1.0 A. The decay constant is RC = 1,500 × 100 × 10⁻¹² s = 150 ns. At that instant the current is about 0.368 A.",
+      "trap": "The source charging voltage is across the entire discharge circuit initially. Applying it directly across the small on-chip path resistance produces an unrealistic current.",
+      "deliverable": "Calculate the initial stored energy and the fraction still in the capacitor after one time constant.",
+      "refs": [
+        4,
+        6
+      ]
+    },
+    {
+      "n": 253,
+      "title": "Check two parallel straps feeding a clamp",
+      "concept": "A point-to-point resistance check measures the combined metal path between specified terminals. Parallel straps can meet this target while one strap carries too much pulse current. Divide current using conductance, the reciprocal of resistance.",
+      "evidence": "Pad-to-clamp metal only, fixed 1.2 A pulse plateau\nCommon feed 0.10 Ω, then straps A and B in parallel at 0.30 Ω and 0.60 Ω\nExample limits of 0.32 Ω end to end and 0.75 A per strap. Common feed rated for 1.5 A.",
+      "ask": "Which resistance and strap verdict follow?",
+      "choices": [
+        "0.30 Ω, both pass",
+        "0.30 Ω, A exceeds its limit",
+        "0.40 Ω, B exceeds its limit",
+        "0.20 Ω, A exceeds its limit"
+      ],
+      "answer": 1,
+      "why": "Parallel resistance is (0.30 × 0.60)/(0.30 + 0.60) = 0.20 Ω. The common feed raises the total to 0.30 Ω. A carries 1.2 × 0.60/0.90 = 0.80 A and B carries 0.40 A.",
+      "trap": "Equal current division requires identical branch resistance. The shared feed changes total voltage drop but cannot balance the two branches.",
+      "deliverable": "Recompute both checks after reducing B to 0.30 Ω and mark the affected layout segment.",
+      "refs": [
+        5
+      ]
+    },
+    {
+      "n": 254,
+      "title": "Budget metal resistance from the clamp curve",
+      "concept": "A transmission line pulse (TLP) test provides voltage and current pairs under a defined pulse. The conducting slope ΔV/ΔI is the dynamic resistance. The protected pad sees the clamp voltage plus the steering diode drop and the voltage lost in the entire metal path.",
+      "evidence": "Clamp alone measures 3.4 V at 0.5 A and 4.0 V at 1.5 A\nAssume linear interpolation, a 1.0 A plateau and a 0.90 V diode drop\nExample pad limit 5.10 V relative to return pin. Ignore turn-on overshoot.",
+      "ask": "What is the maximum combined feed and return metal resistance?",
+      "choices": [
+        "0.20 Ω",
+        "0.60 Ω",
+        "0.50 Ω",
+        "1.40 Ω"
+      ],
+      "answer": 2,
+      "why": "The clamp slope is 0.60 Ω. At 1.0 A the clamp voltage is 3.4 + 0.60 × 0.5 = 3.70 V. The remaining 5.10 − 3.70 − 0.90 = 0.50 V permits 0.50 Ω at 1.0 A.",
+      "trap": "Multiplying slope by current alone discards the voltage intercept. A conducting clamp need not have an I–V line through the origin.",
+      "deliverable": "Repeat the budget at 1.25 A with the same diode assumption and compare it to a 0.35 Ω extraction.",
+      "refs": [
+        7,
+        4,
+        5
+      ]
+    },
+    {
+      "n": 255,
+      "title": "Close a pin-to-pin path across isolated supplies",
+      "concept": "Two pads can each have a local clamp and still lack a discharge route between domains. Trace current through every rail crossing in the required direction. The voltage between external pins includes all conducting devices and metal drops along that path.",
+      "evidence": "PAD_A positive to PAD_B at 0.80 A, other pins open\nPAD_A → VDD_A diode 0.8 V, VDD_A → VSS_A clamp 3.0 V\nVSS_B → PAD_B diode 0.8 V, total series metal 0.50 Ω\nOnly link between grounds is the proposed bridge. Use stated on-drops and a 5.60 V plateau limit.",
+      "ask": "Which single bridge completes the path within budget?",
+      "choices": [
+        "A ground → B ground, 0.50 V",
+        "B ground → A ground, 0.30 V",
+        "A ground → B ground, 0.70 V",
+        "B ground → A ground, 0.50 V"
+      ],
+      "answer": 0,
+      "why": "The bridge must take current from VSS_A into VSS_B. Other drops total 0.8 + 3.0 + 0.8 + 0.80 × 0.50 = 5.0 V. A 0.50 V forward link leaves 0.10 V margin.",
+      "trap": "Merging domain grounds by name in a checker hides the missing link and its voltage drop. This plateau check also leaves turn-on behavior untested.",
+      "deliverable": "Draw the reverse stress path and list any further devices needed to prove continuity in that direction.",
+      "refs": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "n": 256,
+      "title": "Locate the overstressed transistor terminal pair",
+      "concept": "Electrical rule checking (ERC) can propagate design voltages to transistor terminals. Oxide stress depends on the potential difference across the oxide. For a gate near a low source and a high drain, the drain end may experience the larger electric field.",
+      "evidence": "One steady state of an n-channel transistor\nGate G = 0.10 V, source S = 0.05 V, drain D = 1.25 V\nExample limits |VGS| and |VGD| ≤ 1.10 V, |VDS| ≤ 1.40 V\nCheck only these three pairs, with VXY = VX − VY.",
+      "ask": "Which pair exceeds its limit and by how much?",
+      "choices": [
+        "GS by 0.05 V",
+        "DS by 0.10 V",
+        "GD by 0.05 V",
+        "GD by 0.15 V"
+      ],
+      "answer": 2,
+      "why": "|VGS| = 0.05 V and |VDS| = 1.20 V both pass. VGD = 0.10 − 1.25 = −1.15 V. Its magnitude exceeds 1.10 V by 0.05 V, or 50 mV.",
+      "trap": "A check that compares signed VGD directly to a positive maximum misses the negative-polarity violation.",
+      "deliverable": "Find the full range of gate voltages that satisfies both oxide limits with S and D fixed.",
+      "refs": [
+        8
+      ]
+    },
+    {
+      "n": 257,
+      "title": "Measure unintended power through a domain crossing",
+      "concept": "An always-on driver can feed a switched-off receiver through the receiver’s upper protection diode. This back-power path bypasses the supply switch. The off rail may rise until the current leaving that rail balances the injected current.",
+      "evidence": "Always-on output modeled as 1.8 V through 200 Ω\nReceiver diode conducts from input to off rail B with a fixed 0.60 V drop\nB has only a 1.0 kΩ bleed resistor to ground. Assume steady state and common ground.",
+      "ask": "What injection current and rail voltage result?",
+      "choices": [
+        "1.0 mA and 1.0 V",
+        "6.0 mA and 0 V",
+        "1.5 mA and 1.5 V",
+        "1.2 mA and 1.2 V"
+      ],
+      "answer": 0,
+      "why": "The two resistors carry the same diode current. I = (1.8 − 0.60)/(200 + 1,000) = 1.0 mA. The bleed resistor develops 1.0 V, so the receiver input sits at 1.60 V.",
+      "trap": "Treating the disabled supply as an ideal ground invents a strong discharge path. An open power switch cannot hold B at zero.",
+      "deliverable": "Sketch the loop and recompute the rail voltage with a 200 Ω bleed resistor.",
+      "refs": [
+        9
+      ]
+    },
+    {
+      "n": 258,
+      "title": "Find the uncovered interval between well taps",
+      "concept": "A well tap connects a semiconductor well to a bias rail and reduces voltage excursions from injected current. A distance rule can require every point of a device boundary to lie within reach of a qualifying tap. Verify electrical connectivity before measuring geometry.",
+      "evidence": "Teaching rule for one straight boundary from x = 0 to 32 µm\nCount only taps in this well tied to VDD_A, using distance |x − xtap| ≤ 10 µm\nTaps at x = 3 and 29 µm connect to VDD_A. The contact at 16 µm has no metal tie.",
+      "ask": "Which portion of the boundary fails the distance rule?",
+      "choices": [
+        "No points",
+        "10 < x < 22 µm",
+        "13 ≤ x ≤ 19 µm",
+        "13 < x < 19 µm"
+      ],
+      "answer": 3,
+      "why": "The left tap covers x = 0 through 13 and the right covers 19 through 32. Both endpoints of the gap are exactly at the limit and pass. At x = 16 the nearest qualifying tap is 13 µm away.",
+      "trap": "Counting an unconnected contact as a bias tie makes the center appear covered even though it cannot return current through metal.",
+      "deliverable": "Connect the center contact to VDD_A in a sketch and calculate the new worst distance.",
+      "refs": [
+        10,
+        12
+      ]
+    },
+    {
+      "n": 259,
+      "title": "Estimate a substrate voltage rise near an injector",
+      "concept": "In bulk CMOS, injected current can raise the local substrate voltage through its resistance to ground. A parasitic bipolar transistor can then turn on and feed a second transistor, sustaining latch-up. A guard ring can collect part of the injected current before it reaches the vulnerable region.",
+      "evidence": "Quasi-static screening model before junction conduction\nInjector sends 8 mA toward a substrate node with 120 Ω to ground\nA grounded guard ring intercepts a fraction f upstream. Remaining current flows through 120 Ω.\nExample maximum rise 0.48 V.",
+      "ask": "What minimum collection fraction meets the voltage screen?",
+      "choices": [
+        "25%",
+        "50%",
+        "60%",
+        "75%"
+      ],
+      "answer": 1,
+      "why": "Without interception the linear model predicts 0.008 × 120 = 0.96 V. Requiring 0.96(1 − f) ≤ 0.48 gives f ≥ 0.50. At the boundary the remaining 4 mA produces 0.48 V.",
+      "trap": "Crossing this proxy threshold alone cannot prove sustained latch-up. Regeneration and the current needed to maintain conduction also matter.",
+      "deliverable": "Compute the maximum return resistance allowed if a simulated ring collects only 30% of the current.",
+      "refs": [
+        11,
+        12
+      ]
+    },
+    {
+      "n": 260,
+      "title": "Separate a real sequencing violation from a false one",
+      "concept": "Combining a gate maximum from one mode with a source minimum from another can create an impossible voltage pair. Conversely, checking only settled modes can hide a real violation during a power transition. A valid crossing review preserves the simultaneous terminal values.",
+      "evidence": "Level shifter crossing from an always-on domain into a switched domain\nSimultaneous (gate, source) voltages in V\nRun (1.80, 0.90), sleep (0.00, 0.00), wake for 4 ns (1.30, 0.15)\nThese are the only intervals. Example |VGS| limit 1.00 V at all times.",
+      "ask": "What maximum stress should the reviewer report?",
+      "choices": [
+        "1.80 V in sleep",
+        "0.90 V in run",
+        "1.15 V during wake",
+        "1.30 V during wake"
+      ],
+      "answer": 2,
+      "why": "Run gives 0.90 V and sleep gives 0 V. During wake the gate rises ahead of the source, producing 1.30 − 0.15 = 1.15 V for 4 ns. This exceeds the stated limit by 150 mV.",
+      "trap": "A short excursion needs an explicit pulse allowance to be cleared. The 1.80 V combination is also absent from the supplied sequence.",
+      "deliverable": "Draw the two waveforms and find the minimum wake source voltage needed while the gate is at 1.30 V.",
+      "refs": [
+        8,
+        9
+      ]
+    },
+    {
+      "n": 261,
+      "title": "Calculate current density at a narrow neck",
+      "concept": "Electromigration is the gradual transport of metal atoms under current flow. Material loss can create voids that increase resistance or open a connection. For a rectangular section with uniform flow, current density J is current divided by conducting width times thickness.",
+      "evidence": "Supply strap carries 3.6 mA of direct current\nMain width 1.20 µm, neck width 0.30 µm, conducting thickness 0.40 µm throughout\nIgnore edge crowding and branching. Use 1 µm = 10⁻⁴ cm.",
+      "ask": "What current density does the neck carry in megaamperes per square centimeter?",
+      "choices": [
+        "0.75 MA/cm²",
+        "3.0 MA/cm²",
+        "12 MA/cm²",
+        "30 MA/cm²"
+      ],
+      "answer": 1,
+      "why": "The neck area is 0.30 × 0.40 = 0.12 µm² = 1.2 × 10⁻⁹ cm². Dividing 3.6 × 10⁻³ A by that area gives 3.0 × 10⁶ A/cm², four times the main strap density.",
+      "trap": "Dividing by width alone produces current per unit width. An area-based rule also needs the conducting thickness.",
+      "deliverable": "Calculate the minimum neck width for an illustrative 2.0 MA/cm² ceiling at the same current and thickness.",
+      "refs": [
+        14
+      ]
+    },
+    {
+      "n": 262,
+      "title": "Size a metal landing and its via cuts together",
+      "concept": "Process rules may specify wire current per drawn width and via current per individual cut. A wider wire increases the first capacity, while added parallel cuts increase the second if current divides evenly. Each layer transition must carry the full branch current.",
+      "evidence": "One 5.4 mA supply branch at a fixed temperature\nExample limits of 1.6 mA/µm for metal and 0.80 mA per cut\nWidths on a 0.10 µm grid. Assume equal sharing and adequate enclosure for every candidate.",
+      "ask": "What is the smallest width and cut count satisfying both independent limits?",
+      "choices": [
+        "3.3 µm and 7 cuts",
+        "3.4 µm and 6 cuts",
+        "3.5 µm and 7 cuts",
+        "3.4 µm and 7 cuts"
+      ],
+      "answer": 3,
+      "why": "Required width is 5.4/1.6 = 3.375 µm, which rounds up to 3.4 µm. Required cuts are 5.4/0.80 = 6.75, so use seven. The capacities are 5.44 and 5.60 mA respectively.",
+      "trap": "The wire and via array carry current in series. Extra via capacity cannot compensate for an undersized wire.",
+      "deliverable": "Repeat the sizing for a 10% increase in branch current and identify the limiting element in the original design.",
+      "refs": [
+        13
+      ]
+    },
+    {
+      "n": 263,
+      "title": "Distinguish average, heating and peak current",
+      "concept": "For a repeating unidirectional pulse, average current measures charge transferred per period. Resistive heating follows mean squared current, so use root mean square (RMS) current for a heating limit. A peak limit applies during the pulse itself.",
+      "evidence": "Rectangular current pulse of 12 mA for 2 ns in every 8 ns, zero otherwise\nExample limits at fixed geometry and temperature\nAverage 3.5 mA, RMS 5.5 mA, peak 13 mA",
+      "ask": "Which check fails and by how much?",
+      "choices": [
+        "RMS by 0.5 mA",
+        "Average by 2.5 mA",
+        "Peak by 6.5 mA",
+        "All pass with at least 0.5 mA margin"
+      ],
+      "answer": 0,
+      "why": "Duty fraction D = 2/8 = 0.25. Average current is 12D = 3 mA. RMS current is √(12²D) = 6 mA, 0.5 mA above its limit. The peak is 12 mA and passes.",
+      "trap": "Using average current in the heating calculation predicts only (3/6)² = 25% of the actual resistive power for a fixed resistance.",
+      "deliverable": "Find the largest permitted pulse width at the same peak and period under all three rules.",
+      "refs": [
+        13,
+        14
+      ]
+    },
+    {
+      "n": 264,
+      "title": "Find the busiest cut in a via array",
+      "concept": "Via cuts with identical geometry can carry different currents because the surrounding metal has resistance. Current crowds into the cuts with the easiest access from the feed. A per-cut check needs local current or voltage information.",
+      "evidence": "Four 0.50 Ω cuts connect two resistive plates\nExtracted voltage drops from top to bottom in mV\nA 0.54, B 0.42, C 0.36, D 0.28\nTotal direct current 3.2 mA. Example maximum 0.90 mA per cut. Assume linear resistances.",
+      "ask": "What maximum total current is allowed if the extracted sharing fractions remain fixed?",
+      "choices": [
+        "3.60 mA",
+        "2.88 mA",
+        "2.67 mA",
+        "2.40 mA"
+      ],
+      "answer": 2,
+      "why": "Divide each drop by 0.50 Ω to get 1.08, 0.84, 0.72 and 0.56 mA. They sum to 3.20 mA. Cut A limits the array, so scale the total to 3.20 × 0.90/1.08 ≈ 2.67 mA.",
+      "trap": "The equal-share estimate of 0.80 mA per cut conceals A’s 20% overload. Moving the feed changes the fractions and requires a fresh extraction.",
+      "deliverable": "Draw a four-cell current map and compute the reduction needed in A’s share to support the original 3.2 mA.",
+      "refs": [
+        13,
+        15
+      ]
+    },
+    {
+      "n": 265,
+      "title": "Weigh lower current density against hotter metal",
+      "concept": "Black’s empirical equation estimates an electromigration lifetime metric as L = A J⁻ⁿ exp(Ea/kT). Here J is current density, n its fitted exponent, Ea an activation energy, k Boltzmann’s constant and T the absolute metal temperature. The same mechanism and prefactor A must apply for a simple ratio.",
+      "evidence": "Two operating points of one conductor\nOld T = 370 K, new T = 380 K after a nearby block turns on\nNew J = 0.80 × old J\nTeaching fit n = 2, Ea = 0.70 eV, k = 8.617 × 10⁻⁵ eV/K",
+      "ask": "Approximately what is Lnew/Lold?",
+      "choices": [
+        "1.56",
+        "0.88",
+        "0.56",
+        "2.78"
+      ],
+      "answer": 1,
+      "why": "The density factor is 0.80⁻² = 1.5625. The temperature factor is exp[(0.70/k)(1/380 − 1/370)] ≈ 0.561. Their product is 0.877, about a 12% lifetime reduction in this model.",
+      "trap": "Reversing the reciprocal temperatures gives a benefit from heating. The positive activation term becomes smaller as T increases.",
+      "deliverable": "At 380 K, solve for the largest new-to-old current-density ratio that preserves the original lifetime.",
+      "refs": [
+        14,
+        13
+      ]
+    },
+    {
+      "n": 266,
+      "title": "Find the shared resistive bottleneck",
+      "concept": "Upstream resistance sees the sum of downstream current. Use Kirchhoff’s current law before multiplying each segment by its resistance.",
+      "evidence": "0.8 V ideal source → 0.5 Ω trunk → tee\nTee → 1.5 Ω → A drawing 20 mA\nTee → 0.25 Ω → B drawing 40 mA",
+      "ask": "Which node is worst and what is its voltage?",
+      "choices": [
+        "B at 0.760 V",
+        "A at 0.770 V",
+        "A at 0.740 V",
+        "B at 0.730 V"
+      ],
+      "answer": 2,
+      "why": "The trunk loses 30 mV at 60 mA. A loses an extra 30 mV while B loses 10 mV. Thus A is the limiting node.",
+      "trap": "Ranking by current alone misses the larger branch resistance.",
+      "deliverable": "Compare halving the trunk resistance with halving A’s branch resistance. Report both node voltages.",
+      "refs": [
+        16
+      ]
+    },
+    {
+      "n": 267,
+      "title": "Audit source placement before a metal ECO",
+      "concept": "A fixed voltage at every upper-grid node removes lateral drop along that layer. Discrete package sources preserve the distance from bump to load.",
+      "evidence": "Same extracted grid, current file and temperature.\nRun 1   all upper nodes ideal    22 mV worst\nRun 2   package bumps only       63 mV worst\nBudget 50 mV. Actual package has discrete bumps.",
+      "ask": "Which result should drive the next review?",
+      "choices": [
+        "The 63 mV run after checking bump coordinates and supply assignment",
+        "The 22 mV run because it is reproducible",
+        "Average the two drops",
+        "Waive all upper-layer paths"
+      ],
+      "answer": 0,
+      "why": "Check the voltage-source file against the package map and test for isolated stripes. The discrete model represents the intended feed arrangement.",
+      "trap": "A mathematical boundary condition can accidentally create a supply contact at every hotspot.",
+      "deliverable": "Save a source-map overlay and the ten nodes with the largest signed voltage changes.",
+      "refs": [
+        16
+      ]
+    },
+    {
+      "n": 268,
+      "title": "Estimate droop at the end of a current burst",
+      "concept": "For a single RC supply branch driven by a load step, the drop tends to IR. From zero initial drop the fraction reached after time t is 1 − exp(−t/RC).",
+      "evidence": "R = 2 Ω, C = 50 pF. Initial voltage 0.8 V.\nA 30 mA pulse lasts 100 ps. No package inductance.",
+      "ask": "What is the end-of-pulse drop?",
+      "choices": [
+        "60 mV",
+        "22.1 mV",
+        "30 mV",
+        "37.9 mV"
+      ],
+      "answer": 3,
+      "why": "RC is 100 ps, so one time constant elapses. Multiply the 60 mV DC drop by 0.6321. The rail ends near 0.7621 V.",
+      "trap": "An instantaneous DC solution misses charge supplied by the capacitor.",
+      "deliverable": "Use the supply simulator with 50,000 fF. Increase the pulse to 300 ps and compare both peaks.",
+      "refs": [
+        17,
+        18
+      ]
+    },
+    {
+      "n": 269,
+      "title": "Bound the local charge reservoir",
+      "concept": "During a short interval a local capacitor supplies the difference between load and feed current. A constant deficit gives ΔV = IΔt/C.",
+      "evidence": "Load 45 mA and available feed 15 mA for 80 ps.\nAllowed extra drop 12 mV. Assume ideal capacitance and zero series impedance.",
+      "ask": "How much ideal local capacitance is required?",
+      "choices": [
+        "100 pF",
+        "200 pF",
+        "300 pF",
+        "2 pF"
+      ],
+      "answer": 1,
+      "why": "The deficit is 30 mA. The missing charge is 2.4 pC and dividing by 0.012 V gives 200 pF. Check series impedance and recharge time before proposing a layout change.",
+      "trap": "Using the full 45 mA ignores the current already supplied by the rail.",
+      "deliverable": "Estimate the area at 5 fF/µm² and identify a second mitigation if that area is unavailable.",
+      "refs": [
+        17,
+        18
+      ]
+    },
+    {
+      "n": 270,
+      "title": "Reconcile droop, return bounce and EM",
+      "concept": "The voltage across a cell depends on both supply and return. Compute the difference at each simultaneous sample. Evaluate current density with the separate averaging window specified for that conductor.",
+      "evidence": "Time     VDD     VSS\n10 ps    0.751   0.006 V\n40 ps    0.768   0.030 V\n80 ps    0.779   0.012 V\nMinimum differential 0.740 V. RMS density 1.8 MA/cm², allowed 2.0.",
+      "ask": "What is the correct disposition for the supplied samples?",
+      "choices": [
+        "Pass both checks",
+        "Fail both checks",
+        "Fail voltage by 2 mV at 40 ps, pass the RMS criterion",
+        "Fail voltage by 19 mV at 10 ps"
+      ],
+      "answer": 2,
+      "why": "The three differentials are 0.745, 0.738 and 0.767 V. The RMS density meets its own limit. Retain the time stamp and inspect the simultaneous return current.",
+      "trap": "Subtracting the maximum VSS from the minimum VDD combines two distinct instants.",
+      "deliverable": "Deliver a joined rail waveform, a voltage violation list and an independent current-density verdict. State how sampling resolution could hide a narrower spike.",
+      "refs": [
+        13,
+        16,
+        17
+      ]
+    }
+  ]
+}

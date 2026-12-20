@@ -1,0 +1,13 @@
+B556, B558, B561, B563, B564
+
+B555 → clear
+B556 → hold
+B557 → clear
+B558 → hold
+B559 → clear
+B560 → clear
+B561 → hold
+B562 → clear
+B563 → hold
+B564 → hold
+Full case PV38 uses 650 cells. Check the failing controls after repair.

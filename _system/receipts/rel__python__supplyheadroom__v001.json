@@ -1,0 +1,13 @@
+{
+  "key": "REL__Python__SupplyHeadroom__v001",
+  "area": "REL",
+  "tool": "Python",
+  "name": "SupplyHeadroom",
+  "version": "v001",
+  "path": "04_ESD_EMIR/Python/SupplyHeadroom/REL__Python__SupplyHeadroom__v001.zip",
+  "bytes": 4274,
+  "sha256": "f9f436edac820efed4eb56bba3c36e7ce2719f6c3ff499fa5929bdc95d2db886",
+  "added": "2026-12-18",
+  "description": "Multiply current in mA by total series resistance in m\u03a9. Return voltage loss above the permitted \u00b5V limit.",
+  "source": "EDA Library v12"
+}

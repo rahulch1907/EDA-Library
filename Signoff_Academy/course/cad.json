@@ -1,0 +1,1153 @@
+{
+  "sources": [
+    {
+      "title": "SchedMD · Slurm array dependencies",
+      "url": "https://slurm.schedmd.com/job_array.html"
+    },
+    {
+      "title": "SchedMD · sbatch submission options and signals",
+      "url": "https://slurm.schedmd.com/sbatch.html"
+    },
+    {
+      "title": "SchedMD · License tracking and external synchronization",
+      "url": "https://slurm.schedmd.com/licenses.html"
+    },
+    {
+      "title": "SchedMD · Runtime CPU allocation and binding",
+      "url": "https://slurm.schedmd.com/srun.html"
+    },
+    {
+      "title": "OpenROAD · Thread count, startup controls and version",
+      "url": "https://openroad.readthedocs.io/en/latest/main/README.html"
+    },
+    {
+      "title": "GNU Bash · Job control, signals and wait",
+      "url": "https://man7.org/linux/man-pages/man1/bash.1.html"
+    },
+    {
+      "title": "Tcl · Child status from exec",
+      "url": "https://www.tcl-lang.org/man/tcl8.6.13/TclCmd/exec.htm"
+    },
+    {
+      "title": "Tcl · Structured error handling with try",
+      "url": "https://www.tcl-lang.org/man/tcl8.6.13/TclCmd/try.htm"
+    },
+    {
+      "title": "Tcl · Return options in catch",
+      "url": "https://www.tcl-lang.org/man/tcl8.6.13/TclCmd/catch.htm"
+    },
+    {
+      "title": "Python 3.14 · Executor.map buffers and chunks",
+      "url": "https://docs.python.org/3.14/library/concurrent.futures.html"
+    },
+    {
+      "title": "Shapely · STRtree bounding box queries",
+      "url": "https://shapely.readthedocs.io/en/stable/strtree.html"
+    },
+    {
+      "title": "KLayout · Tiles, border regions and nonlocal operations",
+      "url": "https://www.klayout.de/doc/manual/drc_runsets.html"
+    },
+    {
+      "title": "Python · Comparing tracemalloc snapshots",
+      "url": "https://docs.python.org/3/library/tracemalloc.html"
+    },
+    {
+      "title": "Linux kernel · cgroup v2 memory accounting",
+      "url": "https://www.kernel.org/doc/html/latest/admin-guide/cgroup-v2.html"
+    },
+    {
+      "title": "SchedMD · Slurm job accounting fields",
+      "url": "https://slurm.schedmd.com/sacct.html"
+    },
+    {
+      "title": "SchedMD · Job states and failure categories",
+      "url": "https://slurm.schedmd.com/job_state_codes.html"
+    },
+    {
+      "title": "Redis · Distributed locks and fencing tokens",
+      "url": "https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/"
+    },
+    {
+      "title": "SQLite · Conditional updates",
+      "url": "https://www.sqlite.org/lang_update.html"
+    },
+    {
+      "title": "SQLite · Transaction isolation and serialized writers",
+      "url": "https://www.sqlite.org/isolation.html"
+    },
+    {
+      "title": "Python · os.replace and file synchronization",
+      "url": "https://docs.python.org/3/library/os.html"
+    },
+    {
+      "title": "Bazel · Remote action caching and declared inputs",
+      "url": "https://bazel.build/remote/caching"
+    },
+    {
+      "title": "OpenROAD Flow Scripts · Variants and stage inputs",
+      "url": "https://openroad-flow-scripts.readthedocs.io/en/latest/user/FlowVariables.html"
+    },
+    {
+      "title": "Reproducible Builds · SOURCE_DATE_EPOCH",
+      "url": "https://reproducible-builds.org/docs/source-date-epoch/"
+    },
+    {
+      "title": "GitHub Actions · Matrix, fail-fast and concurrency settings",
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+    },
+    {
+      "title": "GitHub Actions · Step outcomes and conclusions",
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts"
+    },
+    {
+      "title": "Prometheus · Label dimensions and cardinality",
+      "url": "https://prometheus.io/docs/practices/naming/"
+    },
+    {
+      "title": "Prometheus · Cumulative buckets and fleet histograms",
+      "url": "https://prometheus.io/docs/practices/histograms/"
+    },
+    {
+      "title": "Prometheus · Pending and firing alert rules",
+      "url": "https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/"
+    },
+    {
+      "title": "Google SRE Workbook · Alerting on error budget consumption",
+      "url": "https://sre.google/workbook/alerting-on-slos/"
+    },
+    {
+      "title": "OpenROAD Flow Scripts · Flow quality and CI metrics",
+      "url": "https://openroad-flow-scripts.readthedocs.io/en/latest/contrib/Metrics.html"
+    }
+  ],
+  "modules": [
+    {
+      "title": "Slurm · Link array stages without crossing design identities",
+      "lesson": "A regression array needs a stable mapping from task ID to design, corner and seed. Slurm aftercorr releases a task when the corresponding predecessor task succeeds. The scheduler compares array indices, so changing the order of a downstream manifest can silently pair unrelated outputs. Validate both manifests by index before submitting. A full-suite summary also needs a path to run after failures and account for missing evidence.",
+      "evidence": "Synthetic Slurm plan. All array IDs are zero-based.\nBuild 410  --array=0-4%2\nCheck 411  --array=0-4%3 --dependency=aftercorr:410\nindex                 0     1     2     3     4\nbuild manifest        A1    A2    B1    B2    C1\ncheck manifest        A1    B1    A2    B2    C1\nbuild final exit      0     0     7     0     0\nOne unique artifact per build index. No other scheduling limits.\nAn afterany collector runs after the named job terminates in any state.",
+      "refs": [
+        0,
+        1
+      ],
+      "tasks": [
+        {
+          "ask": "Which check index is dependency-eligible but requests a different design from its successful predecessor? Enter one integer.",
+          "answer": [
+            "1"
+          ],
+          "why": "Build 1 produces A2 and exits zero. Check 1 asks for B1. The reverse mismatch at index 2 has a failed predecessor.",
+          "deliverable": "Write a manifest comparison that reports both mismatches before submission."
+        },
+        {
+          "ask": "Which intended check label is denied its dependency despite a matching successful build at another index? Enter the label.",
+          "answer": [
+            "A2"
+          ],
+          "why": "A2 appears at check index 2. That position depends on failed build 2, even though build 1 produced A2.",
+          "deliverable": "Annotate each scheduled dependency with the expected and actual artifact label."
+        },
+        {
+          "ask": "How many aligned, successful build/check pairings are possible before fixing the manifests? Enter an integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "Indices 0, 3 and 4 match and have successful predecessors. Neither swapped position qualifies under both tests.",
+          "deliverable": "Design a join keyed by design, corner and seed that detects a missing or repeated key."
+        },
+        {
+          "ask": "After restoring the build order and waiting for all builds to terminate, how many checks can run concurrently? Enter an integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "Four checks have successful predecessors and the check array throttle permits three at a time.",
+          "deliverable": "Draw a two-wave schedule and show where the failed build remains visible."
+        },
+        {
+          "ask": "Which dependency expression lets a collector inspect all terminated build tasks despite exit 7? Enter type and job number joined with a colon.",
+          "answer": [
+            "afterany:410"
+          ],
+          "why": "The build array is job 410. An afterany dependency allows the collector to account for its failures.",
+          "deliverable": "Draft a collector policy that reports unsuccessful predecessors even if dependent checks never start."
+        }
+      ]
+    },
+    {
+      "title": "License capacity · Admit a mixed verification workload",
+      "lesson": "Slurm license counts and a vendor server can disagree when interactive users consume seats outside the scheduler. Reconcile both views, reserve a safety margin once and check each required feature independently. Mixing job classes can leave enough base licenses but exhaust an add-on. Use a stated objective to choose the mix. These counts represent a site admission policy and make no assumption about any commercial license bundle.",
+      "evidence": "Admission snapshot · all counts are free before reserves\nfeature   scheduler  server  reserve\nBASE      18         15      3\nPLUS       9          7      1\nusable = max(0,min(scheduler,server) − reserve)\nFarm has 64 unused CPUs. No other limits.\nJob    BASE  PLUS  CPUs   value per completed job\nDRC     2     0     8      3\nLVS     3     2    12      6\nOne equal-duration wave. Choose whole jobs to maximize total value.",
+      "refs": [
+        2,
+        1
+      ],
+      "tasks": [
+        {
+          "ask": "How many BASE seats can the dispatcher offer after reconciliation? Enter an integer.",
+          "answer": [
+            "12"
+          ],
+          "why": "The server has the smaller free count at 15. Reserving three gives 12 usable seats.",
+          "deliverable": "Record which telemetry source binds each feature and how stale data should block an unsafe launch."
+        },
+        {
+          "ask": "What is the largest count of simultaneous LVS jobs with no DRC jobs? Enter an integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "BASE permits four, PLUS permits three and 64 CPUs permit five. The smallest capacity is three.",
+          "deliverable": "Construct a per-feature capacity calculation that also displays unused seats at this mix."
+        },
+        {
+          "ask": "With two LVS jobs already admitted, how many DRC jobs still fit? Enter an integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "Two LVS jobs leave six BASE seats and 40 CPUs. Three DRC jobs consume the six remaining BASE seats.",
+          "deliverable": "Prepare a resource ledger for an additional DRC request and identify why it must wait."
+        },
+        {
+          "ask": "What maximum wave value can the dispatcher achieve? Enter an integer.",
+          "answer": [
+            "21"
+          ],
+          "why": "For zero through three LVS jobs the best DRC counts are 6, 4, 3 and 1. Their respective values are 18, 18, 21 and 21.",
+          "deliverable": "List both optimal mixtures and use CPU usage to select one when server availability is stable."
+        },
+        {
+          "ask": "For the optimal mixture with fewer LVS jobs, how many PLUS seats remain usable? Enter an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "Two LVS and three DRC consume four of the six available PLUS seats. Two remain.",
+          "deliverable": "Revise the optimal plan after an external user consumes two more PLUS seats and document any loss of value."
+        }
+      ]
+    },
+    {
+      "title": "Distributed regressions · Balance the tail across fixed workers",
+      "lesson": "Large physical design sweeps often include a few jobs whose runtime dominates the tail. A simple dispatcher sorts the estimates from longest to shortest and assigns each job to the least loaded worker. With fixed worker slots, calculate completion time and idle capacity from the resulting loads. A lower bound from total work can establish optimality for a particular instance. Runtime estimates should come from comparable thread and CPU settings.",
+      "evidence": "Synthetic OpenROAD farm · one job at a time on each worker\nWorker W1 W2 W3 each has 8 CPUs. Run openroad -threads 8 run.tcl\nJob           A   B   C   D   E   F   G\nMinutes      19  17  13  11   9   8   7\nDispatch in displayed order to least assigned minutes, ties by worker ID.\nAll jobs are ready at t=0. No startup or transfer overhead.\nLower bound = max(longest job,ceil(total minutes / 3)).\nUtilization = total job minutes / (3 × final completion minute).",
+      "refs": [
+        3,
+        4,
+        14
+      ],
+      "tasks": [
+        {
+          "ask": "Which worker takes F? Enter its worker ID.",
+          "answer": [
+            "W1"
+          ],
+          "why": "After D goes to W3 and E to W2, the loads are 19, 26 and 24. F therefore goes to W1.",
+          "deliverable": "Trace assigned load after every dispatch and contrast that trace with job start times."
+        },
+        {
+          "ask": "At what minute does the final worker finish? Enter an integer.",
+          "answer": [
+            "31"
+          ],
+          "why": "The final loads are 27, 26 and 31. G lands on W3 behind C and D.",
+          "deliverable": "Draw a worker timeline and label its idle intervals through the final completion."
+        },
+        {
+          "ask": "How many minutes separate this schedule from the stated lower bound?",
+          "answer": [
+            "3"
+          ],
+          "why": "The work totals 84 minutes and the bound is max(19,28) = 28. The schedule finishes at 31.",
+          "deliverable": "Show a partition of the seven jobs that reaches the bound or establish why equality is impossible."
+        },
+        {
+          "ask": "What is aggregate utilization as a percentage to one decimal place?",
+          "answer": [
+            "90.3"
+          ],
+          "why": "84 divided by 93 available worker-minutes gives 90.3226 percent.",
+          "deliverable": "Convert idle worker-minutes into idle CPU-minutes and price them at a chosen internal rate."
+        },
+        {
+          "ask": "A straggler doubles job B duration with assignments unchanged. What is the new completion minute? Enter an integer.",
+          "answer": [
+            "43"
+          ],
+          "why": "W2 now spends 34 minutes on B and 9 on E. The other workers remain at 27 and 31.",
+          "deliverable": "Design a policy for redistributing queued jobs when a worker exceeds its prior estimate."
+        }
+      ]
+    },
+    {
+      "title": "Slurm and Bash · Bound checkpoint work before wall time",
+      "lesson": "A Slurm warning can reach only the batch shell when the B prefix is used. A shell trap can request a cooperative checkpoint, while a worker acknowledges a completed safe point. Include polling, serialization and publication in the reserve. An early warning can provide extra time, but the design must fit even when the nominal warning is all that arrives. Checkpoint validity requires a completed commit record.",
+      "evidence": "Exercise script fragments and worst-case timings\n#SBATCH --time=01:00:00\n#SBATCH --signal=B:USR1@180\ntrap 'touch \"$run_dir/save.request\"' USR1\nWorker runs asynchronously. Shell handles the warning promptly.\nSlurm may signal up to 60 seconds earlier than requested.\nWorker poll delay 25 s, safe point 35 s, snapshot 80 s, publish 18 s.\nA final 12 s exit reserve is mandatory. All costs are sequential.\nPrevious committed checkpoint = 31. Incomplete checkpoint = 32.",
+      "refs": [
+        1,
+        5
+      ],
+      "tasks": [
+        {
+          "ask": "What is the earliest possible warning time in seconds since job start under the stated range?",
+          "answer": [
+            "3360"
+          ],
+          "why": "The allocation lasts 3600 seconds. The earliest warning is 180 + 60 seconds before that endpoint.",
+          "deliverable": "Draw both ends of the signal-delivery window and distinguish them from the checkpoint deadline."
+        },
+        {
+          "ask": "Which process receives the scheduler warning directly? Give its two-word role.",
+          "answer": [
+            "batch shell",
+            "batch script"
+          ],
+          "why": "The B prefix restricts the signal to the batch shell. The worker learns of the request through the file.",
+          "deliverable": "Sketch how the shell distinguishes a signal-interrupted wait from a worker exit."
+        },
+        {
+          "ask": "How many seconds of slack remain at nominal delivery after all listed work and the exit reserve?",
+          "answer": [
+            "10"
+          ],
+          "why": "The total is 25 + 35 + 80 + 18 + 12 = 170 seconds. Nominal notice provides 180.",
+          "deliverable": "Create an ordered checkpoint log schema with a monotonic timestamp for each transition."
+        },
+        {
+          "ask": "Keeping all other durations fixed, what largest snapshot time fits the nominal warning? Enter seconds.",
+          "answer": [
+            "90"
+          ],
+          "why": "Subtracting 25, 35, 18 and 12 from 180 leaves 90 seconds for writing the snapshot.",
+          "deliverable": "Estimate the minimum sustained throughput for a 9 GiB checkpoint under this limit."
+        },
+        {
+          "ask": "If interruption occurs during publication of 32, which checkpoint number must recovery select?",
+          "answer": [
+            "31"
+          ],
+          "why": "Only 31 has a completed commit record. The incomplete generation is ineligible for recovery.",
+          "deliverable": "Describe a restart drill that interrupts each phase and checks the selected generation."
+        }
+      ]
+    },
+    {
+      "title": "Bash · Reap parallel children without losing the first failure",
+      "lesson": "In Bash, wait with the next-completion option returns the exit status of a finished child. The identifier option records which child supplied it. Run the wait inside a conditional so a nonzero result can be handled explicitly. A trapped signal can interrupt the wait before an identifier is assigned. Record each child once and preserve the first real failure through cleanup. The fixture supplies a deterministic event order.",
+      "evidence": "Bash 5.2 fragment inside a loop over outstanding child PIDs\nif wait -n -p done_pid \"${live[@]}\"\nthen\n  rc=0\nelse\n  rc=$?\nfi\n# Only a set done_pid permits removal from live or failure aggregation.\nInitial live = 701 702 703 704. Initial first_failure = 0.\nEvents in order as (PID,rc) or (unset,rc)\n(unset,138) (703,5) (701,0) (704,9) (702,0)\nOnce first_failure is nonzero, preserve it. Drain every child.",
+      "refs": [
+        5
+      ],
+      "tasks": [
+        {
+          "ask": "How many children remain live in the wrapper ledger after the interrupted first wait?",
+          "answer": [
+            "4"
+          ],
+          "why": "The identifier was unset. The signal interrupted the wait without identifying a child to remove.",
+          "deliverable": "Draft a Bash guard using variable existence that distinguishes interruption from a completed process."
+        },
+        {
+          "ask": "Which PID determines the final aggregate status? Enter the integer PID.",
+          "answer": [
+            "703"
+          ],
+          "why": "PID 703 supplies the first nonzero child exit. The earlier interrupted wait supplied no child ID.",
+          "deliverable": "Design a per-child status file with an attempt ID that survives PID reuse."
+        },
+        {
+          "ask": "After the first three events, which PIDs remain in the ledger? Enter ascending integers separated by a comma.",
+          "answer": [
+            "702,704"
+          ],
+          "why": "The interruption removes nothing. Completed PIDs 703 and 701 have been reaped.",
+          "deliverable": "Show the outstanding PID array after each successful reap and check that no child is removed twice."
+        },
+        {
+          "ask": "What integer does a wrapper returning only the last completed child's status incorrectly report?",
+          "answer": [
+            "0"
+          ],
+          "why": "PID 702 finishes last and returns zero. A final-status-only policy masks both failures.",
+          "deliverable": "Construct a two-child negative test where the final child succeeds after a failing sibling."
+        },
+        {
+          "ask": "What final exit code should first_failure hold after draining all children? Enter an integer.",
+          "answer": [
+            "5"
+          ],
+          "why": "The first observed child failure sets the latch to 5. Neither the next failure nor later success changes it.",
+          "deliverable": "Implement a small harness with controlled exit values and verify the latch under a different completion order."
+        }
+      ]
+    },
+    {
+      "title": "Tcl · Preserve structured tool failures through cleanup",
+      "lesson": "Tcl exec returns structured error information for abnormal process exits. Match the error code hierarchy in a try block and keep unexpected errors separate. A finally block runs on success or failure, and a fresh error there can replace the original outcome. Keep cleanup observable without losing the tool status. The synthetic calls below reproduce two distinct failure classes without launching a design tool.",
+      "evidence": "Tcl 8.6 model of a launcher, one call at a time\nproc classify {code} {\n  try {\n    error \"launch failed\" {} $code\n  } trap CHILDSTATUS {msg opts} {\n    return [lindex [dict get $opts -errorcode] 2]\n  } finally {\n    set ::cleaned 1\n  }\n}\nset a [catch {classify {CHILDSTATUS 830 17}} outA optsA]\nset b [catch {classify {POSIX ENOENT missing}} outB optsB]",
+      "refs": [
+        6,
+        7,
+        8
+      ],
+      "tasks": [
+        {
+          "ask": "What numeric value lands in outA after the first call?",
+          "answer": [
+            "17"
+          ],
+          "why": "The trap recognizes CHILDSTATUS and returns element 2 using zero-based indexing. That element is the child exit code.",
+          "deliverable": "Write a version that also records the child PID while preserving the numeric tool result."
+        },
+        {
+          "ask": "What integer does catch store in a when the handler returns normally from classify?",
+          "answer": [
+            "0"
+          ],
+          "why": "The procedure completed normally with the value 17. The outer catch reports a normal Tcl completion as zero.",
+          "deliverable": "Describe how a caller could mistakenly declare success by checking only the catch code."
+        },
+        {
+          "ask": "Which two-word error code prefix remains in optsB? Enter the first two tokens separated by one space.",
+          "answer": [
+            "POSIX ENOENT"
+          ],
+          "why": "The CHILDSTATUS pattern does not match a POSIX failure. The unhandled error reaches the outer catch with its original code.",
+          "deliverable": "Add a dedicated missing-executable branch and distinguish it from a failed design check."
+        },
+        {
+          "ask": "What value does the global cleaned variable hold after the second call? Enter an integer.",
+          "answer": [
+            "1"
+          ],
+          "why": "The finally body runs even while an unmatched error propagates. It sets the global flag to one.",
+          "deliverable": "Replace the flag with a per-attempt cleanup trace and verify both calls contribute one record."
+        },
+        {
+          "ask": "If the finally body instead runs error cleanup, what integer would catch store in a?",
+          "answer": [
+            "1"
+          ],
+          "why": "The new cleanup error overrides the normal return from the handler. Tcl catch reports that error with code one.",
+          "deliverable": "Protect cleanup with an inner catch and retain its diagnostic separately from the original failure."
+        }
+      ]
+    },
+    {
+      "title": "Python · Bound geometry work waiting for ordered consumption",
+      "lesson": "Python 3.14 adds a buffersize argument to Executor.map. A bounded submission window limits queued results awaiting delivery. The consumer still receives results in input order, so a slow early chunk may hold completed later work in memory. Process pools also group inputs according to chunksize. Budget for retained outputs and active workers independently, then confirm the estimate against measured memory for the target Python build.",
+      "evidence": "Python 3.14 design sketch. Worker function scan and iterator tiles supplied.\nwith ProcessPoolExecutor(max_workers=4) as pool:\n    for record in pool.map(scan, tiles, chunksize=8, buffersize=6):\n        consume(record)\nModel snapshot before consuming results. Six eight-tile chunks submitted.\nChunk 1 still running. Chunks 2 through 6 completed. Input = 103 tiles.\nEach finished tile output occupies 3 MiB. Ignore serialization copies.\nBudget model = 220 MiB parent + 4×96 MiB workers + b×8×3 MiB.\nb is the assumed retained chunk count. Budget ceiling = 800 MiB.",
+      "refs": [
+        9
+      ],
+      "tasks": [
+        {
+          "ask": "How many process-pool chunks cover the 103 input tiles? Enter an integer.",
+          "answer": [
+            "13"
+          ],
+          "why": "Twelve chunks cover 96 tiles. A thirteenth chunk contains the final seven.",
+          "deliverable": "Compare the final chunk size and possible load imbalance for two alternative chunk sizes."
+        },
+        {
+          "ask": "Before the first yield, how many tile outputs are ready but blocked by input ordering?",
+          "answer": [
+            "40"
+          ],
+          "why": "Five completed chunks each contain eight outputs. The consumer is still waiting for chunk one.",
+          "deliverable": "Sketch a completion-order consumer that preserves a stable tile ID for later sorting."
+        },
+        {
+          "ask": "What completed-output payload is waiting at the traced point? Enter integer MiB.",
+          "answer": [
+            "120"
+          ],
+          "why": "The 40 completed outputs require 40 × 3 = 120 MiB under the stated copy assumption.",
+          "deliverable": "Identify two additional memory costs to measure when transferring results between processes."
+        },
+        {
+          "ask": "For b = 6, what is the stated model's aggregate memory estimate in MiB?",
+          "answer": [
+            "748"
+          ],
+          "why": "The parent and workers use 220 + 384 = 604 MiB. Six chunks add 144 MiB.",
+          "deliverable": "Prepare an experiment varying retained chunks while holding worker count and tile complexity fixed."
+        },
+        {
+          "ask": "What largest integer b fits the ceiling in the simplified model?",
+          "answer": [
+            "8"
+          ],
+          "why": "The budget leaves 196 MiB for retained chunks. Eight chunks cost 192 and nine would cost 216.",
+          "deliverable": "Add a one-chunk temporary transfer allowance and recompute the deployment limit."
+        }
+      ]
+    },
+    {
+      "title": "Million-shape layout · Price an index and its exact predicate",
+      "lesson": "A spatial index can narrow a layout query to candidates whose bounding boxes intersect the search region. A candidate may still miss the actual polygon. Budget for construction, candidate retrieval and the exact predicate separately. A reusable static index benefits repeated queries, while large bounding boxes on sparse shapes can reduce selectivity. Determine the break-even workload using a measured baseline and the stated data distribution.",
+      "evidence": "Synthetic benchmark for a static STRtree over 1,200,000 shapes\nwindows = 500. No shape changes between queries.\nBaseline scans all shapes per window at 10 ns per shape.\nIndex construction 1.8 s. Candidate retrieval 0.4 ms per window.\nEach window yields 8,000 bounding-box candidates and 2,000 exact hits.\nExact refinement costs 100 ns per candidate.\nAll costs are serial. 1 s = 1,000 ms = 1,000,000,000 ns.\nIndexed time = build + windows × (retrieval + refinement).",
+      "refs": [
+        10
+      ],
+      "tasks": [
+        {
+          "ask": "How many million shape-window tests does the full scan perform? Enter an integer in millions.",
+          "answer": [
+            "600"
+          ],
+          "why": "1,200,000 shapes across 500 windows yield 600,000,000 baseline comparisons.",
+          "deliverable": "Construct an operation count table for one query, 100 queries and the whole workload."
+        },
+        {
+          "ask": "What percentage of bounding-box candidates does exact refinement discard? Enter an integer percent.",
+          "answer": [
+            "75"
+          ],
+          "why": "Each query rejects 6,000 of 8,000 candidates. The rejected fraction is 0.75.",
+          "deliverable": "Sketch a concave polygon and a query that intersects only its bounding box."
+        },
+        {
+          "ask": "How long does the indexed workload take including construction? Enter seconds to one decimal place.",
+          "answer": [
+            "2.4"
+          ],
+          "why": "Refinement takes 0.8 ms per window. Retrieval raises that to 1.2 ms, so 500 queries add 0.6 s to 1.8 s.",
+          "deliverable": "Show the separate contributions of index construction and query work in a latency breakdown."
+        },
+        {
+          "ask": "What speedup over the full scan does the indexed run achieve? Enter the factor to one decimal place.",
+          "answer": [
+            "2.5"
+          ],
+          "why": "The baseline uses 600 million × 10 ns = 6 seconds. Dividing by 2.4 gives 2.5.",
+          "deliverable": "Estimate speedup after doubling candidate counts while holding all other query costs fixed."
+        },
+        {
+          "ask": "What smallest integer query count makes the index strictly faster under these assumptions?",
+          "answer": [
+            "167"
+          ],
+          "why": "The baseline costs 12 ms per window and the indexed query costs 1.2 ms. Covering 1800 ms requires more than 1800/10.8 = 166.67 queries.",
+          "deliverable": "Design a benchmark that tests whether rebuilding after every 100 queries is worthwhile."
+        }
+      ]
+    },
+    {
+      "title": "Tiled verification · Prove a boundary halo and unique owner",
+      "lesson": "Bounded geometric operations can run on expanded tiles and publish only results owned by each core. Add serial influence radii when an intermediate shape can extend the search of the next stage. Give every result one reproducible anchor and define the treatment of boundary coordinates. Do a separate dependency analysis for connectivity or full connected-component measures, where a fixed local halo may be insufficient.",
+      "evidence": "Synthetic local geometry pass · coordinates in µm\nSquare core side 100. Input density uniform, 10,000 shapes per core.\n100 interior cores. Each core reads the whole expanded square.\nA sizing pass reaches 2, followed by a neighborhood pass reaching 3.\nRequired conservative halo h = sum of these two reaches.\nRead multiplier = ((100 + 2h)/100)². Ignore perimeter effects.\nHorizontal owners T0=[0,100), T1=[100,200), T2=[200,300).\nAnchor x = midpoint of witness x coordinates 98 and 102.\nThree tiles emit raw counts 41,37,22. Exactly 8 pairs appear twice, none thrice.",
+      "refs": [
+        11
+      ],
+      "tasks": [
+        {
+          "ask": "What minimum conservative halo follows from the stated composition rule? Enter integer µm.",
+          "answer": [
+            "5"
+          ],
+          "why": "The second operation can inspect geometry three units away that was itself affected by input two more units away.",
+          "deliverable": "Draw a witness at the maximum combined reach and indicate why taking only the larger radius misses it."
+        },
+        {
+          "ask": "How many shape reads does the expanded 100-core scan require including duplicated work? Enter an integer.",
+          "answer": [
+            "1210000"
+          ],
+          "why": "Each side grows to 110, multiplying reads by 1.21. One million core shapes therefore generate 1,210,000 reads.",
+          "deliverable": "Estimate the read multiplier for side length 200 and compare the memory needed by one worker."
+        },
+        {
+          "ask": "Which tile owns the witness centered at the shared boundary? Enter its tile ID.",
+          "answer": [
+            "T1"
+          ],
+          "why": "The midpoint is (98 + 102)/2 = 100. The half-open convention assigns 100 to T1.",
+          "deliverable": "Write the owner expression for arbitrary nonnegative anchor coordinates and test exact multiples of 100."
+        },
+        {
+          "ask": "How many unique results remain after duplicate removal from the three-tile export?",
+          "answer": [
+            "92"
+          ],
+          "why": "The raw counts total 100. Each of the eight duplicated pairs contributes one excess record.",
+          "deliverable": "Specify a canonical pair key that remains stable when an adjacent tile reverses the witness endpoints."
+        },
+        {
+          "ask": "At the same core size, what largest integer halo keeps the read multiplier at or below 1.44? Enter µm.",
+          "answer": [
+            "10"
+          ],
+          "why": "Taking the positive square root gives a maximum side ratio of 1.2. Thus 100 + 2h ≤ 120 and h ≤ 10.",
+          "deliverable": "Document a connected-net operation that needs a global reconciliation stage even at this larger halo."
+        }
+      ]
+    },
+    {
+      "title": "Memory profiling · Reconcile Python traces with cgroup growth",
+      "lesson": "Compare Python allocation snapshots over the same phase boundaries as the operating system readings. tracemalloc tracks allocations seen by its tracing machinery. A cgroup can include other processes, native allocations, filesystem cache and additional accounting categories. A gap between the two measurements motivates another experiment. It does not by itself establish a native leak. Track repeated post-cleanup baselines and isolate one suspected source at a time.",
+      "evidence": "Synthetic single-job cgroup · MiB, readings synchronized\nphase       memory.current  anon   file  other   Python traced live\nstart        600             400    140   60      180\nloaded      2200            1500    600  100      510\ncleaned     1250             720    450   80      230\nmemory.peak for this fresh group = 2480 MiB\nPython snapshot deltas start to cleaned by site in MiB\nshape.py +78     report.py +12     reader.py −40\nFor this exercise current = anon + file + other. Python is a separate view.",
+      "refs": [
+        12,
+        13
+      ],
+      "tasks": [
+        {
+          "ask": "How much did traced live memory grow from start to cleaned? Enter integer MiB.",
+          "answer": [
+            "50"
+          ],
+          "why": "The trace rises from 180 to 230 MiB. The sites independently sum to 78 + 12 − 40 = 50.",
+          "deliverable": "Build a two-snapshot comparison sorted by retained size change and keep both increases and decreases."
+        },
+        {
+          "ask": "Which site contributes the largest positive retained delta? Enter its filename.",
+          "answer": [
+            "shape.py"
+          ],
+          "why": "The 78 MiB increase exceeds the 12 MiB increase at report.py. The reader site released traced memory.",
+          "deliverable": "Choose a shape lifetime experiment that can distinguish retained references from intended caching."
+        },
+        {
+          "ask": "How much higher is the measured peak than the largest phase snapshot? Enter integer MiB.",
+          "answer": [
+            "280"
+          ],
+          "why": "The largest sampled current usage is 2200 MiB. The recorded peak reaches 2480, an additional 280 MiB.",
+          "deliverable": "Design a sampling plan around the load phase to locate a short-lived allocation spike."
+        },
+        {
+          "ask": "What fraction of total post-cleanup cgroup growth comes from file growth? Enter percent to one decimal place.",
+          "answer": [
+            "47.7"
+          ],
+          "why": "File growth is 450 − 140 = 310 and total growth is 1250 − 600 = 650. Their ratio is 47.692 percent.",
+          "deliverable": "Compare a warm-cache run with a fresh run and explain how to avoid claiming every file page is a leak."
+        },
+        {
+          "ask": "What arithmetic gap remains between total cgroup growth and traced growth at cleanup? Enter integer MiB.",
+          "answer": [
+            "600"
+          ],
+          "why": "Total growth is 650 MiB and traced growth is 50. The 600 MiB gap spans different measurement scopes. Further evidence is needed to attribute it.",
+          "deliverable": "Prepare a second run that isolates a native geometry worker and records its cgroup scope separately."
+        }
+      ]
+    },
+    {
+      "title": "Slurm accounting · Correlate a memory kill with the right attempt",
+      "lesson": "Start with the exact array element, step and attempt. A high memory watermark and a failed process deserve investigation, but a single peak value cannot explain why a process exited. Compare event counter deltas within a fresh job cgroup and check the scheduler state. Use the scope of the memory limit when sizing a retry. Retain both attempts so a successful retry preserves the original capacity evidence.",
+      "evidence": "Synthetic job 702_4 · retry created a fresh cgroup\nAttempt  state           limit GiB   peak GiB   oom_kill start→end\na1       OUT_OF_MEMORY   24          24.0       0→2\na2       COMPLETED       36          27.5       0→0\nStep a2.0 had four tasks. Highest per-task MaxRSS = 11 GiB.\nNode counters across both attempts show 5 OOM kills including other jobs.\nPolicy for next run = ceil(1.20 × successful cgroup peak) GiB.\na1 occupied 8 CPUs for 900 s and a2 occupied 8 CPUs for 1500 s.",
+      "refs": [
+        13,
+        14,
+        15
+      ],
+      "tasks": [
+        {
+          "ask": "How many OOM kills are attributable to a1 using its own event delta? Enter an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "The a1 counter rose from zero to two. The node count includes unrelated jobs.",
+          "deliverable": "Draft an incident record with both the job-level and node-level counter scopes."
+        },
+        {
+          "ask": "What is the difference in GiB between the successful group peak and the highest single-task MaxRSS? Enter one decimal place.",
+          "answer": [
+            "16.5"
+          ],
+          "why": "The group peaked at 27.5 GiB and the largest task reading was 11 GiB. The scopes differ by 16.5 GiB.",
+          "deliverable": "Explain why multiplying the largest individual reading by four could also misstate actual simultaneous demand."
+        },
+        {
+          "ask": "What memory request does the sizing policy prescribe for the next run? Enter integer GiB.",
+          "answer": [
+            "33"
+          ],
+          "why": "The completed attempt gives 27.5 × 1.20 = 33 GiB. The failed attempt hit its original cap.",
+          "deliverable": "Propose a test that exercises this recommendation against the largest available layout."
+        },
+        {
+          "ask": "How many allocated CPU-minutes did the unsuccessful attempt consume?",
+          "answer": [
+            "120"
+          ],
+          "why": "Eight allocated CPUs for 900 seconds represent 7200 CPU-seconds, or 120 CPU-minutes.",
+          "deliverable": "Track failed attempt cost separately from the accepted design runtime in a dashboard sketch."
+        },
+        {
+          "ask": "What percentage of total allocated CPU time went to the failed attempt? Enter one decimal place.",
+          "answer": [
+            "37.5"
+          ],
+          "why": "CPU counts match, so the fraction is 900 divided by 2400. Multiplying by 100 gives 37.5 percent.",
+          "deliverable": "Set a retry cost threshold and explain how to apply it to attempts with different CPU counts."
+        }
+      ]
+    },
+    {
+      "title": "Distributed workers · Reject stale publications after lease expiry",
+      "lesson": "A lease helps another worker recover a stalled job. An old worker can resume after the lease expires, so completion also needs a generation check at the durable write. Issue increasing epochs and require the current epoch and running state together in a single conditional update. Serialize updates in the coordinator and examine the affected row count. Keep large artifacts in attempt-specific locations so stale workers cannot overwrite accepted bytes.",
+      "evidence": "Coordinator exercise · serialized SQLite updates on one host\nInitial job J has state RUNNING, epoch 7, worker W1.\nt=40 lease 7 expires. W1 is paused.\nt=42 coordinator assigns W2, epoch 8, state RUNNING.\nt=45 W1 submits artifact A with epoch 7.\nt=48 W2 submits artifact B with epoch 8.\nt=49 W2 retries the same completion after losing its reply.\nUPDATE jobs SET state='DONE', artifact=:path\nWHERE id='J' AND epoch=:epoch AND state='RUNNING'\nOne row exists. Every submission commits before the next arrives.",
+      "refs": [
+        16,
+        17,
+        18
+      ],
+      "tasks": [
+        {
+          "ask": "How many rows does the completion at t=45 update? Enter an integer.",
+          "answer": [
+            "0"
+          ],
+          "why": "The current row has epoch 8 while W1 submitted 7. The epoch predicate rejects the stale request.",
+          "deliverable": "Show how a state-only predicate would let a resumed worker overwrite the current attempt."
+        },
+        {
+          "ask": "What artifact identifier is stored after all three submissions? Enter a single letter.",
+          "answer": [
+            "B"
+          ],
+          "why": "W2 matches epoch 8 and the running state at t=48. The next submission finds a completed job.",
+          "deliverable": "Write an event timeline that distinguishes lease expiry from a committed result."
+        },
+        {
+          "ask": "Give the affected row counts in submission order as three comma-separated integers.",
+          "answer": [
+            "0,1,0"
+          ],
+          "why": "The first update is stale, the second is accepted and the replay sees DONE. Only one write changes the job.",
+          "deliverable": "Design an idempotent response for a duplicate message whose artifact already matches the committed one."
+        },
+        {
+          "ask": "If the epoch predicate alone were removed, which artifact would the coordinator accept first? Enter one letter.",
+          "answer": [
+            "A"
+          ],
+          "why": "W1 reaches the running row before W2. Its stale update would mark the row done and block the current worker.",
+          "deliverable": "Describe why an ownership check performed earlier in a separate transaction still permits a race."
+        },
+        {
+          "ask": "A later explicit rebuild increments the latest epoch exactly once. What epoch must that worker present?",
+          "answer": [
+            "9"
+          ],
+          "why": "The last assigned epoch is 8. A fresh attempt receives 9 and rejects messages from both older generations.",
+          "deliverable": "Define a recovery procedure that preserves the last epoch across a coordinator restart."
+        }
+      ]
+    },
+    {
+      "title": "Artifact publication · Make a multi-file handoff atomic",
+      "lesson": "An output bundle can contain a layout, timing summary and metadata written at different times. Publish a single pointer only after every file in an immutable generation has passed validation. On a suitable local POSIX filesystem, a successful os.replace can switch that pointer atomically. Readers must resolve it once per bundle. Durability through a power loss needs separate synchronization and filesystem checks. This exercise considers process crashes only.",
+      "evidence": "Synthetic publication timeline · seconds, local POSIX filesystem\nCURRENT initially contains g8. All files under g8 are complete.\nt=10 write g9/layout.odb       t=12 write g9/timing.json\nt=14 validate both files      t=15 close CURRENT.tmp containing g9\nt=16 os.replace(\"CURRENT.tmp\", \"CURRENT\") succeeds on same filesystem\nReader R opens CURRENT at t=13, reads layout at 14 and timing at 18.\nReader S opens CURRENT at t=17. No other writers.\nReaders pin one generation. Old generation stays until all its readers finish.\nR releases at t=21 and is the only reader of g8.",
+      "refs": [
+        19,
+        16
+      ],
+      "tasks": [
+        {
+          "ask": "Which generation supplies timing to R at t=18? Enter the generation ID.",
+          "answer": [
+            "g8"
+          ],
+          "why": "R resolves the pointer at t=13 and keeps that generation for both file reads.",
+          "deliverable": "Write reader pseudocode that resolves the pointer once and builds both paths from the saved value."
+        },
+        {
+          "ask": "Which generation does S obtain? Enter the generation ID. Enter the generation ID.",
+          "answer": [
+            "g9"
+          ],
+          "why": "The pointer switch succeeded at t=16, before S opened CURRENT.",
+          "deliverable": "Create a publication test with one reader on each side of the replacement boundary."
+        },
+        {
+          "ask": "How many seconds elapse from completion of validation to public visibility of g9?",
+          "answer": [
+            "2"
+          ],
+          "why": "The generation passes validation at 14 and becomes visible through the pointer at 16.",
+          "deliverable": "Record separate metrics for generation construction, validation and publication latency."
+        },
+        {
+          "ask": "If the publisher crashes just after t=15 and never reaches the replacement, which generation is public? Enter the generation ID.",
+          "answer": [
+            "g8"
+          ],
+          "why": "Closing the temporary pointer leaves CURRENT untouched. The validated g9 files still lack a public reference.",
+          "deliverable": "Draft a cleanup rule that distinguishes unpublished generations from live reader pins."
+        },
+        {
+          "ask": "What is the earliest integer timestamp in seconds at which g8 can be reclaimed immediately after the relevant release?",
+          "answer": [
+            "21"
+          ],
+          "why": "R is the last consumer of g8 and releases its pin at t=21. A pointer change at 16 alone is insufficient.",
+          "deliverable": "Design a reader lease or reference-count protocol for reclaiming old artifacts safely after reader crashes."
+        }
+      ]
+    },
+    {
+      "title": "OpenROAD variants · Invalidate only downstream actions with changed inputs",
+      "lesson": "Use declared dependencies to decide which checkpoints remain reusable after a change. OpenROAD Flow Scripts can read a previous stage from a different flow variant. Record the selected input variant alongside the actual database and timing constraints. Cache entries also need the tool build, commands and relevant environment. The model below propagates changed action identities downstream conservatively, even if two actions happen to produce byte-identical files.",
+      "evidence": "Illustrative OpenROAD action graph. Costs in serial minutes.\nSYN   6  reads RTL, liberty\nFLOOR 4  reads SYN, floorplan\nPLACE 9  reads FLOOR, placement_cfg\nCTS   5  reads PLACE, clock_cfg\nROUTE 13 reads CTS, routing_cfg\nSTA   3  reads ROUTE, report_cfg\nEvery action reads tool_build. Each parent conveys its outputs and identity.\nBase cache is complete. Trial forks at CTS with only clock_cfg changed.\nTrial FLOW_VARIANT=trial. First forked stage reads previous variant base.\nAssume variant labels alone do not alter action identity.",
+      "refs": [
+        20,
+        21,
+        4
+      ],
+      "tasks": [
+        {
+          "ask": "Which stage supplies the reusable database immediately before the trial fork? Enter its stage name.",
+          "answer": [
+            "PLACE"
+          ],
+          "why": "CTS consumes PLACE, and the placement stage has no dependency on the changed clock configuration.",
+          "deliverable": "Write a provenance record that links the trial clock build to its exact parent database and constraints."
+        },
+        {
+          "ask": "What exact FLOW_INPUT_VARIANT value should the first forked stage use?",
+          "answer": [
+            "base"
+          ],
+          "why": "The existing placement artifacts belong to the base flow. The new trial starts by reading that parent.",
+          "deliverable": "Sketch the variant directory transition and identify where subsequent trial outputs should be read."
+        },
+        {
+          "ask": "How many serial minutes must be recomputed for the clock edit?",
+          "answer": [
+            "21"
+          ],
+          "why": "CTS takes 5, ROUTE takes 13 and STA takes 3 minutes. Together they require 21.",
+          "deliverable": "Draw the invalidation closure for a routing-only edit and calculate the time saved relative to this trial."
+        },
+        {
+          "ask": "What percentage of the 40-minute full flow is reused in the trial? Enter one decimal place.",
+          "answer": [
+            "47.5"
+          ],
+          "why": "SYN, FLOOR and PLACE contribute 6 + 4 + 9 = 19 minutes. The saved share is 19/40 × 100.",
+          "deliverable": "Prepare a cost report that separates cache lookup overhead from avoided execution time."
+        },
+        {
+          "ask": "From a fresh complete cache, a tool_build change alone invalidates how many actions? Enter an integer.",
+          "answer": [
+            "6"
+          ],
+          "why": "Every action directly reads the tool build, so all six identities change.",
+          "deliverable": "Specify a negative cache test that keeps tool names identical while switching the binary revision."
+        }
+      ]
+    },
+    {
+      "title": "Incremental geometry · Propagate dirty regions and electrical dependencies",
+      "lesson": "A local edit can invalidate a geometric region and a much larger electrical component. For a moved shape, start from both its old and new bounds so deleted material is included. Expand the dirty interval by the sum of bounded interaction reaches. Independently invalidate any cached net summaries touched by the edit, including remote tiles. Verify the union against a full rerun before accepting an incremental optimization.",
+      "evidence": "Illustrative one-dimensional tile cache · positions in µm\nTile Ti covers [100i,100(i+1)) for i = 0 to 7.\nMoved shape originally [188,196), now [402,414).\nEach location expands by 12 µm on both sides. Keep intervals separate.\nA tile is geometry-dirty on positive overlap with either expansion.\nChanged net touches T1,T4,T6,T7. Rebuild net summaries on those tiles.\nGeometry refresh costs 4 s per dirty tile. Net refresh costs 7 s per net tile.\nCosts add even on shared tiles. All tasks run serially.",
+      "refs": [
+        11,
+        20
+      ],
+      "tasks": [
+        {
+          "ask": "Which tile indices require geometry refresh from the old location alone? Enter ascending indices separated by a comma.",
+          "answer": [
+            "1,2"
+          ],
+          "why": "Expanding the old extent gives [176,208), crossing the boundary between T1 and T2.",
+          "deliverable": "Draw the old footprint with its interaction radius and mark the stale markers a new-location-only scheme would retain."
+        },
+        {
+          "ask": "What is the upper endpoint of the expanded new interval? Enter integer µm.",
+          "answer": [
+            "426"
+          ],
+          "why": "The new upper endpoint 414 grows by 12 to 426. The lower endpoint moves to 390.",
+          "deliverable": "Prepare a test in which an expanded endpoint lands exactly on a tile boundary."
+        },
+        {
+          "ask": "Which indices are dirty only through the electrical dependency? Enter ascending integers separated by a comma.",
+          "answer": [
+            "6,7"
+          ],
+          "why": "Geometry needs tiles 1, 2, 3 and 4. The net also reaches tiles 6 and 7 outside those intervals.",
+          "deliverable": "Explain why a distant net-specific violation might change after the local edit."
+        },
+        {
+          "ask": "How many distinct tiles receive at least one refresh? Enter an integer.",
+          "answer": [
+            "6"
+          ],
+          "why": "The geometry and net sets each contain four tiles and share T1 and T4. Their union has six members.",
+          "deliverable": "Build a tile-by-operation matrix covering every tile including the two untouched controls."
+        },
+        {
+          "ask": "How many serial seconds does the incremental refresh consume?",
+          "answer": [
+            "44"
+          ],
+          "why": "Four geometry actions cost 16 seconds and four net actions cost 28. Shared tiles require both computations.",
+          "deliverable": "Calculate the speedup against rebuilding both operations on all eight tiles and propose a differential validation test."
+        }
+      ]
+    },
+    {
+      "title": "Reproducible runs · Separate metadata drift from design drift",
+      "lesson": "Compare raw exports and canonical design content separately. A build timestamp can change a report even when every design record matches. Use a fixed SOURCE_DATE_EPOCH with writers that support it and preserve the original evidence. Record the tool build, thread count, seed, input revisions and startup files independently. A normalized match establishes agreement only under the chosen comparison policy. It cannot certify the cause of a different result.",
+      "evidence": "Synthetic replay matrix. Every design input, command and seed is pinned.\nrun   build   threads   startup  epoch   raw_id  design_id  WNS_ps\nR0    b4      8         off      1000    aa      k1         −12\nR1    b4      8         off      1010    ab      k1         −12\nR2    b4      4         off      1000    ac      k2         −15\nR3    b4      8         on       1000    ad      k3         −17\nR4    b5      8         off      1000    ae      k1         −12\nIDs denote exact equality within their column. Canonicalization omits metadata.\nThe report writer honors SOURCE_DATE_EPOCH. OpenROAD -no_init disables startup file loading.\nWNS = worst negative slack. More negative means worse.",
+      "refs": [
+        4,
+        20,
+        22
+      ],
+      "tasks": [
+        {
+          "ask": "Which run differs from R0 solely in the timestamp input? Enter its run ID.",
+          "answer": [
+            "R1"
+          ],
+          "why": "R1 keeps the build, thread count and startup policy fixed while changing the epoch. Its canonical design remains k1.",
+          "deliverable": "Propose a replay with the original epoch and state which two identities to compare."
+        },
+        {
+          "ask": "Excluding R0, how many runs match its canonical design despite a different raw export? Enter an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "R1 and R4 both have k1 and distinct raw IDs. Their metadata differences have different origins.",
+          "deliverable": "Make a field allowlist for canonical comparison and justify retaining timing and geometry in scope."
+        },
+        {
+          "ask": "What is the positive magnitude of WNS degradation for the thread-count-only change? Enter integer ps.",
+          "answer": [
+            "3"
+          ],
+          "why": "R2 changes eight threads to four and moves WNS from −12 to −15 ps, a deterioration of 3 ps.",
+          "deliverable": "Propose repeated fixed-thread controls to check whether the observed difference is reproducible."
+        },
+        {
+          "ask": "Which OpenROAD option should enforce the R0 startup policy on R3? Enter the flag with its leading hyphen.",
+          "answer": [
+            "-no_init"
+          ],
+          "why": "The startup file is enabled only on R3. The specified flag disables its loading.",
+          "deliverable": "Design a startup-file audit that records unexpected user initialization in the job manifest."
+        },
+        {
+          "ask": "Which replay has matching canonical content but needs a new cache identity because of its tool build? Enter the run ID.",
+          "answer": [
+            "R4"
+          ],
+          "why": "R4 uses b5 while R0 uses b4. An output match in this case cannot justify omitting the build from future action identities.",
+          "deliverable": "Write a release note distinguishing byte agreement, design agreement and tested tool compatibility."
+        }
+      ]
+    },
+    {
+      "title": "CI matrix · Reconcile tolerated steps with mandatory release coverage",
+      "lesson": "A CI matrix can finish with a successful job even when a tolerated step failed. GitHub Actions exposes a step outcome before error tolerance and a conclusion afterward. Keep the original outcome for engineering review. Disable early cancellation when complete characterization is important, then gate promotion on a manifest of required design and corner combinations. Optional probes inform triage without filling a missing mandatory result.",
+      "evidence": "Synthetic GitHub Actions characterization matrix\nstrategy:\n  fail-fast: false\n  max-parallel: 2\nRequired rows A_slow A_fast B_slow B_fast. Optional row EXP.\nrow     step outcome   step conclusion   complete metrics\nA_slow  success        success           yes\nA_fast  failure        success           yes\nB_slow  success        success           no\nB_fast  success        success           yes\nEXP     failure        success           no\nGate requires original success and complete metrics for each required row.",
+      "refs": [
+        23,
+        24,
+        29
+      ],
+      "tasks": [
+        {
+          "ask": "Which required row has a hidden step failure despite complete metrics? Enter its row name.",
+          "answer": [
+            "A_fast"
+          ],
+          "why": "A_fast records failure before tolerance, even though its post-tolerance conclusion is success and a report exists.",
+          "deliverable": "Specify the step fields that must be exported to prevent loss of the original failure."
+        },
+        {
+          "ask": "Which required row should be investigated for incomplete evidence despite a successful original step? Enter its name.",
+          "answer": [
+            "B_slow"
+          ],
+          "why": "B_slow succeeded but has no complete metrics. It fails the independent evidence requirement.",
+          "deliverable": "Design an artifact validator that distinguishes a missing file from a missing required metric."
+        },
+        {
+          "ask": "What percentage of required rows currently satisfy both conditions? Enter integer percent.",
+          "answer": [
+            "50"
+          ],
+          "why": "A_slow and B_fast satisfy both conditions. Two of four mandatory rows give 50 percent.",
+          "deliverable": "Sketch a release dashboard with separate columns for execution success, artifact completeness and acceptance."
+        },
+        {
+          "ask": "How many required rows would be falsely accepted by a gate checking only the step conclusion? Enter an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "Every conclusion says success. A_fast and B_slow each violate one required condition.",
+          "deliverable": "Create two failing workflow fixtures that distinguish the conclusion-only gate from the required policy."
+        },
+        {
+          "ask": "If all five rows are ready together and each takes 12 minutes, what is the shortest total runtime in minutes at the stated parallel limit?",
+          "answer": [
+            "36"
+          ],
+          "why": "Two slots require three waves to clear five equal jobs. Three waves at 12 minutes take 36 minutes.",
+          "deliverable": "Compare the schedule with a four-row mandatory-only lane and decide where the optional probe could run."
+        }
+      ]
+    },
+    {
+      "title": "Fleet dashboards · Aggregate latency distributions and bound label counts",
+      "lesson": "Classic Prometheus histogram buckets are cumulative. Add matching bucket increases across workers before estimating a fleet percentile. A simple average of worker percentiles loses the event weights and can misrepresent the tail. Use a bounded set of metric labels for recurring views. Keep high-cardinality job and attempt IDs in logs linked from the dashboard. The exercise uses a conservative bucket ceiling and makes no interpolation assumption.",
+      "evidence": "Synthetic five-minute increases for cad_queue_seconds_bucket\npool    le=10  le=30  le=60  le=120  le=+Inf\neast     160    185    196    199     200\nwest      10     28     34     45      50\nFleet p95 ceiling = first boundary reaching ceil(0.95 × total) observations.\nDashboard target = queue time <= 60 s.\nSeries model = 2 pools × 3 stages × 4 classes × 5 bucket boundaries.\nExclude sum and count. A proposed job_id label has 600 values per combination.",
+      "refs": [
+        25,
+        26
+      ],
+      "tasks": [
+        {
+          "ask": "Across both pools, how many observations fall strictly above 30 s and at most 60 s?",
+          "answer": [
+            "17"
+          ],
+          "why": "The cumulative counts are 230 at 60 seconds and 213 at 30 seconds. Their difference is 17.",
+          "deliverable": "Reconstruct the noncumulative bucket counts for each pool and confirm they sum to the respective totals."
+        },
+        {
+          "ask": "What percentage of fleet observations meets the 60-second objective? Enter one decimal place.",
+          "answer": [
+            "92.0"
+          ],
+          "why": "The pools contribute 196 + 34 = 230 qualifying events out of 250 total. The success share is 92 percent.",
+          "deliverable": "Compare a fleet-weighted objective with the unweighted average of pool success rates."
+        },
+        {
+          "ask": "What fleet p95 upper bucket boundary follows from the stated method? Enter integer seconds.",
+          "answer": [
+            "120"
+          ],
+          "why": "Rank ceil(237.5) is 238. The 60-second bucket contains 230 observations and the 120-second bucket reaches 244.",
+          "deliverable": "Describe the uncertainty interval for the percentile and choose an additional bucket to narrow it."
+        },
+        {
+          "ask": "How many bucket series exist before adding the proposed job label? Enter an integer.",
+          "answer": [
+            "120"
+          ],
+          "why": "Two pools times three stages times four classes yield 24 combinations. Each has five bucket series.",
+          "deliverable": "Draft a dashboard query plan with bounded dimensions for design class and stage."
+        },
+        {
+          "ask": "If the job label is fully populated as described, how many additional series appear relative to baseline? Enter an integer.",
+          "answer": [
+            "71880"
+          ],
+          "why": "The expanded set contains 120 × 600 = 72,000 series. Subtracting the original 120 gives 71,880.",
+          "deliverable": "Design a drill-down from an aggregate queue panel to one job log without adding an unbounded metric label."
+        }
+      ]
+    },
+    {
+      "title": "Operations · Escalate sustained regression failures with two time windows",
+      "lesson": "Define an error budget from the fraction of eligible jobs allowed to fail for infrastructure reasons. A burn rate divides the observed failure fraction by that allowance. Pair a short window with a longer one so transient spikes and stale incidents are easier to separate. A Prometheus for duration requires the alert condition to persist. Route the page using current evidence, and record the operator action independently of the alert state.",
+      "evidence": "Synthetic farm SLO = 99.5% eligible jobs free of infrastructure failure.\nAllowed failure fraction = 1 − SLO. Burn = observed failure fraction / allowance.\nAt 10:00 short window 18 failures / 300 jobs, long window 96 / 2400.\nAlert requires both burns >= 6 continuously for 3 minutes.\nEvaluation each minute. Combined condition at 09:59 was false.\n10:00 true   10:01 true   10:02 false   10:03 true\n10:04 true   10:05 true   10:06 true   10:07 true\nAt first firing, 15 of the last 20 failures are license checkout denials.\nIf denial share >= 70% page LICENSE_OPS, otherwise page FARM_OPS.\nThe team names and escalation thresholds are local policy.",
+      "refs": [
+        27,
+        28,
+        2
+      ],
+      "tasks": [
+        {
+          "ask": "What is the short-window burn multiple at 10:00? Enter an integer.",
+          "answer": [
+            "12"
+          ],
+          "why": "The allowed fraction is 0.005 and the observed fraction is 18/300 = 0.06. Their ratio is 12.",
+          "deliverable": "Write a recording rule design that excludes design-rule failures from the infrastructure numerator."
+        },
+        {
+          "ask": "Using 96 failures among 2400 long-window jobs, by what factor is the allowable failure rate exceeded? Enter an integer.",
+          "answer": [
+            "8"
+          ],
+          "why": "The longer window has a 96/2400 = 0.04 failure fraction. Dividing by 0.005 yields eight.",
+          "deliverable": "Calculate how many fewer failures would have put the long window strictly below six at unchanged job volume."
+        },
+        {
+          "ask": "At what time does the alert first fire? Enter HH:MM.",
+          "answer": [
+            "10:06"
+          ],
+          "why": "The false evaluation at 10:02 clears the pending state. A new continuous interval begins at 10:03 and reaches three minutes at 10:06.",
+          "deliverable": "Draw the inactive, pending and firing timeline and mark the evaluation that resets persistence."
+        },
+        {
+          "ask": "Which team receives the initial page? Enter the exact team identifier.",
+          "answer": [
+            "LICENSE_OPS"
+          ],
+          "why": "The denial share is 15/20 = 75 percent. It exceeds the 70 percent threshold for the license team.",
+          "deliverable": "Draft an escalation note including scheduler availability, vendor availability and an affected feature name."
+        },
+        {
+          "ask": "For 80,000 eligible jobs in a reporting period, how many infrastructure failures exactly exhaust the allowance? Enter an integer.",
+          "answer": [
+            "400"
+          ],
+          "why": "The allowed fraction is 0.005. Multiplication by 80,000 yields 400 allowable failures.",
+          "deliverable": "Define a dashboard showing remaining failure budget without double-counting overlapping short and long windows."
+        }
+      ]
+    },
+    {
+      "title": "Release engineering · Decide a canary using retries, timing and evidence",
+      "lesson": "An automation release should preserve design quality and operational reliability across its declared coverage. Compare like-for-like workloads and distinguish logical jobs from physical attempts. Charge retries to the candidate but count each required case only once for coverage. A fast average cannot compensate for an unreviewed timing regression under the policy below. Identify independent blockers and the smallest safe verification scope after a correction.",
+      "evidence": "Synthetic canary ledger · identical design inputs and pinned seeds\ncase  baseline CPU-min  candidate attempts CPU-min  WNS base→new ps  evidence\nA     100               88                          −8→−9            complete\nB     120               20+101                      −5→−7            complete\nC     80                65                           0→−4            complete\nD     100               88                          −3→−3            missing\nEvery final attempt exited successfully. B's first attempt failed.\nGate 1 total CPU saving >= 8%, including retry cost.\nGate 2 WNS degradation <= 3 ps per case. Degradation = base − new.\nGate 3 complete evidence for every required case. All four are required.\nTo promote, all gates must pass. Independent reruns keep unchanged results.",
+      "refs": [
+        29,
+        23,
+        24,
+        20
+      ],
+      "tasks": [
+        {
+          "ask": "What integer CPU-minute total belongs to the candidate after charging all attempts?",
+          "answer": [
+            "362"
+          ],
+          "why": "The candidate uses 88 + 20 + 101 + 65 + 88 = 362 CPU-minutes over five attempts.",
+          "deliverable": "Create separate cost fields for final executions and discarded attempts and reconcile them to the ledger."
+        },
+        {
+          "ask": "What is the candidate saving as a percentage of baseline? Enter one decimal place.",
+          "answer": [
+            "9.5"
+          ],
+          "why": "The baseline totals 400 CPU-minutes. The saving is (400 − 362)/400 × 100 = 9.5 percent.",
+          "deliverable": "Quantify the apparent saving if retry costs were hidden and explain the resulting bias."
+        },
+        {
+          "ask": "Which case alone exceeds the timing degradation limit? Enter its letter.",
+          "answer": [
+            "C"
+          ],
+          "why": "The four degradations are 1, 2, 4 and 0 ps. Only C exceeds the allowed 3 ps.",
+          "deliverable": "Specify the smallest WNS improvement that would bring C to the acceptance boundary."
+        },
+        {
+          "ask": "Which cases need targeted follow-up under the independent-rerun policy? Enter letters in alphabetical order separated by a comma.",
+          "answer": [
+            "C,D"
+          ],
+          "why": "C fails timing and D lacks evidence. The aggregate performance gate passes and the other cases already have complete records.",
+          "deliverable": "Draft a disposition table separating a timing investigation from an artifact-recovery task."
+        },
+        {
+          "ask": "How many extra CPU-minutes may be charged before the saving falls below the gate? Enter the largest allowed integer increase.",
+          "answer": [
+            "6"
+          ],
+          "why": "An 8 percent saving permits at most 400 × 0.92 = 368 CPU-minutes. Subtracting 362 leaves 6.",
+          "deliverable": "Write a release decision explaining how a rerun costing more than the remaining headroom would change the outcome."
+        }
+      ]
+    }
+  ]
+}

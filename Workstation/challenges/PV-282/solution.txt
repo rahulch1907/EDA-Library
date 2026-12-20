@@ -1,0 +1,3 @@
+159
+
+6 × (5 × 5 + 1) + 3 = 159. A matching total alone cannot prove connectivity.

@@ -1,0 +1,13 @@
+{
+  "key": "PDK__Python__GdsPurpose__v001",
+  "area": "PDK",
+  "tool": "Python",
+  "name": "GdsPurpose",
+  "version": "v001",
+  "path": "05_PDK/Python/GdsPurpose/PDK__Python__GdsPurpose__v001.zip",
+  "bytes": 2827,
+  "sha256": "f19a8b5289c9e629ef4c5be09421ac86017d6ff48130aa00ac6dbede64f026d5",
+  "added": "2026-12-16",
+  "description": "Audit [layer, texttype, label] rows against authorized label pairs. Do not mix drawing datatypes with texttypes.",
+  "source": "EDA Library v5"
+}

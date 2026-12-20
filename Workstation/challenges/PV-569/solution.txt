@@ -1,0 +1,11 @@
+U370, U371, U374, U375, U376, U377
+
+U370,Pass,Fail,Pass,Disagree
+U371,Fail,Pass,Fail,Disagree
+U372,Fail,Fail,Fail,Agree
+U373,Fail,Fail,Fail,Agree
+U374,Fail,Fail,Pass,Disagree
+U375,Pass,Fail,Pass,Disagree
+U376,Fail,Fail,Pass,Disagree
+U377,Pass,Fail,Fail,Disagree
+

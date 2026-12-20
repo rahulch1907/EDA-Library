@@ -1,0 +1,3 @@
+67
+
+3 × (5 × 4 + 1) + 4 = 67. A matching total alone cannot prove connectivity.

@@ -1,0 +1,4 @@
+source("input.gds")
+report("Rill core gate check", "gate.lyrdb")
+gate = input(2, 0) & input(5, 0)
+gate.width(0.180).output("GATE_L", "Channel dimension below 180 nm")

@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__ShuntPaths__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "ShuntPaths",
+  "version": "v001",
+  "path": "01_LVS/Python/ShuntPaths/LVS__Python__ShuntPaths__v001.zip",
+  "bytes": 2786,
+  "sha256": "1eaf527e9ee7808ce3e53666f9eb10dd767ab94f267dbb8e3141e462c4d960c6",
+  "added": "2026-12-17",
+  "description": "Return capacitor names connected to any listed internal junction. Rows give capacitor ID and two nodes.",
+  "source": "EDA Library v11"
+}

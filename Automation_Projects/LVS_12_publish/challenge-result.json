@@ -1,0 +1,22 @@
+{
+  "project": "publish",
+  "summary": "Hold · 3 declared jobs",
+  "flags": 1,
+  "evidence": [
+    [
+      "OK",
+      "INV",
+      "PASS · r4"
+    ],
+    [
+      "OK",
+      "BUF",
+      "PASS · r4"
+    ],
+    [
+      "Hold",
+      "MUX",
+      "SKIP · stale revision · 1 open issues"
+    ]
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__TapWindow__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "TapWindow",
+  "version": "v001",
+  "path": "01_LVS/Python/TapWindow/LVS__Python__TapWindow__v001.zip",
+  "bytes": 2694,
+  "sha256": "939ac26c8032ad4cf20865b3d900d4b01ef286bdc289ef42716216b0a7bda319",
+  "added": "2026-12-17",
+  "description": "Select contacts qualified by active, implant and well with no poly overlap.",
+  "source": "EDA Library v8"
+}

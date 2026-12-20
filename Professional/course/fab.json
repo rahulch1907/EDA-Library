@@ -1,0 +1,538 @@
+{
+  "modules": [
+    {
+      "title": "Map the masks before extraction",
+      "lesson": "The Rill 180 process uses integer nanometres. The GDS stream must describe a single flat cell, closed rectangular boundaries, a database unit of 1 nm and datatype 0. Treat the layer number and datatype as a pair. Coordinates below are raw grid counts. Work out the expected physical dimensions before you import anything. A viewer can make a wrong scale look reasonable by fitting the cell into the window.",
+      "evidence": "NW 1/0   OD 2/0   NP 3/0   PP 4/0   PO 5/0\nHV 6/0   CA 8/0   M1 10/0  V1 11/0   M2 12/0\nA  2/0     (0,0) to (4420,1200)\nB  5/0     (740,-200) to (920,2060)\nC  10/7    (210,-660) to (530,760)\nD  8/0     (290,520) to (450,680)",
+      "refs": [
+        0,
+        1,
+        2
+      ],
+      "tasks": [
+        {
+          "ask": "Which record uses an unsupported datatype? Give the letter.",
+          "answer": [
+            "C"
+          ],
+          "why": "10/7 has no drawing purpose in this process.",
+          "deliverable": "Export a copy with C on 10/0. Compare the layer counts before and after."
+        },
+        {
+          "ask": "How wide is A along x in µm?",
+          "answer": [
+            "4.42"
+          ],
+          "why": "4420 counts at 1 nm each give 4.42 µm.",
+          "deliverable": "Record the ruler measurement from your GDS viewer."
+        },
+        {
+          "ask": "What is the intersection area of A and B in µm²?",
+          "answer": [
+            "0.216"
+          ],
+          "why": "The active window clips the strip to 180 × 1200 nm.",
+          "deliverable": "Plot the two clipped y coordinates and save a screenshot."
+        },
+        {
+          "ask": "Which mask does D represent? Use the layer mnemonic.",
+          "answer": [
+            "CA"
+          ],
+          "why": "8/0 is the contact from source or drain to M1.",
+          "deliverable": "Move one CA by 100 nm and observe which margin disappears first."
+        },
+        {
+          "ask": "If the DBU is incorrectly read as 5 nm, what gate length in nm would B imply?",
+          "answer": [
+            "900"
+          ],
+          "why": "180 grid units times 5 gives 900 nm.",
+          "deliverable": "Add a preflight scale assertion to your import checklist."
+        }
+      ]
+    },
+    {
+      "title": "Derive channels and diffusion islands",
+      "lesson": "Gate strips span the full OD height. Each OD intersection is a channel. Subtracting all such strips partitions the active row into diffusion islands. The gate bus sits outside active, so it connects poly fingers without making a transistor. The electrical width of each finger is the active height. Only combine widths if the model, gate, body and unordered diffusion endpoints agree and the device is symmetric.",
+      "evidence": "OD  x=0..4420  y=0..1200\nPO x ranges 740..920  1660..1840  2580..2760  3500..3680\nEach strip spans y=-200..2060\nBus y=1820..2060\nIsland order S D S D S",
+      "refs": [
+        0,
+        1,
+        2
+      ],
+      "tasks": [
+        {
+          "ask": "How many intersecting gate strips exist?",
+          "answer": [
+            "4"
+          ],
+          "why": "Only four poly shapes cross OD.",
+          "deliverable": "Compare strip count with extracted MOS lines."
+        },
+        {
+          "ask": "How many separate OD islands remain before metal connectivity?",
+          "answer": [
+            "5"
+          ],
+          "why": "Four complete cuts split the row into five pieces.",
+          "deliverable": "Label their left and right bounds."
+        },
+        {
+          "ask": "Give the second island width along x in nm.",
+          "answer": [
+            "740"
+          ],
+          "why": "The interval runs from 920 to 1660.",
+          "deliverable": "Place a centred contact and calculate its side margins."
+        },
+        {
+          "ask": "For equal symmetric devices what merged W in µm is possible?",
+          "answer": [
+            "4.8"
+          ],
+          "why": "Four 1.2 µm channels conduct in parallel.",
+          "deliverable": "Show which two cards need source and drain exchange."
+        },
+        {
+          "ask": "If the first strip stops at y=1500 while the bus stays fixed, how many gates are isolated?",
+          "answer": [
+            "1"
+          ],
+          "why": "The first strip ends 320 nm below the bus.",
+          "deliverable": "Inject Split gate and save the netlist diff."
+        }
+      ]
+    },
+    {
+      "title": "Distinguish low and high voltage devices",
+      "lesson": "In Rill a full NP implant over OD outside NW identifies an N device. A full PP implant and enclosing NW identify a P device. Every channel touched in area by an HV marker is treated as high voltage, then the marker must enclose the channel by 120 nm. Disagreement between recognition and the layout rule is useful evidence. Do not change the schematic to disguise an incomplete marker.",
+      "evidence": "row       implant   NW    HV margin nm    gate L nm\nU1        NP        no    absent           180\nU2        PP        yes   140              320\nU3        PP        no    absent           200\nU4        NP        no     80              300\nLmin MOS 180 nm · HV 320 nm",
+      "refs": [
+        0,
+        1,
+        2
+      ],
+      "tasks": [
+        {
+          "ask": "What model should U1 extract? Use NMOS, PMOS, NHV, PHV or UNKNOWN.",
+          "answer": [
+            "NMOS"
+          ],
+          "why": "NP without NW or HV selects the standard N model.",
+          "deliverable": "Generate the same model with two fingers and inspect B."
+        },
+        {
+          "ask": "What model is U2?",
+          "answer": [
+            "PHV"
+          ],
+          "why": "PP with NW gives P polarity and HV selects PHV.",
+          "deliverable": "List the three required masks besides OD and PO."
+        },
+        {
+          "ask": "Which instance has invalid body recognition?",
+          "answer": [
+            "U3"
+          ],
+          "why": "The P implant lacks its enclosing well.",
+          "deliverable": "Run Missing well on PMOS and record both marker classes."
+        },
+        {
+          "ask": "How much extra HV margin does U4 require per deficient edge in nm?",
+          "answer": [
+            "40"
+          ],
+          "why": "120 minus 80 is 40 nm.",
+          "deliverable": "Sketch why touching one gate cannot qualify another."
+        },
+        {
+          "ask": "How much longer must the U4 gate be in nm, retaining the marker?",
+          "answer": [
+            "20"
+          ],
+          "why": "The selected HV family requires at least 320 nm.",
+          "deliverable": "Check whether adjusting only L removes every marker."
+        }
+      ]
+    },
+    {
+      "title": "Size a parameterized test cell",
+      "lesson": "Generate a symmetric bank with one contact per diffusion island. The first gate starts one gap from the left boundary. Every subsequent gate repeats at the gate pitch. An independent width parameter sets the active height. Centre contacts at integer coordinates using floor division. Check that changing the number of fingers modifies OD and the rails together. Keeping an old gate bus after regeneration can create a silent open.",
+      "evidence": "fingers=6    W=1500 nm   L=200 nm    gap=760 nm\npitch=gap+L    OD span=fingers × pitch + gap\ncontact centres x=floor(gap/2)+i × pitch   i=0..fingers\nM1 rail x=-220..(OD span+220)",
+      "refs": [
+        0,
+        1,
+        2
+      ],
+      "tasks": [
+        {
+          "ask": "What is the pitch in nm?",
+          "answer": [
+            "960"
+          ],
+          "why": "760 plus 200 gives 960 nm.",
+          "deliverable": "Compare adjacent gate origins in an exported stream."
+        },
+        {
+          "ask": "What is the OD span along x in nm?",
+          "answer": [
+            "6520"
+          ],
+          "why": "Six pitches plus one end gap give 6520 nm.",
+          "deliverable": "Write an assertion for the rightmost OD edge."
+        },
+        {
+          "ask": "Where is the final contact centre along x in nm?",
+          "answer": [
+            "6140"
+          ],
+          "why": "The last index is 6, so x = 380 + 5760.",
+          "deliverable": "Verify that both end contacts have equal side clearance."
+        },
+        {
+          "ask": "What is the total gate area in µm²?",
+          "answer": [
+            "1.8"
+          ],
+          "why": "Six channels each measure 1.5 × 0.2 µm.",
+          "deliverable": "Compare a three-finger bank with double W."
+        },
+        {
+          "ask": "How long is each rail in nm?",
+          "answer": [
+            "6960"
+          ],
+          "why": "There is 220 nm beyond OD on both sides.",
+          "deliverable": "Measure both rail caps in KLayout."
+        }
+      ]
+    },
+    {
+      "title": "Check both sides of a cut",
+      "lesson": "A placed contact must be a 160 nm square. In revision A, a single source or drain island needs to surround it by 80 nm and a single M1 shape by 60 nm. V1 is a 200 nm square with 80 nm enclosure on both routing levels. Evaluate the smallest signed distance to the four landing edges. A connected cut can still violate a manufacturing rule.",
+      "evidence": "CA x=290..450 y=520..680   island x=0..740 y=0..1200\nM1 x=240..540 y=-660..770\nV1 x=-100..100 y=1700..1900\nM2 x=-220..220 y=1600..2400",
+      "refs": [
+        0,
+        1,
+        2
+      ],
+      "tasks": [
+        {
+          "ask": "Give the narrowest CA enclosure by M1 in nm.",
+          "answer": [
+            "50"
+          ],
+          "why": "The left clearance is 290 minus 240.",
+          "deliverable": "Tabulate all four signed margins."
+        },
+        {
+          "ask": "How far left must M1 expand to just meet revision A, in nm?",
+          "answer": [
+            "10"
+          ],
+          "why": "Increase the margin from 50 to 60 nm.",
+          "deliverable": "Generate the boundary pair at 59 and 60 nm."
+        },
+        {
+          "ask": "What is the smallest diffusion margin in nm?",
+          "answer": [
+            "290"
+          ],
+          "why": "Left and right are 290 nm and top and bottom are 520 nm.",
+          "deliverable": "Reduce the island width while keeping the contact centred."
+        },
+        {
+          "ask": "Which M2 side is nearest to V1? Use top, bottom, left or right.",
+          "answer": [
+            "bottom"
+          ],
+          "why": "The lower gap is 100 nm, both lateral gaps are 120 nm.",
+          "deliverable": "Label the critical edge on a via section."
+        },
+        {
+          "ask": "How much more bottom margin than required does M2 have in nm?",
+          "answer": [
+            "20"
+          ],
+          "why": "100 nm available minus 80 nm required leaves 20 nm.",
+          "deliverable": "Move the lower M2 edge until a V1 marker first appears."
+        }
+      ]
+    },
+    {
+      "title": "Trace cuts into a terminal graph",
+      "lesson": "Start one set per shape. Union touching rectangles on each routing layer and poly. Join cuts to overlapping shapes on each adjacent layer, then label the sets from the pin probes. Rill uses an implicit body B. Diffusion on opposite sides of a gate is never joined directly through the channel. An unnamed set becomes an internal node. This exercise fixes the order in which the probes are visited.",
+      "evidence": "Probes in order S on lower M1, G on PO bus, D on M2\nI0 — CA0 — lower rail\nI1 — CA1 — upper rail — V1 — M2\nI2 — CA2 — lower rail\nGate strips P0, P1 both meet bus",
+      "refs": [
+        0,
+        1,
+        2
+      ],
+      "tasks": [
+        {
+          "ask": "How many distinct externally named sets exist before faults, excluding bulk?",
+          "answer": [
+            "3"
+          ],
+          "why": "The three probes label three components.",
+          "deliverable": "Show the union operations on a two-finger cell."
+        },
+        {
+          "ask": "Remove CA0 only. Which island loses its pin path?",
+          "answer": [
+            "I0"
+          ],
+          "why": "I0 has no second contact.",
+          "deliverable": "Save the extracted card of the open finger."
+        },
+        {
+          "ask": "Remove only V1. How many MOS cards lose access to D?",
+          "answer": [
+            "2"
+          ],
+          "why": "Both cards share I1, whose only route to the M2 probe crosses the via.",
+          "deliverable": "Describe why the pin metal itself still exists."
+        },
+        {
+          "ask": "Connect the lower and upper rails directly. Which later probe collides with S?",
+          "answer": [
+            "D"
+          ],
+          "why": "The rail bridge carries S to the component at the D probe.",
+          "deliverable": "Compare the short report with the open report."
+        },
+        {
+          "ask": "Which terminal is assumed rather than physically probed? Use its pin name.",
+          "answer": [
+            "B"
+          ],
+          "why": "The teaching process does not model a tap network.",
+          "deliverable": "Specify two extra layers or structures needed for explicit body extraction."
+        }
+      ]
+    },
+    {
+      "title": "Review a process change order",
+      "lesson": "Revision B tightens M1 enclosure around contacts and spacing between different M1 components. Equality passes all minimum rules. Use a stable object ID to distinguish a new failure from an old one. Even with an identical source netlist, an enclosure fix can consume lateral spacing, so an engineering change must be retested across both rules. Treat each line below as a single independent probe until the final edit.",
+      "evidence": "             Rev A     Rev B\nCA_M1         60        90 nm\nM1_S         220       250 nm\nCA margins   A1=59  A2=80  A3=90\nM1 gaps      S1=220 S2=240 S3=260",
+      "refs": [
+        0,
+        1,
+        2
+      ],
+      "tasks": [
+        {
+          "ask": "How many probes fail revision A?",
+          "answer": [
+            "1"
+          ],
+          "why": "Only A1 is below the old threshold.",
+          "deliverable": "Run a default A cell and save the clean reference."
+        },
+        {
+          "ask": "How many probes fail revision B?",
+          "answer": [
+            "4"
+          ],
+          "why": "A1, A2, S1 and S2 are below the new limits.",
+          "deliverable": "List old and new marker IDs separately."
+        },
+        {
+          "ask": "How many newly failing probes are there?",
+          "answer": [
+            "3"
+          ],
+          "why": "A1 already failed A, leaving A2, S1 and S2.",
+          "deliverable": "Explain why four new waivers would be incorrect."
+        },
+        {
+          "ask": "If A2 grows by 10 nm into S3, what is the resulting gap in nm?",
+          "answer": [
+            "250"
+          ],
+          "why": "The gap decreases by the same amount as the edge grows.",
+          "deliverable": "Generate a test at the new inclusive boundary."
+        },
+        {
+          "ask": "If both edges bounding S3 grow into it by 10 nm each, how many nm short is it under B?",
+          "answer": [
+            "10"
+          ],
+          "why": "The gap drops to 240 nm against 250 nm required.",
+          "deliverable": "Propose a simultaneous spacing and enclosure repair."
+        }
+      ]
+    },
+    {
+      "title": "Characterize a metal coupon",
+      "lesson": "The process characterization coupon is a uniform M1 strip with identical via cuts at one end. Approximate resistance in squares, then add the parallel cut resistance. The area and two long edges contribute capacitance. Ignore end fringing, lateral coupling and temperature in this coupon. Use a single lumped RC moment for a quick dimensional check. A calibrated distributed extraction must handle additional effects.",
+      "evidence": "M1 length=12 µm   width=0.4 µm    Rsh=0.08 Ω/square\nV1 R=1.2 Ω/cut    3 cuts in parallel\nCa=0.2 fF/µm²     Ce=0.05 fF/µm per long edge\nLoad=8 fF    1 Ω × 1 fF = 1 fs",
+      "refs": [
+        0,
+        1,
+        2
+      ],
+      "tasks": [
+        {
+          "ask": "How many squares of M1?",
+          "answer": [
+            "30"
+          ],
+          "why": "Divide length by width.",
+          "deliverable": "Double width and record the resistance change."
+        },
+        {
+          "ask": "What is the parallel via resistance in ohms?",
+          "answer": [
+            "0.4"
+          ],
+          "why": "Three equal cuts share the current.",
+          "deliverable": "Compare the result with one missing via."
+        },
+        {
+          "ask": "What is the total path resistance in ohms?",
+          "answer": [
+            "2.8"
+          ],
+          "why": "30 × 0.08 + 0.4 = 2.8 Ω.",
+          "deliverable": "Write separate wire and via resistors as SPICE cards."
+        },
+        {
+          "ask": "What is the wire capacitance in fF excluding load?",
+          "answer": [
+            "2.16"
+          ],
+          "why": "12 × 0.4 × 0.2 + 24 × 0.05 gives 2.16 fF.",
+          "deliverable": "Split area and edge terms into a two-row sensitivity table."
+        },
+        {
+          "ask": "What is the lumped RC moment including load in fs?",
+          "answer": [
+            "28.448"
+          ],
+          "why": "2.8 × 10.16 gives 28.448 fs.",
+          "deliverable": "Draw a two-section model and identify which charge travels through both resistors."
+        }
+      ]
+    },
+    {
+      "title": "Detect rule implementation errors",
+      "lesson": "Test each check on both sides of the boundary and exactly at the limit. Record the rule ID as well as the pass bit. A different marker can make an incorrect rule look correct if a test compares only the aggregate result. Distinguish a changed comparison operator from a shifted threshold. On an integer grid distinct implementations can have exactly the same behavior.",
+      "evidence": "Spec FAIL if L < 180 nm\nCandidate P FAIL if L <= 180 nm\nCandidate Q FAIL if L < 181 nm\nCandidate R FAIL if L < 179 nm\nProbes 178 179 180 181 nm",
+      "refs": [
+        0,
+        1,
+        2
+      ],
+      "tasks": [
+        {
+          "ask": "How many probe values fail the specification?",
+          "answer": [
+            "2"
+          ],
+          "why": "178 and 179 are below 180.",
+          "deliverable": "Generate one GDS per failing length."
+        },
+        {
+          "ask": "Which probe catches P? Give nm.",
+          "answer": [
+            "180"
+          ],
+          "why": "The equality is the only changed decision.",
+          "deliverable": "Collect the rule ID for this probe."
+        },
+        {
+          "ask": "How many integer nm values distinguish P from Q?",
+          "answer": [
+            "0"
+          ],
+          "why": "On this grid, less than 181 is equivalent to at most 180.",
+          "deliverable": "Explain what would change on a half-nanometre grid."
+        },
+        {
+          "ask": "Which probe exposes an escape in R? Give nm.",
+          "answer": [
+            "179"
+          ],
+          "why": "179 is illegal in the spec but accepted by R.",
+          "deliverable": "Create a regression that fails if this marker is absent."
+        },
+        {
+          "ask": "What is the fewest probes from this set that detect all three incorrect candidates?",
+          "answer": [
+            "2"
+          ],
+          "why": "179 catches R and 180 catches both P and Q.",
+          "deliverable": "Keep a clean positive-margin control as well as the minimal pair."
+        }
+      ]
+    },
+    {
+      "title": "Decide whether to release the deck",
+      "lesson": "A release is qualified only when every expected cell has one current result, all intended dirty controls trip their target rule, all good controls are clean and no unapproved change remains. Discard stale evidence before comparing. Review electrical and geometric outcomes separately. A tool crash is incomplete evidence even when an empty results file exists. Record the smallest rerun set and retain prior attempts.",
+      "evidence": "Required revision B   expected G=clean X=GATE_L O=LVS_OPEN W=BODY\nG B OK clean\nX B OK clean\nO A OK LVS_OPEN\nW B TIMEOUT empty",
+      "refs": [
+        0,
+        1,
+        2
+      ],
+      "tasks": [
+        {
+          "ask": "Which test is a confirmed false negative? Use its ID.",
+          "answer": [
+            "X"
+          ],
+          "why": "X completed but missed the intended GATE_L marker.",
+          "deliverable": "Compare the check selection against the run log."
+        },
+        {
+          "ask": "Which ID has only stale evidence?",
+          "answer": [
+            "O"
+          ],
+          "why": "A revision A run cannot close a B requirement.",
+          "deliverable": "Include a revision digest in its rerun manifest."
+        },
+        {
+          "ask": "How many valid current completed results exist before judging correctness?",
+          "answer": [
+            "2"
+          ],
+          "why": "Only G and X finished at revision B.",
+          "deliverable": "Draw a table separating completed from correct."
+        },
+        {
+          "ask": "How many IDs need new evidence to close, assuming G stays valid?",
+          "answer": [
+            "3"
+          ],
+          "why": "X needs a corrected result, O needs a B run, and W needs a completed run.",
+          "deliverable": "Write a failed-only rerun plan."
+        },
+        {
+          "ask": "What should the reviewer record now? Answer HOLD or RELEASE.",
+          "answer": [
+            "HOLD"
+          ],
+          "why": "There is one confirmed escape and two unverified obligations.",
+          "deliverable": "Write a three-sentence disposition naming the evidence needed for release."
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "KLayout · connectivity",
+      "url": "https://www.klayout.de/doc/manual/lvs_connect.html"
+    },
+    {
+      "title": "KLayout · device extractors",
+      "url": "https://www.klayout.de/doc/manual/lvs_device_extractors.html"
+    },
+    {
+      "title": "KLayout · layer checks",
+      "url": "https://www.klayout.de/doc/manual/drc_layer.html"
+    }
+  ]
+}

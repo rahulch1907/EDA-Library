@@ -1,0 +1,13 @@
+{
+  "key": "ML__Python__SplitLeakage__v001",
+  "area": "ML",
+  "tool": "Python",
+  "name": "SplitLeakage",
+  "version": "v001",
+  "path": "12_AI_ML/Python/SplitLeakage/ML__Python__SplitLeakage__v001.zip",
+  "bytes": 2286,
+  "sha256": "70bee538da9a942ad37467e2729d0a620bef7b301b404645cbe03b1c0067f560",
+  "added": "2026-12-16",
+  "description": "Detect design families or identical RTL hashes shared across training and evaluation partitions.",
+  "source": "EDA Library v2"
+}

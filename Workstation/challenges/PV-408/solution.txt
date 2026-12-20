@@ -1,0 +1,9 @@
+SPACE_0008, SPACE_0013, SPACE_0014, SPACE_0011, SPACE_0003, SPACE_0004, SPACE_0007
+
+SPACE_0008 · 265 nm should pass
+SPACE_0013 · 293 nm should pass
+SPACE_0014 · 212 nm should flag
+SPACE_0011 · 179 nm should flag
+SPACE_0003 · 235 nm should pass
+SPACE_0004 · 212 nm should flag
+SPACE_0007 · 213 nm should pass

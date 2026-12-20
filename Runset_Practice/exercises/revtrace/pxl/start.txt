@@ -1,0 +1,5 @@
+M1 = assign({{10, 0}});
+M2 = assign({{12, 0}});
+VIA1 = assign({{11, 0}});
+SEED = assign({{13, 0}});
+// @trace M1 VIA1 M2 SEED

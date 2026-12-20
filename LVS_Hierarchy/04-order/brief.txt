@@ -1,0 +1,11 @@
+Restore a pin declaration
+
+The BUF header changed while its callers kept the old pin order. Restore the interface once for both lanes.
+
+Start at XU/XL.
+
+Hint
+Compare the first two formal pin names at XL, then inspect the BUF declaration.
+
+Explanation
+The first actual net now binds to I again. Matching the number of pins alone would have missed this swap.

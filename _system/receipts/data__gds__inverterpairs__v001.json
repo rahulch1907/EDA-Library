@@ -1,0 +1,13 @@
+{
+  "key": "DATA__GDS__InverterPairs__v001",
+  "area": "DATA",
+  "tool": "GDS",
+  "name": "InverterPairs",
+  "version": "v001",
+  "path": "13_Test_Data/GDS/InverterPairs/DATA__GDS__InverterPairs__v001.zip",
+  "bytes": 5463,
+  "sha256": "9082568dab12495eb92fb709fa467491f2ecdec7a6fb5e4e5350f59202d17828",
+  "added": "2026-12-16",
+  "description": "Inverter layout, SPICE references, layer map and four fault examples.",
+  "source": "Layer Lab v16"
+}

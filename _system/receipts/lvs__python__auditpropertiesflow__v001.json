@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__AuditPropertiesFlow__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "AuditPropertiesFlow",
+  "version": "v001",
+  "path": "01_LVS/Python/AuditPropertiesFlow/LVS__Python__AuditPropertiesFlow__v001.zip",
+  "bytes": 3945,
+  "sha256": "cdef205f4fe65efcae70428998b0816df452aa9c7e895f307093e9ddfba6bcc5",
+  "added": "2026-12-18",
+  "description": "Rows contain positive reference and measured widths in nm. Count widths outside an inclusive 1% band using integer products.",
+  "source": "EDA Library v13"
+}

@@ -1,0 +1,6 @@
+{
+  "raw": 120,
+  "double_hits": 12,
+  "triple_hits": 3,
+  "expected": 105
+}

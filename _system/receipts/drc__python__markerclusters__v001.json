@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__MarkerClusters__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "MarkerClusters",
+  "version": "v001",
+  "path": "02_DRC/Python/MarkerClusters/DRC__Python__MarkerClusters__v001.zip",
+  "bytes": 2904,
+  "sha256": "4db1bd8160c7c133aa28fc4baefd5f6878a6fb4b6c092b555a768d2601b78794",
+  "added": "2026-12-16",
+  "description": "Count connected groups using Manhattan distance at most radius in nm. Includes chained neighbours.",
+  "source": "EDA Library v3"
+}

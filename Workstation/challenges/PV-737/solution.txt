@@ -1,0 +1,3 @@
+2
+
+Capacity = min(2, 7, 3) = 2. 27 waves × 185 s = 4995 s.

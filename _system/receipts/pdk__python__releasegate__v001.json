@@ -1,0 +1,13 @@
+{
+  "key": "PDK__Python__ReleaseGate__v001",
+  "area": "PDK",
+  "tool": "Python",
+  "name": "ReleaseGate",
+  "version": "v001",
+  "path": "05_PDK/Python/ReleaseGate/PDK__Python__ReleaseGate__v001.zip",
+  "bytes": 2913,
+  "sha256": "291e0a46e0491f7eac54bed39f2ca97f7301d56b24f11535bba610a43b31b034",
+  "added": "2026-12-16",
+  "description": "Require exactly one recorded pass per mandatory check. Treat missing, duplicate and skipped results as unresolved.",
+  "source": "EDA Library v5"
+}

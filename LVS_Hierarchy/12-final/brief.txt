@@ -1,0 +1,11 @@
+Close a three-level regression
+
+Find three independent changes across TOP, PAIR and INV. Check both lanes at full depth.
+
+Start at XU.
+
+Hint
+Work downwards. Check the two input slots of XU, then the right output assignment, then the NMOS width.
+
+Explanation
+You repaired an input permutation, a duplicated output and a shared device property. Each change had a different reach. Confirm both the hierarchy and the circuit comparison.

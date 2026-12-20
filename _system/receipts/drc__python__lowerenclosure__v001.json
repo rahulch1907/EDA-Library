@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__LowerEnclosure__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "LowerEnclosure",
+  "version": "v001",
+  "path": "02_DRC/Python/LowerEnclosure/DRC__Python__LowerEnclosure__v001.zip",
+  "bytes": 4138,
+  "sha256": "71ae36b63890f72850903cb7679495d47419461b3060b4ed56f3216d03911375",
+  "added": "2026-12-18",
+  "description": "Given four measured enclosure distances, calculate the largest shortfall from a common minimum.",
+  "source": "EDA Library v12"
+}

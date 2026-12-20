@@ -1,0 +1,11 @@
+RELEASE
+
+B270 → clear
+B271 → clear
+B272 → clear
+B273 → clear
+B274 → clear
+B275 → clear
+B276 → clear
+B277 → clear
+Full case PV19 uses 550 cells. Check the failing controls after repair.

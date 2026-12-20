@@ -1,0 +1,10 @@
+{
+  "kind": "NMOS",
+  "fingers": 4,
+  "width": 1200,
+  "length": 180,
+  "land": 90,
+  "gap": 740,
+  "rev": "B",
+  "fault": "None"
+}

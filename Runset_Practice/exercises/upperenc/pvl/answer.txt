@@ -1,0 +1,7 @@
+layer_map 11 -datatype 0 100;
+layer_def VIA1 100;
+layer_map 10 -datatype 0 102;
+layer_def M1 102;
+layer_map 12 -datatype 0 104;
+layer_def M2 104;
+// @enclose VIA1 M2 < 40

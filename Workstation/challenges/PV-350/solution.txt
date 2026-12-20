@@ -1,0 +1,3 @@
+68
+
+6 × (5 × 2 + 1) + 2 = 68. A matching total alone cannot prove connectivity.

@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__NetlistFingerprint__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "NetlistFingerprint",
+  "version": "v001",
+  "path": "01_LVS/Python/NetlistFingerprint/LVS__Python__NetlistFingerprint__v001.zip",
+  "bytes": 4059,
+  "sha256": "3141e83bd6b91fc56fb6bf0a55e6a18737f333f3599304a101c5c54e57473350",
+  "added": "2026-12-18",
+  "description": "Subtract reviewed deltas from distinct added, removed and modified cell signatures.",
+  "source": "EDA Library v12"
+}

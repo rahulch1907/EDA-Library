@@ -1,0 +1,22 @@
+{
+  "project": "inventory",
+  "summary": "BUF · 3 expanded scopes · 4 leaf cards",
+  "flags": 2,
+  "evidence": [
+    [
+      "OK",
+      "PM",
+      "2 cards, expected 2 · X1/MP, X2/MP"
+    ],
+    [
+      "Count",
+      "NM",
+      "0 cards, expected 2 · absent"
+    ],
+    [
+      "Count",
+      "NMX",
+      "2 cards, expected 0 · X1/MN, X2/MN"
+    ]
+  ]
+}

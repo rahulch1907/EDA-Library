@@ -1,0 +1,13 @@
+{
+  "key": "PDK__Python__GridUnits__v001",
+  "area": "PDK",
+  "tool": "Python",
+  "name": "GridUnits",
+  "version": "v001",
+  "path": "05_PDK/Python/GridUnits/PDK__Python__GridUnits__v001.zip",
+  "bytes": 2800,
+  "sha256": "2d5f373c8e7af142b4d1944e865b41e872ce15a077a09f20a1610213dcaac05a",
+  "added": "2026-12-16",
+  "description": "Count nm grid steps that cannot be represented exactly at the given database units per micrometre.",
+  "source": "EDA Library v5"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "STA__Python__ConstraintAudit__v001",
+  "area": "STA",
+  "tool": "Python",
+  "name": "ConstraintAudit",
+  "version": "v001",
+  "path": "09_STA_PPA/Python/ConstraintAudit/STA__Python__ConstraintAudit__v001.zip",
+  "bytes": 2764,
+  "sha256": "2dc59addcc54735003547835056b6f08d6c34022fbc4b7d4f94eaf6ed1881e24",
+  "added": "2026-12-16",
+  "description": "Check explicit min and max coverage for timing-relevant ports. Exclude clocks upstream.",
+  "source": "EDA Library v3"
+}

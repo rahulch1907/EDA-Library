@@ -1,0 +1,14 @@
+cell,state,ms
+U790,FAIL,3
+U791,PASS,0
+U792,FAIL,8
+U793,PASS,0
+U794,FAIL,5
+U795,FAIL,1
+U796,FAIL,0
+U797,PASS,11
+U798,FAIL,5
+U790,FAIL,3
+
+Faulty Python expression
+len(rows[1:])

@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__ViaEnclosure__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "ViaEnclosure",
+  "version": "v001",
+  "path": "02_DRC/Python/ViaEnclosure/DRC__Python__ViaEnclosure__v001.zip",
+  "bytes": 2182,
+  "sha256": "6e4d4738c8402981793ea4f632de604fa76feba850b1aef0e87e165b32fb1f95",
+  "added": "2026-12-16",
+  "description": "Measure the four signed metal margins around each via and report the limiting side.",
+  "source": "EDA Library v2"
+}

@@ -1,0 +1,7 @@
+Qualify the three-input NAND
+
+Resolve a short, a disconnected supply path and a dimensional error. Verify every terminal.
+
+Begin with C and Y. Next check the NMOS source on the left. Finally inspect the first gate stripe.
+
+A metal bridge joined C to Y. MN1 lost its source via. One oversized POLY stripe changed L on two devices.

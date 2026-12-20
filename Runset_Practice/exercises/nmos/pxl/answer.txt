@@ -1,0 +1,7 @@
+ACTIVE = assign({{1, 0}});
+POLY = assign({{2, 0}});
+NIMP = assign({{4, 0}});
+NWELL = assign({{3, 0}});
+G = and(ACTIVE, POLY);
+N = and(G, NIMP);
+OUT = not(N, NWELL);

@@ -1,0 +1,5 @@
+Confirm that new device names, an internal net rename and reordered lines preserve connectivity.
+
+Expand the hierarchy and trace mid to n8. The only external anchors are the top pins and any used global nets.
+
+Options {}

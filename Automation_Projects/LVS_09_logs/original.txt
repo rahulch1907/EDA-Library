@@ -1,0 +1,5 @@
+Calibre training summary
+Opens = 3
+FATAL comparison aborted
+Shorts = 0
+RESULT PASS

@@ -1,0 +1,3 @@
+3
+
+Capacity = min(6, 3, 13) = 3. 12 waves × 22 s = 264 s.

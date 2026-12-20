@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__AuditAreaFlow__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "AuditAreaFlow",
+  "version": "v001",
+  "path": "02_DRC/Python/AuditAreaFlow/DRC__Python__AuditAreaFlow__v001.zip",
+  "bytes": 3959,
+  "sha256": "d31078fcd20cce24f2ad0680ec8e3d374df4becd16a8bfb902ac151dd7bf4a6b",
+  "added": "2026-12-18",
+  "description": "Rows contain outer width and height, internal hole width and height, then minimum nm\u00b2. Count deficits after removing the hole.",
+  "source": "EDA Library v14"
+}

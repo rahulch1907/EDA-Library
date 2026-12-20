@@ -1,0 +1,11 @@
+Preserve a tapped junction
+
+Try the same series check with a capacitor attached. Verify which node the capacitor should observe.
+
+W convention · total
+
+Hint
+Compare C1 on each side and count the connections at mid.
+
+Explanation
+Three terminals touch mid, including C1. Erasing the junction would move the capacitor. The corrected example reconnects C1 to P as specified.

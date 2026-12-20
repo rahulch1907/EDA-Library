@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__WidthPartition__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "WidthPartition",
+  "version": "v001",
+  "path": "01_LVS/Python/WidthPartition/LVS__Python__WidthPartition__v001.zip",
+  "bytes": 4163,
+  "sha256": "77ec442d7f5c43a69ca957cdd2d0527ff79ac452af15683fe129b1ad570308bf",
+  "added": "2026-12-18",
+  "description": "Calculate actual minus target width for wide center fingers and narrower edge fingers.",
+  "source": "EDA Library v12"
+}

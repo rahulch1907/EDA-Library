@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__EndInventory__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "EndInventory",
+  "version": "v001",
+  "path": "01_LVS/Python/EndInventory/LVS__Python__EndInventory__v001.zip",
+  "bytes": 4114,
+  "sha256": "aae48b99f2b249dfe02a221a7614d93a1f69b80f97741db6e89be2e99b726d7d",
+  "added": "2026-12-18",
+  "description": "Each MOS contributes two ends. A shared landing accounts for two, a single or isolated end for one. Count unexplained ends.",
+  "source": "EDA Library v12"
+}

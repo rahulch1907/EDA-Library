@@ -1,0 +1,5 @@
+CELL_037
+NAND2
+Match -> Review
+Property  MP1 → MP1 · L 9.6e-8 → 1.16e-7
+Property  MN1 → MN1 · L 9.6e-8 → 1.16e-7

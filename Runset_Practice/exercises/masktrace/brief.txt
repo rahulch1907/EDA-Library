@@ -1,0 +1,8 @@
+Retest a blocked via path
+
+Subtract BLOCK from VIA1. Start on M1 at SEED, walk through the surviving cut area and M2, then return reached M1.
+
+Hint
+Pass the derived cut layer to @trace. The seed still belongs on M1.
+
+Compare the linked and blocked cells. Removing the entire upper landing breaks the path. A remaining sliver can conduct in this overlap-only model without satisfying enclosure.

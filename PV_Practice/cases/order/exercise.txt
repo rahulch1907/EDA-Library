@@ -1,0 +1,5 @@
+The second inverter has the correct pin count. Compare its positional bindings.
+
+The first two X2 actuals must be mid and OUT in that order. Compare the two call trees.
+
+Options {}

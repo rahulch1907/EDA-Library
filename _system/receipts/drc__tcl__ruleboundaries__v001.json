@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Tcl__RuleBoundaries__v001",
+  "area": "DRC",
+  "tool": "Tcl",
+  "name": "RuleBoundaries",
+  "version": "v001",
+  "path": "02_DRC/Tcl/RuleBoundaries/DRC__Tcl__RuleBoundaries__v001.zip",
+  "bytes": 1679,
+  "sha256": "92902eccd93feb1ff39b3fd10872300e18d11b3ed98d42236342ef827ad4c81b",
+  "added": "2026-12-16",
+  "description": "Generate three grid-aligned test dimensions around an inclusive minimum rule.",
+  "source": "EDA Library v2"
+}

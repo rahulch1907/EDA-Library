@@ -1,0 +1,163 @@
+RAHUL'S EDA LIBRARY  /  V17.1000
+
+SIGNOFF ACADEMY
+Open index.html to start. V17 includes 1,000 new checkpoints, 9 experiments,
+20 workplace assignments and 3 practice workshops. The Signoff_Academy folder
+contains the offline materials, practice harness, worked example and README.
+Choose My progress to back up, restore or merge learning history.
+The V16 Engineering studio and older labs are available from the sidebar.
+
+ENGINEERING STUDIO
+Open index.html for 400 checkpoints, 10 independent projects, a virtual
+foundry and the RC comparison bench. Open Professional/README.md for
+the local controls and project grader. Read Professional/PROCESS.md for
+the educational device rules. Keep earlier versions in separate folders.
+Use My progress to back up before moving to another browser or path.
+
+APPEARANCE
+Settings is pinned above the profile. Use the palette icon on desktop or More
+on a phone. Dark is the initial theme. Use Liquid sidebar and Expressive
+motion for the spring effect. Minimal or reduced motion pauses the effects.
+Appearance preferences stay in each browser, separate from your study data.
+
+ADVANCED PV
+Open index.html for the 150 case studies, eight simulators and five projects.
+See Advanced_PV/README.md for Node.js commands and Python starter files.
+
+QUALIFICATION LAB
+Open Qualification lab for analog layouts, GDS hierarchy, device exceptions,
+SVRF, PVL, PXL, the Atlas deck, regressions, native profiles and projects.
+Read Qualification/README.md before using the local runner. The examples
+are synthetic. No commercial installs or proprietary decks are bundled.
+
+WORKSTATION
+Open Workstation for 800 challenges, geometry, scripts, the resource vault
+and your portfolio. See Workstation/README.txt for optional WSL utilities.
+
+PV DEPARTMENT
+Open PV department > Assignments to start the 500-cell release case.
+Read PV_Department/README.txt for all five workspaces and local utilities.
+
+ENGINEERING LAB
+Open Engineering lab > Assignments to start four days of practice.
+For the extracted files and KLayout instructions, read Engineering_Lab/START_HERE.txt.
+
+KEEP YOUR CURRENT FILES
+Extract this ZIP once to a new folder on your 2 TB HDD. Keep V15 and a
+separate backup. No need to move Ubuntu, Docker, tools or PDKs.
+
+DOUBLE-CLICK index.html FOR THE OFFLINE SITE
+All 261 built-in packages, 225 labs, guides and interview exercises are in
+this one file. You can copy just index.html to another computer. Try
+Run center > Results > Open sample report to explore a real example.
+
+SIGNOFF ACADEMY
+Open index.html to start. V17 includes 1,000 new checkpoints, 9 experiments,
+20 workplace assignments and 3 practice workshops. The Signoff_Academy folder
+contains the offline materials, practice harness, worked example and README.
+Choose My progress to back up, restore or merge learning history.
+The V16 Engineering studio and older labs are available from the sidebar.
+
+ENGINEERING STUDIO
+Open index.html for 400 checkpoints, 10 independent projects, a virtual
+foundry and the RC comparison bench. Open Professional/README.md for
+the local controls and project grader. Read Professional/PROCESS.md for
+the educational device rules. Keep earlier versions in separate folders.
+Use My progress to back up before moving to another browser or path.
+
+APPEARANCE
+Use the moon or sun to switch themes and the sidebar button to make
+more room for layouts. On phones use More for the complete workbench.
+Dark mode fades from very dark blue to black. The browser remembers
+your theme and desktop sidebar preference when local storage is enabled.
+Use the arrow keys or type a name in a catalog menu. Press Enter to choose
+or Escape to cancel. Animations follow your device's reduced-motion setting.
+The shared styles and interaction guide are in _web/DESIGN.md.
+
+AUTOMATION PROJECTS
+V13 has 12 LVS projects and V14 has 13 DRC projects. Try the buffer inventory,
+compare Original with Repaired and solve the independent challenge. Each
+project folder includes a Node.js CLI and a graded Python exercise.
+See Automation_Projects/README.md for the case formats and worked sequence.
+
+V15 RULE WRITING
+In Runset studio open Compare drafts to check SVRF, PVL and PXL output
+regions against the same four cells. There are 33 assignments, 99 profile
+exercises and 132 synthetic GDS cells. Probes are studio-only.
+
+PV ACADEMY
+Choose PV Academy, open Netlist intake, and calculate both missing counts.
+Then test a formula, read the solution and practise a chapter review.
+The 60 lessons include Python, Tcl and Bash. For the full course in Ubuntu,
+open PV_Academy and run python3 practice.py --chapter 1 --language python.
+Read PV_Academy/README.md for the other commands and assumptions.
+
+DEVICE MATCHING
+Open Device matching and try One device or two? Compare the terminal
+nets and turn on Parallel & M. Select a diagnosis and check it. See
+LVS_Matching/README.md for all 14 cases, the Tcl batch and Bash runner.
+
+HIERARCHICAL LVS
+Open Hierarchical LVS and trace the XR input. Select Edit line and
+change its first net from A to B. Check repair, then try the next case.
+Exercise 7 shows what a boxed cell hides. See LVS_Hierarchy/README.md
+for all 12 assignments and optional command-line checks.
+
+LVS EXTRACTION
+Open LVS extraction and follow MN1.D to the interrupted via. Restore the
+connection and verify the repair. Use Files for the extracted netlist
+and GDS. See LVS_Extraction/README.md for the command-line exercises.
+
+RUNSET STUDIO
+Choose Runset studio and try Extract transistor gates. Edit the final
+operation and click Grade all. Compare your output against four test cells.
+Use Runset_Practice/README.md for the supported teaching grammar, GDSII
+examples, studio-only probes and optional command-line grading.
+
+PV STUDIO
+Open PV studio to compare SPICE/CDL interfaces, trace a missing via,
+cluster DRC markers or inspect text logs. Read PV_Practice/README.md
+for supported subsets, assumptions and the optional Node.js CLI.
+
+PPA STUDIO
+Choose PPA studio > Sweep planner. Review a clock and utilization sweep,
+export sweep.py, then follow PPA_Project/README.md in Ubuntu. The default
+dashboard is synthetic. Import results.json to analyze your own tools.
+Use a fresh output directory with enough free space for every variant.
+
+PDK STUDIO
+Choose PDK studio from the sidebar. Select a platform and open a failing
+check to inspect the evidence. Switch to Corrected and compare again.
+PDK_Practice contains the synthetic release folders and the regression CLI.
+Read PDK_Practice/GUIDE.md for limits and local file formats.
+
+DOUBLE-CLICK Start_WSL.cmd FOR LIVE RUNS
+Connect the Ubuntu USB drive first. The launcher uses the default WSL distro
+and opens a local browser session. If no tab opens, copy the private link
+printed by the launcher into Chrome or Edge. Keep that terminal open.
+In Run center, try Quick start > Run in WSL. Results show the exact output
+of the original Python, Tcl and Bash scripts. Press Ctrl+C in the terminal
+to stop the session before disconnecting your drive.
+Read WSL_GUIDE.md for a non-default distribution and troubleshooting.
+
+PORTABLE JOBS
+From index.html, choose Run center > Download job. In Ubuntu, open the
+download folder and run python3 -I -B run_eda.py. Import the resulting
+EDA-results JSON in Run center. No separate package folder is needed.
+
+MOVE YOUR LEARNING RECORD
+Use My progress > Export backup in V3, V4, V5, V6, V7, V8, V9, V9.1, V9.2, V9.3, V10, V11, V12, V15, V15.99, V15.150, V15.300 or V16.400 and My progress > Merge backup in V17.1000.
+This also transfers a saved workflow. The online site, the local session
+and the standalone file may have separate browser storage. Export results
+JSON separately. In Engineering lab > Repository also export your source history.
+Use Download copy to keep any source-code edits.
+
+ORGANIZE FILES
+Connect folder is optional. Select Rahul_Automation for additional packages
+and receipts. On Windows you can also use 00_Inbox and Organize.cmd with
+Python installed. Close the organizer before importing in the browser.
+START.html is the legacy catalog. Refresh it and the CSV with the organizer.
+Connecting an older folder never installs the V15 launcher into that folder.
+
+The checks use teaching fixtures. The commercial deck samples are unvalidated.
+Use only data that you are authorized to use on this device.

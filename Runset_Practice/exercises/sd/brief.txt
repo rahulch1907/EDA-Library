@@ -1,0 +1,8 @@
+Isolate source and drain
+
+Remove POLY from ACTIVE and keep the remaining diffusion as OUT.
+
+Hint
+The first input survives subtraction wherever the second input is absent.
+
+Each gate splits a stripe of diffusion. Connectivity and device orientation still need to be resolved during extraction.

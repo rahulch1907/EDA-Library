@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__IncludeClosure__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "IncludeClosure",
+  "version": "v001",
+  "path": "01_LVS/Python/IncludeClosure/LVS__Python__IncludeClosure__v001.zip",
+  "bytes": 4138,
+  "sha256": "495db69818d670a8c238d36fbee4fba04ffce33254a22f4402cb06b8fcc8eba0",
+  "added": "2026-12-18",
+  "description": "Find required definitions minus distinct supplied definitions. All listed names belong to the required set.",
+  "source": "EDA Library v12"
+}

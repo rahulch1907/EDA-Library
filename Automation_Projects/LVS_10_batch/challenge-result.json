@@ -1,0 +1,17 @@
+{
+  "project": "batch",
+  "summary": "2 independent circuit comparisons",
+  "flags": 1,
+  "evidence": [
+    [
+      "OK",
+      "JOB buf",
+      "Match"
+    ],
+    [
+      "Error",
+      "JOB inv",
+      "Extracted · Missing .ENDS."
+    ]
+  ]
+}

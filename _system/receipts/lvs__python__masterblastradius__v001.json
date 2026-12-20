@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__MasterBlastRadius__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "MasterBlastRadius",
+  "version": "v001",
+  "path": "01_LVS/Python/MasterBlastRadius/LVS__Python__MasterBlastRadius__v001.zip",
+  "bytes": 4147,
+  "sha256": "3759fed692087a445fdebaa9a1db3951a9bfa682a846c8bf3ed4e1546bd70e85",
+  "added": "2026-12-18",
+  "description": "Return predicted remaining bad bindings minus observed residual bindings. Repaired counts individual bindings.",
+  "source": "EDA Library v12"
+}

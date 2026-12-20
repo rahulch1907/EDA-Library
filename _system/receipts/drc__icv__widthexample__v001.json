@@ -1,0 +1,13 @@
+{
+  "key": "DRC__ICV__WidthExample__v001",
+  "area": "DRC",
+  "tool": "ICV",
+  "name": "WidthExample",
+  "version": "v001",
+  "path": "02_DRC/ICV/WidthExample/DRC__ICV__WidthExample__v001.zip",
+  "bytes": 731,
+  "sha256": "75fec160e1d63514f1087d7a49ad275e3ca28b85cc8335385aeaa0363532fbe3",
+  "added": "2026-12-16",
+  "description": "RS teaching deck and layout. Review syntax in your authorised tool environment before use.",
+  "source": "Layer Lab v16"
+}

@@ -1,0 +1,7 @@
+ACTIVE = assign({{1, 0}});
+POLY = assign({{2, 0}});
+NIMP = assign({{4, 0}});
+PIMP = assign({{5, 0}});
+G = and(ACTIVE, POLY);
+TAGS = or(NIMP, PIMP);
+OUT = not(G, TAGS);

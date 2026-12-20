@@ -1,0 +1,7 @@
+cGA, cTP, vLower, vTP
+
+vLower = Lower output via
+cTP = Well contact
+cGA = Gate contact
+vTP = Well tie via
+Restore the recorded rectangles and rerun extraction. Candidate Review · control Match.

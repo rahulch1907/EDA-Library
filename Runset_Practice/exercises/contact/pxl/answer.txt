@@ -1,0 +1,5 @@
+ACTIVE = assign({{1, 0}});
+POLY = assign({{2, 0}});
+CONT = assign({{6, 0}});
+LAND = or(ACTIVE, POLY);
+OUT = not(CONT, LAND);

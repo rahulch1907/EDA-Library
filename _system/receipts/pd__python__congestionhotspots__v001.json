@@ -1,0 +1,13 @@
+{
+  "key": "PD__Python__CongestionHotspots__v001",
+  "area": "PD",
+  "tool": "Python",
+  "name": "CongestionHotspots",
+  "version": "v001",
+  "path": "08_Physical_Design/Python/CongestionHotspots/PD__Python__CongestionHotspots__v001.zip",
+  "bytes": 2784,
+  "sha256": "7521f45ba6c6859805b6ff687209d2acac5d6c7c4332662a4e073a47ad42b276",
+  "added": "2026-12-17",
+  "description": "Return each bin whose demand exceeds available tracks and its excess track count.",
+  "source": "EDA Library v6"
+}

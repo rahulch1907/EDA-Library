@@ -1,0 +1,8 @@
+Clip pin labels to metal
+
+Keep only portions of PIN on M1. Preserve a partially supported pin only where metal exists.
+
+Hint
+AND clips. A whole-shape interaction can keep an overhang.
+
+At a shared edge the overlap has zero area. The split landing combines adjacent pieces of drawing metal under one pin.

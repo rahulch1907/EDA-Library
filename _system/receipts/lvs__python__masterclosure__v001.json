@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__MasterClosure__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "MasterClosure",
+  "version": "v001",
+  "path": "01_LVS/Python/MasterClosure/LVS__Python__MasterClosure__v001.zip",
+  "bytes": 2780,
+  "sha256": "4eb8f22a934836a56cffa144868463677517430b9a76cd96357074cd22dea46d",
+  "added": "2026-12-16",
+  "description": "Check called masters against definitions and approved external cells.",
+  "source": "EDA Library v3"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "STA__Python__ClockSkew__v001",
+  "area": "STA",
+  "tool": "Python",
+  "name": "ClockSkew",
+  "version": "v001",
+  "path": "09_STA_PPA/Python/ClockSkew/STA__Python__ClockSkew__v001.zip",
+  "bytes": 2712,
+  "sha256": "77b74a97137e7f681e5c856513eaabf3e6ad6ae8ba62da2e470e8707d498d958",
+  "added": "2026-12-16",
+  "description": "Find latest minus earliest arrival in ps for a common clock, transition and corner.",
+  "source": "EDA Library v3"
+}

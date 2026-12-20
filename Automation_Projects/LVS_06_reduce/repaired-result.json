@@ -1,0 +1,22 @@
+{
+  "project": "reduce",
+  "summary": "Strict Mismatch · reduced Match",
+  "flags": 0,
+  "evidence": [
+    [
+      "OK",
+      "Reference · Series R via N",
+      "R1 + R2 · {\"R\":300}"
+    ],
+    [
+      "OK",
+      "Reference · Parallel R",
+      "R1 + R2 + R3 · {\"R\":150}"
+    ],
+    [
+      "OK",
+      "After reduction",
+      "Match · "
+    ]
+  ]
+}

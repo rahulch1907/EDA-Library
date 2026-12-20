@@ -1,0 +1,13 @@
+{
+  "key": "PEX__Python__ResistancePath__v001",
+  "area": "PEX",
+  "tool": "Python",
+  "name": "ResistancePath",
+  "version": "v001",
+  "path": "03_PEX/Python/ResistancePath/PEX__Python__ResistancePath__v001.zip",
+  "bytes": 2800,
+  "sha256": "1997320eb4f1e19b94c0cdd02c606750ede9ff4839c9fd118f73f41217b71791",
+  "added": "2026-12-16",
+  "description": "Sum metal and via m\u03a9 separately along an unbranched path.",
+  "source": "EDA Library v3"
+}

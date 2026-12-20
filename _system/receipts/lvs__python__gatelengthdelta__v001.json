@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__GateLengthDelta__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "GateLengthDelta",
+  "version": "v001",
+  "path": "01_LVS/Python/GateLengthDelta/LVS__Python__GateLengthDelta__v001.zip",
+  "bytes": 2781,
+  "sha256": "8fbebb9e10836dd0bad6d60fa45b36907e9df48bd149067e69cf24bf671976d6",
+  "added": "2026-12-17",
+  "description": "List IDs and signed length errors in nm using POLY left and right x coordinates.",
+  "source": "EDA Library v9"
+}

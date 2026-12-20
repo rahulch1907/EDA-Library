@@ -1,0 +1,3 @@
+78
+
+7 × (5 × 2 + 1) + 1 = 78. A matching total alone cannot prove connectivity.

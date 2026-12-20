@@ -1,0 +1,5 @@
+layer_map 10 -datatype 1 100;
+layer_def PIN 100;
+layer_map 10 -datatype 0 102;
+layer_def M1 102;
+// @disjoint PIN M1

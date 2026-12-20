@@ -1,0 +1,32 @@
+# Synthetic OpenSTA-style teaching excerpt. Times in ns.
+Startpoint: a[0] (input port clocked by core_clk)
+Endpoint: y_reg[15] (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+     1.470   data arrival time
+     1.350   data required time
+    -0.120   slack (VIOLATED)
+
+Startpoint: b[1] (input port clocked by core_clk)
+Endpoint: y_reg[15] (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+    -0.075   slack (VIOLATED)
+
+Startpoint: op[1] (input port clocked by core_clk)
+Endpoint: y_reg[7] (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: max
+     0.051   slack (MET)
+
+Startpoint: a[15] (input port clocked by core_clk)
+Endpoint: y_reg[15] (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: min
+     0.030   slack (MET)
+
+Startpoint: op[0] (input port clocked by core_clk)
+Endpoint: y_reg[2] (rising edge-triggered flip-flop clocked by core_clk)
+Path Group: core_clk
+Path Type: min
+    -0.018   slack (VIOLATED)

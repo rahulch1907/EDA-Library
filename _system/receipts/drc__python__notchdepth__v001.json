@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__NotchDepth__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "NotchDepth",
+  "version": "v001",
+  "path": "02_DRC/Python/NotchDepth/DRC__Python__NotchDepth__v001.zip",
+  "bytes": 4181,
+  "sha256": "47487ab343efefa5eef52d8327211c0ed19e470e1d98d67e8247eb94f9965382",
+  "added": "2026-12-18",
+  "description": "A notch deeper than or equal to the trigger uses the larger mouth limit. Return the positive shortfall.",
+  "source": "EDA Library v12"
+}

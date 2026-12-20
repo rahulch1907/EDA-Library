@@ -1,0 +1,13 @@
+{
+  "key": "PDK__Python__PowerGroundUse__v001",
+  "area": "PDK",
+  "tool": "Python",
+  "name": "PowerGroundUse",
+  "version": "v001",
+  "path": "05_PDK/Python/PowerGroundUse/PDK__Python__PowerGroundUse__v001.zip",
+  "bytes": 2792,
+  "sha256": "2d2680d158a46be82716c1caa58b9e73a605765a18bda620466cb4b05f54c582",
+  "added": "2026-12-16",
+  "description": "Compare LEF USE with normalized Liberty power and ground roles. Use [name, LEF role, timing role].",
+  "source": "EDA Library v5"
+}

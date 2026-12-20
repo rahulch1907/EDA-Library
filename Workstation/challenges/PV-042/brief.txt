@@ -1,0 +1,5 @@
+Restore CELL_042 routing
+Compare the two masks. List all missing routing shape IDs, separated by commas.
+
+Hint
+A dash in the last column means a shape disappeared. Follow the contact → M1 → via → M2 path.

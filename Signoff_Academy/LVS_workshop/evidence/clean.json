@@ -1,0 +1,44 @@
+{
+  "synthetic": true,
+  "description": "Invented, normalized teaching observations. Neither tool was executed.",
+  "inputs": {
+    "case": "clean",
+    "top": "SENSE",
+    "reference": "c7ac49ebd27f38c2aca6e8e37e0e99073acd8641ac2ba0b1ecff383d3da79328",
+    "layout": "59430ab543e7a9108b3ff3c6adbd6e2ceba9b8a728a2e7b5c215169b62111041",
+    "waivers": "cd8382f1430802c726d6905f8e5d26860abc47ad8e403f556eac2fbcb2938224"
+  },
+  "layout_revision": "G41",
+  "reference_revision": "S11",
+  "profiles": [
+    {
+      "name": "K",
+      "context": "KLayout-style strict review with postprocessing",
+      "assumptions": [
+        "ordered LDN pins",
+        "explicit bodies",
+        "R error at most 1 percent",
+        "retain extra diodes",
+        "W17 exact"
+      ],
+      "reference_leaves": 25,
+      "layout_leaves": 26,
+      "residual_by_field": {},
+      "review_state": "clear"
+    },
+    {
+      "name": "N",
+      "context": "Netgen-style comparison behind a permissive teaching adapter",
+      "assumptions": [
+        "adapter permits LDN D/S exchange",
+        "explicit bodies",
+        "R error at most 3 percent",
+        "adapter removes explicit DRED records by name",
+        "W17 exact"
+      ],
+      "suppressed_relative_to_K": {},
+      "residual_by_field": {},
+      "review_state": "clear"
+    }
+  ]
+}

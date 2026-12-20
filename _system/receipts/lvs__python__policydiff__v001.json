@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__PolicyDiff__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "PolicyDiff",
+  "version": "v001",
+  "path": "01_LVS/Python/PolicyDiff/LVS__Python__PolicyDiff__v001.zip",
+  "bytes": 2775,
+  "sha256": "62b8fcb558e29a5a553c682698c614b27ce791abf7daa98e1ea6624801d88eac",
+  "added": "2026-12-17",
+  "description": "List unique enabled options missing from the release policy. Return names in sorted order.",
+  "source": "EDA Library v11"
+}

@@ -1,0 +1,7 @@
+Bias the PMOS body
+
+Find the broken path from the well to VDD.
+
+Follow MP1.B through the upper right tap. Inspect the contact between the active tap and M1.
+
+Restoring the tap contact biases the well. The source connection alone cannot tie the bulk.

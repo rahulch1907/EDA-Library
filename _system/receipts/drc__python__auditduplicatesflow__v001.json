@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__AuditDuplicatesFlow__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "AuditDuplicatesFlow",
+  "version": "v001",
+  "path": "02_DRC/Python/AuditDuplicatesFlow/DRC__Python__AuditDuplicatesFlow__v001.zip",
+  "bytes": 3913,
+  "sha256": "b25cd0a8017f12ce22b8dde1841edff038924f014920a2f7391e967fd9f1b4dd",
+  "added": "2026-12-18",
+  "description": "Each row contains cell, rule and box ID. Count occurrences beyond the first for each complete key.",
+  "source": "EDA Library v14"
+}

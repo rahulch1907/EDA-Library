@@ -1,0 +1,15 @@
+B585, B587, B588, B589, B590, B591, B592, B593, B596
+
+B585 → hold
+B586 → clear
+B587 → hold
+B588 → hold
+B589 → hold
+B590 → hold
+B591 → hold
+B592 → hold
+B593 → hold
+B594 → clear
+B595 → clear
+B596 → hold
+Full case PV40 uses 650 cells. Check the failing controls after repair.

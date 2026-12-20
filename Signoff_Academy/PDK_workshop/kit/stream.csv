@@ -1,0 +1,11 @@
+name,purpose,element,layer,datatype,color
+NW,drawing,BOUNDARY,1,0,#6962d7
+OD,drawing,BOUNDARY,2,0,#3fae75
+NP,drawing,BOUNDARY,3,0,#30817f
+PP,drawing,BOUNDARY,4,0,#c1638b
+PO,drawing,BOUNDARY,5,0,#de5634
+HV,drawing,BOUNDARY,6,0,#c08d33
+CA,drawing,BOUNDARY,8,0,#a58e6b
+M1,drawing,BOUNDARY,10,0,#187ed0
+V1,drawing,BOUNDARY,11,0,#892699
+M2,drawing,BOUNDARY,12,0,#b18e34

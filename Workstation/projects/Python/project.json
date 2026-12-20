@@ -1,0 +1,65 @@
+{
+  "language": "Python",
+  "tests": [
+    {
+      "name": "case_01",
+      "input": "",
+      "expected": "0"
+    },
+    {
+      "name": "case_02",
+      "input": "U0 PASS\nU1 PASS\nU2 PASS\n",
+      "expected": "0"
+    },
+    {
+      "name": "case_03",
+      "input": "U0 FAIL\nU1 FAIL\nU2 FAIL\n",
+      "expected": "3"
+    },
+    {
+      "name": "case_04",
+      "input": "U0 FAIL\nU1 PASS\nU2 PASS\nU3 FAIL\nU4 PASS\nU5 PASS\nU6 FAIL\nU7 PASS\nU8 PASS\nU9 FAIL\nU10 PASS\nU11 FAIL\nU12 FAIL\nU13 FAIL\nU14 PASS\nU15 PASS\nU16 FAIL\n",
+      "expected": "8"
+    },
+    {
+      "name": "case_05",
+      "input": "U0 PASS\nU1 PASS\nU2 PASS\nU3 PASS\nU4 FAIL\nU5 FAIL\nU6 FAIL\nU7 FAIL\nU8 FAIL\nU9 FAIL\nU10 PASS\nU11 FAIL\nU12 FAIL\nU13 FAIL\nU14 FAIL\nU15 PASS\nU16 PASS\nU17 PASS\nU18 PASS\nU19 PASS\nU20 PASS\nU21 PASS\nU22 FAIL\nU23 PASS\nU24 PASS\nU25 PASS\nU26 FAIL\nU27 PASS\nU28 PASS\nU29 FAIL\n",
+      "expected": "13"
+    },
+    {
+      "name": "case_06",
+      "input": "U0 PASS\nU1 PASS\nU2 PASS\nU3 PASS\nU4 PASS\nU5 PASS\nU6 PASS\nU7 PASS\nU8 PASS\nU9 FAIL\nU10 FAIL\nU11 FAIL\nU12 FAIL\nU13 PASS\nU14 PASS\nU15 PASS\nU16 PASS\nU17 FAIL\nU18 PASS\nU19 FAIL\nU20 FAIL\nU21 PASS\nU22 FAIL\nU23 FAIL\nU24 PASS\nU25 PASS\nU26 FAIL\nU27 PASS\nU28 FAIL\nU29 PASS\nU30 FAIL\nU31 PASS\nU32 FAIL\nU33 FAIL\nU34 FAIL\nU35 PASS\n",
+      "expected": "15"
+    },
+    {
+      "name": "case_07",
+      "input": "U0 FAIL\nU1 PASS\nU2 FAIL\nU3 FAIL\nU4 FAIL\nU5 FAIL\nU6 PASS\nU7 PASS\nU8 FAIL\nU9 PASS\nU10 PASS\nU11 FAIL\nU12 FAIL\nU13 PASS\nU14 PASS\nU15 PASS\nU16 PASS\n",
+      "expected": "8"
+    },
+    {
+      "name": "case_08",
+      "input": "U0 PASS\nU1 PASS\nU2 FAIL\nU3 FAIL\nU4 PASS\nU5 FAIL\nU6 PASS\nU7 PASS\nU8 PASS\nU9 PASS\nU10 PASS\nU11 PASS\nU12 FAIL\nU13 PASS\nU14 PASS\nU15 PASS\nU16 FAIL\nU17 PASS\nU18 FAIL\nU19 PASS\nU20 FAIL\nU21 PASS\nU22 PASS\nU23 FAIL\nU24 FAIL\nU25 PASS\nU26 PASS\nU27 FAIL\nU28 PASS\nU29 PASS\nU30 FAIL\nU31 PASS\nU32 FAIL\nU33 PASS\n",
+      "expected": "12"
+    },
+    {
+      "name": "case_09",
+      "input": "U0 PASS\nU1 PASS\nU2 FAIL\nU3 PASS\nU4 PASS\nU5 FAIL\nU6 PASS\nU7 FAIL\nU8 PASS\nU9 FAIL\nU10 PASS\nU11 FAIL\nU12 PASS\nU13 PASS\nU14 PASS\nU15 PASS\nU16 FAIL\nU17 FAIL\nU18 FAIL\nU19 PASS\nU20 PASS\nU21 PASS\nU22 PASS\nU23 FAIL\nU24 FAIL\nU25 FAIL\nU26 PASS\nU27 PASS\nU28 PASS\nU29 PASS\nU30 FAIL\nU31 FAIL\nU32 FAIL\nU33 PASS\n",
+      "expected": "14"
+    },
+    {
+      "name": "case_10",
+      "input": "U0 PASS\nU1 PASS\nU2 FAIL\nU3 PASS\nU4 FAIL\nU5 FAIL\nU6 PASS\nU7 PASS\nU8 PASS\nU9 PASS\nU10 FAIL\nU11 FAIL\nU12 FAIL\nU13 PASS\nU14 PASS\nU15 PASS\nU16 FAIL\nU17 PASS\nU18 PASS\nU19 FAIL\nU20 FAIL\nU21 FAIL\nU22 PASS\nU23 PASS\nU24 PASS\nU25 PASS\nU26 PASS\nU27 PASS\nU28 PASS\nU29 PASS\nU30 PASS\nU31 FAIL\nU32 FAIL\n",
+      "expected": "12"
+    },
+    {
+      "name": "case_11",
+      "input": "U0 FAIL\nU1 PASS\nU2 FAIL\nU3 PASS\nU4 PASS\nU5 PASS\nU6 FAIL\nU7 PASS\nU8 PASS\nU9 FAIL\nU10 FAIL\nU11 PASS\n",
+      "expected": "5"
+    },
+    {
+      "name": "case_12",
+      "input": "U0 PASS\nU1 PASS\nU2 PASS\nU3 PASS\nU4 FAIL\nU5 PASS\nU6 FAIL\nU7 PASS\nU8 FAIL\nU9 PASS\nU10 PASS\nU11 PASS\nU12 PASS\nU13 PASS\nU14 PASS\nU15 FAIL\nU16 PASS\nU17 PASS\nU18 PASS\nU19 FAIL\nU20 PASS\nU21 FAIL\nU22 FAIL\nU23 FAIL\nU24 FAIL\n",
+      "expected": "9"
+    }
+  ]
+}

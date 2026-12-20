@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__AuditReduceFlow__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "AuditReduceFlow",
+  "version": "v001",
+  "path": "01_LVS/Python/AuditReduceFlow/LVS__Python__AuditReduceFlow__v001.zip",
+  "bytes": 3994,
+  "sha256": "b9186fb8b1dedaf5b10c6ac27d3d5ed68d6cfefb3c76209988f5923e476faef4",
+  "added": "2026-12-18",
+  "description": "Rows contain two resistance values, node degree, port bit and proposed series resistance. Count unsafe or incorrect proposals.",
+  "source": "EDA Library v13"
+}

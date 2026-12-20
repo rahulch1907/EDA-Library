@@ -1,0 +1,17 @@
+{
+  "project": "waivers",
+  "summary": "Waiver scope at 2026-12-18 · no results suppressed",
+  "flags": 0,
+  "evidence": [
+    [
+      "OK",
+      "W1",
+      "BUF / S1 · in scope through 2026-12-18"
+    ],
+    [
+      "OK",
+      "W2",
+      "INV / W1 · in scope through 2027-01-12"
+    ]
+  ]
+}

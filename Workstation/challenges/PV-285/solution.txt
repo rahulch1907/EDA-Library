@@ -1,0 +1,3 @@
+46
+
+6 × (2 × 3 + 1) + 4 = 46. A matching total alone cannot prove connectivity.

@@ -1,0 +1,17 @@
+{
+  "project": "hotspots",
+  "summary": "3 markers · 2 groups",
+  "flags": 0,
+  "evidence": [
+    [
+      "OK",
+      "BUF / W1 / M1",
+      "2 markers · lines 2, 3"
+    ],
+    [
+      "OK",
+      "BUF / S1 / M1",
+      "1 markers · lines 4"
+    ]
+  ]
+}

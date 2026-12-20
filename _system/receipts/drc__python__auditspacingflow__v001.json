@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__AuditSpacingFlow__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "AuditSpacingFlow",
+  "version": "v001",
+  "path": "02_DRC/Python/AuditSpacingFlow/DRC__Python__AuditSpacingFlow__v001.zip",
+  "bytes": 3955,
+  "sha256": "b65017d8b78786d06032ee1d36571ca3ffb03716d55aa904275d8fb0fdc00ce8",
+  "added": "2026-12-18",
+  "description": "Rows contain positive gap, common projection and spacing threshold in nm. Count strictly undersized gaps with positive projection.",
+  "source": "EDA Library v14"
+}

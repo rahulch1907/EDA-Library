@@ -1,0 +1,8 @@
+Check via enclosure
+
+Report each VIA1 cut if M1 fails to extend at least 40 nm beyond all four sides.
+
+Hint
+The cut is the first input. Compare the worst margin with 40 nm.
+
+Any uncovered portion fails. A 40 nm margin on every side passes. The 39 nm case should remain visible.

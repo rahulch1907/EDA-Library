@@ -1,0 +1,3 @@
+115
+
+6 × (9 × 2 + 1) + 1 = 115. A matching total alone cannot prove connectivity.

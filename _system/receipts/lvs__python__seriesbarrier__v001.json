@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__SeriesBarrier__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "SeriesBarrier",
+  "version": "v001",
+  "path": "01_LVS/Python/SeriesBarrier/LVS__Python__SeriesBarrier__v001.zip",
+  "bytes": 2845,
+  "sha256": "5c2ed046685683e60e6a45c067cc9707d895b6b7c09937d205a60fa5510dcbc8",
+  "added": "2026-12-17",
+  "description": "List midpoint names that cannot be removed. Rows give midpoint, total terminal degree, number of resistor ends and port flag.",
+  "source": "EDA Library v7"
+}

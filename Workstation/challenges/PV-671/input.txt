@@ -1,0 +1,14 @@
+cell,state,ms
+U800,FAIL,5
+U801,PASS,0
+U802,FAIL,1
+U803,FAIL,14
+U804,FAIL,5
+U805,PASS,5
+U806,FAIL,10
+U807,FAIL,10
+U808,PASS,0
+U800,FAIL,5
+
+Faulty Python expression
+sum(r[1] == "FAIL" for r in rows)

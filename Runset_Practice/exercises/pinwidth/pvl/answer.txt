@@ -1,0 +1,6 @@
+layer_map 10 -datatype 0 100;
+layer_def M1 100;
+layer_map 10 -datatype 1 102;
+layer_def PIN 102;
+and PIN M1 C;
+// @width C < 40

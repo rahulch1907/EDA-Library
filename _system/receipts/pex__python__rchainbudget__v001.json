@@ -1,0 +1,13 @@
+{
+  "key": "PEX__Python__RChainBudget__v001",
+  "area": "PEX",
+  "tool": "Python",
+  "name": "RChainBudget",
+  "version": "v001",
+  "path": "03_PEX/Python/RChainBudget/PEX__Python__RChainBudget__v001.zip",
+  "bytes": 4194,
+  "sha256": "c7f7d5d33d6c31bc56292cfc3119e7788e9f92c3507576fffc7c1c8d3ac9d413",
+  "added": "2026-12-18",
+  "description": "For a strictly series route with equal segment and via values, return resistance above the budget.",
+  "source": "EDA Library v12"
+}

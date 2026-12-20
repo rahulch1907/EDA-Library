@@ -1,0 +1,965 @@
+{
+  "modules": [
+    {
+      "title": "Trace a 4,500-error LVS release",
+      "lesson": "A candidate revision produced thousands of errors. The instance table maps path to leaf master. Each event is [path, device ID, signature]. Group by (master, signature), retaining repeat occurrences. The dominant group is the largest by event count. Break ties by ascending master then signature. Block release for a group at or above the supplied fraction of all events. Return the requested quantities.",
+      "refs": [],
+      "evidence": "Meridian  /  LVS enablement\nTime budget  4 h\nBaseline  set 1 • revision 0\nOutput  paths  groups  peak  residual  hold",
+      "tasks": [
+        {
+          "ask": "How many distinct failing instance paths are in the dump?",
+          "why": "Use a set of event paths. The master list also contains idle instances.",
+          "answer": [
+            "499"
+          ],
+          "deliverable": "Trace one repeated master into its different top-level locations."
+        },
+        {
+          "ask": "How many master and signature pairs survive grouping?",
+          "why": "Resolve each path through the instance table before grouping.",
+          "answer": [
+            "163"
+          ],
+          "deliverable": "Export an ordered two-column root-cause inventory."
+        },
+        {
+          "ask": "How many events belong to the largest group?",
+          "why": "Each event contributes one, even when two events share a path.",
+          "answer": [
+            "984"
+          ],
+          "deliverable": "Quote a failing device and its peer in another instance."
+        },
+        {
+          "ask": "How many events remain if that one group is corrected?",
+          "why": "Subtract the dominant count from the original row count.",
+          "answer": [
+            "3516"
+          ],
+          "deliverable": "Explain which residual group to investigate next."
+        },
+        {
+          "ask": "How many groups meet the hold threshold?",
+          "why": "Compare group size against fraction × row count before rounding.",
+          "answer": [
+            "0"
+          ],
+          "deliverable": "Write a release disposition with the minimum evidence to clear it."
+        }
+      ]
+    },
+    {
+      "title": "Reconcile Calibre and Pegasus markers",
+      "lesson": "Two simulated engines use different reporting origins. Rows are [rule, x, y] in nm. Add offset to each Pegasus coordinate. Snap each resulting coordinate to the nearest 10 nm, with exact halves toward positive infinity. Deduplicate within each engine. An identity is the exact snapped rule and coordinate triple. Both engines use the same rule names.",
+      "refs": [],
+      "evidence": "Meridian  /  Rule qualification\nTime budget  3 h\nBaseline  set 1 • revision 0\nOutput  common  calOnly  pegOnly  collapsed  classes",
+      "tasks": [
+        {
+          "ask": "How many unique snapped markers appear in both engines?",
+          "why": "Intersect the two identity sets after shifting the second set.",
+          "answer": [
+            "87"
+          ],
+          "deliverable": "Export a side-by-side correspondence table."
+        },
+        {
+          "ask": "How many identities are exclusive to Calibre?",
+          "why": "Subtract the intersection from unique Calibre IDs.",
+          "answer": [
+            "63"
+          ],
+          "deliverable": "Find one Calibre-only location and make a crop plan."
+        },
+        {
+          "ask": "How many are exclusive to Pegasus?",
+          "why": "Subtract the intersection from the aligned Pegasus set.",
+          "answer": [
+            "41"
+          ],
+          "deliverable": "Link an unmatched Pegasus row to the offset used."
+        },
+        {
+          "ask": "How many input rows collapsed across the two separate deduplication steps in total?",
+          "why": "Sum the raw row counts and subtract both unique set sizes.",
+          "answer": [
+            "12"
+          ],
+          "deliverable": "Flag potential rounding collisions for review."
+        },
+        {
+          "ask": "How many distinct rule names occur in the symmetric difference?",
+          "why": "Take the union of names from both unique-only lists.",
+          "answer": [
+            "9"
+          ],
+          "deliverable": "Rank rule classes by severity and describe the missing severity data."
+        }
+      ]
+    },
+    {
+      "title": "Optimize a 12-hour ICV regression",
+      "lesson": "An overnight job occupied 12 hours. Each row [durationMinutes, tokens] is an indivisible shard. Detect impossible jobs first and remove them. Schedule FIFO, admitting the head immediately when both a free slot and enough floating license tokens exist. Release all simultaneous completions before admitting new work. Measure from minute zero. Do not backfill.",
+      "refs": [],
+      "evidence": "Meridian  /  CAD operations\nTime budget  4 h\nBaseline  set 1 • revision 0\nOutput  minutes  peak  rejected  idle  margin",
+      "tasks": [
+        {
+          "ask": "At what minute does the last accepted shard finish?",
+          "why": "Advance to the next completion whenever the head is blocked.",
+          "answer": [
+            "1244"
+          ],
+          "deliverable": "Tabulate the first five dispatch decisions."
+        },
+        {
+          "ask": "What is the largest concurrent token count?",
+          "why": "Sum checked-out tokens after each batch of launches.",
+          "answer": [
+            "12"
+          ],
+          "deliverable": "Plot token occupancy and mark the longest saturation interval."
+        },
+        {
+          "ask": "How many shards cannot run at all?",
+          "why": "A single request exceeding the total cannot be admitted.",
+          "answer": [
+            "0"
+          ],
+          "deliverable": "Create a quarantine list with resource reasons."
+        },
+        {
+          "ask": "How many slot-minutes are idle over the run?",
+          "why": "Multiply slots by makespan and subtract accepted durations.",
+          "answer": [
+            "5344"
+          ],
+          "deliverable": "Separate unavoidable tail time from head blocking."
+        },
+        {
+          "ask": "How many minutes remain against 720, signed?",
+          "why": "Subtract makespan from the 12-hour reference.",
+          "answer": [
+            "-524"
+          ],
+          "deliverable": "Explain why positive margin alone cannot approve the plan."
+        }
+      ]
+    },
+    {
+      "title": "Implement a projection spacing check",
+      "lesson": "Independent M1 candidate pairs are [gapNm, parallelRunNm, sameNetBit, insideExemptionBit]. Exclude same-net pairs and exempt pairs before selecting the limit. Long runs use the long gap minimum whenever projection is at least the breakpoint. Equality passes. For each eligible pair report one result. Use your own code to compute the fields, then draft a reviewed rule.",
+      "refs": [],
+      "evidence": "Meridian  /  SVRF review\nTime budget  3 h\nBaseline  set 1 • revision 0\nOutput  eligible  longBad  shortBad  equal  shortfall",
+      "tasks": [
+        {
+          "ask": "How many pairs remain after exclusions?",
+          "why": "Reject the union of both exclusions once.",
+          "answer": [
+            "66"
+          ],
+          "deliverable": "Prove the overlapping exclusions are counted once."
+        },
+        {
+          "ask": "How many long-run violations occur?",
+          "why": "Test gap against the high limit only after classifying the projection.",
+          "answer": [
+            "15"
+          ],
+          "deliverable": "Draw a projection exactly at the breakpoint."
+        },
+        {
+          "ask": "How many short-run violations occur?",
+          "why": "Restrict to below-breakpoint pairs before checking their minimum.",
+          "answer": [
+            "11"
+          ],
+          "deliverable": "Add a rotated pair and describe required invariance."
+        },
+        {
+          "ask": "How many eligible gaps equal their applicable limit?",
+          "why": "These legal controls catch a strict-to-inclusive mutation.",
+          "answer": [
+            "3"
+          ],
+          "deliverable": "Write a three-probe equality test."
+        },
+        {
+          "ask": "What is the total positive gap shortfall in nm?",
+          "why": "Sum max(0, limit − gap) across eligible pairs.",
+          "answer": [
+            "1060"
+          ],
+          "deliverable": "Explain why adding the shortfalls is not a routing solution."
+        }
+      ]
+    },
+    {
+      "title": "Qualify an analog PCell sweep",
+      "lesson": "Rows are [fingers, fingerWidthNm, lengthNm, contactLandNm, bodyDomain, observedDomain]. A cell must have width and length on the specified grid, enough landing, and identical domains. Count these checks independently. Total channel area is fingers × fingerWidth × length for each accepted cell. A finger count is always positive.",
+      "refs": [],
+      "evidence": "Meridian  /  PDK integration\nTime budget  5 h\nBaseline  set 1 • revision 0\nOutput  grid  land  body  accepted  area",
+      "tasks": [
+        {
+          "ask": "How many rows violate the grid?",
+          "why": "Check both dimensions modulo the grid, counting the union once.",
+          "answer": [
+            "0"
+          ],
+          "deliverable": "Add an off-grid length to a legal width sweep."
+        },
+        {
+          "ask": "How many have insufficient contact landing?",
+          "why": "Test the physical margin before any rounding.",
+          "answer": [
+            "14"
+          ],
+          "deliverable": "Mark the critical edge on an example contact."
+        },
+        {
+          "ask": "How many rows have an unexpected body domain?",
+          "why": "Compare the two domain labels literally.",
+          "answer": [
+            "51"
+          ],
+          "deliverable": "Give a deep-well counterexample to a global bulk alias."
+        },
+        {
+          "ask": "How many pass every check?",
+          "why": "Take the intersection of the three pass sets.",
+          "answer": [
+            "42"
+          ],
+          "deliverable": "Generate one accepted parameter tuple and retain its master ID."
+        },
+        {
+          "ask": "What is the accepted channel area in µm²?",
+          "why": "Only accepted rows contribute. Divide nm² by one million.",
+          "answer": [
+            "89.0526"
+          ],
+          "deliverable": "Confirm area conservation under a legal finger split."
+        }
+      ]
+    },
+    {
+      "title": "Explain a post-layout bandwidth loss",
+      "lesson": "Use the agreed single-pole screen on each [Rohm, CgFf, CcFf] net. Pre-layout C is Cg alone. Post-layout effective C is Cg plus factor × Cc. Bandwidth in GHz = 1,000,000 / (2π R C). A net fails strictly below the floor. Report the worst net as a zero-based row index, choosing the earliest on ties. Keep internal precision.",
+      "refs": [],
+      "evidence": "Meridian  /  Analog signoff\nTime budget  4 h\nBaseline  set 1 • revision 0\nOutput  before  after  newLoss  index  worst",
+      "tasks": [
+        {
+          "ask": "How many nets are below the floor before extraction?",
+          "why": "Compute bandwidth from ground capacitance first.",
+          "answer": [
+            "4"
+          ],
+          "deliverable": "Show your frequency unit conversion."
+        },
+        {
+          "ask": "How many fail after extraction?",
+          "why": "Increasing effective capacitance lowers the pole frequency.",
+          "answer": [
+            "10"
+          ],
+          "deliverable": "Identify the closest passing net."
+        },
+        {
+          "ask": "How many additional nets crossed into failure?",
+          "why": "Count pre-clean and post-dirty pairs only.",
+          "answer": [
+            "6"
+          ],
+          "deliverable": "List the new failures by stable row index."
+        },
+        {
+          "ask": "Which row has the smallest post-layout bandwidth?",
+          "why": "The largest R times effective C produces the smallest bandwidth.",
+          "answer": [
+            "11"
+          ],
+          "deliverable": "Draft the critical net probe map."
+        },
+        {
+          "ask": "What is that minimum bandwidth in GHz to four decimals?",
+          "why": "Apply the pole equation to the full-precision product and round last.",
+          "answer": [
+            "5.8014"
+          ],
+          "deliverable": "Contrast the screen with a multi-pole extraction."
+        }
+      ]
+    },
+    {
+      "title": "Detect unsafe device reductions",
+      "lesson": "Rows [model, D, G, S, B, Lnm, Wnm] represent single fingers. Merge equal model, diffusion pair, gate, body and length by adding widths. Only models in the symmetric list may exchange D and S. Compare with a flawed reducer that swaps every pair and ignores body. Never use width in a grouping key.",
+      "refs": [],
+      "evidence": "Meridian  /  Extraction engineering\nTime budget  3 h\nBaseline  set 1 • revision 0\nOutput  safe  unsafe  hidden  widest  singletons",
+      "tasks": [
+        {
+          "ask": "How many groups does the approved policy create?",
+          "why": "Canonicalize only approved diffusion pairs before counting distinct keys.",
+          "answer": [
+            "31"
+          ],
+          "deliverable": "Draft a legal merge example."
+        },
+        {
+          "ask": "How many groups does the flawed policy create?",
+          "why": "Sort every diffusion pair and remove bulk from the key.",
+          "answer": [
+            "12"
+          ],
+          "deliverable": "Make a pair that exposes a body error."
+        },
+        {
+          "ask": "How many additional groups are lost under the flawed policy?",
+          "why": "Take approved count minus flawed count.",
+          "answer": [
+            "19"
+          ],
+          "deliverable": "Separate polarity errors from body errors."
+        },
+        {
+          "ask": "What is the widest correctly reduced group in nm?",
+          "why": "Sum individual widths by approved key then take the maximum.",
+          "answer": [
+            "10400"
+          ],
+          "deliverable": "Report the complete key for that width."
+        },
+        {
+          "ask": "How many safe groups contain one device?",
+          "why": "Count keys with exactly one contributing instance.",
+          "answer": [
+            "5"
+          ],
+          "deliverable": "Trace one singleton back to its original line."
+        }
+      ]
+    },
+    {
+      "title": "Investigate a silent PDK view mismatch",
+      "lesson": "Every row is [master, GDS revision, LEF revision, CDL revision, library revision, portCount, logicalCount]. Missing views are shown as dash. Require every view present, every present view at the candidate revision, and equal positive counts. Test each category independently and count each row only once per category.",
+      "refs": [],
+      "evidence": "Meridian  /  PDK release\nTime budget  2 h\nBaseline  set 1 • revision 0\nOutput  incomplete  stale  ports  clean  blocked",
+      "tasks": [
+        {
+          "ask": "How many masters have absent views?",
+          "why": "Check all four physical and logical revision slots for a dash.",
+          "answer": [
+            "47"
+          ],
+          "deliverable": "Specify an automated preflight failure message."
+        },
+        {
+          "ask": "How many contain at least one present but stale view?",
+          "why": "Compare only present tags to the frozen target.",
+          "answer": [
+            "96"
+          ],
+          "deliverable": "Trace a stale revision to one generation dependency."
+        },
+        {
+          "ask": "How many have a mismatched or empty interface?",
+          "why": "Both positive size and equality are required.",
+          "answer": [
+            "12"
+          ],
+          "deliverable": "Propose a pin-order cross-check using CDL names."
+        },
+        {
+          "ask": "How many can ship under all checks?",
+          "why": "A clean master has no findings in any category.",
+          "answer": [
+            "19"
+          ],
+          "deliverable": "Construct a whitelist of clean masters."
+        },
+        {
+          "ask": "How many distinct masters require action?",
+          "why": "Subtract the accepted count from the total.",
+          "answer": [
+            "113"
+          ],
+          "deliverable": "Publish a one-page disposition with owners."
+        }
+      ]
+    },
+    {
+      "title": "Calibrate a coupling table",
+      "lesson": "Fit a single scale through the origin using only training rows [estimateAf, referenceAf]. Choose scale = Σ(x y)/Σ(x²). On disjoint validation data use absolute relative error 100 × |scaled estimate − reference| / reference. Count strict violations of the tolerance. Use full precision for the test.",
+      "refs": [],
+      "evidence": "Meridian  /  Extraction modeling\nTime budget  4 h\nBaseline  set 1 • revision 0\nOutput  scale  rawMae  fitMae  worstPct  violations",
+      "tasks": [
+        {
+          "ask": "What is the fitted scale to four decimals?",
+          "why": "Use the training cross product over the training squared norm.",
+          "answer": [
+            "1.2098"
+          ],
+          "deliverable": "Show why fitting with the validation points would bias this review."
+        },
+        {
+          "ask": "What is mean absolute validation error before fitting, in aF?",
+          "why": "Average absolute errors with scale one.",
+          "answer": [
+            "51.2273"
+          ],
+          "deliverable": "Include one baseline residual in the review."
+        },
+        {
+          "ask": "What is mean absolute validation error after fitting, in aF?",
+          "why": "Subtract the reference after applying the full coefficient.",
+          "answer": [
+            "7.5242"
+          ],
+          "deliverable": "Compare improvement on low-capacitance patterns."
+        },
+        {
+          "ask": "What is the worst absolute relative error in percent?",
+          "why": "Normalize each absolute error by its own reference.",
+          "answer": [
+            "22.758"
+          ],
+          "deliverable": "Request a rerun of the worst geometry."
+        },
+        {
+          "ask": "How many validation rows exceed tolerance?",
+          "why": "Count percentages strictly above the target.",
+          "answer": [
+            "2"
+          ],
+          "deliverable": "Write a release gate and name the limitations of this pattern set."
+        }
+      ]
+    },
+    {
+      "title": "Screen a pulsed supply for EMIR",
+      "lesson": "Branches carry periodic rectangular currents. Rows are [peakMa, dutyPercent, wireOhm, viaCount]. All peaks may coincide. Wires have a per-branch series resistance, followed by identical vias in parallel. Shared drop is the sum of all peaks times the trunk resistance. Compare RMS per cut against the current limit and peak path loss against the voltage budget, both strict.",
+      "refs": [],
+      "evidence": "Meridian  /  Power integrity\nTime budget  3 h\nBaseline  set 1 • revision 0\nOutput  peakMa  trunkMv  em  ir  both",
+      "tasks": [
+        {
+          "ask": "What is the simultaneous trunk current in mA?",
+          "why": "Sum peak rather than mean currents for the stated alignment.",
+          "answer": [
+            "271"
+          ],
+          "deliverable": "Draw the synchronous pulse assumption."
+        },
+        {
+          "ask": "What is the shared drop in mV?",
+          "why": "The same source loss affects every endpoint.",
+          "answer": [
+            "17.615"
+          ],
+          "deliverable": "Compare a trunk width change against a second supply tap."
+        },
+        {
+          "ask": "How many branches violate per-cut RMS?",
+          "why": "Use peak × square root of duty fraction divided by via count.",
+          "answer": [
+            "6"
+          ],
+          "deliverable": "Calculate the minimum cuts for one failing branch."
+        },
+        {
+          "ask": "How many endpoints exceed the drop budget?",
+          "why": "Add trunk loss to peak × (wire + via resistance divided by cuts).",
+          "answer": [
+            "8"
+          ],
+          "deliverable": "List the most resistive branch and its load."
+        },
+        {
+          "ask": "How many branches fail both criteria?",
+          "why": "Use the intersection of the two violations at the same branch.",
+          "answer": [
+            "5"
+          ],
+          "deliverable": "Document where a local repair still leaves trunk droop."
+        }
+      ]
+    },
+    {
+      "title": "Validate directed ESD escape paths",
+      "lesson": "Use a directed graph. Each arc is [from, to, resistanceMilliOhm]. A pad passes if its minimum directed path resistance to VSS is at most budget. Never reverse a device. Count disconnected pads separately. Distances are additive and parallel alternatives are evaluated independently, without current splitting.",
+      "refs": [],
+      "evidence": "Meridian  /  Reliability verification\nTime budget  4 h\nBaseline  set 1 • revision 0\nOutput  reachable  floating  over  worst  clean",
+      "tasks": [
+        {
+          "ask": "How many pads have any directed discharge path?",
+          "why": "Following edges from pad to return is equivalent to reverse reachability from VSS.",
+          "answer": [
+            "22"
+          ],
+          "deliverable": "Give one valid path including every intermediate node."
+        },
+        {
+          "ask": "How many pads lack such a path?",
+          "why": "A finite resistance is required before checking limits.",
+          "answer": [
+            "10"
+          ],
+          "deliverable": "Show why reversing a clamp would hide an open."
+        },
+        {
+          "ask": "How many reachable pads exceed the budget?",
+          "why": "Use shortest directed distance and exclude infinity.",
+          "answer": [
+            "6"
+          ],
+          "deliverable": "Record the failing path with the smallest excess."
+        },
+        {
+          "ask": "What is the largest finite minimum path in mΩ?",
+          "why": "Take the maximum over the finite shortest-path values.",
+          "answer": [
+            "213"
+          ],
+          "deliverable": "Explain why the highest-resistance edge alone is insufficient."
+        },
+        {
+          "ask": "How many pads meet both tests?",
+          "why": "Subtract over-budget from reachable pads.",
+          "answer": [
+            "16"
+          ],
+          "deliverable": "Specify verification of the opposite stress polarity."
+        }
+      ]
+    },
+    {
+      "title": "Rebuild a timing arc table",
+      "lesson": "Rows [fraction, delayLeftPs, delayRightPs, measuredPs] query a fixed slew and neighboring loads. Linear prediction = left + fraction × (right − left). Flag decreasing segments independently. Compare absolute prediction error against tolerance. Never discard a measurement solely because the segment is decreasing.",
+      "refs": [],
+      "evidence": "Meridian  /  Library characterization\nTime budget  5 h\nBaseline  set 1 • revision 0\nOutput  decreasing  worstPs  meanPs  failed  accepted",
+      "tasks": [
+        {
+          "ask": "How many segments decrease as load grows?",
+          "why": "Compare adjacent delay entries at fixed slew.",
+          "answer": [
+            "7"
+          ],
+          "deliverable": "Recheck stimulus thresholds on one reversal."
+        },
+        {
+          "ask": "What is the largest absolute prediction error in ps?",
+          "why": "Interpolate first and take the absolute residual second.",
+          "answer": [
+            "6.1"
+          ],
+          "deliverable": "Mark the maximum-error interior coordinate."
+        },
+        {
+          "ask": "What is the mean absolute error in ps?",
+          "why": "Divide the sum of absolute residuals by all rows.",
+          "answer": [
+            "2.8154"
+          ],
+          "deliverable": "Plot signed residuals to reveal directional bias."
+        },
+        {
+          "ask": "How many points exceed tolerance strictly?",
+          "why": "Equality is allowed.",
+          "answer": [
+            "19"
+          ],
+          "deliverable": "Make a point at exactly the error limit."
+        },
+        {
+          "ask": "How many rows pass the monotonic and error checks together?",
+          "why": "Both criteria must hold on the same row.",
+          "answer": [
+            "42"
+          ],
+          "deliverable": "Draft a resweep request for the rejected indices."
+        }
+      ]
+    },
+    {
+      "title": "Isolate scan hold regressions",
+      "lesson": "Each endpoint stores [old setup, old hold, new setup, new hold, scanBit] in ps. Apply the prescribed ECO only to scan endpoints with negative new hold. Increase hold by delta and decrease setup by delta on those endpoints. Compare final slacks to zero. A path may violate both constraints.",
+      "refs": [],
+      "evidence": "Meridian  /  Physical design\nTime budget  4 h\nBaseline  set 1 • revision 0\nOutput  insertions  fixed  setupCost  worstHold  unsafe",
+      "tasks": [
+        {
+          "ask": "How many endpoints receive the ECO?",
+          "why": "Only scan endpoints already violating new hold get an edit.",
+          "answer": [
+            "28"
+          ],
+          "deliverable": "List the required path attributes."
+        },
+        {
+          "ask": "How many inserted endpoints recover nonnegative hold?",
+          "why": "Add the delay and check the resulting sign.",
+          "answer": [
+            "14"
+          ],
+          "deliverable": "Trace the smallest positive recovery margin."
+        },
+        {
+          "ask": "How many clean candidate setups turn negative due to the edit?",
+          "why": "Use new setup before and after the ECO, ignoring old release setup.",
+          "answer": [
+            "3"
+          ],
+          "deliverable": "Identify a new regression caused by the fix."
+        },
+        {
+          "ask": "What is the worst final hold in ps across all paths?",
+          "why": "Include functional paths that were never edited.",
+          "answer": [
+            "-20"
+          ],
+          "deliverable": "Select an untouched endpoint and explain the policy."
+        },
+        {
+          "ask": "How many endpoints have any final negative slack?",
+          "why": "Count the union of setup and hold failures.",
+          "answer": [
+            "59"
+          ],
+          "deliverable": "Draft a hold or release decision with missing evidence."
+        }
+      ]
+    },
+    {
+      "title": "Align a face-down chiplet",
+      "lesson": "Rows [localX, localY, packageX, packageY, net, padNet] are in µm. The assembly transform is x = originX + dieWidth − localX and y = originY + localY. Use Manhattan residual against package coordinates. A bump must be within tolerance and keep the exact net name.",
+      "refs": [],
+      "evidence": "Meridian  /  Package integration\nTime budget  4 h\nBaseline  set 1 • revision 0\nOutput  offsetX  far  wrongNet  peak  matched",
+      "tasks": [
+        {
+          "ask": "What is the sum of signed transformed X minus package X in µm?",
+          "why": "Sum signed residuals to detect systematic translation.",
+          "answer": [
+            "7"
+          ],
+          "deliverable": "Plot residual sign against bump index."
+        },
+        {
+          "ask": "How many locations are strictly outside tolerance?",
+          "why": "Use the sum of absolute X and Y residuals.",
+          "answer": [
+            "24"
+          ],
+          "deliverable": "Describe how circular tolerances would differ."
+        },
+        {
+          "ask": "How many net names disagree?",
+          "why": "Compare text independently of geometry.",
+          "answer": [
+            "13"
+          ],
+          "deliverable": "Check bus order at the die boundary."
+        },
+        {
+          "ask": "What is the largest Manhattan displacement in µm?",
+          "why": "Take the greatest combined absolute residual.",
+          "answer": [
+            "5"
+          ],
+          "deliverable": "Annotate a fiducial near the worst bump."
+        },
+        {
+          "ask": "How many bumps qualify on both tests?",
+          "why": "Require geometric and logical agreement together.",
+          "answer": [
+            "44"
+          ],
+          "deliverable": "Write a bring-up checklist for the matched lanes."
+        }
+      ]
+    },
+    {
+      "title": "Audit a thermal stack",
+      "lesson": "Each row holds [logicPowerW, memoryPowerW]. For each simultaneous sample compute sharedRise = (logic + memory) × common. Add ambient and each die’s local power × its own thermal coefficient. All coefficients are K/W. Use independent steady-state snapshots. Exceeding the thermal limit is a failure.",
+      "refs": [],
+      "evidence": "Meridian  /  3D integration\nTime budget  3 h\nBaseline  set 1 • revision 0\nOutput  maxLogic  maxMemory  paired  any  headroom",
+      "tasks": [
+        {
+          "ask": "What is the peak logic temperature in °C?",
+          "why": "Add local and common rises to ambient for each sample.",
+          "answer": [
+            "96"
+          ],
+          "deliverable": "Show the two contributions at the peak."
+        },
+        {
+          "ask": "What is the peak memory temperature in °C?",
+          "why": "Memory shares total-package heat but has its own local rise.",
+          "answer": [
+            "94"
+          ],
+          "deliverable": "Compare the hottest memory and logic sample IDs."
+        },
+        {
+          "ask": "How many samples violate both die limits?",
+          "why": "Intersect the two over-limit sets at equal indices.",
+          "answer": [
+            "1"
+          ],
+          "deliverable": "Identify a common cooling remedy."
+        },
+        {
+          "ask": "How many samples violate at least one die limit?",
+          "why": "Count a double violation once here.",
+          "answer": [
+            "7"
+          ],
+          "deliverable": "Build a joint violation histogram."
+        },
+        {
+          "ask": "What is the signed worst headroom in °C?",
+          "why": "Subtract the largest temperature on either die from the limit.",
+          "answer": [
+            "-4"
+          ],
+          "deliverable": "Quantify the required reduction in common rise."
+        }
+      ]
+    },
+    {
+      "title": "Catch leakage in a failure predictor",
+      "lesson": "Rows [designFamily, failureBit, modelScorePct] include both previously seen and unseen designs. Remove validation rows whose family occurred in training. Predict failure for scores at or above threshold. Report counts and positive-class F1 on retained rows, using zero if the denominator is zero.",
+      "refs": [],
+      "evidence": "Meridian  /  EDA data science\nTime budget  3 h\nBaseline  set 1 • revision 0\nOutput  removed  tp  fp  fn  f1",
+      "tasks": [
+        {
+          "ask": "How many validation rows leak a training family?",
+          "why": "Use membership of the family, irrespective of score.",
+          "answer": [
+            "46"
+          ],
+          "deliverable": "Produce a design-family split manifest."
+        },
+        {
+          "ask": "How many retained failures are correctly flagged?",
+          "why": "Intersect actual failures with scores meeting the threshold.",
+          "answer": [
+            "18"
+          ],
+          "deliverable": "Review one high-confidence hit."
+        },
+        {
+          "ask": "How many retained passing rows are flagged?",
+          "why": "False alarms carry review cost even if recall improves.",
+          "answer": [
+            "16"
+          ],
+          "deliverable": "Estimate extra review minutes for false positives."
+        },
+        {
+          "ask": "How many failures are missed on retained rows?",
+          "why": "Count failures strictly below threshold.",
+          "answer": [
+            "12"
+          ],
+          "deliverable": "Write an escalation policy for false negatives."
+        },
+        {
+          "ask": "What is the retained positive F1 on a 0 to 1 scale?",
+          "why": "Use 2TP / (2TP + FP + FN).",
+          "answer": [
+            "0.5625"
+          ],
+          "deliverable": "Choose a threshold using only separate calibration data."
+        }
+      ]
+    },
+    {
+      "title": "Plan a risk-ranked nightly run",
+      "lesson": "Each check is [mandatoryBit, estimatedMinutes, failureProbabilityPct, actualFaultBit]. Run every mandatory job first, even if it takes the budget negative. Sort optional checks by descending probability per minute, breaking ties by original row index. Scan once and accept a job whenever it fits the remaining serial budget. Fault labels are available only for evaluation.",
+      "refs": [],
+      "evidence": "Meridian  /  Regression automation\nTime budget  3 h\nBaseline  set 1 • revision 0\nOutput  mandatory  selected  spent  caught  escapes",
+      "tasks": [
+        {
+          "ask": "How many mandatory checks exist?",
+          "why": "Read the bit independently of any model score.",
+          "answer": [
+            "5"
+          ],
+          "deliverable": "Describe why a low-risk control may be mandatory."
+        },
+        {
+          "ask": "How many checks enter the schedule?",
+          "why": "Skip an oversized optional job and keep scanning.",
+          "answer": [
+            "34"
+          ],
+          "deliverable": "Provide the ordered execution list."
+        },
+        {
+          "ask": "How many minutes are allocated?",
+          "why": "Add durations for selected rows only.",
+          "answer": [
+            "413"
+          ],
+          "deliverable": "Contrast predicted and actual time with a sensitivity example."
+        },
+        {
+          "ask": "How many distinct fault-positive rows are selected?",
+          "why": "Use hidden labels only after freezing the plan.",
+          "answer": [
+            "4"
+          ],
+          "deliverable": "Record coverage by priority decile."
+        },
+        {
+          "ask": "How many fault-positive rows are deferred?",
+          "why": "Subtract captured positives from all positives.",
+          "answer": [
+            "6"
+          ],
+          "deliverable": "Specify a fail-safe full-run policy."
+        }
+      ]
+    },
+    {
+      "title": "Validate an incremental run cache",
+      "lesson": "A dependency DAG lists each node as [parents, minutes, digestChangedBit]. Parents are earlier zero-based node indices. Recompute any changed node and all its descendants. Also recompute forced roots and their descendants. Retained cached nodes cost zero. Assume unlimited workers for the critical path.",
+      "refs": [],
+      "evidence": "Meridian  /  CAD platform\nTime budget  4 h\nBaseline  set 1 • revision 0\nOutput  direct  rerun  reused  work  critical",
+      "tasks": [
+        {
+          "ask": "How many nodes require explicit invalidation?",
+          "why": "Union changed digests and forced roots, counting an overlap once.",
+          "answer": [
+            "4"
+          ],
+          "deliverable": "List digest inputs that belong in the key."
+        },
+        {
+          "ask": "How many nodes require recomputation after propagation?",
+          "why": "Scan topologically and propagate a dirty flag through parents.",
+          "answer": [
+            "22"
+          ],
+          "deliverable": "Draw the invalidated region for a changed root."
+        },
+        {
+          "ask": "How many cached nodes remain reusable?",
+          "why": "Subtract all reruns from the graph size.",
+          "answer": [
+            "38"
+          ],
+          "deliverable": "Compare with a full no-cache build."
+        },
+        {
+          "ask": "How many serial compute minutes remain?",
+          "why": "Sum costs only on invalidated nodes.",
+          "answer": [
+            "263"
+          ],
+          "deliverable": "Estimate avoided compute time."
+        },
+        {
+          "ask": "How many minutes does the unlimited-worker critical path require?",
+          "why": "For a dirty node add its cost to the largest parent finish time.",
+          "answer": [
+            "63"
+          ],
+          "deliverable": "Recover a longest rerun chain."
+        }
+      ]
+    },
+    {
+      "title": "Compress a million-shape review",
+      "lesson": "Master rows are [rectangleCount, markerCount, instanceCount]. A flat checker stores 48 bytes per expanded rectangle. A hierarchical checker stores 48 bytes per master rectangle and 64 bytes per instance. Add 96 bytes per stored marker in both modes. Flat markers replicate by instance. Hierarchical markers are stored once per master. Use binary MiB, rounding up only for the memory fields.",
+      "refs": [],
+      "evidence": "Meridian  /  Physical verification operations\nTime budget  4 h\nBaseline  set 1 • revision 0\nOutput  shapes  markers  flatMiB  plannedMiB  ratio",
+      "tasks": [
+        {
+          "ask": "How many rectangles would full expansion generate?",
+          "why": "Multiply per-master rectangle counts by multiplicity.",
+          "answer": [
+            "10167540"
+          ],
+          "deliverable": "Identify the master with maximum expansion cost."
+        },
+        {
+          "ask": "How many flat markers would be reported?",
+          "why": "Expand each local marker count across every instance.",
+          "answer": [
+            "87352"
+          ],
+          "deliverable": "Group duplicates by rule and master location."
+        },
+        {
+          "ask": "How many whole MiB must be reserved for the flat run?",
+          "why": "Sum bytes over all masters then round up in units of 1048576.",
+          "answer": [
+            "474"
+          ],
+          "deliverable": "Add a documented headroom factor."
+        },
+        {
+          "ask": "How many whole MiB are needed under the selected plan?",
+          "why": "Replace the storage model only on forced indices before rounding.",
+          "answer": [
+            "5"
+          ],
+          "deliverable": "Create a node allocation manifest."
+        },
+        {
+          "ask": "What is the flat-to-planned memory ratio using unrounded bytes?",
+          "why": "Divide exact byte totals, independent of reservation rounding.",
+          "answer": [
+            "95.9072"
+          ],
+          "deliverable": "Discuss non-memory costs of flattening."
+        }
+      ]
+    },
+    {
+      "title": "Chair the tapeout release review",
+      "lesson": "The manifest maps control ID to expected outcome. Rows are [id, build, attempt, result]. Remove wrong builds and unknown IDs. For each control take the largest attempt number. Multiple rows there invalidate that ID even when identical. TIMEOUT and ERROR are infrastructure failures. A DIRTY result may be correct. Count each blocked control once. Decide release only with complete correct evidence.",
+      "refs": [],
+      "evidence": "Meridian  /  Release board\nTime budget  6 h\nBaseline  set 1 • revision 0\nOutput  absent  duplicate  infra  wrong  release",
+      "tasks": [
+        {
+          "ask": "How many planned controls lack usable rows before attempt selection?",
+          "why": "Include revoked IDs even when data is present.",
+          "answer": [
+            "4"
+          ],
+          "deliverable": "Identify the required reruns and their owners."
+        },
+        {
+          "ask": "How many IDs have multiple terminal records?",
+          "why": "Group retained rows by ID and highest attempt before counting.",
+          "answer": [
+            "1"
+          ],
+          "deliverable": "Show one case where last-write-wins would be unsafe."
+        },
+        {
+          "ask": "How many IDs have one terminal infrastructure failure?",
+          "why": "Classify errors only for a unique highest attempt.",
+          "answer": [
+            "3"
+          ],
+          "deliverable": "Specify the evidence needed to close a failed worker."
+        },
+        {
+          "ask": "How many unique completed outcomes conflict with expectations?",
+          "why": "A deliberate dirty control must produce DIRTY.",
+          "answer": [
+            "3"
+          ],
+          "deliverable": "List escaped negative controls separately from new false alarms."
+        },
+        {
+          "ask": "What is the release bit, with 1 for approve and 0 for hold?",
+          "why": "Every required control must have a unique correct terminal result.",
+          "answer": [
+            "0"
+          ],
+          "deliverable": "Publish the final release memorandum and evidence index."
+        }
+      ]
+    }
+  ],
+  "sources": []
+}

@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__AuditLogsFlow__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "AuditLogsFlow",
+  "version": "v001",
+  "path": "01_LVS/Python/AuditLogsFlow/LVS__Python__AuditLogsFlow__v001.zip",
+  "bytes": 3984,
+  "sha256": "4d43ae712bc1ea1a6e38dcbdfae254d306183de3f2bcc6d89027192767b64bed",
+  "added": "2026-12-18",
+  "description": "Return 1 when a PASS is absent, repeated, nonfinal or contradicted by ABORT or FATAL tokens. Use uppercase tokens.",
+  "source": "EDA Library v13"
+}

@@ -1,0 +1,55 @@
+#extractNav{font-weight:650}
+#extractNav span{color:var(--accent);background:var(--pale);border-radius:6px;font-size:.8rem;font-weight:680;padding:1px 7px}
+#extractView{max-width:1520px;padding:23px clamp(20px,3.2vw,56px) 44px;margin:auto;min-width:0}
+#extractView .rTitle{margin-bottom:12px}
+#extractView h1{font-size:clamp(1.88rem,3.1vw,2.4rem);letter-spacing:-.044em;line-height:1.16;margin:0}
+#extractView h2{font-size:1.12rem;letter-spacing:-.023em;margin:0}
+#extractView p{line-height:1.5;color:var(--body);margin:0}
+#extractView .textBtn{font-size:.9rem}
+#extractView small{font-size:.875rem;color:var(--muted);line-height:1.45}
+#extractView .actions{flex-wrap:wrap;gap:12px}
+#extractView .rHeading{margin-bottom:19px}
+#extractView .rHeading .actions:first-child{gap:17px}
+.xProgress9{background:var(--pale);padding:6px 10px;border-radius:8px;font-weight:590}
+#extractView .vsel{min-width:0;max-width:100%;font-size:.96rem;appearance:none;padding:9px 36px 9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card) url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23808ca6' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 10px center;color:var(--ink);text-overflow:ellipsis;box-shadow:var(--shadow);flex:1 1 280px;font-weight:600}
+.xPair9{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(377px,1fr);gap:16px;align-items:start}
+.xBoard9,.xLower9,.xPanel9{display:flex;flex-direction:column;gap:14px;background:var(--card);min-width:0;padding:17px 18px;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.xRow9{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;flex-wrap:wrap}
+#extractView .rsToolbar8 .actions{font-size:.91rem;color:var(--muted)}
+#extractView .rsToolbar8 select{max-width:51%}
+#extractView .xRow9 select{flex:1 1 145px}
+#extractView .xRow9 .actions{gap:8px}
+.xZoom9{min-width:30px;padding:5px 7px;border-radius:6px;background:var(--soft);font-weight:600;font-size:.9rem}
+.xZoom9:hover,.xPins9 button:hover,.xEdits9 button:hover,.xSteps9 button:hover{background:var(--pale);color:var(--accent)}
+.xFrame9{position:relative;border-radius:12px;overflow:hidden;background-color:#101d38;background-image:linear-gradient(#879de415 1px,transparent 1px),linear-gradient(90deg,#879de415 1px,transparent 1px);background-size:17px 17px}
+.xFrame9 svg{display:block;width:100%;height:clamp(330px,28vw,455px);font:700 1em ui-monospace,Consolas,monospace;user-select:none}
+.xFrame9 .xPan9{touch-action:none;cursor:grab}
+.xFrame9 span{position:absolute;color:#c8d9ff;pointer-events:none;font:600 .83rem ui-monospace,Consolas,monospace;background:#101d38bd;border-radius:4px;padding:2px 5px;max-width:46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xScale9{top:7px;right:8px}.xName9{top:7px;left:8px}.xFrame9 .xTrace9{bottom:8px;left:8px;color:#83ffe3}
+.xLegend9,.xSteps9{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.xLegend9{justify-content:space-between}
+.xLegend9 button,.xSteps9 button{display:flex;align-items:center;gap:5px;font-size:.835rem;font-weight:580;color:var(--body)}
+.xLegend9 button:before,.xSteps9 button:before{content:"";display:block;border-radius:2px;border:1px solid #18265735;background:var(--swatch);width:9px;height:9px}
+.xLegend9 button[aria-pressed=false]{opacity:.53;text-decoration:line-through}
+.xSteps9{color:var(--muted);gap:4px}
+.xSteps9 button{padding:6px;background:var(--soft);border-radius:5px}
+.xSteps9 button[aria-pressed=true]{outline:1px solid var(--accent)}
+.xPins9{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.xPins9 button,.xEdits9 button{border-radius:9px;border:1px solid var(--line);padding:9px 6px;display:flex;align-items:center;flex-direction:column;gap:2px;min-width:0}
+.xPins9 button strong{overflow-wrap:anywhere;max-width:100%}
+.xPins9 button[aria-pressed=true],.xEdits9 button[aria-pressed=true]{background:var(--pale);color:var(--accent);border-color:var(--accent)}
+.xFindings9,.xEdits9{display:grid;gap:6px;max-height:250px;overflow:auto}
+.xFindings9 button,.xGood9{background:#fff0ed;color:#993725;padding:10px 12px;border-radius:8px;text-align:left;font-size:.9rem;overflow-wrap:anywhere}
+.xFindings9 b{margin-right:8px}.xGood9{background:#e1f9ef;color:#106d52}
+.xEdits9{max-height:none}
+.xEdits9 button{flex-direction:row;text-align:left;gap:7px;justify-content:space-between;font-size:.91rem;padding:8px 11px}
+.xEdits9 button[aria-pressed=true] strong:before{content:"✓  "}
+.xEdits9 small{font-variant-numeric:tabular-nums;white-space:nowrap}
+.xCode9{white-space:pre;overflow:auto;font:500 .84rem/1.85 ui-monospace,Consolas,monospace;background:#101d38;color:#d7e3ff;padding:12px;border-radius:9px;margin:0}
+.xCode9 button{display:block;color:#80f9dc;font:inherit;text-align:left}
+.xCode9 button:hover{text-decoration:underline}
+.xLower9{margin-top:16px}
+#extractView .pdFooter{gap:14px;flex-wrap:wrap}
+@media(max-width:1150px){.xPair9{grid-template-columns:minmax(0,1fr) minmax(340px,1fr);gap:11px}.xPanel9,.xBoard9{padding:13px}.xFrame9 svg{height:330px}}
+@media(max-width:1010px){.xPair9{grid-template-columns:100%}.xFrame9 svg{height:360px}#extractView .rsToolbar8 select{max-width:100%}#extractView .rHeading{flex-wrap:wrap}.xLegend9{justify-content:flex-start;gap:10px}}
+@media(max-width:600px){#extractView{padding:14px 12px 24px}#extractView .actions{gap:8px}#extractView .rHeading .actions:first-child{gap:10px}#extractView h1{font-size:1.72rem}.xFrame9 svg{height:290px}.xFrame9 span{font-size:.71rem}.xPanel9,.xBoard9,.xLower9{padding:11px;gap:11px}.xPins9{gap:4px}.xPins9 button{padding:8px 3px}.xEdits9 button{font-size:.84rem}.xPair9 .rsSegments8 button{padding:8px}#extractView .rsGoal8{align-items:flex-start;flex-direction:column;gap:3px}.xBoard9 .xRow9 .actions{gap:4px}.xZoom9{min-width:23px}}

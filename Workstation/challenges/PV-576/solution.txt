@@ -1,0 +1,14 @@
+U477, U479, U480, U481, U482, U485
+
+U475,Fail,Fail,Fail,Agree
+U476,Pass,Pass,Pass,Agree
+U477,Pass,Fail,Fail,Disagree
+U478,Fail,Fail,Fail,Agree
+U479,Fail,Pass,Pass,Disagree
+U480,Pass,Fail,Fail,Disagree
+U481,Fail,Pass,Fail,Disagree
+U482,Pass,Pass,Fail,Disagree
+U483,Pass,Pass,Pass,Agree
+U484,Pass,Pass,Pass,Agree
+U485,Pass,Pass,Fail,Disagree
+

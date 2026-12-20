@@ -1,0 +1,13 @@
+RELEASE
+
+B450 → clear
+B451 → clear
+B452 → clear
+B453 → clear
+B454 → clear
+B455 → clear
+B456 → clear
+B457 → clear
+B458 → clear
+B459 → clear
+Full case PV31 uses 650 cells. Check the failing controls after repair.

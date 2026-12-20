@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__RegionDifference__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "RegionDifference",
+  "version": "v001",
+  "path": "02_DRC/Python/RegionDifference/DRC__Python__RegionDifference__v001.zip",
+  "bytes": 2663,
+  "sha256": "f75447bf6bfdb8685ee089d54b6ff5284a294ed90a6f3a2dfd0892bb62410533",
+  "added": "2026-12-17",
+  "description": "Given reference, output and shared areas, return missing and excess areas in that order.",
+  "source": "EDA Library v8"
+}

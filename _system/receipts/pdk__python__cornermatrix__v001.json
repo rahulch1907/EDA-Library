@@ -1,0 +1,13 @@
+{
+  "key": "PDK__Python__CornerMatrix__v001",
+  "area": "PDK",
+  "tool": "Python",
+  "name": "CornerMatrix",
+  "version": "v001",
+  "path": "05_PDK/Python/CornerMatrix/PDK__Python__CornerMatrix__v001.zip",
+  "bytes": 2826,
+  "sha256": "0eb5d2d1dd07253769945d8300e074a9413e8686b869a0be1e28270ea6ecedf3",
+  "added": "2026-12-16",
+  "description": "Generate required corner and temperature pairs and compare with qualified test IDs.",
+  "source": "EDA Library v3"
+}

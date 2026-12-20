@@ -1,0 +1,593 @@
+{
+  "sources": [
+    {
+      "title": "OpenRAM · Frequently Asked Questions",
+      "url": "https://github.com/VLSIDA/OpenRAM/blob/stable/docs/source/FAQ.md"
+    },
+    {
+      "title": "OpenLane · Using Macros",
+      "url": "https://openlane2.readthedocs.io/en/latest/usage/using_macros.html"
+    },
+    {
+      "title": "KLayout · LVS circuit abstraction and black boxing",
+      "url": "https://www.klayout.de/doc/manual/lvs_tweaks.html"
+    },
+    {
+      "title": "OpenROAD · Read UPF Utility",
+      "url": "https://openroad.readthedocs.io/en/latest/main/openroad/upf/README.html"
+    },
+    {
+      "title": "OpenROAD Flow Scripts Tutorial",
+      "url": "https://openroad-flow-scripts.readthedocs.io/en/latest/tutorials/FlowTutorial.html"
+    },
+    {
+      "title": "KLayout · DRC Runsets",
+      "url": "https://www.klayout.de/doc/manual/drc_runsets.html"
+    },
+    {
+      "title": "OpenROAD · Parallax Static Timing Analyzer",
+      "url": "https://openroad.readthedocs.io/en/latest/main/openroad/sta/README.html"
+    },
+    {
+      "title": "OpenROAD · Gate Resizer",
+      "url": "https://openroad.readthedocs.io/en/latest/main/openroad/rsz/README.html"
+    },
+    {
+      "title": "YosysHQ · Getting Started with EQY",
+      "url": "https://yosyshq.readthedocs.io/projects/eqy/en/stable/quickstart.html"
+    },
+    {
+      "title": "imec · A view on the logic technology roadmap",
+      "url": "https://www.imec-int.com/en/articles/view-logic-technology-roadmap"
+    },
+    {
+      "title": "imec · Imec puts complementary FET (CFET) on the logic technology roadmap",
+      "url": "https://www.imec-int.com/en/articles/imec-puts-complementary-fet-cfet-logic-technology-roadmap"
+    },
+    {
+      "title": "ASML · The Rayleigh criterion for resolution",
+      "url": "https://www.asml.com/en/technology/lithography-principles/rayleigh-criterion"
+    },
+    {
+      "title": "ASML · EUV lithography systems",
+      "url": "https://www.asml.com/en/products/euv-lithography-systems"
+    },
+    {
+      "title": "Yuan, Yang and Pan · Double Patterning Layout Decomposition for Simultaneous Conflict and Stitch Minimization",
+      "url": "https://www.cerc.utexas.edu/utda/publications/DPL_ISPD09.pdf"
+    },
+    {
+      "title": "imec · DTCO study of backside power delivery options",
+      "url": "https://www.imec-int.com/en/articles/backside-power-delivery-options-dtco-study"
+    },
+    {
+      "title": "OpenROAD · IR Drop Analysis",
+      "url": "https://openroad.readthedocs.io/en/latest/main/openroad/psm/README.html"
+    },
+    {
+      "title": "Accellera · Using UPF for Low Power Design and Verification",
+      "url": "https://www.accellera.org/images/resources/videos/UPF_for_Low_Power_2014.pdf#page=108"
+    },
+    {
+      "title": "OpenROAD · Variables for the OpenROAD Flow Scripts",
+      "url": "https://openroad-flow-scripts.readthedocs.io/en/latest/user/FlowVariables.html"
+    },
+    {
+      "title": "OpenROAD · Extraction Rules Generation Flow for OpenRCX",
+      "url": "https://openroad.readthedocs.io/en/latest/main/src/rcx/doc/calibration.html"
+    }
+  ],
+  "modules": [
+    {
+      "title": "Decode a banked SRAM array",
+      "lesson": "A memory compiler packs multiple words on each wordline and uses a column multiplexer to select one word. For equal banks, rows per bank equal total words divided by banks and words per row. Data columns per bank equal word width times words per row. Verify those dimensions against the logical address split, then exercise write enables independently. This illustrative wrapper maps the high bits to banks. Another wrapper could interleave banks with the low bits, changing which consecutive accesses share a bank.",
+      "evidence": "Synthetic scratchpad configuration and bus trace\n4096 words x 32 bits | 4 banks | 4 words per row\nNo ECC or spare cells | word addresses | zero-based indices\nA[11:10] bank | A[9:2] row | A[1:0] word in row\nWrite enables E[3:0] active high | E[i] controls byte i, LSB first\nA=0xA9E  E=1010  old=0xAAAABBBB  write=0x12345678\nProbe P=0x3FF  probe Q=0x400",
+      "refs": [
+        0
+      ],
+      "tasks": [
+        {
+          "ask": "How many data wordlines are needed in each bank? Enter an integer.",
+          "answer": [
+            "256"
+          ],
+          "why": "Each bank holds 4096 / 4 = 1024 words. Four words share a row, giving 256 wordlines.",
+          "deliverable": "Draw one bank with decoder, bitlines and mux, then label both dimensions."
+        },
+        {
+          "ask": "How many one-bit data columns span a full row in one bank? Enter an integer.",
+          "answer": [
+            "128"
+          ],
+          "why": "Four groups of 32 cells occupy 128 columns. The mux passes 32 bits to the read port.",
+          "deliverable": "Sketch a single output bit and identify its four candidate column inputs."
+        },
+        {
+          "ask": "Which row index does the write at 0xA9E select? Enter a decimal integer.",
+          "answer": [
+            "167"
+          ],
+          "why": "Removing the bank bits leaves 0x29E. Shifting right two bits gives 0xA7, which equals 167.",
+          "deliverable": "Build a trace for 0xA9C through 0xAA0 and flag the row transition."
+        },
+        {
+          "ask": "What should a subsequent read at 0xA9E return? Enter eight hexadecimal digits without a prefix.",
+          "answer": [
+            "12AA56BB"
+          ],
+          "why": "E activates byte lanes 3 and 1. The new bytes 12 and 56 replace those lanes while AA and BB survive.",
+          "deliverable": "Write a self-checking readback test for all four one-hot masks and for a disabled write."
+        },
+        {
+          "ask": "How many bank-select bits toggle when the address changes from P to Q? Enter an integer.",
+          "answer": [
+            "1"
+          ],
+          "why": "P uses bank bits 00 and Q uses 01. The carry changes one bank bit while the row and column fields wrap.",
+          "deliverable": "Design an alias test that stores different patterns at both sides of every bank boundary."
+        }
+      ]
+    },
+    {
+      "title": "Audit a hard IP handoff",
+      "lesson": "A hard macro arrives as several views of one design. Routing uses LEF pin geometry and obstructions. Stream-out uses GDSII geometry, while timing analysis may use a Liberty model for each operating corner. Layout versus schematic (LVS) comparison can abstract a block and compare its connections using named pins. Track the approved release and check each boundary independently. A passing abstract comparison still leaves the internal circuitry dependent on separate verification for the exact layout version being shipped.",
+      "evidence": "Synthetic IP manifest | macro SER0 | approved revision R7\nRequired timing corners SS TT FF | all views must match R7\nVerilog stub  R7  CLK RESET_N RX_P RX_N LOCK\nLEF           R7  CLK RESET_N RX_P RX_N LOCK\nGDSII         R7  internal LVS report covers R6 only\nLiberty       SS=R7 TT=R7 FF=R6\nAbstract LVS  named pins distinct | compare by name\nPin             CLK   RESET_N  RX_P  RX_N  LOCK\nSchematic net   ref   por_n    pad0  pad1  ok\nLayout net      ref   por_n    pad1  pad0  ok",
+      "refs": [
+        1,
+        2
+      ],
+      "tasks": [
+        {
+          "ask": "Which view should the router read for the position of LOCK? Enter the file format acronym.",
+          "answer": [
+            "LEF"
+          ],
+          "why": "LEF supplies the physical pin shapes and routing obstructions for placement and routing.",
+          "deliverable": "Overlay the LOCK access shape from a sample LEF on its corresponding layout and record any offset."
+        },
+        {
+          "ask": "Which timing corner needs a replacement model to match the approved release? Enter the two-letter code.",
+          "answer": [
+            "FF"
+          ],
+          "why": "The FF entry is the only timing view still at R6.",
+          "deliverable": "Create a manifest row for each corner with voltage, temperature, model revision and checksum fields."
+        },
+        {
+          "ask": "Which physical net currently reaches RX_P? Enter the exact layout net name.",
+          "answer": [
+            "pad1"
+          ],
+          "why": "The layout column for RX_P contains pad1. The schematic expects pad0.",
+          "deliverable": "Trace both differential connections through the pad ring and draw the corrected pair."
+        },
+        {
+          "ask": "How many named boundary pins disagree between schematic and layout? Enter an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "RX_P and RX_N exchange nets. The three remaining named connections agree.",
+          "deliverable": "Draft a regression case that preserves pin count while deliberately swapping the two receiver pins."
+        },
+        {
+          "ask": "After fixing top wiring, which layout revision still needs internal LVS evidence for release? Enter its revision code.",
+          "answer": [
+            "R7"
+          ],
+          "why": "The only internal comparison covers R6. Abstracting SER0 removes its internal devices from this top-level comparison.",
+          "deliverable": "Create a release checklist pairing each abstracted instance with its matching block-level signoff record."
+        }
+      ]
+    },
+    {
+      "title": "Check multi-voltage crossings during shutdown",
+      "lesson": "Unified Power Format (UPF) can describe power domains, voltage translation and isolation. Review every crossing twice. First check the voltage difference while both domains operate, using the receiver limits or an explicit project rule. Then examine which receivers remain live when their drivers lose power. A clamp must enforce a protocol-safe value throughout that interval and its control path must remain powered. Verify entry and exit timing against the actual signal-valid window, including reset and state restoration.",
+      "evidence": "Illustrative policy and measured sequence | times in ns\nAON=0.90 V always on | DSP=0.65 V switchable | IO=0.90 V always on\nShift every upward crossing with voltage difference >=0.20 V\nIsolate all DSP outputs into live domains during shutdown\nDSP -> AON   data[7:0]  valid  irq_n (active low)\nAON -> DSP   start | IO -> AON   test\nClamp each control signal to its deasserted value during isolation\nIsolation must assert >=3 ns before DSP goes invalid at 42\nDSP valid again at 87 | release isolation >=2 ns after valid\nRecorded isolation asserted at 40 and released at 88",
+      "refs": [
+        3,
+        16
+      ],
+      "tasks": [
+        {
+          "ask": "What voltage increase does the data bus see during normal operation? Enter volts to two decimals.",
+          "answer": [
+            "0.25"
+          ],
+          "why": "The AON receiver runs at 0.90 V and the DSP driver at 0.65 V. Their difference is 0.25 V.",
+          "deliverable": "Build a voltage matrix for every ordered domain pair and annotate the crossings used here."
+        },
+        {
+          "ask": "How many individual signal bits require upward translation under the stated policy? Enter an integer.",
+          "answer": [
+            "10"
+          ],
+          "why": "Eight data bits and two controls cross from DSP to AON. The remaining directions are downward or equal voltage.",
+          "deliverable": "Prepare a bit-level crossing inventory and add columns for translator type and supply pins."
+        },
+        {
+          "ask": "Which logic level must isolation drive on irq_n to keep it inactive? Enter one binary digit.",
+          "answer": [
+            "1"
+          ],
+          "why": "The interrupt is asserted low. A high clamp prevents a spurious interrupt while the driver is off.",
+          "deliverable": "Write a power-aware assertion that checks the interrupt level whenever isolation is active."
+        },
+        {
+          "ask": "By how many ns must the recorded isolation assertion move earlier at minimum? Enter an integer.",
+          "answer": [
+            "1"
+          ],
+          "why": "The latest safe assertion is 42 − 3 = 39 ns. The recorded edge at 40 ns misses that limit by 1 ns.",
+          "deliverable": "Draw the failing entry waveform and mark the interval of inadequate protection margin."
+        },
+        {
+          "ask": "What is the earliest legal isolation release timestamp in ns? Enter an integer.",
+          "answer": [
+            "89"
+          ],
+          "why": "DSP becomes valid at 87 ns and requires another 2 ns of guard time. The observed release at 88 ns is premature.",
+          "deliverable": "Specify a wake-up test where reset completion slips by one cycle and show how release tracks validity."
+        }
+      ]
+    },
+    {
+      "title": "Trace an OpenROAD RTL-to-GDS run",
+      "lesson": "OpenROAD Flow Scripts coordinate synthesis, floorplanning, placement, clock tree synthesis (CTS), routing and finishing. Preserve each checkpoint with the design inputs, constraints and tool versions that produced it. For a simple macro-free floorplan, initial utilization is mapped cell area divided by core area. Compare successive stages to see where area grows, then inspect local congestion and rule violations before treating the final stream as releasable. A successful file write only confirms that an output exists.",
+      "evidence": "Illustrative OpenROAD run summary | macro-free core | areas in µm²\n1 synthesis   RTL r12   mapped cells 42000   constraints C3\n2 floorplan   core 300 µm x 250 µm\n3 placement   cell area 43200   checkpoint 3_place.odb\n4 CTS         cell area 45000   checkpoint 4_cts.odb\n5 routing     tile T4 demand 93 capacity 88 tracks\n5 routing     tile T5 demand 81 capacity 90 tracks\n5_route_drc.rpt   spacing 3   enclosure 1   other 0\n6_final.gds       written   | release requires zero DRC markers",
+      "refs": [
+        4,
+        17
+      ],
+      "tasks": [
+        {
+          "ask": "What initial utilization follows from mapped area and core dimensions? Enter the percentage as an integer without the percent sign.",
+          "answer": [
+            "56"
+          ],
+          "why": "The core spans 75000 µm². Dividing 42000 by 75000 gives 56%.",
+          "deliverable": "Calculate the core dimensions for a 50% target at the same aspect ratio, then describe grid rounding."
+        },
+        {
+          "ask": "How much cell area was added between placement and CTS in µm²? Enter an integer.",
+          "answer": [
+            "1800"
+          ],
+          "why": "The checkpoint difference is 45000 − 43200 = 1800 µm². The summary alone cannot assign all of that growth to clock buffers.",
+          "deliverable": "List the cell classes to compare across both databases to attribute area growth."
+        },
+        {
+          "ask": "Which listed checkpoint contains the clock tree immediately before routing? Enter the exact database filename.",
+          "answer": [
+            "4_cts.odb"
+          ],
+          "why": "The CTS checkpoint follows placement and precedes the routing stage.",
+          "deliverable": "Create a reproducibility record for resuming from CTS with matching design constraints and libraries."
+        },
+        {
+          "ask": "How many extra tracks would T4 need to eliminate its overflow at fixed demand? Enter an integer.",
+          "answer": [
+            "5"
+          ],
+          "why": "Demand exceeds capacity by 93 − 88 = 5 tracks in T4. Spare capacity elsewhere only helps if routing can move.",
+          "deliverable": "Sketch a detour that transfers five tracks of demand into T5 and recompute both tile margins."
+        },
+        {
+          "ask": "How many rule markers still block release after stream-out? Enter an integer.",
+          "answer": [
+            "4"
+          ],
+          "why": "Three spacing and one enclosure marker remain. The release policy requires all four to clear.",
+          "deliverable": "Propose a repair and rerun sequence for the two rule classes, ending with a check of the new merged layout."
+        }
+      ]
+    },
+    {
+      "title": "Recheck hierarchical signoff at block boundaries",
+      "lesson": "A clean block-level design rule check (DRC) covers geometry in that block's context. A parent route can still violate spacing to one occurrence of a repeated cell. Map local edge coordinates through each instance transform, reorder the reflected interval endpoints, and measure the actual separation in the parent. For a route placed between two shapes, both gaps must meet the minimum simultaneously. After any move, recheck parent geometry and extracted connectivity, including other occurrences if a shared master changed.",
+      "evidence": "Synthetic M4 boundary review | all coordinates in nm\nMaster TILE passed internal DRC | local stripe x=[925,970]\nInstance W maps local x to 2000+x\nInstance E maps local x to 4020−x\nParent line P x=[3005,3035] | all three shapes overlap in y\nThree distinct nets | required M4 gap >=24 | all edges on 5 nm grid\nOnly P may translate | keep width fixed during repair\nIndependent block reports W=clean E=clean",
+      "refs": [
+        5,
+        2
+      ],
+      "tasks": [
+        {
+          "ask": "What is the leftmost global x coordinate of the stripe in E, in nm? Enter an integer.",
+          "answer": [
+            "3050"
+          ],
+          "why": "Reflection reverses the edge order. The lower global coordinate comes from 4020 − 970 = 3050 nm.",
+          "deliverable": "Make a local-to-global edge table for both instances and label which local endpoint faces the line."
+        },
+        {
+          "ask": "Which instance violates spacing to P before repair? Enter the single instance letter.",
+          "answer": [
+            "E"
+          ],
+          "why": "W ends at 2970, giving a 35 nm gap. E starts at 3050, only 15 nm from P.",
+          "deliverable": "Draw the three shapes in a layout viewer and capture a marker for the offending edge pair."
+        },
+        {
+          "ask": "How far below the spacing rule is the narrowest gap before repair, in nm? Enter a positive integer.",
+          "answer": [
+            "9"
+          ],
+          "why": "The right gap is 3050 − 3035 = 15 nm. The shortfall is 24 − 15 = 9 nm.",
+          "deliverable": "Prepare a violation record with layer, hierarchy path, measured gap and required gap."
+        },
+        {
+          "ask": "What signed shift of P has the smallest magnitude that fixes both gaps? Enter integer nm with rightward positive.",
+          "answer": [
+            "-10"
+          ],
+          "why": "Moving left by 9 nm would fix the shortfall off grid. A 10 nm move leaves 25 nm on both sides.",
+          "deliverable": "Check the repaired coordinates in a flattened window and compare the markers with hierarchical results."
+        },
+        {
+          "ask": "If P can be redrawn anywhere between W and E, what is the widest legal line on this grid in nm? Enter an integer.",
+          "answer": [
+            "30"
+          ],
+          "why": "The open span is 3050 − 2970 = 80 nm. Each grid-aligned gap must be at least 25 nm, leaving 30 nm.",
+          "deliverable": "Construct a width sweep for three grid-aligned candidates and explain the failure of the first oversized line."
+        }
+      ]
+    },
+    {
+      "title": "Correlate implementation and reference timing",
+      "lesson": "Match endpoint, transition, launch and capture edges, mode, libraries and process corner before comparing timing reports. For the single-cycle setup check here, arrival equals launch latency plus cell and net delays. Required time equals period plus capture latency minus setup time and uncertainty. Slack equals required time minus arrival. Change one input per rerun to isolate a constraint mismatch from an extraction mismatch. Replacing parasitics can change both wire delay and cell delay because loading affects the driver.",
+      "evidence": "Synthetic setup comparison | CORE/q -> ACC/d rising | all times ps\nSame routed netlist, clock edges, libraries and SS corner\nPeriod 1000 | launch latency 40 | capture latency 50 | setup 45\nRun      SDC   SPEF   uncertainty   cell incl clock-to-Q   net\nIMPL     C1    P1        35                 650            220\nMATCH    C2    P1        55                 650            220\nRELOAD   C2    P2        55                 655            253\nREF      C2    P2        55                 656            255\nResidual budget |RELOAD slack − REF slack| <= 5 ps",
+      "refs": [
+        6,
+        18
+      ],
+      "tasks": [
+        {
+          "ask": "What is the IMPL arrival time in ps? Enter an integer.",
+          "answer": [
+            "910"
+          ],
+          "why": "The launch clock contributes 40 ps and the data path adds 650 + 220 ps. The sum is 910 ps.",
+          "deliverable": "Reconstruct a path report with incremental and cumulative arrival time for each delay category."
+        },
+        {
+          "ask": "What is the signed REF setup slack in ps? Enter an integer including a minus sign if negative.",
+          "answer": [
+            "-1"
+          ],
+          "why": "REF requires data at 1000 + 50 − 45 − 55 = 950 ps. Arrival is 40 + 656 + 255 = 951 ps, leaving −1 ps.",
+          "deliverable": "Write a timing exception review note explaining what evidence would justify changing the one-cycle requirement."
+        },
+        {
+          "ask": "How much slack is lost solely by replacing C1 with C2 at P1, in ps? Enter a positive integer.",
+          "answer": [
+            "20"
+          ],
+          "why": "The cells and nets match across IMPL and MATCH. Uncertainty increases by 55 − 35 = 20 ps, reducing required time by the same amount.",
+          "deliverable": "Prepare a constraint diff identifying clocks, uncertainty and path exceptions to reconcile before extraction analysis."
+        },
+        {
+          "ask": "How much later does data arrive after replacing P1 with P2 at C2 in MATCH and RELOAD, in ps? Enter an integer.",
+          "answer": [
+            "38"
+          ],
+          "why": "Cell delay rises by 5 ps and net delay by 33 ps. Holding the clock latency fixed yields 38 ps of additional arrival time.",
+          "deliverable": "Design a per-net comparison of extracted resistance, capacitance, driver slew and delay to locate the largest contributor."
+        },
+        {
+          "ask": "What is the absolute residual slack difference between RELOAD and REF in ps? Enter an integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "Their required times match and arrivals differ by 1 ps in cell delay plus 2 ps in net delay. This meets the correlation budget even though reference setup still fails.",
+          "deliverable": "Create separate acceptance rows for model correlation and timing closure, then record each verdict and owner."
+        }
+      ]
+    },
+    {
+      "title": "Validate a post-route hold ECO",
+      "lesson": "An engineering change order (ECO) that delays a data branch can improve hold and consume setup margin. With unchanged clocks, add the minimum delay increment to hold slack and subtract the maximum increment from setup slack. Identify every endpoint below the proposed insertion point. A shared buffer may disturb paths that already pass. Use these estimates to screen changes, then repeat extraction and timing across required corners, check functional equivalence and rerun physical verification before release.",
+      "evidence": "Synthetic ECO review | slacks and added data delays in ps\nDriver D branches at F into endpoints X and Y\nBaseline    SS setup   FF hold\nX              42        -20\nY              20          8\nShared buffer before F   max +28   min +23   affects X and Y\nBranch buffer on F->X    max +36   min +25   affects X alone\nAll endpoints require setup >=5 and hold >=3\nPost-route branch ECO measured X setup=6 hold=2 | Y unchanged\nEquivalence 127/128 partitions proven | 1 pending | DRC=0 LVS=clean",
+      "refs": [
+        7,
+        8,
+        6
+      ],
+      "tasks": [
+        {
+          "ask": "What minimum added delay is required at X to reach the hold target in ps? Enter an integer.",
+          "answer": [
+            "23"
+          ],
+          "why": "The baseline is −20 ps and the required margin is 3 ps. The gap is 3 − (−20) = 23 ps.",
+          "deliverable": "Prepare a table of minimum and maximum acceptable delay increments for the isolated X branch."
+        },
+        {
+          "ask": "What signed setup slack would Y have with the shared buffer in ps? Enter an integer with a minus sign if negative.",
+          "answer": [
+            "-8"
+          ],
+          "why": "The shared buffer adds 28 ps on the Y maximum-delay path, reducing its 20 ps slack to −8 ps.",
+          "deliverable": "Draw the fanout tree and mark all timing checks affected by moving a buffer across the branch point."
+        },
+        {
+          "ask": "How much setup margin above the required floor does the branch estimate leave at X in ps? Enter an integer.",
+          "answer": [
+            "1"
+          ],
+          "why": "Estimated setup slack is 42 − 36 = 6 ps. Relative to the required 5 ps, only 1 ps remains.",
+          "deliverable": "Compare the branch candidate against a slower library variant with 3 ps more maximum delay and document the decision."
+        },
+        {
+          "ask": "By how many ps did the estimated X hold slack for the branch buffer exceed the measured result? Enter a positive integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "The estimate gives −20 + 25 = 5 ps. The measured 2 ps leaves the ECO 1 ps below the release target.",
+          "deliverable": "Build a before-and-after timing diff to investigate extracted load, clock arrival and minimum delay changes."
+        },
+        {
+          "ask": "What percentage of equivalence partitions are proven? Enter the percentage rounded to two decimals without a percent sign.",
+          "answer": [
+            "99.22"
+          ],
+          "why": "127 / 128 × 100 rounds to 99.22%. The unresolved partition remains a separate verification risk even with clean physical checks.",
+          "deliverable": "Write a release hold note naming the open proof and timing issues and specify the reports needed to close each."
+        }
+      ]
+    },
+    {
+      "title": "Compare FinFET, GAA and CFET geometries",
+      "lesson": "A tri-gate FinFET controls the top and two sides of each fin. A gate-all-around (GAA) device surrounds each nanosheet. For ideal rectangles, approximate gated perimeter as N(2H + W) for fins or 2N(W + T) for sheets. This geometric comparison omits mobility, contact resistance and capacitance. A complementary FET (CFET) stacks n-type and p-type devices vertically. Evaluate its footprint separately from gated perimeter, including extra space for contacts and local routing.",
+      "evidence": "Illustrative geometry study | lengths in nm | ideal cross sections\nFinFET    2 fins      height H=38   width W=7\nGAA       3 sheets    width W=25    thickness T=5\nGAA redesign   keep count and thickness | W on a 2 nm grid\nCell comparison at fixed cell width\nn region height 40 | p region height 48 | outer margins total 16\nSide-by-side arrangement   n + p + 24 separation + margins\nCFET arrangement   max(n,p) + 24 vertical access allowance + margins\nThe access allowance consumes in-plane cell height",
+      "refs": [
+        9,
+        10
+      ],
+      "tasks": [
+        {
+          "ask": "What total gated perimeter do the two fins provide in nm? Enter an integer.",
+          "answer": [
+            "166"
+          ],
+          "why": "Each fin contributes two 38 nm sides and a 7 nm top. Two fins contribute 2 × 83 = 166 nm.",
+          "deliverable": "Sketch the fin cross section and mark the three counted edges and the excluded base."
+        },
+        {
+          "ask": "What total gated perimeter does the original three-sheet GAA device provide in nm? Enter an integer.",
+          "answer": [
+            "180"
+          ],
+          "why": "Each sheet contributes 2 × (25 + 5) = 60 nm. Three enclosed sheets contribute 180 nm.",
+          "deliverable": "Draw a sheet stack and separate the total contribution from broad faces and narrow edges."
+        },
+        {
+          "ask": "What minimum redesigned sheet width matches or exceeds 166 nm of total gated perimeter on the specified grid? Enter integer nm.",
+          "answer": [
+            "24"
+          ],
+          "why": "Solving 6(W + 5) ≥ 166 gives a lower bound of approximately 22.67 nm. The next legal multiple of 2 is 24 nm.",
+          "deliverable": "Sweep legal widths from 18 to 30 nm and plot the first point meeting the perimeter target."
+        },
+        {
+          "ask": "What is the modeled CFET cell height including access and margins in nm? Enter an integer.",
+          "answer": [
+            "88"
+          ],
+          "why": "The larger projected device region is 48 nm. Access and margins add 24 + 16 nm for a total of 88 nm.",
+          "deliverable": "Sketch a floorplan for the stacked pair with separate contact access regions for each device."
+        },
+        {
+          "ask": "At fixed width, what percentage of cell area does the CFET arrangement save relative to side-by-side regions? Enter the percentage to two decimal places without the percent sign.",
+          "answer": [
+            "31.25"
+          ],
+          "why": "Side-by-side height is 40 + 48 + 24 + 16 = 128 nm. Stacked height is 88 nm, so area falls by 40 / 128 × 100 = 31.25%.",
+          "deliverable": "Find the access allowance that eliminates this footprint advantage and list the electrical models needed for a speed comparison."
+        }
+      ]
+    },
+    {
+      "title": "Screen EUV resolution and mask conflicts",
+      "lesson": "The Rayleigh estimate for critical dimension is CD = k₁λ / NA, using process factor k₁, wavelength λ and numerical aperture NA. Compare optical options at a fixed process factor, then check layout restrictions separately. For a two-mask split without stitches, draw one vertex per shape and an edge whenever two shapes must occupy different masks. Alternating masks around an odd cycle creates a contradiction. Resolving an edge by moving a shape requires checking its other neighbors again.",
+      "evidence": "Illustrative EUV screen | λ=13.5 nm | assumed k₁=0.33\nConventional NA=0.33 | high NA=0.55 | target CD=10 nm\nSeparate two-mask trial | forbid stitches | masks M1 and M2\nSame-mask minimum spacing 30 nm | equality allowed\nShape pair     AB   BC   CA   CD   DE\nMeasured nm    26   27   29   28   28\nAll unlisted pairs >=40 nm | A fixed on M1\nTrial edit changes CA alone to 30 nm",
+      "refs": [
+        11,
+        12,
+        13
+      ],
+      "tasks": [
+        {
+          "ask": "What critical dimension does the high-NA option predict in nm? Enter one decimal place.",
+          "answer": [
+            "8.1"
+          ],
+          "why": "The estimate is 0.33 × 13.5 / 0.55 = 8.1 nm.",
+          "deliverable": "Plot estimated CD across both apertures for three assumed process factors and mark the 10 nm target."
+        },
+        {
+          "ask": "What minimum NA reaches the target at the given wavelength and process factor? Enter a dimensionless number to four decimals.",
+          "answer": [
+            "0.4455"
+          ],
+          "why": "Rearranging the estimate gives NA ≥ 0.33 × 13.5 / 10 = 0.4455.",
+          "deliverable": "Record which optical option clears this screen and identify two additional process-window checks."
+        },
+        {
+          "ask": "How many conflict edges exist before the trial edit? Enter an integer.",
+          "answer": [
+            "5"
+          ],
+          "why": "All five listed spacings are below 30 nm. Every unlisted pair meets the rule.",
+          "deliverable": "Draw the original conflict graph and label each edge with its spacing deficit in nm."
+        },
+        {
+          "ask": "What is the number of edges in the shortest odd cycle before editing? Enter an integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "AB, BC and CA form a triangle. Alternating two masks forces C and A together despite their conflict.",
+          "deliverable": "Show the failed two-mask assignment around the cycle and document one geometric alternative to a stitch."
+        },
+        {
+          "ask": "After the trial edit, which mask must contain D? Enter its two-character mask ID.",
+          "answer": [
+            "M2"
+          ],
+          "why": "The CA conflict disappears at equality. With A on M1, the chain forces B onto M2, C onto M1 and D onto M2.",
+          "deliverable": "Build a post-edit mask table for all five shapes and verify every remaining conflict against the assignment."
+        }
+      ]
+    },
+    {
+      "title": "Stress a backside power delivery path",
+      "lesson": "Backside power delivery can move supply routing away from frontside signal wires. In one architecture, vertical connections feed buried power rails. Represent the shared path with series resistance and N identical independent feed branches in parallel. Static drop is I(Rshared + Rbranch/N), and each surviving branch carries I/N under equal sharing. Test normal operation and an open branch against voltage and current limits separately. A full review also needs distributed extraction, current crowding, temperature and transient supply analysis.",
+      "evidence": "Synthetic tile model | ideal return | constant load 18 mA\nSupply 720 mV | maximum static drop 30 mV\nFrontside reference   total feed resistance 2.10 ohm\nBackside option       shared grid and rail resistance 0.70 ohm\nBackside branches     4 parallel via groups | 2.40 ohm per group\nMaximum current per healthy group 5.0 mA | equal sharing\nFault case removes one group entirely | load stays fixed\nRedesign may add identical groups | shared resistance stays fixed",
+      "refs": [
+        14,
+        15
+      ],
+      "tasks": [
+        {
+          "ask": "How much does the frontside reference exceed the drop budget in mV? Enter a positive number to one decimal place.",
+          "answer": [
+            "7.8"
+          ],
+          "why": "The drop is 18 × 2.10 = 37.8 mV. Subtracting the 30 mV limit leaves an excess of 7.8 mV.",
+          "deliverable": "Create a resistance budget separating the frontside grid, local delivery and package contributions to investigate."
+        },
+        {
+          "ask": "What voltage reaches the load with all four backside groups healthy, in mV? Enter one decimal place.",
+          "answer": [
+            "696.6"
+          ],
+          "why": "The effective resistance is 0.70 + 2.40 / 4 = 1.30 ohm. The resulting drop is 23.4 mV, leaving 696.6 mV.",
+          "deliverable": "Draw the equivalent resistor network and verify the load voltage with a DC operating-point calculation."
+        },
+        {
+          "ask": "After one of the four groups opens, how much static drop margin remains in mV? Enter an integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "Three groups yield 0.70 + 2.40 / 3 = 1.50 ohm. The drop is 27 mV, leaving 3 mV of margin.",
+          "deliverable": "Prepare a voltage margin table for four, three and two surviving groups at the stated load."
+        },
+        {
+          "ask": "With one group open, how far above its current limit is each surviving group in mA? Enter an integer.",
+          "answer": [
+            "1"
+          ],
+          "why": "Each of three groups carries 18 / 3 = 6 mA, exceeding the 5 mA limit by 1 mA even while the voltage passes.",
+          "deliverable": "Draft a reliability finding separating the surviving groups' current overload from the static voltage result."
+        },
+        {
+          "ask": "What minimum total number of groups must be installed to meet both limits after any one group opens? Enter an integer.",
+          "answer": [
+            "5"
+          ],
+          "why": "The current limit requires at least 18 / 5 = 3.6 groups, rounded up to four healthy groups. Four also meet the voltage limit, so five installed groups cover one failure.",
+          "deliverable": "Specify a single-open fault sweep for the revised grid and identify which voltage and current outputs to retain for signoff."
+        }
+      ]
+    }
+  ]
+}

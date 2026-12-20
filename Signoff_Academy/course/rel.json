@@ -1,0 +1,1129 @@
+{
+  "sources": [
+    {
+      "title": "TU Wien • Bina, Measuring BTI stress and relaxation",
+      "url": "https://www.iue.tuwien.ac.at/phd/bina/dissse23.html"
+    },
+    {
+      "title": "TU Wien • Waltl, Device reliability and hot carriers",
+      "url": "https://www.iue.tuwien.ac.at/phd/waltl/Reliability.html"
+    },
+    {
+      "title": "MIT • Sequential Logic, register timing with clock skew",
+      "url": "https://web.mit.edu/6.111/www/f2016/handouts/L04.pdf#page=14"
+    },
+    {
+      "title": "TU Wien • Entner, Dielectric Wearout and Breakdown",
+      "url": "https://iue.tuwien.ac.at/phd/entner/node22.html"
+    },
+    {
+      "title": "NIST • Weibull life distribution",
+      "url": "https://www.itl.nist.gov/div898/handbook/apr/section1/apr162.htm"
+    },
+    {
+      "title": "TU Wien • Reliability issues in high-voltage semiconductor devices",
+      "url": "https://www.iue.tuwien.ac.at/publist/pdf/20.500.12708_18033.pdf#page=38"
+    },
+    {
+      "title": "NIST • Arrhenius acceleration",
+      "url": "https://www.itl.nist.gov/div898/handbook/apr/section1/apr151.htm"
+    },
+    {
+      "title": "Analog Devices • AN-1432, Thermal characterization and self-heating",
+      "url": "https://www.analog.com/media/en/technical-documentation/application-notes/AN-1432.pdf?doc=AD9208.pdf#page=3"
+    },
+    {
+      "title": "Infineon • Transient thermal measurements and thermal equivalent circuit models",
+      "url": "https://www.infineon.com/dgdl/Infineon-Thermal_equivalent_circuit_models-ApplicationNotes-v01_01-EN.pdf?fileId=db3a30431a5c32f2011aa65358394dd2#page=6"
+    },
+    {
+      "title": "TU Wien • Orio, The Blech effect in interconnects",
+      "url": "https://www.iue.tuwien.ac.at/fileadmin/phd/orio.pdf#page=38"
+    },
+    {
+      "title": "TU Wien • Rovitto, Black’s equation",
+      "url": "https://www.iue.tuwien.ac.at/phd/rovitto/node24.html"
+    },
+    {
+      "title": "OpenROAD • PDNSim power distribution network analysis",
+      "url": "https://openroad.readthedocs.io/en/latest/_downloads/86b37e131fb3a938455f51249d86af88/PDNSim-documentation.pdf#page=3"
+    },
+    {
+      "title": "University of Rochester • Vaisband, Modeling power delivery systems",
+      "url": "https://www.hajim.rochester.edu/ece/sites/friedman/Inna_Vaisband_PhD.pdf#page=70"
+    },
+    {
+      "title": "Texas Instruments • AN-1733, Load transient testing simplified",
+      "url": "https://www.ti.com/lit/an/snoa507/snoa507.pdf"
+    },
+    {
+      "title": "NIST • Acceleration models including modified Coffin–Manson",
+      "url": "https://www.itl.nist.gov/div898/handbook/apr/section1/apr153.htm"
+    },
+    {
+      "title": "Texas Instruments • ESD fundamentals, part 3, Clamping voltage",
+      "url": "https://www.ti.com/lit/ta/sszt858/sszt858.pdf?ts=1778917364203#page=1"
+    },
+    {
+      "title": "Siemens • Complexity of discharge path verification",
+      "url": "https://blogs.sw.siemens.com/calibre/2026/04/23/compute-complexity-in-esd-verification/"
+    },
+    {
+      "title": "Siemens • Point-to-point resistance and current density in layout",
+      "url": "https://blogs.sw.siemens.com/calibre/2022/02/28/is-there-a-quick-and-easy-way-to-calculate-p2p-resistance-or-current-density-between-any-two-coordinates-in-my-ic-design-layout/"
+    },
+    {
+      "title": "Analog Devices • Switch and multiplexer design in hostile environments",
+      "url": "https://www.analog.com/en/resources/analog-dialogue/articles/switch-and-multiplexer-design-for-hostile-environ.html"
+    },
+    {
+      "title": "Siemens • Searching for latch-up in all the right places",
+      "url": "https://blogs.sw.siemens.com/calibre/2017/07/17/searching-for-latch-up-in-all-the-right-places/"
+    },
+    {
+      "title": "Siemens • Reliability across multiple power domains",
+      "url": "https://blogs.sw.siemens.com/calibre/2022/11/21/struggling-to-verify-the-reliability-of-your-multiple-power-domain-designs/"
+    },
+    {
+      "title": "Texas Instruments • Logic in Live-Insertion Applications with a Focus on GTLP",
+      "url": "https://www.ti.com/lit/an/scea026/scea026.pdf"
+    },
+    {
+      "title": "Analog Devices • Using ESD diodes as voltage clamps",
+      "url": "https://www.analog.com/en/resources/analog-dialogue/articles/esd-diodes-as-voltage-clamps.html"
+    },
+    {
+      "title": "NIST • Exact binomial confidence limits",
+      "url": "https://itl.nist.gov/div898/software/dataplot/refman2/auxillar/exacbino.htm"
+    },
+    {
+      "title": "Siemens • Latch-up guard ring verification",
+      "url": "https://blogs.sw.siemens.com/calibre/2025/09/23/safeguarding-ic-reliability-calibre-percs-latch-up-guard-ring-check/"
+    }
+  ],
+  "modules": [
+    {
+      "title": "Separating NBTI recovery from drift",
+      "lesson": "Negative bias temperature instability (NBTI) can shift a pMOS threshold under negative gate bias. Some shift recovers when stress ends. Compare magnitudes at the same temperature and delay after stress. Define drift as the increase in threshold magnitude from the fresh value. A late reading can understate the damage present at the first read. Keep the read delay with each measurement when comparing process splits.",
+      "evidence": "Synthetic pMOS split study at 105 °C, matched stress\nDevice  fresh_mV   10us_mV    1ms_mV   100ms_mV\nPA        -400       -440       -430       -424\nPB        -392       -428       -425       -423\nRead times start at release of gate stress\nScreen at 10 us only, allowed drift <=38 mV\nDelay penalty = 0.45 ps per mV of drift",
+      "refs": [
+        0,
+        1
+      ],
+      "tasks": [
+        {
+          "ask": "What is the drift of PA at the first read? Enter whole mV.",
+          "answer": [
+            "40"
+          ],
+          "why": "The magnitude rises from 400 to 440 mV, adding 40 mV.",
+          "deliverable": "Draw PA’s signed threshold and magnitude on separate axes against log read time."
+        },
+        {
+          "ask": "What percentage of the first PA drift has recovered at 100 ms? Enter a whole percent.",
+          "answer": [
+            "40"
+          ],
+          "why": "PA retains 24 mV. Recovery relative to the first reading is 100 × (40 − 24)/40.",
+          "deliverable": "Add an intermediate read to the measurement plan and explain which recovery interval it resolves."
+        },
+        {
+          "ask": "Which device fails the specified drift screen? Enter its ID.",
+          "answer": [
+            "PA"
+          ],
+          "why": "PA exceeds 38 mV by 2 mV. PB shifts by 428 − 392 = 36 mV.",
+          "deliverable": "Compare pass lists at 10 µs and 1 ms and document any false clearance."
+        },
+        {
+          "ask": "Which device has the larger residual drift at 100 ms? Enter its ID.",
+          "answer": [
+            "PB"
+          ],
+          "why": "PB retains 423 − 392 = 31 mV, versus 24 mV for PA. Their ranking reverses.",
+          "deliverable": "Plot both residual shifts with a common fresh baseline and mark the ranking change."
+        },
+        {
+          "ask": "By how much would PA’s delay penalty be understated using the last read instead of the first? Enter ps to one decimal.",
+          "answer": [
+            "7.2"
+          ],
+          "why": "The shift difference is 16 mV. Multiplying by 0.45 ps/mV gives 7.2 ps.",
+          "deliverable": "Estimate how read latency would bias the delay comparison between PA and PB."
+        }
+      ]
+    },
+    {
+      "title": "BTI occupancy under alternating modes",
+      "lesson": "A simple trap model can retain memory across bias changes. During stress, fill a fraction of the empty traps. During relaxation, retain a fraction of the filled traps. Apply the updates in time order and solve for the repeating starting occupancy by equating consecutive cycle starts. The two factors here describe one illustrative trap population at fixed temperature. A calibrated device model may need many time constants.",
+      "evidence": "Practice bias cycle for a pMOS keeper\nx = filled fraction just before stress, initial x = 0\nStress for 6 ms     y = x + 0.60(1 − x)\nRelax for 4 ms      x_next = 0.50y\nDrift at occupancy z = 35z mV\nLonger idle option  x_next = 0.25y\nPeak drift allocation = 24 mV",
+      "refs": [
+        0,
+        1
+      ],
+      "tasks": [
+        {
+          "ask": "What fraction remains filled at the start of cycle two under the original schedule? Enter two decimals.",
+          "answer": [
+            "0.30"
+          ],
+          "why": "The first stress fills 0.60 of the traps and half remain filled after relaxation.",
+          "deliverable": "Tabulate start, peak and end occupancy for the first four cycles."
+        },
+        {
+          "ask": "What drift occurs at the end of the second stress phase? Enter mV to one decimal.",
+          "answer": [
+            "25.2"
+          ],
+          "why": "Starting at 0.30, the second peak is 0.30 + 0.60 × 0.70 = 0.72. Multiply by 35 mV.",
+          "deliverable": "Mark the first allocation crossing and the recovery that follows it on a two-cycle trace."
+        },
+        {
+          "ask": "At periodic equilibrium, what is the original pre-stress occupancy? Enter three decimals.",
+          "answer": [
+            "0.375"
+          ],
+          "why": "Equating x to 0.50(0.60 + 0.40x) gives 0.80x = 0.30.",
+          "deliverable": "Derive the reduction in occupancy error per cycle and estimate settling time."
+        },
+        {
+          "ask": "How far above allocation is the original periodic peak drift? Enter mV to two decimals.",
+          "answer": [
+            "2.25"
+          ],
+          "why": "The periodic peak is 0.60 + 0.40 × 0.375 = 0.75. Its drift is 26.25 mV.",
+          "deliverable": "Plot the steady high and low levels relative to the 24 mV allocation."
+        },
+        {
+          "ask": "Using longer idle, what is the new periodic peak drift? Enter mV to two decimals.",
+          "answer": [
+            "23.33"
+          ],
+          "why": "At equilibrium y = 0.60 + 0.40 × 0.25y. Solving gives y = 2/3, then 35y = 23.33 mV.",
+          "deliverable": "Derive the maximum retention factor compatible with the peak budget."
+        }
+      ]
+    },
+    {
+      "title": "Hot-carrier exposure across switching modes",
+      "lesson": "High channel fields can accelerate carriers and degrade transistor characteristics. A hot-carrier injection (HCI) review needs the drain and gate biases during transitions as well as the transition count. Here a synthetic lookup assigns damage per million edges to each bias bin. Multiply each edge rate by its own dwell time and weight. Sum those contributions before applying the supplied current-loss curve. The weights apply only to this example.",
+      "evidence": "Teaching HCI table, all modes at one junction temperature\nMode   seconds   Medges/s    units/Medge\nREAD      10        30          0.20\nTEST       3        20          2.00\nIDLE      40         1          0.05\nDose D = sum of weighted edges in millions\nDrive loss (%) = 0.5 × sqrt(D), budget <=6%\nTEST redesign changes only its weight to 1.20",
+      "refs": [
+        1
+      ],
+      "tasks": [
+        {
+          "ask": "How many million transitions occur during READ? Enter an integer.",
+          "answer": [
+            "300"
+          ],
+          "why": "READ contributes 10 s × 30 million edges per second.",
+          "deliverable": "Make a transition histogram with the dwell duration shown alongside each bin."
+        },
+        {
+          "ask": "Which mode contributes the largest HCI dose? Enter its mode ID.",
+          "answer": [
+            "TEST"
+          ],
+          "why": "TEST adds 3 × 20 × 2 = 120 units, compared with 60 from READ and 2 from IDLE.",
+          "deliverable": "Annotate a gate and drain waveform showing where a high-weight transition might occur."
+        },
+        {
+          "ask": "What is the baseline drive loss across all three modes? Enter a percent to two decimals.",
+          "answer": [
+            "6.75"
+          ],
+          "why": "The aggregate dose is 182 units. The loss is 0.5 × √182 = 6.74537 percent.",
+          "deliverable": "Compare applying the square root once with summing three separate loss estimates."
+        },
+        {
+          "ask": "With original weights, what is the longest allowed TEST duration holding READ and IDLE fixed? Enter seconds to two decimals.",
+          "answer": [
+            "2.05"
+          ],
+          "why": "The loss limit permits D = (6/0.5)² = 144. After 62 fixed units, 82 remain at 40 units/s.",
+          "deliverable": "Write a screening rule for a trace containing several disjoint TEST intervals."
+        },
+        {
+          "ask": "At the original durations, how many dose units remain below the limit after the redesign? Enter an integer.",
+          "answer": [
+            "10"
+          ],
+          "why": "The revised TEST dose is 72, giving a total of 134 versus the 144-unit limit.",
+          "deliverable": "Compare the redesigned transition profile with a shorter test run that achieves equal dose."
+        }
+      ]
+    },
+    {
+      "title": "Aged clock skew and path qualification",
+      "lesson": "Aging can move the launch clock, capture clock and data arrival by different amounts. Define skew as capture latency minus launch latency. Positive skew adds setup time and consumes hold margin on the same pair of registers. Check maximum and minimum data paths separately, with clock-to-Q already included here. A uniform clock shift cancels. For a change to pass this exercise, both signed slacks must remain nonnegative.",
+      "evidence": "Synthetic same-domain register pair, all entries in ps\nView      launch   capture   data_max   data_min\nFRESH       75        85        440         42\nAGED        80       109        478         45\nPeriod = 500, setup = 45, hold = 20\nUncertainty is 5 for setup and 3 for hold\nSetup slack = period + skew − data_max − setup − 5\nHold slack = data_min − skew − hold − 3\nBuffer adds 9 to data_min and 13 to data_max",
+      "refs": [
+        1,
+        2
+      ],
+      "tasks": [
+        {
+          "ask": "How much does capture-minus-launch skew increase with age? Enter integer ps.",
+          "answer": [
+            "19"
+          ],
+          "why": "Skew changes from 85 − 75 = 10 ps to 109 − 80 = 29 ps.",
+          "deliverable": "Partition the skew change between clock branches and highlight the slower-aging branch."
+        },
+        {
+          "ask": "What is FRESH setup slack? Enter signed integer ps.",
+          "answer": [
+            "20"
+          ],
+          "why": "500 + 10 − 440 − 45 − 5 leaves 20 ps.",
+          "deliverable": "Draw the setup required and arrival times on a launch-referenced time axis."
+        },
+        {
+          "ask": "What is AGED hold slack before buffering? Enter signed integer ps.",
+          "answer": [
+            "-7"
+          ],
+          "why": "45 − 29 − 20 − 3 gives −7 ps even though the minimum path slowed down.",
+          "deliverable": "Compute the maximum capture latency allowed by the unbuffered hold path."
+        },
+        {
+          "ask": "After adding the buffer to AGED, what is the new hold margin? Enter signed integer ps.",
+          "answer": [
+            "2"
+          ],
+          "why": "The added 9 ps of minimum delay raises hold slack from −7 to 2 ps.",
+          "deliverable": "Show how much unmodeled capture delay the buffered hold path could absorb."
+        },
+        {
+          "ask": "Keeping that buffer and the AGED clock latencies, what minimum period clears both checks? Enter whole ps.",
+          "answer": [
+            "512"
+          ],
+          "why": "Hold already clears. Setup requires at least 478 + 13 + 45 + 5 − 29 = 512 ps.",
+          "deliverable": "Prepare a before-and-after timing table and explain why changing only the period cannot repair the original hold failure."
+        }
+      ]
+    },
+    {
+      "title": "TDDB risk from oxide area and time",
+      "lesson": "Time-dependent dielectric breakdown (TDDB) is a statistical failure process. In this example one oxide tile follows a Weibull lifetime distribution. The block fails at its first tile breakdown. For independent identical tiles at the same field and temperature, survival probabilities multiply, so cumulative hazards add. This area scaling needs a consistent failure definition. Extrapolating a soft-breakdown fit to catastrophic functional failure would require additional evidence.",
+      "evidence": "Illustrative constant-stress oxide population\nReference tile area = 25 µm², scale η = 1000 h, shape β = 2\nBlock oxide area = 100 µm² in independent tiles\nTile count n = area / reference area\nH(t) = n(t/η)^β,  failure probability F(t) = 1 − exp(−H)\nTime to fraction p = η[−ln(1 − p)/n]^(1/β)\nComparison time = 200 h",
+      "refs": [
+        3,
+        4,
+        5
+      ],
+      "tasks": [
+        {
+          "ask": "What is the single-tile failure probability at 200 h? Enter percent to two decimals.",
+          "answer": [
+            "3.92"
+          ],
+          "why": "For one tile H = (200/1000)² = 0.04. Evaluating 100(1 − exp(−0.04)) gives 3.92%.",
+          "deliverable": "Plot a single-tile survival curve and label the scale time."
+        },
+        {
+          "ask": "What cumulative hazard applies to the block at 200 h? Enter a dimensionless value to two decimals.",
+          "answer": [
+            "0.16"
+          ],
+          "why": "The block has 100/25 = 4 tiles. Four hazards of 0.04 add to 0.16.",
+          "deliverable": "Draw the series reliability model and derive the block hazard from independent survival."
+        },
+        {
+          "ask": "What percentage of blocks break down by 200 h? Enter two decimals.",
+          "answer": [
+            "14.79"
+          ],
+          "why": "Block failure is 100(1 − exp(−0.16)) = 14.79%. Directly summing failure probabilities double-counts overlaps.",
+          "deliverable": "Quantify the error from adding four tile failure probabilities at two stress times."
+        },
+        {
+          "ask": "At what block lifetime does cumulative failure reach 1%? Enter hours to two decimals.",
+          "answer": [
+            "50.13"
+          ],
+          "why": "Substitute p = 0.01 and n = 4 to obtain 1000√(−ln(0.99)/4) = 50.13 h.",
+          "deliverable": "Compare this early percentile with the median and label the two values on Weibull axes."
+        },
+        {
+          "ask": "If the area doubles again to 200 µm², what is the new time to H = 1? Enter hours to two decimals.",
+          "answer": [
+            "353.55"
+          ],
+          "why": "The block now contains eight tiles. Solving 8(t/1000)² = 1 gives 1000/√8 hours.",
+          "deliverable": "Derive the area dependence for general shape β and compare shapes 1 and 3."
+        }
+      ]
+    },
+    {
+      "title": "Accelerated life and zero-failure confidence",
+      "lesson": "An accelerated test needs enough exposure per unit and enough independent units. Translate stress time with a temperature acceleration factor only when the same mechanism governs both conditions. Then reduce each complete mission to one pass or failure. With zero failures, solve the binomial probability of that outcome for a one-sided upper bound on mission failure probability. Extra stress time on the same unit does not create an independent sample.",
+      "evidence": "Hypothetical qualification lot, constant bias and mechanism\nUse junction = 350 K, stress junction = 400 K, Ea/k = 7500 K\nAF = exp[(Ea/k)(1/Tuse − 1/Tstress)]\nEquivalent hours = stress hours × AF\n90 independent units, each 700 stress hours, zero failures\nMission = 10000 use hours, limit p <= 0.01\n90% upper bound for zero failures = 1 − 0.10^(1/N)\nRequired N = ceil[ln(0.10)/ln(1 − limit)]",
+      "refs": [
+        6,
+        23
+      ],
+      "tasks": [
+        {
+          "ask": "What is the stress-to-use time multiplier AF? Enter the dimensionless factor to three decimals.",
+          "answer": [
+            "14.564"
+          ],
+          "why": "The exponent 7500(1/350 − 1/400) is 2.67857, so AF is 14.56427.",
+          "deliverable": "Derive the inverse temperature difference and explain why its sign matters."
+        },
+        {
+          "ask": "How many use hours does one tested unit represent? Use unrounded AF and round to the nearest whole hour.",
+          "answer": [
+            "10195"
+          ],
+          "why": "Each unit covers 700 × 14.5642723 = 10194.99 use hours.",
+          "deliverable": "Tabulate exposure by serial number for a hypothetical unit removed after 620 hours."
+        },
+        {
+          "ask": "What is the shortest whole-hour stress duration covering one mission? Round up to whole hours.",
+          "answer": [
+            "687"
+          ],
+          "why": "10000/14.5642723 is about 686.61 h. The first sufficient whole hour is 687.",
+          "deliverable": "Estimate the minimum duration if the stress junction were 5 K cooler."
+        },
+        {
+          "ask": "What is the one-sided 90% upper bound on mission failure probability from this lot? Enter percent to two decimals.",
+          "answer": [
+            "2.53"
+          ],
+          "why": "With 90 complete independent missions, 100(1 − 0.10^(1/90)) = 2.526%.",
+          "deliverable": "Write a qualification finding distinguishing the observed failure count from the confidence bound."
+        },
+        {
+          "ask": "How many additional independent zero-failure units must complete a mission to meet the probability limit? Enter an integer.",
+          "answer": [
+            "140"
+          ],
+          "why": "The required total is ceil[ln(0.10)/ln(0.99)] = 230. Subtract the 90 completed units.",
+          "deliverable": "Lay out an expanded sample plan and identify how shared lot effects could challenge independence."
+        }
+      ]
+    },
+    {
+      "title": "Self-heating with temperature-dependent leakage",
+      "lesson": "A warmer junction may dissipate more power, which raises its temperature further. Approximate the local power slope over a limited range and solve electrical power and junction rise together. Multiplying thermal resistance by the slope gives the dimensionless feedback gain. In this linear model, a positive gain approaching unity makes the equilibrium sensitive to small errors. Verify that any computed equilibrium stays inside the assumed range of the fit.",
+      "evidence": "Synthetic accelerator island at ambient Ta = 65 °C\nRise x = Tj − Ta in K, fit valid for 0 <= x <= 60 K\nPower P(x) = P0 + s x\nP0 = 1.20 W,  s = 0.010 W/K,  Rθ = 25 K/W\nSteady rise x = Rθ P(x),  gain g = Rθ s\nJunction ceiling = 100 °C\nCooling change can reduce Rθ while P0 and s stay fixed",
+      "refs": [
+        7,
+        8
+      ],
+      "tasks": [
+        {
+          "ask": "Ignoring the leakage slope, what rise does the cold power estimate predict? Enter whole K.",
+          "answer": [
+            "30"
+          ],
+          "why": "The first estimate is RθP0 = 25 × 1.20 = 30 K.",
+          "deliverable": "Draw the first two temperature iterations starting at ambient."
+        },
+        {
+          "ask": "What is the linear thermal feedback gain? Enter a dimensionless number to two decimals.",
+          "answer": [
+            "0.25"
+          ],
+          "why": "The product of 25 K/W and 0.010 W/K is 0.25.",
+          "deliverable": "Sketch the heat removal and generation lines and identify where their slopes would match."
+        },
+        {
+          "ask": "What is the self-consistent junction temperature? Enter whole °C.",
+          "answer": [
+            "105"
+          ],
+          "why": "Solving x = 30 + 0.25x yields x = 40 K. Add 65 °C ambient to reach 105 °C.",
+          "deliverable": "Compare equilibrium dissipation with cold dissipation and mark both points on the power curve."
+        },
+        {
+          "ask": "At the original cooling resistance, what maximum P0 meets the junction ceiling? Enter watts to two decimals.",
+          "answer": [
+            "1.05"
+          ],
+          "why": "A 35 K permitted rise allows 35/25 = 1.40 W total. The slope consumes 0.35 W, leaving 1.05 W.",
+          "deliverable": "Allocate the reduced cold power between fixed logic and a switchable clock domain."
+        },
+        {
+          "ask": "Keeping the original P0, what is the largest permissible Rθ? Enter K/W to two decimals.",
+          "answer": [
+            "22.58"
+          ],
+          "why": "At x = 35 K the power is 1.55 W. Dividing 35 by 1.55 gives 22.58 K/W.",
+          "deliverable": "Plot allowable thermal resistance versus ambient temperature over a 10 K interval with the same rise model."
+        }
+      ]
+    },
+    {
+      "title": "Thermal memory during repeated bursts",
+      "lesson": "Transient thermal impedance makes the junction temperature depend on prior pulses. In a single thermal RC model, a constant-power segment pulls the temperature rise toward its steady value by an exponential fraction. Cooling begins from the last peak. Solve for the repeating peak and trough by closing the loop across both intervals. Average power predicts the cycle mean in this linear system, while the peak determines the temperature margin.",
+      "evidence": "Teaching one-pole burst profile, base temperature = 60 °C\nRθ = 24 K/W, burst power = 3 W, idle power = 0\nRise x is measured above the base\nBurst length = τ ln(2), idle length = τ ln(4)\nBurst end y = 0.50x + 0.50 × Rθ × power\nNext start x_next = 0.25y, initial x = 0 K\nCycle mean rise = Rθ × mean power\nPeak junction limit = 100 °C",
+      "refs": [
+        8
+      ],
+      "tasks": [
+        {
+          "ask": "What is the first burst’s peak junction temperature from a cold start? Enter whole °C.",
+          "answer": [
+            "96"
+          ],
+          "why": "Half the 72 K steady rise gives 36 K on top of the 60 °C base.",
+          "deliverable": "Draw the burst response and mark the asymptotic temperature at continuous power."
+        },
+        {
+          "ask": "How much residual rise remains when the second burst starts? Enter whole K.",
+          "answer": [
+            "9"
+          ],
+          "why": "The first burst ends at a 36 K rise. The idle interval retains one quarter of it.",
+          "deliverable": "Tabulate peak and residual rise for the first three bursts."
+        },
+        {
+          "ask": "At periodic equilibrium, what peak junction temperature occurs? Enter °C to two decimals.",
+          "answer": [
+            "101.14"
+          ],
+          "why": "Substitute x = 0.25y into y = 0.5x + 36. The peak rise is 36/0.875 = 41.1429 K.",
+          "deliverable": "Compare a cold pulse check with the equilibrium check and label any change in outcome."
+        },
+        {
+          "ask": "What is the steady cycle mean junction temperature? Enter whole °C.",
+          "answer": [
+            "84"
+          ],
+          "why": "Since ln(4) = 2ln(2), the duty factor is one third. Mean power is 1 W and mean rise is 24 K.",
+          "deliverable": "Shade an equivalent constant-power trace with the same energy per cycle."
+        },
+        {
+          "ask": "At this duty pattern, what maximum burst power meets the periodic peak limit? Enter W to three decimals.",
+          "answer": [
+            "2.917"
+          ],
+          "why": "The allowed peak rise is 40 K. From 0.875y = 0.5 × 24P, P = 35/12 W.",
+          "deliverable": "Determine the idle retention needed to keep the original burst power within the same peak budget."
+        }
+      ]
+    },
+    {
+      "title": "Blech screening and diffusion boundaries",
+      "lesson": "An electromigration (EM) screen may credit back stress in a short, confined conductor when the current density times length is small enough. Establish the actual diffusion boundaries before measuring length. A branch or a layout shape boundary can invalidate a simple segment calculation. This exercise grants credit only to isolated lines with two blocking ends. Every other case needs further review, including lines whose numerical product looks small.",
+      "evidence": "Illustrative copper spans, rectangular cross sections\nSpan   I_mA   width_µm   thick_µm   L_µm   topology\nS1      2.4      0.8        0.3      12    isolated\nS2      2.4      0.8        0.3      24    isolated\nS3      1.2      0.8        0.3       8    branched\nIsolated spans have blocking ends, S2 has a drawing seam at 12 µm\nJ in MA/cm² = 0.1 × I_mA / (width_µm × thick_µm)\nProduct in A/cm = 100 × J × L_µm\nCredit limit <=1500 A/cm, available width grid 0.05 µm",
+      "refs": [
+        9,
+        10
+      ],
+      "tasks": [
+        {
+          "ask": "What current density flows through S1? Enter MA/cm² to one decimal.",
+          "answer": [
+            "1.0"
+          ],
+          "why": "S1 has 0.24 µm² of conducting area, so 0.1 × 2.4/0.24 = 1 MA/cm².",
+          "deliverable": "Recalculate S1 with 10% thickness loss and record the resulting density increase."
+        },
+        {
+          "ask": "What product applies to the complete S2 diffusion span? Enter whole A/cm.",
+          "answer": [
+            "2400"
+          ],
+          "why": "S2 carries 1 MA/cm² across 24 µm. Its drawing seam provides no diffusion barrier, giving 100 × 1 × 24.",
+          "deliverable": "Sketch S2 with actual end boundaries and mark the erroneous split a shape-only check could make."
+        },
+        {
+          "ask": "Which span earns credit under both the geometry and product rules? Enter its ID.",
+          "answer": [
+            "S1"
+          ],
+          "why": "S1 gives 1200 A/cm with blocking ends. S2 exceeds 1500 and S3 is branched.",
+          "deliverable": "List the evidence needed to establish blocking ends on a newly introduced via stack."
+        },
+        {
+          "ask": "At S2’s original cross section and current, what maximum isolated span could earn credit? Enter integer µm.",
+          "answer": [
+            "15"
+          ],
+          "why": "Rearranging 100JL <= 1500 at J = 1 gives L <= 15 µm.",
+          "deliverable": "Draw the allowed current-density boundary for isolated spans from 5 to 30 µm."
+        },
+        {
+          "ask": "Keeping the full S2 length and current, what minimum grid width earns credit? Enter µm to two decimals.",
+          "answer": [
+            "1.30"
+          ],
+          "why": "The maximum density is 1500/(100 × 24) = 0.625. The width must reach 0.24/(0.3 × 0.625) = 1.28 µm, rounded up to 1.30.",
+          "deliverable": "Compare the metal area cost of widening S2 with the impact of reducing its current."
+        }
+      ]
+    },
+    {
+      "title": "Black’s equation across a mission profile",
+      "lesson": "Black’s equation compares electromigration lifetimes at different current densities and absolute metal temperatures. Use the local metal temperature, including any self-heating already present. The reference life and exponents below are hypothetical. For a changing mission, a separate linear damage rule sums dwell time divided by modeled life. This engineering approximation estimates budget consumption. A value such as 0.2 is a damage fraction and carries no direct failure probability interpretation.",
+      "evidence": "Illustrative same-metal comparison, years and kelvin\nReference life L0 = 20 years, reference J0, T0 = 375 K\nL = L0 × (J0/J)^2 × exp[6000(1/T − 1/T0)]\nMode     J/J0    T_K    dwell_years\nBASE      1.0    375        3.00\nBOOST     1.5    400        0.75\nTotal D = sum(dwell/L), budget D <= 1\nUse unrounded life for all subsequent calculations",
+      "refs": [
+        6,
+        10
+      ],
+      "tasks": [
+        {
+          "ask": "What temperature multiplier alone applies at 400 K? Enter a dimensionless value to four decimals.",
+          "answer": [
+            "0.3679"
+          ],
+          "why": "The exponent is 6000(1/400 − 1/375) = −1, so the thermal multiplier is exp(−1).",
+          "deliverable": "Compare the temperature multiplier at 390 K and 410 K while holding density fixed."
+        },
+        {
+          "ask": "If BOOST ran at 375 K, what life would its higher density alone predict? Enter years to two decimals.",
+          "answer": [
+            "8.89"
+          ],
+          "why": "The temperature term becomes one. Dividing 20 by 1.5² gives 8.8889 years.",
+          "deliverable": "Draw an isothermal curve of life versus normalized current density."
+        },
+        {
+          "ask": "What is the modeled life under continuous BOOST at the listed temperature? Enter years to three decimals.",
+          "answer": [
+            "3.270"
+          ],
+          "why": "Both terms act on the reference. The result is 20 exp(−1)/2.25 = 3.27004 years.",
+          "deliverable": "Separate the thermal and current penalties on a log-lifetime plot."
+        },
+        {
+          "ask": "How much of the damage budget does the listed two-mode mission consume? Enter a fraction to four decimals.",
+          "answer": [
+            "0.3794"
+          ],
+          "why": "D = 3/20 + 0.75/3.27003948 = 0.379355.",
+          "deliverable": "Build a mode ledger with each dwell, modeled life and fractional contribution."
+        },
+        {
+          "ask": "With BASE fixed, what total BOOST dwell would exhaust the budget? Enter years to three decimals.",
+          "answer": [
+            "2.780"
+          ],
+          "why": "BASE uses 0.15, leaving 0.85. At the BOOST rate that permits 0.85 × 3.27003948 = 2.77953 years in total.",
+          "deliverable": "Determine how much a 10% reduction in BOOST current extends its allowed dwell at fixed temperature."
+        }
+      ]
+    },
+    {
+      "title": "Static IR and current redistribution after a cut opens",
+      "lesson": "A metal supply network can retain connectivity after a via opens while sending excessive current through a surviving cut. Reduce the parallel resistances first, then apply the common trunk drop once. For branches sharing the same endpoints, current splits in proportion to conductance. Compare the resulting node voltage and individual cut currents against their separate budgets. This static model fixes load current and treats all resistance values as temperature independent.",
+      "evidence": "Practice DC network, ideal supply 800 mV, load 120 mA\nSource → shared trunk 0.10 Ω → junction N\nN → A metal 0.20 Ω → two parallel 0.20 Ω cuts → LOAD\nN → B metal 0.60 Ω → LOAD\nLOAD returns to an ideal ground, required LOAD >=760 mV\nEach cut may carry <=45 mA\nRparallel = RA RB/(RA + RB), IA = I × RB/(RA + RB)\nDrop in mV = mA × Ω, fault opens exactly one A cut",
+      "refs": [
+        11,
+        17
+      ],
+      "tasks": [
+        {
+          "ask": "What is the healthy equivalent resistance from N to LOAD? Enter mΩ as an integer.",
+          "answer": [
+            "200"
+          ],
+          "why": "Two 0.20 Ω cuts make 0.10 Ω. Branch A is 0.30 Ω and its parallel combination with B is 0.20 Ω.",
+          "deliverable": "Draw the reduced circuit without removing the common trunk."
+        },
+        {
+          "ask": "What is the healthy LOAD voltage at the stated current? Enter whole mV.",
+          "answer": [
+            "764"
+          ],
+          "why": "The total resistance is 0.10 + 0.20 = 0.30 Ω. Subtract the 36 mV drop from 800 mV.",
+          "deliverable": "Label the voltage at N and at each end of the healthy cut pair."
+        },
+        {
+          "ask": "How much current flows through each healthy A cut? Enter whole mA.",
+          "answer": [
+            "40"
+          ],
+          "why": "Branch A carries 120 × 0.60/0.90 = 80 mA. Its equal cuts split the current evenly.",
+          "deliverable": "Demonstrate current conservation at the junction and the parallel cut pair."
+        },
+        {
+          "ask": "After one cut opens, how far below the LOAD floor does the voltage fall? Enter positive mV to one decimal.",
+          "answer": [
+            "0.8"
+          ],
+          "why": "A rises to 0.40 Ω, giving 0.24 Ω in parallel with B. The total drop is 120 × 0.34 = 40.8 mV, leaving 759.2 mV.",
+          "deliverable": "Report the voltage and cut-current violations separately for the single-open case."
+        },
+        {
+          "ask": "Under the fault, what maximum total load meets both voltage and cut limits? Enter whole mA.",
+          "answer": [
+            "75"
+          ],
+          "why": "The surviving cut carries 0.60 of total current, limiting load to 45/0.60 = 75 mA. The voltage limit permits 40/0.34 ≈ 117.65 mA.",
+          "deliverable": "Design an additional parallel cut option and check every single-cut-open case at 120 mA."
+        }
+      ]
+    },
+    {
+      "title": "Dynamic rail collapse at a clock aperture",
+      "lesson": "A switching cell responds to the voltage between its local supply and its local return. Align both traces in time before subtracting them. Independent extrema can create a fictitious worst case. With piecewise linear interpolation, solve threshold crossings on the bracketing intervals, then intersect the undervoltage interval with the clock aperture. A minimum-voltage screen and a duration screen answer different questions about the same transient.",
+      "evidence": "Synthetic local supply samples, linear between rows\nt_ns    VDD_mV   VSS_mV\n 0        800        0\n 2        770       10\n 4        740       20\n 6        755       45\n 8        780       20\n10        800        0\nLocal voltage = VDD − VSS, floor = 735 mV\nClock aperture = 3.5 to 6.5 ns\nDuration budget below floor in aperture <=2.0 ns",
+      "refs": [
+        11,
+        12
+      ],
+      "tasks": [
+        {
+          "ask": "What is the lowest simultaneous local voltage? Enter integer mV.",
+          "answer": [
+            "710"
+          ],
+          "why": "The local values are 800, 760, 720, 710, 760 and 800 mV. The minimum occurs at 6 ns.",
+          "deliverable": "Overlay the two node traces and the local differential on one time base."
+        },
+        {
+          "ask": "How far too low is the voltage estimated from minimum VDD minus maximum VSS? Enter positive integer mV.",
+          "answer": [
+            "15"
+          ],
+          "why": "The independent extrema yield 740 − 45 = 695 mV, which is 15 mV below the actual minimum.",
+          "deliverable": "Mark the time stamps of the two independent extrema and document their separation."
+        },
+        {
+          "ask": "When does the local voltage first cross the floor on the falling edge? Enter ns to two decimals.",
+          "answer": [
+            "3.25"
+          ],
+          "why": "Between 2 and 4 ns the slope is −20 mV/ns. Dropping from 760 to 735 mV takes 1.25 ns.",
+          "deliverable": "Derive a threshold crossing formula that also handles a flat segment explicitly."
+        },
+        {
+          "ask": "What is the total time below the floor over the full trace? Enter ns to two decimals.",
+          "answer": [
+            "3.75"
+          ],
+          "why": "Recovery from 710 mV at 6 ns has slope 25 mV/ns. It reaches 735 at 7 ns, giving 7 − 3.25 = 3.75 ns.",
+          "deliverable": "Repeat the interpolation for a 745 mV floor and compare the two violation windows."
+        },
+        {
+          "ask": "By how much does low voltage inside the aperture exceed its duration budget? Enter ns to one decimal.",
+          "answer": [
+            "1.0"
+          ],
+          "why": "The interval 3.25 to 7 ns covers the full 3.5 to 6.5 ns aperture. Its 3 ns overlap exceeds 2 ns by 1 ns.",
+          "deliverable": "Test a one-nanosecond aperture shift in each direction and report both new overlap times."
+        }
+      ]
+    },
+    {
+      "title": "Sizing local decoupling for a finite current ramp",
+      "lesson": "An incremental current pulse through a local decoupling branch causes three voltage losses. Equivalent series inductance responds to the current slope, equivalent series resistance responds to instantaneous current, and the capacitor loses voltage as charge leaves. Use the values present at the same instant. Here the capacitor supplies the entire incremental load until the regulator takes over, and the branch parasitics stay fixed during the sizing sweep.",
+      "evidence": "Teaching decoupling model, no incremental regulator current\nCurrent ramps from 0 to 180 mA in 0.60 ns\nThen current holds at 180 mA for another 1.80 ns\nC = 15 nF, ESR = 0.020 Ω, ESL = 40 pH\nQ_pC = area under current in mA versus time in ns\nLoss_mV = ESR × I_mA + ESL × slope_mA_per_ns / 1000 + Q_pC/C_nF\nCheck just before ramp end and just before hold end\nTotal loss budget = 25 mV, replacement C in 2 nF increments from zero",
+      "refs": [
+        12,
+        13
+      ],
+      "tasks": [
+        {
+          "ask": "What is the inductive loss just before the ramp ends? Enter whole mV.",
+          "answer": [
+            "12"
+          ],
+          "why": "The ramp slope is 180/0.60 = 300 mA/ns. Multiplying by 40 pH and dividing by 1000 gives 12 mV.",
+          "deliverable": "Draw the inductive term on both sides of the slope change."
+        },
+        {
+          "ask": "How much charge leaves the capacitor during the ramp alone? Enter integer pC.",
+          "answer": [
+            "54"
+          ],
+          "why": "The triangular current area is 0.5 × 180 × 0.60 = 54 pC.",
+          "deliverable": "Overlay the integrated charge and current during the ramp and label their different shapes."
+        },
+        {
+          "ask": "What total loss occurs immediately before ramp end with the original C? Enter mV to one decimal.",
+          "answer": [
+            "19.2"
+          ],
+          "why": "The resistance contributes 3.6 mV, inductance 12 mV and stored charge loss 54/15 = 3.6 mV.",
+          "deliverable": "Compare the ramp-end losses for rise times of 0.3 ns and 1.2 ns."
+        },
+        {
+          "ask": "At the end of the flat hold, what loss applies before takeover? Enter mV to one decimal.",
+          "answer": [
+            "28.8"
+          ],
+          "why": "The charge is 54 + 180 × 1.80 = 378 pC. Zero slope leaves 3.6 + 378/15 = 28.8 mV.",
+          "deliverable": "Compute how early the regulator would need to take over with the existing capacitor."
+        },
+        {
+          "ask": "What smallest replacement capacitance meets both checkpoints on the stated grid? Enter whole nF.",
+          "answer": [
+            "18"
+          ],
+          "why": "The ramp requires C >= 54/(25 − 15.6) = 5.745 nF. The hold requires C >= 378/(25 − 3.6) = 17.664 nF. The next grid value is 18 nF.",
+          "deliverable": "Prepare a two-checkpoint sensitivity table for increased branch ESR and reduced effective capacitance."
+        }
+      ]
+    },
+    {
+      "title": "Thermal-cycle fatigue in a solder joint",
+      "lesson": "Expansion mismatch can fatigue a joint over repeated temperature excursions. A simplified Coffin–Manson relation makes allowable cycles fall as the temperature range grows. Keep the peak temperature, cycle frequency and joint construction fixed in this comparison. Count complete cycles in each range bin and add the corresponding fractions of life. This linear damage approximation discards sequence effects. A change in dwell or material would call for a new fatigue model.",
+      "evidence": "Synthetic solder-joint mission, equal frequency, common 105 °C peak\nBin        low_°C     cycles\nSHALLOW       75        3200\nDAILY         45        3200\nDEEP         -15         800\nRange ΔT = peak − low, in K\nLife N(ΔT) = 16000 × (60/ΔT)^2 cycles\nDamage D = sum(cycles/N), mission budget <=0.60\nComparison chamber profile swings from −45 to 105 °C",
+      "refs": [
+        14
+      ],
+      "tasks": [
+        {
+          "ask": "What life does the DEEP range predict? Enter whole cycles.",
+          "answer": [
+            "4000"
+          ],
+          "why": "DEEP has a 120 K swing. Multiplying 16000 by (60/120)² yields 4000 cycles.",
+          "deliverable": "Plot predicted cycles to failure at the three mission ranges on logarithmic axes."
+        },
+        {
+          "ask": "How many SHALLOW cycles consume the same damage as one DEEP cycle? Enter a whole number.",
+          "answer": [
+            "16"
+          ],
+          "why": "The range ratio is 120/30 = 4. Damage per cycle scales with its square, giving a factor of 16.",
+          "deliverable": "Convert all three bins to equivalent 30 K cycles and retain the original counts alongside."
+        },
+        {
+          "ask": "What total damage fraction does one mission consume? Enter two decimals.",
+          "answer": [
+            "0.45"
+          ],
+          "why": "The three terms are 3200/64000, 3200/16000 and 800/4000, totaling 0.45.",
+          "deliverable": "Plot each bin’s share of total cycles and its share of consumed life."
+        },
+        {
+          "ask": "How many extra DEEP cycles could be added before reaching the mission budget? Enter whole cycles.",
+          "answer": [
+            "600"
+          ],
+          "why": "The remaining 0.60 − 0.45 = 0.15 budget permits 0.15 × 4000 = 600 additional cycles.",
+          "deliverable": "Find the allowable mix of extra DAILY and DEEP cycles keeping total damage at 0.60."
+        },
+        {
+          "ask": "How many chamber cycles would match the original mission damage under this model? Enter whole cycles.",
+          "answer": [
+            "1152"
+          ],
+          "why": "A 150 K chamber range yields 16000 × (60/150)² = 2560 cycles to failure. Matching 0.45 damage takes 1152 cycles.",
+          "deliverable": "List which chamber assumptions would require requalification if peak temperature or cycle rate changed."
+        }
+      ]
+    },
+    {
+      "title": "TLP clamp slope and protected-node headroom",
+      "lesson": "A transmission line pulse (TLP) curve describes voltage versus current for a specified pulse and measurement window. Fit the conducting branch to a line within its characterized range. Series routing resistance raises the voltage seen by the protected node. Fast turn-on behavior can further reduce the available headroom. The illustrative allowance below is a separate design reserve. A fit to plateau data alone cannot establish a standardized electrostatic discharge rating.",
+      "evidence": "Synthetic positive TLP plateau, common pulse width\nI_A      clamp_V\n0.50       3.80\n1.50       4.40\n2.50       5.00\nVclamp = V0 + Rd × I,  Rd = ΔV / ΔI\nScreen current = 2.20 A, all through clamp\nSeries routing R = 0.25 Ω, transient reserve = 0.28 V\nScreen voltage = Vclamp + I × R + reserve\nProtected node ceiling = 5.50 V, route grid = 0.01 Ω",
+      "refs": [
+        15,
+        16,
+        17
+      ],
+      "tasks": [
+        {
+          "ask": "What is the dynamic resistance of the conducting TLP branch? Enter Ω to two decimals.",
+          "answer": [
+            "0.60"
+          ],
+          "why": "The plateau changes by 5.00 − 3.80 = 1.20 V over a 2 A interval, giving 0.60 Ω.",
+          "deliverable": "Fit each adjacent pair separately and record the consistency of the two slopes."
+        },
+        {
+          "ask": "What is the extrapolated intercept V0 of that line? Enter volts to two decimals.",
+          "answer": [
+            "3.50"
+          ],
+          "why": "Subtract Rd × I from the middle point to get 4.40 − 0.60 × 1.50 = 3.50 V.",
+          "deliverable": "Sketch the line and distinguish the fitted intercept from an independently measured trigger voltage."
+        },
+        {
+          "ask": "At the screen current, what is the clamp plateau voltage before wiring and reserve? Enter volts to two decimals.",
+          "answer": [
+            "4.82"
+          ],
+          "why": "At 2.20 A, the fitted branch gives 3.50 + 0.60 × 2.20 = 4.82 V.",
+          "deliverable": "Interpolate directly between the upper two points to cross-check the fitted result."
+        },
+        {
+          "ask": "With wiring and reserve, by how much does the screen exceed the node ceiling? Enter positive whole mV.",
+          "answer": [
+            "150"
+          ],
+          "why": "Adding 2.20 × 0.25 and 0.28 to 4.82 V gives 5.65 V, exceeding 5.50 V by 150 mV.",
+          "deliverable": "Create a voltage budget separating plateau, route and transient components."
+        },
+        {
+          "ask": "What is the largest grid-aligned route resistance that clears the voltage check? Enter Ω to two decimals.",
+          "answer": [
+            "0.18"
+          ],
+          "why": "Routing may consume 5.50 − 4.82 − 0.28 = 0.40 V. Divide by 2.20 A and round 0.1818 Ω down to 0.18 Ω.",
+          "deliverable": "Propose a route reduction and quantify the allowable transient reserve after the change."
+        }
+      ]
+    },
+    {
+      "title": "Directed ESD paths across isolated domains",
+      "lesson": "Electrostatic discharge (ESD) path qualification starts with a required source, sink and polarity. Follow only allowed device directions. Each valid path must also meet wiring and current constraints on every traversed edge. A shared clamp can become the bottleneck even when both local steering networks qualify individually. This simplified graph uses a single route per stimulus and fixed current capacities. Actual networks may need nonlinear current-sharing analysis.",
+      "evidence": "Illustrative directed graph, each row gives wire resistance and rating\nID    from   to    wire_mΩ   rating_A\nUP     P      H       110       1.5\nCL     H      G       170       1.3\nDN     G      P        90       1.4\nBR     G      D       120       1.1\nRD     D      Q        75       1.6\nRequired P→G, G→P, P→Q, Q→P, each at 1.2 A\nOnly listed directions exist, total wire limit <=450 mΩ\nRoute rating = minimum edge rating, wire resistances add",
+      "refs": [
+        16,
+        17
+      ],
+      "tasks": [
+        {
+          "ask": "Which required stimulus has no directed route? Enter source and sink separated by a hyphen.",
+          "answer": [
+            "Q-P",
+            "Q→P",
+            "Q->P"
+          ],
+          "why": "Q has only an incoming edge. There is no way to start a return path at Q.",
+          "deliverable": "Draw the graph and add a proposed set of directionally valid devices for the missing return."
+        },
+        {
+          "ask": "Which edge supplies the complete single-edge discharge from G to P? Enter its ID.",
+          "answer": [
+            "DN"
+          ],
+          "why": "DN is the only listed device directed from G into P. The P-to-G path uses two different devices.",
+          "deliverable": "Prepare separate traces for both stress polarities at P with the reference at G."
+        },
+        {
+          "ask": "What total wiring resistance does the directed path from P to Q contain? Enter whole mΩ.",
+          "answer": [
+            "475"
+          ],
+          "why": "The route uses UP, CL, BR and RD. Its wire resistances add to 110 + 170 + 120 + 75 = 475 mΩ.",
+          "deliverable": "Allocate the necessary resistance reduction across two edges and show the revised total."
+        },
+        {
+          "ask": "Which edge restricts the P-to-Q route below the required pulse current? Enter its ID.",
+          "answer": [
+            "BR"
+          ],
+          "why": "The smallest rating on that route is BR at 1.1 A. The remaining edges are rated at least 1.3 A.",
+          "deliverable": "Assign a revised bridge rating and check whether another edge then sets the limit."
+        },
+        {
+          "ask": "After reducing BR wiring by 30 mΩ and raising its rating to 1.4 A, how many required stimuli now qualify? Enter an integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "P to Q now has 445 mΩ and 1.3 A capacity. Both P and G directions already pass. Q to P is still absent.",
+          "deliverable": "Prepare a four-row release matrix with direction, connectivity, resistance and capacity for each stimulus."
+        }
+      ]
+    },
+    {
+      "title": "Latch-up trigger and sustained conduction",
+      "lesson": "CMOS wells and substrate can form a parasitic silicon-controlled rectifier (SCR). A transient may create enough local junction bias to start regenerative conduction. Persistence depends on the current available once the initiating pulse ends. Evaluate trigger and holding conditions separately using the simplified screen below. Its thresholds describe a fictional equivalent circuit. They cannot replace process-specific latch-up analysis or physical qualification of a part.",
+      "evidence": "Synthetic two-stage susceptibility model\nInjected pad pulse = 20 mA, fraction reaching substrate = 0.30\nLocal substrate resistance Rsub = 90 Ω\nTrigger if collected current × Rsub >= 500 mV\nAfter trigger, VDD = 1.80 V, SCR drop = 1.10 V\nFeed resistance Rfeed = 35 Ω\nAvailable current in mA = 1000(VDD − SCR drop)/Rfeed\nSustained conduction if available current >=18 mA\nResistance changes use whole ohms",
+      "refs": [
+        18,
+        19,
+        24
+      ],
+      "tasks": [
+        {
+          "ask": "How much of the pulse reaches the substrate region? Enter integer mA.",
+          "answer": [
+            "6"
+          ],
+          "why": "The collected fraction is 0.30 × 20 mA = 6 mA.",
+          "deliverable": "Diagram the current split and identify which branch produces local substrate bias."
+        },
+        {
+          "ask": "By how much does the modeled substrate bias exceed the trigger threshold? Enter integer mV.",
+          "answer": [
+            "40"
+          ],
+          "why": "The local bias is 6 mA × 90 Ω = 540 mV. Subtract 500 mV for the trigger excess.",
+          "deliverable": "Plot modeled substrate bias versus collected fraction with the trigger level marked."
+        },
+        {
+          "ask": "What is the largest whole-ohm Rsub that avoids triggering under this pulse? Enter Ω.",
+          "answer": [
+            "83"
+          ],
+          "why": "Avoiding trigger requires 6Rsub < 500. At 83 Ω the bias is 498 mV, while 84 Ω gives 504 mV.",
+          "deliverable": "Estimate the equivalent substrate resistance after adding a parallel collection contact."
+        },
+        {
+          "ask": "With the original resistances, how much current margin exists above holding after the pulse? Enter integer mA.",
+          "answer": [
+            "2"
+          ],
+          "why": "Available current is 1000(1.80 − 1.10)/35 = 20 mA. That exceeds holding by 2 mA.",
+          "deliverable": "Draw the post-pulse load line and label the assumed holding current."
+        },
+        {
+          "ask": "Assuming a trigger, what smallest whole-ohm Rfeed puts available current strictly below holding? Enter Ω.",
+          "answer": [
+            "39"
+          ],
+          "why": "The condition 700/Rfeed < 18 requires Rfeed > 38.8889 Ω. The first allowable integer is 39 Ω.",
+          "deliverable": "Contrast changes affecting trigger susceptibility with changes affecting persistence in a two-column review."
+        }
+      ]
+    },
+    {
+      "title": "Guard-ring contact coverage around corners",
+      "lesson": "A closed diffusion ring can contain a long section far from an electrically valid contact. Unwrap the ring along its perimeter and sort the valid contact locations. Include the gap crossing the coordinate origin. The point farthest from its nearest valid contact lies halfway along the largest gap under this arc-length metric. Verify the intended bias net before counting contacts. This example measures distance along the ring, including the turns at its corners.",
+      "evidence": "Practice AVSS ring, closed and continuous\nRectangle width = 40 µm, height = 24 µm\nArc coordinate s runs clockwise from the upper left corner\nPerimeter L = 2(width + height), s = L wraps to s = 0\nVerified AVSS contacts at s = 8, 30, 52, 76, 94 µm\nUnpopulated contact site at s = 112 µm\nEvery point must be within 12 µm along ring of an AVSS contact\nWrap gap = L − last valid s + first valid s",
+      "refs": [
+        19,
+        24
+      ],
+      "tasks": [
+        {
+          "ask": "How long is the uncovered arc between the last and first verified contacts across the origin? Enter whole µm.",
+          "answer": [
+            "42"
+          ],
+          "why": "The perimeter is 128 µm. From 94 to the origin is 34 µm and then 8 µm more to the first contact.",
+          "deliverable": "Draw the rectangle and place each valid contact on its corresponding side."
+        },
+        {
+          "ask": "Where along the ring is the worst-served point? Enter its integer arc coordinate in µm.",
+          "answer": [
+            "115"
+          ],
+          "why": "The internal gaps are 22, 22, 24 and 18 µm. The largest gap wraps for 42 µm and its midpoint is 94 + 21 = 115.",
+          "deliverable": "Mark the nearest contacts on both sides of the worst point and trace both arc routes."
+        },
+        {
+          "ask": "By how much does the present maximum nearest-contact distance exceed the rule? Enter integer µm.",
+          "answer": [
+            "9"
+          ],
+          "why": "Half the largest gap is 21 µm, exceeding the permitted distance by 9 µm.",
+          "deliverable": "Map the violating interval by finding both points exactly 12 µm from an existing contact."
+        },
+        {
+          "ask": "What is the latest arc coordinate before the origin where a single new contact could close the violation? Enter whole µm.",
+          "answer": [
+            "118"
+          ],
+          "why": "Each split gap must be at most 24 µm. The location must lie from 136 − 24 = 112 through 94 + 24 = 118 µm.",
+          "deliverable": "Check the available empty site and quantify how its two new gaps compare with the limit."
+        },
+        {
+          "ask": "After populating the 112 µm site, suppose the 8 µm contact opens. What is the new worst nearest-contact distance? Enter whole µm.",
+          "answer": [
+            "23"
+          ],
+          "why": "The new wrap gap extends from 112 through 128 to 30, totaling 46 µm. Half is 23 µm.",
+          "deliverable": "Develop a perimeter contact plan that tolerates the loss of any one contact under the same rule."
+        }
+      ]
+    },
+    {
+      "title": "Mixed-voltage stack during rail collapse",
+      "lesson": "Series transistors can share a high voltage unevenly when an internal node discharges before the pad. For each device, form gate-to-source, gate-to-drain and drain-to-source differences from the same interval. Track adjacent excursions on each terminal pair as one continuous event. Here the gate dielectric has a limited pulse allowance and the drain stress has a hard ceiling. A repair must satisfy both devices throughout the sequence.",
+      "evidence": "Synthetic stacked interface, all terminal voltages in mV\nUpper U has D=PAD, G=GU, S=X. Lower L has D=X, G=GL, S=0\nInterval    ns    PAD     X     GU    GL\nRUN         20    2100   1050   1050   950\nEXIT         4    2100    850    850   300\nFALL         2    2100    600    700     0\nOFF         30       0      0      0     0\nRows are consecutive, constant levels with instantaneous steps\n|VGS| and |VGD| <=1200, up to 1450 allowed for <=4 contiguous ns\n|VDS| <=1300 at all times. VAB = VA − VB\nFor repair, enforce 1200 gate limit with no pulse allowance",
+      "refs": [
+        20,
+        22
+      ],
+      "tasks": [
+        {
+          "ask": "What signed upper gate-to-drain voltage occurs during EXIT? Enter integer mV.",
+          "answer": [
+            "-1250"
+          ],
+          "why": "For U, VGD = GU − PAD = 850 − 2100 = −1250 mV.",
+          "deliverable": "Construct the signed three-terminal difference table for both transistors during EXIT."
+        },
+        {
+          "ask": "Across EXIT and FALL, how far beyond the time allowance does the continuous upper gate-to-drain excursion last? Enter integer ns.",
+          "answer": [
+            "2"
+          ],
+          "why": "Magnitudes of 1250 and 1400 mV stay above 1200 across both rows. Their combined 6 ns exceeds the 4 ns allowance by 2 ns.",
+          "deliverable": "Draw a duration counter that resets only when the monitored pair returns within the sustained limit."
+        },
+        {
+          "ask": "What is the largest upper drain-to-source excess over its hard ceiling? Enter positive integer mV.",
+          "answer": [
+            "200"
+          ],
+          "why": "FALL gives 2100 − 600 = 1500 mV across U. This is 200 mV above the ceiling.",
+          "deliverable": "Create separate peak-voltage and duration findings for the FALL interval."
+        },
+        {
+          "ask": "For a repaired FALL with X held at 900 mV, what minimum GU satisfies both upper gate limits? Enter integer mV.",
+          "answer": [
+            "900"
+          ],
+          "why": "The drain requires GU >= 2100 − 1200 = 900 mV. At this value GU equals X and VGS is zero.",
+          "deliverable": "Derive the full allowed GU interval and check the upper drain voltage at the proposed X."
+        },
+        {
+          "ask": "Holding FALL at GU = 1000 mV and GL = 0, how wide is the full legal X interval for both devices? Enter its width in integer mV.",
+          "answer": [
+            "400"
+          ],
+          "why": "Upper VDS requires X >= 800. Lower VGD requires X <= 1200. The other pairs allow this full span, so the width is 1200 − 800 = 400 mV.",
+          "deliverable": "Choose a midpoint target for X and tabulate its tolerance to symmetric excursions under every terminal constraint."
+        }
+      ]
+    },
+    {
+      "title": "Back-power through multiple live inputs",
+      "lesson": "When a receiver supply is off, input protection paths may charge the supposedly inactive rail. Calculate initial injection with the rail at zero and steady voltage with all simultaneously driven inputs. A series resistor can reduce current while increasing input delay. Intersect the electrical and timing constraints before proposing a value. A receiver with characterized powered-off leakage provides an alternative model that still requires a rail-level check.",
+      "evidence": "Teaching interface, two identical live pins into one off rail\nEach driver = 1.80 V, each series R = 2.0 kΩ\nEach pin has a forward path to the rail with fixed drop 0.40 V\nRail begins at 0 V and bleeds to ground through B = 4.0 kΩ\nIpin_mA = (1.40 − Vrail)/R_kΩ, initial limit 0.30 mA per pin\nAt equilibrium 2 × Ipin_mA = Vrail/B_kΩ, rail ceiling 0.20 V\nRUN input C = 3 pF per pin, τ_ns = R_kΩ × C_pF, τ <=30 ns\nAlternative receiver has no forward path and injects <=10 µA per pin\nFor this alternative Vrail_mV = total leakage_µA × B_kΩ",
+      "refs": [
+        20,
+        21,
+        22
+      ],
+      "tasks": [
+        {
+          "ask": "At the instant the drivers turn on, what current enters the rail through each original pin? Enter mA to two decimals.",
+          "answer": [
+            "0.70"
+          ],
+          "why": "With Vrail at zero, each path injects (1.80 − 0.40)/2.0 = 0.70 mA.",
+          "deliverable": "Compute the minimum resistance for the initial-current constraint alone and record the corresponding time constant."
+        },
+        {
+          "ask": "What equilibrium rail voltage results from the two original pins? Enter V to two decimals.",
+          "answer": [
+            "1.12"
+          ],
+          "why": "Solving 2(1.40 − V)/2 = V/4 gives 1.40 = 1.25V, so V = 1.12 V.",
+          "deliverable": "Check equality between total injected current and bleed current at equilibrium."
+        },
+        {
+          "ask": "What minimum resistance per original pin enforces the steady rail ceiling? Enter whole kΩ.",
+          "answer": [
+            "48"
+          ],
+          "why": "At 0.20 V the bleed takes 0.05 mA total. Each pin may supply 0.025 mA, requiring 1.20/0.025 = 48 kΩ.",
+          "deliverable": "Generalize the steady-state rail equation to N live pins and plot required resistance versus N."
+        },
+        {
+          "ask": "By how much does the minimum rail-compliant resistance exceed the largest RUN-compatible resistance? Enter whole kΩ.",
+          "answer": [
+            "38"
+          ],
+          "why": "Timing permits R <= 30/3 = 10 kΩ. The 48 kΩ lower bound for the rail exceeds that by 38 kΩ.",
+          "deliverable": "Draw the feasible resistance intervals for initial injection, steady back-power and RUN timing."
+        },
+        {
+          "ask": "With both alternative receiver pins at maximum leakage, how much rail headroom remains? Enter whole mV.",
+          "answer": [
+            "120"
+          ],
+          "why": "Total leakage is 20 µA. Across 4 kΩ it produces 80 mV, leaving 200 − 80 = 120 mV.",
+          "deliverable": "Write a qualification matrix covering input voltage, both rail states, leakage polarity and the receiver’s powered timing."
+        }
+      ]
+    }
+  ]
+}

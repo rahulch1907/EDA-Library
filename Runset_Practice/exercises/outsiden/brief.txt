@@ -1,0 +1,8 @@
+Extract external N diffusion
+
+Keep active area outside the well in NIMP. Remove gates, PIMP conflicts and the block mask.
+
+Hint
+Subtract the union of disallowed masks or subtract each in turn.
+
+Removing POLY separates exposed diffusion from the inversion channel. The rule identifies candidate terminal area. A transistor connectivity step is still needed.

@@ -1,0 +1,13 @@
+{
+  "key": "PD__OpenROAD__ALUSweep__v002",
+  "area": "PD",
+  "tool": "OpenROAD",
+  "name": "ALUSweep",
+  "version": "v002",
+  "path": "08_Physical_Design/OpenROAD/ALUSweep/PD__OpenROAD__ALUSweep__v002.zip",
+  "bytes": 5814,
+  "sha256": "219201045e065a1adee3a8aa4216db3d59d30dfb7412a86632e50006ffb4ef1a",
+  "added": "2026-12-16",
+  "description": "Two-file update only. Keep v001 for experiments.json and the other supporting files.",
+  "source": "alu_automation_v2.zip"
+}

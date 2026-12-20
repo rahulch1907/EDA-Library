@@ -1,0 +1,5 @@
+Recognize PMOS sites
+List the IDs classified PMOS or enter NONE. Missing crossing or either island means REJECT. N outside nwell is NMOS, P inside is PMOS. Other complete sites need REVIEW.
+
+Hint
+Test the three geometry flags first. Only classify complete channels by well and implant.

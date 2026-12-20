@@ -1,0 +1,13 @@
+{
+  "key": "PDK__Python__SiteMultiple__v001",
+  "area": "PDK",
+  "tool": "Python",
+  "name": "SiteMultiple",
+  "version": "v001",
+  "path": "05_PDK/Python/SiteMultiple/PDK__Python__SiteMultiple__v001.zip",
+  "bytes": 2935,
+  "sha256": "c9059f1e64cf3112cf47e6f76590ea79c0547553415844005f0b123520063c85",
+  "added": "2026-12-16",
+  "description": "Check width in integer site steps and height in allowed row multiples. Use consistent database units.",
+  "source": "EDA Library v5"
+}

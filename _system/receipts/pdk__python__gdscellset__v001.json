@@ -1,0 +1,13 @@
+{
+  "key": "PDK__Python__GdsCellSet__v001",
+  "area": "PDK",
+  "tool": "Python",
+  "name": "GdsCellSet",
+  "version": "v001",
+  "path": "05_PDK/Python/GdsCellSet/PDK__Python__GdsCellSet__v001.zip",
+  "bytes": 2845,
+  "sha256": "2f158953f5ecad6b93ec0c2e511e54e5897f638f88157e727a6ef38ad559ed2f",
+  "added": "2026-12-16",
+  "description": "Require each released logical cell in the stream structure list after approved name translation. Ignore extra hierarchy.",
+  "source": "EDA Library v5"
+}

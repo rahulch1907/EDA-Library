@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__BoxCoverage__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "BoxCoverage",
+  "version": "v001",
+  "path": "01_LVS/Python/BoxCoverage/LVS__Python__BoxCoverage__v001.zip",
+  "bytes": 2809,
+  "sha256": "07a574b789f683b83b87e88fd4cc97cf9b7ea9523a3694f1c3823b186ae34d97",
+  "added": "2026-12-17",
+  "description": "Count device paths below any boxed instance. Match whole slash-delimited components and count each device once.",
+  "source": "EDA Library v10"
+}

@@ -1,0 +1,3 @@
+207
+
+5 × (8 × 5 + 1) + 2 = 207. A matching total alone cannot prove connectivity.

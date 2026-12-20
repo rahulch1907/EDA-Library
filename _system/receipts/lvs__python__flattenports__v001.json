@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__FlattenPorts__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "FlattenPorts",
+  "version": "v001",
+  "path": "01_LVS/Python/FlattenPorts/LVS__Python__FlattenPorts__v001.zip",
+  "bytes": 3015,
+  "sha256": "08930e693297644faf8a6712de6923d213cdf265187e1131d967918189e60690",
+  "added": "2026-12-16",
+  "description": "Map leaf terminals through one positional call. Prefix local nets with the instance path.",
+  "source": "EDA Library v3"
+}

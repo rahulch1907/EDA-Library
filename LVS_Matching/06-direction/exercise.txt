@@ -1,0 +1,11 @@
+Protect a directional device
+
+DIR_N has ordered drain and source terminals in this exercise. Check the original orientation.
+
+W convention · total
+
+Hint
+Disable every option and inspect the card order.
+
+Explanation
+Allowing a swap can produce a numerical match here, but the device contract forbids it. Keep the directed comparison and restore the original D and S connections.

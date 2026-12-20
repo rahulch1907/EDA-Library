@@ -1,0 +1,13 @@
+{
+  "key": "PEX__Python__CouplingShare__v001",
+  "area": "PEX",
+  "tool": "Python",
+  "name": "CouplingShare",
+  "version": "v001",
+  "path": "03_PEX/Python/CouplingShare/PEX__Python__CouplingShare__v001.zip",
+  "bytes": 2714,
+  "sha256": "d245c74411ec8014524b96f80c7a9bbefa534bb2f4fea0f5f859e18a1a45ca3f",
+  "added": "2026-12-16",
+  "description": "Count incident capacitors once in aF. Floor the coupling percentage of total load.",
+  "source": "EDA Library v3"
+}

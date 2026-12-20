@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__PortCase__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "PortCase",
+  "version": "v001",
+  "path": "01_LVS/Python/PortCase/LVS__Python__PortCase__v001.zip",
+  "bytes": 2653,
+  "sha256": "b658c564deeaa6ac479ed0ece8cbbd59f226365dd52b9d17c3c8af9df1687b00",
+  "added": "2026-12-16",
+  "description": "Count distinct ASCII names lost on conversion to uppercase.",
+  "source": "EDA Library v3"
+}

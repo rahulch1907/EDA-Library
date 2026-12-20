@@ -1,0 +1,13 @@
+{
+  "key": "SIM__Python__CrossingDelay__v001",
+  "area": "SIM",
+  "tool": "Python",
+  "name": "CrossingDelay",
+  "version": "v001",
+  "path": "06_SPICE/Python/CrossingDelay/SIM__Python__CrossingDelay__v001.zip",
+  "bytes": 2892,
+  "sha256": "315804a3b7a085059146a284fb9f2ceccd7abae34ec0ac81a2d88df5640d99f1",
+  "added": "2026-12-16",
+  "description": "Find first sampled rising mV threshold crossing at or after trigger in ps. No interpolation.",
+  "source": "EDA Library v3"
+}

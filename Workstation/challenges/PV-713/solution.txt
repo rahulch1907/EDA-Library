@@ -1,0 +1,3 @@
+2
+
+Capacity = min(14, 2, 9) = 2. 30 waves × 137 s = 4110 s.

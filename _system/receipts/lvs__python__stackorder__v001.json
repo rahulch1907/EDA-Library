@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__StackOrder__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "StackOrder",
+  "version": "v001",
+  "path": "01_LVS/Python/StackOrder/LVS__Python__StackOrder__v001.zip",
+  "bytes": 2799,
+  "sha256": "bdc031925417532da9cb13a9efcdcdb2b728b8b10561b2bb0eeec9b808ec293f",
+  "added": "2026-12-17",
+  "description": "For a preoriented chain of source and drain pairs, return each zero-based junction where adjacent endpoints differ.",
+  "source": "EDA Library v9"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "STA__Python__PeriodUnits__v001",
+  "area": "STA",
+  "tool": "Python",
+  "name": "PeriodUnits",
+  "version": "v001",
+  "path": "09_STA_PPA/Python/PeriodUnits/STA__Python__PeriodUnits__v001.zip",
+  "bytes": 2845,
+  "sha256": "730397e45b4a39c37451b85c4b215d791322e3a6f5ce1c657d5bceecc92060c3",
+  "added": "2026-12-17",
+  "description": "Convert integer clock periods to picoseconds and list those that differ from the required constraint. Rows contain name, value and ps per unit.",
+  "source": "EDA Library v6"
+}

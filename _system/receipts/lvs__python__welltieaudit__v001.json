@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__WellTieAudit__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "WellTieAudit",
+  "version": "v001",
+  "path": "01_LVS/Python/WellTieAudit/LVS__Python__WellTieAudit__v001.zip",
+  "bytes": 2798,
+  "sha256": "c6fca2f6467319755fa62d2d4015c5d77235955f86da92cc650a13340d3e224f",
+  "added": "2026-12-17",
+  "description": "Find MOS bodies connected to a different net from the declared well tie. Use device, expected and observed bulk.",
+  "source": "EDA Library v7"
+}

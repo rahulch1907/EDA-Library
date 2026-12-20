@@ -1,0 +1,13 @@
+{
+  "key": "STA__Python__EndpointTns__v001",
+  "area": "STA",
+  "tool": "Python",
+  "name": "EndpointTns",
+  "version": "v001",
+  "path": "09_STA_PPA/Python/EndpointTns/STA__Python__EndpointTns__v001.zip",
+  "bytes": 2842,
+  "sha256": "c08b2aa9a7d058c45498dd2b38939dc2c0c6033d9842dcbefc1641a2e2fd855c",
+  "added": "2026-12-17",
+  "description": "Use one corner and one check type. Sum the most negative slack per violating endpoint in ps, even when multiple paths are listed.",
+  "source": "EDA Library v6"
+}

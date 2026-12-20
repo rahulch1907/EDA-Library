@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Tcl__SummaryGate__v001",
+  "area": "LVS",
+  "tool": "Tcl",
+  "name": "SummaryGate",
+  "version": "v001",
+  "path": "01_LVS/Tcl/SummaryGate/LVS__Tcl__SummaryGate__v001.zip",
+  "bytes": 1823,
+  "sha256": "9bb88ad7c21cb0ce0455ae10390931c5559e9e5e547731847f738d7ca1719c2e",
+  "added": "2026-12-16",
+  "description": "Require a completed run and explicit zero counts before reporting a clean summary.",
+  "source": "EDA Library v2"
+}

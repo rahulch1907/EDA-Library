@@ -1,0 +1,12 @@
+[
+  {
+    "id": "W17",
+    "top": "SENSE",
+    "path": "SENSE/MEDGE",
+    "kind": "M",
+    "model": "EDGE_FILL",
+    "nets": ["RET", "RET", "RET", "RET"],
+    "parameters": {"W": "1u", "L": "0.5u"},
+    "reason": "The perimeter fill transistor has every terminal strapped to RET. This exemption applies only to the specified layout addition."
+  }
+]

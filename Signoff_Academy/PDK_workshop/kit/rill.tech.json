@@ -1,0 +1,20 @@
+{
+  "process": "Rill 180",
+  "release": "1.0.0",
+  "top": "RILL",
+  "database_nm": 1,
+  "user_unit_nm": 1000,
+  "units": "nm",
+  "stream": {"NW":1,"OD":2,"NP":3,"PP":4,"PO":5,"HV":6,"CA":8,"M1":10,"V1":11,"M2":12},
+  "contacts": {"CA":["OD","M1"],"V1":["M1","M2"]},
+  "common": {
+    "OD_W":600, "IMP_ENC":140, "WELL_ENC":300, "PO_EXT":180,
+    "GATE_L":180, "GATE_L_HV":320, "HV_ENC":120,
+    "CA_SIZE":160, "CA_SD":80, "M1_W":200, "V1_SIZE":200,
+    "V1_M1":80, "V1_M2":80
+  },
+  "revisions": {
+    "A":{"CA_M1":60,"M1_S":220},
+    "B":{"CA_M1":90,"M1_S":250}
+  }
+}

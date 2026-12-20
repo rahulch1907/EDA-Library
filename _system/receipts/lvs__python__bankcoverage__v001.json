@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__BankCoverage__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "BankCoverage",
+  "version": "v001",
+  "path": "01_LVS/Python/BankCoverage/LVS__Python__BankCoverage__v001.zip",
+  "bytes": 2935,
+  "sha256": "6444c13e69f6a2d7c3b7b5f2718e7c6ba0423124d1cb37cf1265d7a1fb5e98f2",
+  "added": "2026-12-17",
+  "description": "For [device, model, L nm, gate, body] rows with common D and S, list devices differing from the reference model, L, gate or body.",
+  "source": "EDA Library v11"
+}

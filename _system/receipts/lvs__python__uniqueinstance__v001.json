@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__UniqueInstance__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "UniqueInstance",
+  "version": "v001",
+  "path": "01_LVS/Python/UniqueInstance/LVS__Python__UniqueInstance__v001.zip",
+  "bytes": 2721,
+  "sha256": "d7d6076125fed53c6d02fb6f610facb20e9c297ca8ecb99d11db11a26b8ac822",
+  "added": "2026-12-16",
+  "description": "Find repeated fully qualified instance names. Keep the parent prefix.",
+  "source": "EDA Library v3"
+}

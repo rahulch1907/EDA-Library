@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__EndExtension__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "EndExtension",
+  "version": "v001",
+  "path": "02_DRC/Python/EndExtension/DRC__Python__EndExtension__v001.zip",
+  "bytes": 2718,
+  "sha256": "076d50acf23425af00f20ead808afba2bde0217d5c9cbb8321dfb92853e98584",
+  "added": "2026-12-16",
+  "description": "Subtract crossing edge position from the end of a positive-x wire in nm.",
+  "source": "EDA Library v3"
+}

@@ -1,0 +1,5 @@
+Size a regression batch
+What is the largest safe parallel job count under these assumptions?
+
+Hint
+Apply all three resource limits. Round RAM capacity down and job waves up.

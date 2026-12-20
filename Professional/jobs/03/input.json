@@ -1,0 +1,97 @@
+{
+  "project": 3,
+  "title": "Generate rule boundary tests",
+  "brief": "Create a boundary matrix on the integer nm grid. For every unique qualified rule ID, probe the limit minus one, exactly the limit and plus one. For min, only a value below fails. For max, only above fails. Treat repeated identical definitions as one. Return number of unique rules, total probes, dirty probes, clean probes and the sum of dirty probe values in nm.",
+  "fields": [
+    "rules",
+    "probes",
+    "dirty",
+    "clean",
+    "sumNm"
+  ],
+  "deliverable": "Write a generator for the physical test shapes. Export the signed expected results and show a strict-to-inclusive mutation caught by your probes.",
+  "data": {
+    "rules": [
+      [
+        "R000",
+        "min",
+        547
+      ],
+      [
+        "R001",
+        "min",
+        510
+      ],
+      [
+        "R002",
+        "min",
+        509
+      ],
+      [
+        "R003",
+        "min",
+        437
+      ],
+      [
+        "R004",
+        "max",
+        491
+      ],
+      [
+        "R005",
+        "max",
+        618
+      ],
+      [
+        "R006",
+        "min",
+        138
+      ],
+      [
+        "R007",
+        "max",
+        442
+      ],
+      [
+        "R008",
+        "min",
+        568
+      ],
+      [
+        "R009",
+        "min",
+        587
+      ],
+      [
+        "R010",
+        "max",
+        410
+      ],
+      [
+        "R011",
+        "min",
+        150
+      ],
+      [
+        "R004",
+        "max",
+        491
+      ],
+      [
+        "R005",
+        "max",
+        618
+      ],
+      [
+        "R003",
+        "min",
+        437
+      ],
+      [
+        "R009",
+        "min",
+        587
+      ]
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+// Atlas 1.0    *    PVL    *    study fragment
+// Uncompiled. Review includes, units, layer bindings and output settings in your release.
+// Dimensions in micrometres. Spacing tests use distinct rectangular islands.
+// The PXL variant returns intermediate results. Bind to your local output flow.
+
+layer_map 1 -datatype 0 101;
+layer_def NW 101;
+layer_map 2 -datatype 0 102;
+layer_def OD 102;
+layer_map 3 -datatype 0 103;
+layer_def NP 103;
+layer_map 4 -datatype 0 104;
+layer_def PP 104;
+layer_map 5 -datatype 0 105;
+layer_def PO 105;
+layer_map 6 -datatype 0 106;
+layer_def HVO 106;
+layer_map 7 -datatype 0 107;
+layer_def RPO 107;
+layer_map 8 -datatype 0 108;
+layer_def CA 108;
+layer_map 10 -datatype 0 110;
+layer_def M1 110;
+layer_map 11 -datatype 0 111;
+layer_def V1 111;
+layer_map 12 -datatype 0 112;
+layer_def M2 112;
+layer_map 13 -datatype 0 113;
+layer_def MIM 113;
+layer_map 14 -datatype 0 114;
+layer_def OP 114;
+
+// N-well width   >= 1200 nm
+rule NW_W {
+  inte NW -lt 1.200;
+}
+
+// N-well isolation   >= 900 nm
+rule NW_S {
+  exte NW -lt 0.900;
+}
+
+// Active width   >= 300 nm
+rule OD_W {
+  inte OD -lt 0.300;
+}
+
+// Active isolation   >= 320 nm
+rule OD_S {
+  exte OD -lt 0.320;
+}
+
+// Poly width   >= 160 nm
+rule PO_W {
+  inte PO -lt 0.160;
+}
+
+// Poly isolation   >= 200 nm
+rule PO_S {
+  exte PO -lt 0.200;
+}
+
+// Metal 1 width   >= 200 nm
+rule M1_W {
+  inte M1 -lt 0.200;
+}
+
+// Metal 1 isolation   >= 220 nm
+rule M1_S {
+  exte M1 -lt 0.220;
+}
+
+// Metal 2 width   >= 240 nm
+rule M2_W {
+  inte M2 -lt 0.240;
+}
+
+// Metal 2 isolation   >= 260 nm
+rule M2_S {
+  exte M2 -lt 0.260;
+}
+
+// CA cut spacing   >= 180 nm
+rule CA_S {
+  exte CA -lt 0.180;
+}
+
+// V1 cut spacing   >= 220 nm
+rule V1_S {
+  exte V1 -lt 0.220;
+}
+
+// Capacitor plate width   >= 600 nm
+rule MIM_W {
+  inte MIM -lt 0.600;
+}
+
+// Poly resistor body width   >= 260 nm
+rule RPO_W {
+  inte RPO -lt 0.260;
+}
+
+// Pad window width   >= 1400 nm
+rule OP_W {
+  inte OP -lt 1.400;
+}

@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__PermutationPolicy__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "PermutationPolicy",
+  "version": "v001",
+  "path": "01_LVS/Python/PermutationPolicy/LVS__Python__PermutationPolicy__v001.zip",
+  "bytes": 2852,
+  "sha256": "ddbc11ac5e646df16f4a3feb1455efb5060ded1a15b54cdbd3a6defd6361c338",
+  "added": "2026-12-16",
+  "description": "Compare D G S B with explicit model symmetry. Gate and body stay fixed.",
+  "source": "EDA Library v3"
+}

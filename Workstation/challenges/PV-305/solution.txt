@@ -1,0 +1,3 @@
+69
+
+4 × (4 × 4 + 1) + 1 = 69. A matching total alone cannot prove connectivity.

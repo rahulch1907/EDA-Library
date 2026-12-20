@@ -1,0 +1,7 @@
+mGA, vGA, vLower, vTP
+
+vLower = Lower output via
+mGA = Input landing metal
+vGA = Gate input via
+vTP = Well tie via
+Restore the recorded rectangles and rerun extraction. Candidate Review · control Match.

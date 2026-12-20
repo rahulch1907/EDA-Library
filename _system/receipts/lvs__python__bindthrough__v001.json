@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__BindThrough__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "BindThrough",
+  "version": "v001",
+  "path": "01_LVS/Python/BindThrough/LVS__Python__BindThrough__v001.zip",
+  "bytes": 2885,
+  "sha256": "7f57efccd7e582973d54df5b8a8b3433ee5954a40b159da3e55bb10a297092fd",
+  "added": "2026-12-17",
+  "description": "Map the target formal pin to its top connection using two lists of [pin, parent net]. Use unique keys. Report UNKNOWN when either link is missing.",
+  "source": "EDA Library v10"
+}

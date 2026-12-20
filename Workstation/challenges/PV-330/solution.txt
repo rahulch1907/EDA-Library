@@ -1,0 +1,3 @@
+17
+
+4 × (3 × 1 + 1) + 1 = 17. A matching total alone cannot prove connectivity.

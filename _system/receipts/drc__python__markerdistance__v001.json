@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__MarkerDistance__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "MarkerDistance",
+  "version": "v001",
+  "path": "02_DRC/Python/MarkerDistance/DRC__Python__MarkerDistance__v001.zip",
+  "bytes": 2817,
+  "sha256": "ae5d4af5f89ebbc4647a3445fb2b8ce11699d018a631d3e68c567f93d6444883",
+  "added": "2026-12-17",
+  "description": "Given nonnegative x and y box gaps in nm, list pairs inside the Euclidean radius, including its boundary.",
+  "source": "EDA Library v7"
+}

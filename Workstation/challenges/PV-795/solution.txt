@@ -1,0 +1,15 @@
+B660, B661, B662, B663, B664, B667, B669, B670, B671
+
+B660 → hold
+B661 → hold
+B662 → hold
+B663 → hold
+B664 → hold
+B665 → clear
+B666 → clear
+B667 → hold
+B668 → clear
+B669 → hold
+B670 → hold
+B671 → hold
+Full case PV45 uses 700 cells. Check the failing controls after repair.

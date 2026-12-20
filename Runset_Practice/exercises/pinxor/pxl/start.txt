@@ -1,0 +1,5 @@
+PIN = assign({{10, 1}});
+M1 = assign({{10, 0}});
+A = not(M1, PIN);
+B = not(PIN, M1);
+OUT = and(A, B);

@@ -1,0 +1,6 @@
+{
+  "frontier": 5,
+  "children": 3,
+  "leaves_per_child": 4,
+  "visited": 60
+}

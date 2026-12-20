@@ -1,0 +1,4 @@
+CELL_008
+NOR2
+Match -> Review
+Short  A and Y share one physical conductor.

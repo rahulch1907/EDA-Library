@@ -1,0 +1,5 @@
+name,purpose,layer,datatype
+M1,drawing,51,0
+M1,pin,51,5
+M2,drawing,52,0
+M2,pin,52,5

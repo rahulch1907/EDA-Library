@@ -1,0 +1,13 @@
+{
+  "key": "PD__Python__ParetoPoints__v001",
+  "area": "PD",
+  "tool": "Python",
+  "name": "ParetoPoints",
+  "version": "v001",
+  "path": "08_Physical_Design/Python/ParetoPoints/PD__Python__ParetoPoints__v001.zip",
+  "bytes": 2867,
+  "sha256": "fc21d1541eeba177636f069c7d5bee84131ae8963ada2b48811c0154e0b7f528",
+  "added": "2026-12-17",
+  "description": "Among comparable, timing-clean runs at one frequency, reject a run if another uses no more power or area and strictly improves at least one.",
+  "source": "EDA Library v6"
+}

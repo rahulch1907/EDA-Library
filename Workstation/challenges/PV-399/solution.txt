@@ -1,0 +1,6 @@
+WIDTH_0008, WIDTH_0003, WIDTH_0001, WIDTH_0005
+
+WIDTH_0008 · 224 nm should pass
+WIDTH_0003 · 241 nm should pass
+WIDTH_0001 · 149 nm should flag
+WIDTH_0005 · 187 nm should pass

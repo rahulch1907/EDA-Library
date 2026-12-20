@@ -1,0 +1,13 @@
+{
+  "key": "STA__Python__EndpointSlack__v001",
+  "area": "STA",
+  "tool": "Python",
+  "name": "EndpointSlack",
+  "version": "v001",
+  "path": "09_STA_PPA/Python/EndpointSlack/STA__Python__EndpointSlack__v001.zip",
+  "bytes": 2741,
+  "sha256": "b1f426d6c4b1b4c49125cb1fcaeb2385fd0ff292a39adc0da8955e35793902a9",
+  "added": "2026-12-16",
+  "description": "Report endpoints crossing into negative setup slack and their delta in ps.",
+  "source": "EDA Library v3"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__ParallelCap__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "ParallelCap",
+  "version": "v001",
+  "path": "01_LVS/Python/ParallelCap/LVS__Python__ParallelCap__v001.zip",
+  "bytes": 2748,
+  "sha256": "cd4f99f394ff9e5f6a307669e524bfa2c119fb6019c41a6a4fd45e18cd9fac0e",
+  "added": "2026-12-16",
+  "description": "Add capacitance in aF on an unordered pair of endpoints.",
+  "source": "EDA Library v3"
+}

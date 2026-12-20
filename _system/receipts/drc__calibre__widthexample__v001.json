@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Calibre__WidthExample__v001",
+  "area": "DRC",
+  "tool": "Calibre",
+  "name": "WidthExample",
+  "version": "v001",
+  "path": "02_DRC/Calibre/WidthExample/DRC__Calibre__WidthExample__v001.zip",
+  "bytes": 785,
+  "sha256": "fa56eccea703e021e2c9958e4e9de536c46758397c60303cfbc5bbfbf0682fd0",
+  "added": "2026-12-16",
+  "description": "SVRF teaching deck and layout. Review syntax in your authorised tool environment before use.",
+  "source": "Layer Lab v16"
+}

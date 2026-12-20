@@ -1,0 +1,5 @@
+Dimensions agree, but the extraction selects a different model. Check the NMOS type.
+
+The intended NMOS is not the NMOS_LVT variant. Verify the device recognition layer and selected model.
+
+Options {}

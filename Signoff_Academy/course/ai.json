@@ -1,0 +1,1114 @@
+{
+  "sources": [
+    {
+      "title": "CircuitNet • Dataset overview and prediction tasks",
+      "url": "https://circuitnet.github.io/intro/overview.html"
+    },
+    {
+      "title": "Gadde et al. • Improving simulation regression efficiency using a machine learning-based method in design verification",
+      "url": "https://arxiv.org/abs/2405.17481"
+    },
+    {
+      "title": "scikit-learn • Common pitfalls and recommended practices",
+      "url": "https://scikit-learn.org/stable/common_pitfalls"
+    },
+    {
+      "title": "scikit-learn • Cross-validation and grouped splits",
+      "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
+    },
+    {
+      "title": "scikit-learn • Precision-recall evaluation",
+      "url": "https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html"
+    },
+    {
+      "title": "scikit-learn • Probability calibration",
+      "url": "https://scikit-learn.org/stable/modules/calibration.html"
+    },
+    {
+      "title": "scikit-learn • Mean pinball loss",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.mean_pinball_loss.html"
+    },
+    {
+      "title": "scikit-learn • Jaccard similarity score",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.jaccard_score.html"
+    },
+    {
+      "title": "Yang et al. • Bridging the gap between layout pattern sampling and hotspot detection via batch active learning",
+      "url": "https://arxiv.org/abs/1807.06446"
+    },
+    {
+      "title": "Geifman and El-Yaniv • Selective classification for deep neural networks",
+      "url": "https://arxiv.org/abs/1705.08500"
+    },
+    {
+      "title": "Google Developers • Rules of machine learning",
+      "url": "https://developers.google.com/machine-learning/guides/rules-of-ml/"
+    },
+    {
+      "title": "Google Developers • Productionization of machine learning projects",
+      "url": "https://developers.google.com/machine-learning/managing-ml-projects/production"
+    },
+    {
+      "title": "scikit-learn • Metrics and scoring",
+      "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+    },
+    {
+      "title": "scikit-learn • Permutation feature importance",
+      "url": "https://scikit-learn.org/stable/modules/permutation_importance.html"
+    },
+    {
+      "title": "Angelopoulos and Bates • A gentle introduction to conformal prediction and distribution-free uncertainty quantification",
+      "url": "https://arxiv.org/abs/2107.07511"
+    },
+    {
+      "title": "scikit-learn • StandardScaler",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html"
+    },
+    {
+      "title": "scikit-learn • Tuning the decision threshold for class prediction",
+      "url": "https://scikit-learn.org/stable/modules/classification_threshold.html"
+    },
+    {
+      "title": "scikit-learn • DummyRegressor baselines",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyRegressor.html"
+    },
+    {
+      "title": "SciPy • Two-sample Kolmogorov–Smirnov statistic",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ks_2samp.html"
+    },
+    {
+      "title": "scikit-learn • Class weighting for unbalanced datasets",
+      "url": "https://scikit-learn.org/stable/modules/generated/sklearn.utils.class_weight.compute_class_weight.html"
+    }
+  ],
+  "modules": [
+    {
+      "title": "Building a point-in-time verification dataset",
+      "lesson": "A training row represents one decision to launch a test at a particular revision and seed. Log ingestion can produce several attempts for one decision. Resolve infrastructure errors separately from design failures, then keep one terminal design result per key. Build features from information available when scheduling. Freeze the feature timestamp even if a retry finishes hours later. Otherwise a successful retry or late diagnostic may leak the answer into the predictor.",
+      "evidence": "Synthetic schedule, common revision R7, dispatch at minute 60\nTest   seed   attempt   end_min   outcome\nAX       2       1        69      INFRA\nAX       2       2        81      FAIL\nAX       3       1        79      PASS\nBX       1       1        72      INFRA\nCX       2       1        82      PASS\nKey = revision + test + seed, keep first PASS or FAIL per key\nFeature timestamps in minutes\nchange_size=40  previous_fail_rate=55  first_diagnostic=66\nPool excludes keys without a terminal design outcome",
+      "refs": [
+        1,
+        2,
+        10
+      ],
+      "tasks": [
+        {
+          "ask": "How many distinct scheduling keys exist before outcome filtering? Enter an integer.",
+          "answer": [
+            "4"
+          ],
+          "why": "AX has two distinct seeds. BX and CX each contribute one more key.",
+          "deliverable": "Write a uniqueness assertion that permits several attempts but exactly one final row per included key."
+        },
+        {
+          "ask": "Which test has an unresolved key at the end of ingestion? Enter its test ID.",
+          "answer": [
+            "BX"
+          ],
+          "why": "BX has only an infrastructure failure, leaving its design outcome unknown.",
+          "deliverable": "Design an unresolved-run queue with the minimum fields needed for a faithful replay."
+        },
+        {
+          "ask": "Which candidate feature violates the dispatch cutoff? Enter its exact field name.",
+          "answer": [
+            "first_diagnostic"
+          ],
+          "why": "The first diagnostic becomes available at minute 66, six minutes after the scheduling decision.",
+          "deliverable": "Prepare a feature availability table for a second predictor that runs ten minutes after dispatch."
+        },
+        {
+          "ask": "How many minutes elapse from original dispatch to the retained result for AX seed 2? Enter an integer.",
+          "answer": [
+            "21"
+          ],
+          "why": "The retained failure ends at minute 81. Subtract the original dispatch at minute 60 even though a retry intervened.",
+          "deliverable": "Separate queue delay, infrastructure recovery and simulation time in a proposed event schema."
+        },
+        {
+          "ask": "What positive prevalence remains when FAIL is positive and retry keys are resolved? Enter percent to two decimals.",
+          "answer": [
+            "33.33"
+          ],
+          "why": "One failure and two passes survive. The fraction is 100 × 1/3 = 33.33%.",
+          "deliverable": "Estimate the label bias if all infrastructure errors were counted as separate design failures."
+        }
+      ]
+    },
+    {
+      "title": "Freezing physical features and missing-value transforms",
+      "lesson": "Physical features need a consistent unit system and a documented denominator. Compute placement utilization using placeable area and flag impossible geometry before fitting. Learn imputation and scaling values from the training partition alone. A separate missing indicator preserves the distinction between an observed value and an imputed one. At inference, reuse both the training transformation and its column order, including when the new block is far outside the training range.",
+      "evidence": "Synthetic placement snapshots, areas in µm²\nID    split   core   blocked   cells   pins\nF1    fit     1000     200      320     80\nF2    fit     1000     200      480    120\nF3    fit     1000     200      640    160\nN1    new     2000     500     1350      ?\nN2    new      500     500       20     10\nu = cells/(core − blocked), reject denominator ≤ 0\nPin density = pins/placeable area, impute median fit density\nz = (u − mean)/s, s² = mean of squared deviations on fit\nMissing flag m = 1 for missing pins and 0 otherwise",
+      "refs": [
+        0,
+        2,
+        15
+      ],
+      "tasks": [
+        {
+          "ask": "Which snapshot fails the geometry validation? Enter its ID.",
+          "answer": [
+            "N2"
+          ],
+          "why": "N2 has 500 − 500 = 0 µm² of placeable area, making utilization undefined.",
+          "deliverable": "Write a quarantine rule that retains the rejected geometry and its originating revision."
+        },
+        {
+          "ask": "What utilization should N1 receive before scaling? Enter percent to one decimal.",
+          "answer": [
+            "90.0"
+          ],
+          "why": "The denominator is 1500 µm². Dividing 1350 by 1500 gives 90%.",
+          "deliverable": "Show how using total core area would distort the comparison with F3."
+        },
+        {
+          "ask": "What pin density should be imputed for N1? Enter pins/µm² to two decimals.",
+          "answer": [
+            "0.15"
+          ],
+          "why": "The three training densities are 0.10, 0.15 and 0.20. Their median is 0.15 pins/µm².",
+          "deliverable": "Write N1’s transformed feature vector with the missing flag and its training metadata."
+        },
+        {
+          "ask": "What population standard deviation s is fitted for utilization as a fraction? Enter four decimals.",
+          "answer": [
+            "0.1633"
+          ],
+          "why": "The fit values 0.4, 0.6 and 0.8 give s = √[(0.04 + 0 + 0.04)/3] = 0.1633.",
+          "deliverable": "Compare this scale with a sample-standard-deviation implementation and set a numerical parity check."
+        },
+        {
+          "ask": "What standardized utilization does the frozen transform produce for N1? Enter z to three decimals.",
+          "answer": [
+            "1.837"
+          ],
+          "why": "The new utilization is 0.9. Subtracting the training mean 0.6 and dividing by √(0.08/3) gives 1.837.",
+          "deliverable": "Quantify the shift in N1’s score if a retraining job mistakenly fits on N1 as well."
+        }
+      ]
+    },
+    {
+      "title": "Keeping design relatives and future runs out of training",
+      "lesson": "Several routed variants of a common netlist can look nearly identical. A random split by file can overstate performance on a new design. Group by lineage before creating windows, then enforce the deployment cutoff using label availability. For a model intended for future families, exclude every relative of a held-out design. Fit feature selection within each training fold and keep the outer test set untouched until the evaluation plan is fixed.",
+      "evidence": "Illustrative routing archive, one row per physical variant\nID   family   label_day   windows\nA1     A          3         160\nA2     A         11         240\nB1     B          6         100\nC1     C          9         200\nC2     C         15         300\nD1     D         12         400\nOuter test is C2 alone, quarantine all other C variants\nTraining labels must be available through day 10 inclusive\nInner validation leaves one eligible family out at a time",
+      "refs": [
+        3,
+        2,
+        0
+      ],
+      "tasks": [
+        {
+          "ask": "Which earlier variant would leak the test lineage through a date-only split? Enter the variant ID.",
+          "answer": [
+            "C1"
+          ],
+          "why": "C1 is available on day 9 and shares family C with the test variant.",
+          "deliverable": "Define a lineage key that remains stable when routing parameters or file names change."
+        },
+        {
+          "ask": "How many windows are eligible for training after both exclusions? Enter an integer.",
+          "answer": [
+            "260"
+          ],
+          "why": "Only A1 and B1 satisfy both rules. Together they supply 160 + 100 = 260 windows.",
+          "deliverable": "Build a split manifest listing every excluded variant and its reason."
+        },
+        {
+          "ask": "How many non-C windows are lost solely to the day cutoff? Enter an integer.",
+          "answer": [
+            "640"
+          ],
+          "why": "A2 and D1 arrive after day 10 and contribute 240 + 400 = 640 windows.",
+          "deliverable": "Calculate how the eligible training set changes if scheduling moves to day 12."
+        },
+        {
+          "ask": "How many distinct inner validation folds are possible under the stated policy? Enter an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "The surviving families are A and B. Holding out each once yields two folds.",
+          "deliverable": "Sketch the nested training and validation loop with preprocessing fitted inside each fold."
+        },
+        {
+          "ask": "When A is the inner validation family, what fraction of eligible windows remains for fitting? Enter percent to two decimals.",
+          "answer": [
+            "38.46"
+          ],
+          "why": "Only B1 remains, so 100 × 100/260 = 38.46% of eligible windows are used for fitting.",
+          "deliverable": "Explain how the small number of independent families limits confidence in a high window-level score."
+        }
+      ]
+    },
+    {
+      "title": "Failure classification when passes dominate",
+      "lesson": "Rare assertion failures can disappear behind high overall accuracy. Treat a true failure as positive. Precision measures the fraction of flagged tests that really fail. Recall measures the fraction of failures caught. Inspect both against a baseline that predicts pass for every test. During training, inverse-frequency weights can give each class equal total influence. Evaluate on the original distribution and recheck probability calibration after changing training weights.",
+      "evidence": "Synthetic independent evaluation, rows are actual classes\n                Flag fail    Predict pass\nActual fail         32             8\nActual pass         48           912\nTP = caught failures, FN = missed failures, FP = false flags\nPrecision = TP/(TP+FP), recall = TP/(TP+FN)\nF1 = 2TP/(2TP+FP+FN)\nSeparate training sample has 2,000 runs and 80 failures\nTraining class weight = total training runs/(2 × class count)",
+      "refs": [
+        4,
+        12,
+        19
+      ],
+      "tasks": [
+        {
+          "ask": "What accuracy would always predicting pass achieve on evaluation? Enter integer percent.",
+          "answer": [
+            "96"
+          ],
+          "why": "There are 960 passing runs among 1000 observations. The constant baseline gets 96% accuracy despite missing every failure.",
+          "deliverable": "Compare the constant baseline with the model using accuracy and missed assertions side by side."
+        },
+        {
+          "ask": "What fraction of flagged runs truly failed? Enter integer percent.",
+          "answer": [
+            "40"
+          ],
+          "why": "Among 80 flags, 32 are true failures. Precision is 32/80 = 40%.",
+          "deliverable": "Estimate how many false investigations a 200-flag review batch would generate at this precision."
+        },
+        {
+          "ask": "How much failure recall does the classifier achieve? Enter integer percent.",
+          "answer": [
+            "80"
+          ],
+          "why": "The classifier catches 32 of 40 actual failures, giving 80% recall.",
+          "deliverable": "Partition the eight misses by assertion family and define an escalation rule for critical families."
+        },
+        {
+          "ask": "What positive-class F1 score follows? Enter a number between zero and one to three decimals.",
+          "answer": [
+            "0.533"
+          ],
+          "why": "F1 = 64/(64 + 48 + 8) = 64/120 = 0.5333….",
+          "deliverable": "Recalculate F1 after recovering four misses at the cost of eight extra false flags."
+        },
+        {
+          "ask": "What training weight applies to each failure? Enter a multiplier to one decimal.",
+          "answer": [
+            "12.5"
+          ],
+          "why": "The failure weight is 2000/(2 × 80) = 12.5. Total weighted positive mass becomes 1000.",
+          "deliverable": "Verify that the pass weights yield equal total mass and describe a calibration check on an unweighted holdout."
+        }
+      ]
+    },
+    {
+      "title": "Evaluating ranked failure queues with average precision",
+      "lesson": "For a fixed review budget, score how many failures appear near the head of a ranked test queue. Precision at rank k is the fraction of failures among the first k tests. Recall at k divides the same count by all failures. With unique scores, average precision is the mean precision at each positive rank. A priority queue can improve early discovery while still leaving one rare bug near the bottom.",
+      "evidence": "Synthetic full replay, tests have equal cost\nRank       1    2    3    4    5    6    7    8\nTest       G    A    D    C    E    B    H    F\nRisk      .92  .84  .75  .64  .52  .46  .30  .14\nFailure    1    0    1    1    0    0    1    0\nReview budget = first 3 tests\nLift = precision at budget / overall prevalence\nA random order samples without replacement",
+      "refs": [
+        4,
+        12,
+        1
+      ],
+      "tasks": [
+        {
+          "ask": "What precision is achieved within the review budget? Enter percent to two decimals.",
+          "answer": [
+            "66.67"
+          ],
+          "why": "G and D fail among the first three tests, giving 100 × 2/3 = 66.67%.",
+          "deliverable": "Mark the reviewed portion of a cumulative failure-discovery plot."
+        },
+        {
+          "ask": "How many failures would a random three-test queue contain in expectation? Enter a count to one decimal.",
+          "answer": [
+            "1.5"
+          ],
+          "why": "Each position has marginal failure probability 4/8. Three positions give an expected 3 × 0.5 = 1.5 failures.",
+          "deliverable": "Compare the expected random count with the best and worst possible three-test selections."
+        },
+        {
+          "ask": "What lift does the first three-test queue provide? Enter a ratio to two decimals.",
+          "answer": [
+            "1.33"
+          ],
+          "why": "The baseline prevalence is 4/8. Dividing 2/3 by 1/2 gives 1.33 times the baseline.",
+          "deliverable": "Plot lift at budgets of two, four and six tests."
+        },
+        {
+          "ask": "At which rank does cumulative recall first reach 75%? Enter an integer rank.",
+          "answer": [
+            "4"
+          ],
+          "why": "Three of four failures are needed. The third failure is C at rank four.",
+          "deliverable": "Find the shortest prefix that catches every failure and identify the gate that delays complete recall."
+        },
+        {
+          "ask": "What is the non-interpolated average precision? Enter a fraction to four decimals.",
+          "answer": [
+            "0.7470"
+          ],
+          "why": "Positive ranks are 1, 3, 4 and 7. Their average precision is (1 + 2/3 + 3/4 + 4/7)/4 = 0.7470.",
+          "deliverable": "Calculate the change in average precision if H moves ahead of E and B."
+        }
+      ]
+    },
+    {
+      "title": "Choosing a triage threshold under asymmetric costs",
+      "lesson": "A score threshold converts a probability into an operational decision. If an unnecessary investigation costs a units and a missed failure costs b units, flagging has expected cost a(1 − p) and deferring costs bp. A capacity limit may require a stricter rule. Compare only feasible thresholds on validation data, then freeze the choice for testing. The arithmetic assumes calibrated probabilities and zero incremental cost for correct decisions.",
+      "evidence": "Illustrative validation queue, 30 actual failures\nThreshold    true flags   false flags\n0.10             29          71\n0.25             27          33\n0.40             25          15\n0.60             20           5\nCosts in engineer-minutes    a=4    b=36\nReview capacity ≤ 45 total flags\nObserved cost = a × false flags + b × missed failures\nFlag at equality for the unconstrained decision",
+      "refs": [
+        5,
+        16
+      ],
+      "tasks": [
+        {
+          "ask": "At what calibrated probability do the two expected costs tie? Enter the probability to two decimals.",
+          "answer": [
+            "0.10"
+          ],
+          "why": "Solve 4(1 − p) = 36p. Thus p = 4/40 = 0.10.",
+          "deliverable": "Sketch both cost lines and locate the crossing when the missed-failure cost doubles."
+        },
+        {
+          "ask": "How many reviews above capacity does the 0.25 threshold request? Enter an integer.",
+          "answer": [
+            "15"
+          ],
+          "why": "The threshold produces 27 + 33 = 60 flags, exceeding 45 by 15.",
+          "deliverable": "Design a queue for handling overflow while preserving the score and original dispatch order."
+        },
+        {
+          "ask": "What validation cost results from the 0.40 threshold? Enter integer engineer-minutes.",
+          "answer": [
+            "240"
+          ],
+          "why": "This row has 15 false flags and five misses. The cost is 15 × 4 + 5 × 36 = 240 minutes.",
+          "deliverable": "Break the cost into false-alarm and missed-failure contributions for every row."
+        },
+        {
+          "ask": "Which feasible threshold minimizes the stated validation cost? Enter its value to two decimals.",
+          "answer": [
+            "0.40"
+          ],
+          "why": "Only 0.40 and 0.60 fit. The latter costs 5 × 4 + 10 × 36 = 380 minutes, versus 240 at 0.40.",
+          "deliverable": "Record the selected threshold and capacity assumption before evaluating an unseen release."
+        },
+        {
+          "ask": "Holding a at 4, at what missed-failure cost b do the two feasible rows tie? Enter integer engineer-minutes per miss.",
+          "answer": [
+            "8"
+          ],
+          "why": "Set 60 + 5b = 20 + 10b. The difference of ten false alarms offsets five misses when b = 8.",
+          "deliverable": "Construct a sensitivity table showing the preferred row above and below this break-even value."
+        }
+      ]
+    },
+    {
+      "title": "Selecting a regression subset with mandatory tests",
+      "lesson": "Regression selection must preserve required smoke checks and any explicit coverage constraints. For optional tests, estimate expected value using failure probability times engineering impact. Under a strict serial time budget, sorting by value per minute is a heuristic because tests are indivisible. For a small queue, enumerate feasible combinations and verify the optimum directly. Here values add across tests and represent independent review benefits without any discount for repeated bug signatures.",
+      "evidence": "Synthetic serial regression, 16 minutes available\nTest   duration_min   failure_p   impact    policy\nS           4            0.10       20      required smoke\nA           7            0.60       20      optional\nB           6            0.50       20      optional\nC           6            0.45       20      optional\nD           4            0.30       20      optional\nExpected points = failure_p × impact\nGreedy walks decreasing points/minute, skipping tests that cannot fit\nIgnore launch overhead, each test runs at most once",
+      "refs": [
+        1,
+        10
+      ],
+      "tasks": [
+        {
+          "ask": "After reserving smoke, how much time is left for optional tests? Enter integer minutes.",
+          "answer": [
+            "12"
+          ],
+          "why": "The mandatory run uses four of sixteen minutes. Twelve minutes remain.",
+          "deliverable": "Add the smoke reservation to a timeline and show why it must precede the optional optimizer."
+        },
+        {
+          "ask": "Which optional test has the highest expected points per minute? Enter its ID.",
+          "answer": [
+            "A"
+          ],
+          "why": "A gives 12/7 ≈ 1.714, B gives 10/6 ≈ 1.667 and C and D each give 1.5.",
+          "deliverable": "Build a value-density table with a deterministic tie rule for replay."
+        },
+        {
+          "ask": "How many expected points does the greedy schedule collect including smoke? Enter an integer.",
+          "answer": [
+            "20"
+          ],
+          "why": "After A only five minutes remain, so D is the only optional test that fits. S, A and D total 2 + 12 + 6 = 20.",
+          "deliverable": "Draw the resulting schedule and identify the unused interval."
+        },
+        {
+          "ask": "Which optional subset maximizes expected value with smoke reserved? Enter IDs concatenated alphabetically, without spaces.",
+          "answer": [
+            "BC"
+          ],
+          "why": "B and C fit in twelve minutes and give 19 optional points. A and D give 18, and the other feasible subsets score less.",
+          "deliverable": "Write a small enumeration procedure and a test case in which greedy selection is optimal."
+        },
+        {
+          "ask": "If the total budget grows to 17 minutes, what additional expected value can an optimal schedule collect compared with the original optimum? Enter integer points.",
+          "answer": [
+            "3"
+          ],
+          "why": "The extra minute enables A and B together for 22 optional points. The previous optional optimum was 19 points. Smoke stays fixed.",
+          "deliverable": "Plot the best attainable score for total budgets from 14 through 20 minutes."
+        }
+      ]
+    },
+    {
+      "title": "Prioritizing distinct bug discoveries over duplicate failures",
+      "lesson": "Several tests may reveal the same underlying bug. A historical replay can measure unique discoveries as a function of elapsed time. Give each bug a severity weight and count it only when its first revealing test finishes. The area under the cumulative discovered-weight curve rewards earlier discovery. A full replay supplies retrospective labels. A live scheduling policy needs predictions derived from earlier evidence because current bug IDs are unknown at dispatch.",
+      "evidence": "Synthetic replay, one worker, no gaps\nTest   minutes   revealed bugs\nA         4       J\nB         2       J\nC         3       K\nD         1       L\nSeverity weights J=5, K=3, L=2\nOrder P = A B C D      order Q = D B C A\nHorizon H = 10 minutes, first detection time t_j at test completion\nArea score = Σ weight_j × (H − t_j)/(H × sum of weights)",
+      "refs": [
+        1,
+        12
+      ],
+      "tasks": [
+        {
+          "ask": "In order P, which test finishes with no new bug discovery? Enter the test ID.",
+          "answer": [
+            "B"
+          ],
+          "why": "A already revealed J at minute four. B reveals the same bug at minute six.",
+          "deliverable": "Prepare a deduplication ledger that distinguishes multiple traces of J from genuinely separate defects."
+        },
+        {
+          "ask": "How many distinct bugs has Q found through minute 3 inclusive? Enter an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "D completes at minute one with L. B completes at minute three with J. Both count.",
+          "deliverable": "Draw the first-detection timelines for both orders with all completion boundaries."
+        },
+        {
+          "ask": "What weighted severity has P uncovered by minute 8? Enter integer points.",
+          "answer": [
+            "5"
+          ],
+          "why": "Only J is known by minute eight. C completes at minute nine and D finishes at ten.",
+          "deliverable": "Compare weighted and unweighted progress at every completion in P."
+        },
+        {
+          "ask": "What normalized area score does Q achieve? Enter a fraction to two decimals.",
+          "answer": [
+            "0.65"
+          ],
+          "why": "Q finds L, J and K at minutes 1, 3 and 6. Its weighted area is 2 × 9 + 5 × 7 + 3 × 4 = 65 out of 100.",
+          "deliverable": "Compute a ceiling for this queue by enumerating the 24 possible orders."
+        },
+        {
+          "ask": "How many percentage points does Q gain over P on normalized area? Enter an integer.",
+          "answer": [
+            "32"
+          ],
+          "why": "P scores [5 × 6 + 3 × 1 + 2 × 0]/100 = 0.33. Q scores 0.65, a gain of 32 points.",
+          "deliverable": "Describe one feature available before dispatch that could predict redundant signatures without leaking replay labels."
+        }
+      ]
+    },
+    {
+      "title": "Predicting routing runtime against a median baseline",
+      "lesson": "Compare a runtime model with a simple baseline fitted before evaluation. Wall-clock execution time excludes queue delay when the prediction target is tool occupancy. Use mean absolute error (MAE) for a typical miss and root mean squared error (RMSE) to emphasize large deviations. A stopped job may provide only a lower bound on duration. Keep its status and report coverage separately because scoring only completed jobs can hide difficult workloads.",
+      "evidence": "Synthetic router logs in minutes\nTraining occupancy durations = 8, 10, 12, 18, 42\nJob    queue   occupancy   prediction   outcome\nP       3          8          10        done\nQ       8         14          12        done\nR       2         18          17        done\nS      10         32          27        done\nT       6        ≥40          25        timeout\nUse completed rows only for point metrics\ne = prediction − occupancy, MAE = mean(|e|), RMSE = √mean(e²)\nBaseline predicts the training median for every job",
+      "refs": [
+        17,
+        12,
+        10
+      ],
+      "tasks": [
+        {
+          "ask": "What occupancy does the constant baseline predict? Enter integer minutes.",
+          "answer": [
+            "12"
+          ],
+          "why": "The middle of the five ordered training durations is 12 minutes.",
+          "deliverable": "Build a second baseline using only the previous completed job in the same flow."
+        },
+        {
+          "ask": "What is the model MAE on completed jobs? Enter minutes to one decimal.",
+          "answer": [
+            "2.5"
+          ],
+          "why": "The absolute errors are 2, 2, 1 and 5 minutes. Their mean is 10/4 = 2.5 minutes.",
+          "deliverable": "Plot signed errors against duration and identify any trend with workload size."
+        },
+        {
+          "ask": "What is the model RMSE on the same set? Enter minutes to three decimals.",
+          "answer": [
+            "2.915"
+          ],
+          "why": "The squared errors sum to 4 + 4 + 1 + 25 = 34. Taking √(34/4) gives 2.915 minutes.",
+          "deliverable": "Quantify the share of squared error attributable to the longest completed job."
+        },
+        {
+          "ask": "By what percentage has MAE fallen from the median baseline? Enter percent to two decimals.",
+          "answer": [
+            "68.75"
+          ],
+          "why": "The baseline MAE is (4 + 2 + 6 + 20)/4 = 8. The reduction is 100 × (8 − 2.5)/8 = 68.75%.",
+          "deliverable": "Repeat both MAE calculations after including queue delay in the target and explain the change."
+        },
+        {
+          "ask": "What lower bound on the model’s absolute error is established for T? Enter integer minutes.",
+          "answer": [
+            "15"
+          ],
+          "why": "The job needed at least 40 minutes and the prediction was 25, so its absolute error is at least 15 minutes.",
+          "deliverable": "Design a timeout report that keeps censored jobs visible next to point-error metrics."
+        }
+      ]
+    },
+    {
+      "title": "Runtime reservations with asymmetric quantile loss",
+      "lesson": "A farm scheduler may value avoiding an overrun more than avoiding an idle reservation. Quantile regression makes that asymmetry explicit. For residual e = actual minus reservation, the pinball loss is q times e when e is nonnegative and (1 − q) times its magnitude otherwise. A quantile prediction targets a conditional percentile. Inspect observed reservation coverage on held-out blocks alongside the loss. A tiny batch cannot establish long-term calibration.",
+      "evidence": "Illustrative extraction jobs in CPU-hours\nJob             A    B    C    D    E\nActual          5   10   12   20   28\nPolicy X        8   10   14   18   23\nPolicy Y       10   13   15   22   27\nOne overrun hour costs 4 points, one unused hour costs 1 point\nq = overrun cost/(overrun cost + unused cost)\nA job is covered when actual ≤ reservation\nCompare average pinball loss over all five jobs",
+      "refs": [
+        6,
+        12
+      ],
+      "tasks": [
+        {
+          "ask": "Which quantile matches these hourly costs? Enter q to one decimal.",
+          "answer": [
+            "0.8"
+          ],
+          "why": "The required asymmetry is 4/(4 + 1) = 0.8.",
+          "deliverable": "Find the quantile to target if idle reservations become twice as expensive."
+        },
+        {
+          "ask": "For policy X, what fraction of jobs finish within reservation? Enter integer percent.",
+          "answer": [
+            "60"
+          ],
+          "why": "A, B and C are covered. Three of five jobs give 60% coverage, including B at equality.",
+          "deliverable": "Compare coverage by job size and identify which group needs extra measurements."
+        },
+        {
+          "ask": "What is policy X’s mean pinball loss? Enter CPU-hours to two decimals.",
+          "answer": [
+            "1.32"
+          ],
+          "why": "X has five unused hours and seven overrun hours. Its average is (0.2 × 5 + 0.8 × 7)/5 = 1.32.",
+          "deliverable": "Break the loss out by job and mark the largest contributor."
+        },
+        {
+          "ask": "What is policy Y’s total cost at the stated hourly rates? Enter integer points.",
+          "answer": [
+            "17"
+          ],
+          "why": "Y leaves 5 + 3 + 3 + 2 = 13 hours unused and overruns by one hour. This costs 13 + 4 = 17 points.",
+          "deliverable": "Report reservation waste and overrun exposure separately for both policies."
+        },
+        {
+          "ask": "With unused hours still costing one point each, what overrun price ties the two policies? Enter points per hour to three decimals.",
+          "answer": [
+            "1.333"
+          ],
+          "why": "X costs 5 + 7r and Y costs 13 + r. Equality gives r = 8/6 = 1.333… points per overrun hour.",
+          "deliverable": "Draw a cost-versus-price chart and identify where the preferred reservation model changes."
+        }
+      ]
+    },
+    {
+      "title": "Split conformal intervals for timing estimates",
+      "lesson": "A timing surrogate can supply a point estimate and a separate uncertainty interval. Fit the predictor first, then use absolute residuals from a disjoint calibration set. Split conformal prediction chooses a finite-sample rank for the interval radius. With exchangeable calibration and future examples this supports marginal coverage. It does not establish a separate guarantee for every design family. A different process or tool release can invalidate the assumption and should trigger fresh evaluation.",
+      "evidence": "Synthetic tool-to-surrogate slack residuals in ps, sorted absolute values\nCalibration    1  2  2  3  4  5  6  9  15\nn = 9, desired coverage 1−α = 0.80\nk = ceil[(n+1)(1−α)], radius = kth element using one-based ranks\nFor k > n the stated procedure uses an unbounded interval\nInterval = predicted slack ± radius, endpoints included\nNew path U prediction +7 ps, V prediction +13 ps\nEscalate when the interval includes 0 ps\nSeparate audit absolute errors in ps    2  9  10  7  13",
+      "refs": [
+        14,
+        3
+      ],
+      "tasks": [
+        {
+          "ask": "What calibration rank does the 80% interval require? Enter an integer.",
+          "answer": [
+            "8"
+          ],
+          "why": "The corrected rank is ceil[(9 + 1) × 0.80] = 8.",
+          "deliverable": "Compare the selected rank with the result of rounding 0.80 times n down."
+        },
+        {
+          "ask": "What is the lower slack endpoint for U? Enter signed integer ps.",
+          "answer": [
+            "-2"
+          ],
+          "why": "The eighth error is 9 ps. Subtracting it from +7 ps gives −2 ps.",
+          "deliverable": "Plot both path intervals against the zero-slack boundary."
+        },
+        {
+          "ask": "Which new path needs escalation under the zero-crossing rule? Enter its ID.",
+          "answer": [
+            "U"
+          ],
+          "why": "U spans −2 to +16 ps. V spans +4 to +22 ps, entirely above zero.",
+          "deliverable": "Specify an exact timing-analysis handoff that preserves the predicted interval and path identifier."
+        },
+        {
+          "ask": "What fraction of the separate audit set lies within the chosen radius? Enter integer percent.",
+          "answer": [
+            "60"
+          ],
+          "why": "Errors 2, 9 and 7 ps satisfy the 9 ps bound. This covers three of five paths.",
+          "deliverable": "Compare observed coverage with the target and propose a larger family-stratified audit."
+        },
+        {
+          "ask": "What is the smallest calibration sample size allowing a finite radius for 95% coverage under this rank rule? Enter an integer.",
+          "answer": [
+            "19"
+          ],
+          "why": "The rank must satisfy 0.95(n + 1) ≤ n. Rearranging gives n ≥ 19, with rank 19 at that size.",
+          "deliverable": "Explain why estimating a high quantile from the single largest residual can be unstable."
+        }
+      ]
+    },
+    {
+      "title": "Rasterizing placement features for hotspot prediction",
+      "lesson": "An early hotspot predictor needs layout features aligned with downstream violation locations. Choose a fixed grid origin and use half-open intervals so a marker on a tile boundary has a unique owner. Clip shape area to each intersected tile before computing density. Keep features from the prediction stage and labels from the later verification stage. Record coordinate transformations and physical units so a predicted hotspot can be mapped back to the layout.",
+      "evidence": "Synthetic block 40 × 20 µm, grid origin (0,0)\nTiles 10 × 10 µm, columns c and rows r start at 0\nTile ID = 4r + c, c=floor(x/10), r=floor(y/10)\nCoordinates include lower edges and exclude upper edges\nPlacement rectangles listed as (left,bottom) to (right,top)\nM1   (6,4)   to (16,14)\nM2   (17,2)  to (24,8)\nVerification markers   (10,5)  (19,9)  (20,10)  (39,19)\nPositive tile contains ≥1 marker, density = occupied area/tile area\nRectangles have disjoint interiors",
+      "refs": [
+        0,
+        8
+      ],
+      "tasks": [
+        {
+          "ask": "Which tile owns the marker at (20,10)? Enter its integer ID.",
+          "answer": [
+            "6"
+          ],
+          "why": "The marker has column 2 and row 1. The half-open assignment gives 4 × 1 + 2 = 6.",
+          "deliverable": "Draw the grid with boundary arrows indicating which tile receives each edge point."
+        },
+        {
+          "ask": "How much of M1 lies inside tile 0? Enter integer µm².",
+          "answer": [
+            "24"
+          ],
+          "why": "M1 overlaps x from 6 to 10 and y from 4 to 10. The clipped area is 4 × 6 = 24 µm².",
+          "deliverable": "Tabulate all clipped M1 pieces and verify that their areas sum to the original rectangle."
+        },
+        {
+          "ask": "What is the combined occupied density in tile 1? Enter integer percent.",
+          "answer": [
+            "54"
+          ],
+          "why": "M1 contributes 6 × 6 = 36 µm². M2 contributes 3 × 6 = 18 µm². Together they fill 54 of 100 µm².",
+          "deliverable": "Build the occupancy raster and report the tile with the largest feature value."
+        },
+        {
+          "ask": "How many unique positive tiles are present? Enter an integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "The first two markers both lie in tile 1. The other markers belong to tiles 6 and 7, giving three positive tiles.",
+          "deliverable": "Create separate binary and count label maps and explain the information lost by binarizing."
+        },
+        {
+          "ask": "If every tile is a training example, what fraction has a positive label? Enter percent to one decimal.",
+          "answer": [
+            "37.5"
+          ],
+          "why": "The block contains four columns and two rows. Three of eight tiles are positive, yielding 37.5%.",
+          "deliverable": "Repeat the labeling at 5 µm pitch and document the change in class balance."
+        }
+      ]
+    },
+    {
+      "title": "Scoring hotspot maps by tile and by region",
+      "lesson": "Hotspot review has two scales. The overlap between flagged tiles and verified tiles measures how precisely a model localizes trouble. A reviewer may also need to know how many separate defects received any warning. Label connected regions on the reference map before counting detections. Predicting several tiles inside one defect can improve overlap while leaving a different defect entirely invisible. Compare both scores at a fixed review budget.",
+      "refs": [
+        0,
+        7
+      ],
+      "evidence": "Synthetic layout maps, rows top to bottom, columns left to right\nEach character is a 5 × 5 µm tile, 1 denotes a positive\nrow   verified   predicted\n1     1100010    1110011\n2     1000010    1000000\n3     0000000    0000000\n4     0001100    1000000\nNumber rows and columns from 1\nJaccard = tiles positive on both maps / tiles positive on either or both\nA verified region connects through shared edges only\nOne overlapping prediction detects the whole verified region\nRegion recall = detected regions / verified regions",
+      "tasks": [
+        {
+          "ask": "What area would reviewers inspect solely because of false positive tiles? Enter integer µm².",
+          "answer": [
+            "75"
+          ],
+          "why": "Row 1 has extra predictions at columns 3 and 7. Row 4 adds one at column 1. Three tiles occupy 3 × 25 = 75 µm².",
+          "deliverable": "Mark each false alarm on the layout and record its nearest verified tile."
+        },
+        {
+          "ask": "What is the Jaccard score of the two maps? Enter a fraction to two decimals.",
+          "answer": [
+            "0.40"
+          ],
+          "why": "Each map contains seven positives. Four coincide, leaving a union of 7 + 7 − 4 = 10 tiles and a score of 4/10.",
+          "deliverable": "Compute the overlap separately for the upper and lower halves and reconcile the pooled result."
+        },
+        {
+          "ask": "How many separate verified regions need review? Enter an integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "The upper left group has three tiles. A vertical pair occupies column 6 and a horizontal pair sits on row 4.",
+          "deliverable": "Assign a component ID to every verified tile and list the area of each component."
+        },
+        {
+          "ask": "What region recall does the predictor achieve? Enter percent to two decimals.",
+          "answer": [
+            "66.67"
+          ],
+          "why": "Both upper regions contain a predicted positive. The lower pair has no overlap, so the detector finds two of three regions.",
+          "deliverable": "Annotate the report with one representative review coordinate per detected region."
+        },
+        {
+          "ask": "One added positive must give full region recall. What will the new Jaccard score be? Enter a fraction to two decimals.",
+          "answer": [
+            "0.50"
+          ],
+          "why": "Either tile in the lower pair reaches the missed region. The new intersection has five tiles and the union stays at ten.",
+          "deliverable": "Compare the benefit of filling the upper vertical pair with that of flagging a tile in the lower pair."
+        }
+      ]
+    },
+    {
+      "title": "Choosing diverse layout clips for expensive labeling",
+      "lesson": "In batch active learning, a detector helps choose the next layout clips for simulation. Scores close to one half signal uncertain predictions, yet nearby variants may teach nearly the same lesson. A distance bonus rewards geometric novelty. A family cap limits duplicated work when features omit important similarities. Here a teaching policy combines these ideas. Keep a separate, randomly sampled audit set to measure whether the new labels improve generalization.",
+      "refs": [
+        8,
+        3
+      ],
+      "evidence": "Synthetic training pool, each simulation costs one slot\nClip   family   probability p   geometry coordinate x\nA      F1       0.50            5.0\nB      F1       0.49            5.2\nC      F2       0.62           10.0\nD      F3       0.39            2.0\nE      F4       0.25            0.0\nFirst pick maximizes uncertainty u = 1 − 2|p − 0.5|\nLater picks maximize u + λd, λ = 0.50\nd = minimum absolute x distance to a selected clip divided by 10\nSelect three clips, at most one per family, recompute after each pick",
+      "tasks": [
+        {
+          "ask": "Which clip earns the first simulation slot? Enter its letter.",
+          "answer": [
+            "A"
+          ],
+          "why": "A has p = 0.50, giving the maximum possible uncertainty of 1.",
+          "deliverable": "Rank the remaining clips by uncertainty and identify any near-duplicate geometry."
+        },
+        {
+          "ask": "Which clip becomes ineligible immediately because of the family cap? Enter its letter.",
+          "answer": [
+            "B"
+          ],
+          "why": "A and B share family F1. Selecting A consumes its only slot.",
+          "deliverable": "Define a reproducible grouping rule for rotated copies of a layout clip."
+        },
+        {
+          "ask": "What second-round score does C receive? Enter the value to two decimals.",
+          "answer": [
+            "1.01"
+          ],
+          "why": "Its uncertainty is 1 − 2 × 0.12 = 0.76. Its normalized distance from A is 0.50, so its score is 0.76 + 0.25.",
+          "deliverable": "Make a table of uncertainty and novelty contributions for all eligible second picks."
+        },
+        {
+          "ask": "Which clip takes the third slot with the specified cap? Enter its letter.",
+          "answer": [
+            "D"
+          ],
+          "why": "C wins round two with 1.01. The closest selected neighbor to both D and E remains A. D scores 0.78 + 0.15 = 0.93 and E scores 0.50 + 0.25 = 0.75.",
+          "deliverable": "Replay the three rounds without the cap and compare the resulting family count."
+        },
+        {
+          "ask": "At which λ would C and D tie for the second slot? Enter a decimal to two places.",
+          "answer": [
+            "0.10"
+          ],
+          "why": "Set 0.76 + 0.50λ = 0.78 + 0.30λ. The difference in distance is 0.20 and the uncertainty gap is 0.02, so λ = 0.10.",
+          "deliverable": "Sketch the second-round scores as functions of λ and label the interval favoring C."
+        }
+      ]
+    },
+    {
+      "title": "Testing which features a routing model relies on",
+      "lesson": "Permutation importance probes a fitted model by disturbing one input and measuring the change in held-out performance. For mean absolute error, an increase signals reliance on the feature. Redundant geometry measures can hide one another when shuffled individually. Move a correlated pair together with the same row permutation to preserve their internal relationship. Repeat the shuffle to expose variability. A large penalty describes the predictor and dataset and cannot establish a physical cause.",
+      "refs": [
+        13,
+        0
+      ],
+      "evidence": "Synthetic held-out route jobs, frozen runtime predictor\nOriginal mean absolute error (MAE) = 8.0 min\nFeature      MAE after three independent shuffles in minutes\npins         8.1   8.3   8.2\nnets         8.4   8.2   8.3\npins+nets   12.5  13.0  13.5\nlayers      10.2  10.1  10.3\nrun_id       7.8   8.0   7.9\npins+nets uses a shared permutation within each repeat\nImportance = mean shuffled MAE − original MAE\nObserved range = highest repeat minus lowest repeat",
+      "tasks": [
+        {
+          "ask": "Which single feature has the greatest positive importance? Enter its field name.",
+          "answer": [
+            "layers"
+          ],
+          "why": "Shuffling layers raises mean MAE to 10.2 minutes. Every other single field gives a mean below 8.4 minutes.",
+          "deliverable": "Order all single fields by importance and annotate the units of each model input."
+        },
+        {
+          "ask": "What is the signed importance of run_id? Enter minutes to one decimal.",
+          "answer": [
+            "-0.1"
+          ],
+          "why": "Mean shuffled MAE is 7.9 minutes, so the change is 7.9 − 8.0 = −0.1 minutes. The small gain warrants a repeatability check.",
+          "deliverable": "Plan a retraining comparison that removes the identifier and holds the design split fixed."
+        },
+        {
+          "ask": "By what percentage does joint shuffling increase mean MAE relative to the original? Enter percent to two decimals.",
+          "answer": [
+            "62.50"
+          ],
+          "why": "The pair yields 13.0 minutes on average. The increase divided by the original MAE is 5.0/8.0 = 0.625.",
+          "deliverable": "Construct a four-job example where a shared row permutation keeps each pin count paired with its net count."
+        },
+        {
+          "ask": "How far does joint importance exceed the sum of the two individual importances? Enter minutes to one decimal.",
+          "answer": [
+            "4.5"
+          ],
+          "why": "The individual increases are 0.2 and 0.3 minutes. Subtracting their sum from the joint increase gives 5.0 − 0.5 = 4.5 minutes.",
+          "deliverable": "Sketch a feature ablation study that distinguishes redundant inputs from a learned interaction."
+        },
+        {
+          "ask": "What is the ratio of the observed joint shuffle range to the layers range? Enter a multiplier to one decimal.",
+          "answer": [
+            "5.0"
+          ],
+          "why": "The joint range spans 13.5 − 12.5 = 1.0 minute. The layers range is 10.3 − 10.1 = 0.2 minute. Their ratio is five.",
+          "deliverable": "Record a repeat-count sensitivity study for the two ranges and explain why three repeats give limited precision."
+        }
+      ]
+    },
+    {
+      "title": "Checking failure probabilities against observed frequencies",
+      "lesson": "A regression planner may sum predicted failure probabilities to estimate tomorrow’s investigation workload. Ranking alone cannot tell the planner whether that total is credible. Compare the observed failure rate in each score group with the predicted probability. Opposite errors can cancel in the aggregate. Use absolute gaps to expose this cancellation and the Brier loss to assess individual probability forecasts. Fit the calibration map on separate data before evaluating it on this audit.",
+      "refs": [
+        5,
+        12
+      ],
+      "evidence": "Synthetic untouched audit of 100 tests\nGroup   tests n    failures f   raw p   calibrated q\nL          60           3        0.10      0.05\nM          30           9        0.20      0.30\nH          10           6        0.90      0.70\nEvery test in a group receives the same forecast s\nExpected total = sum of n × s\nMean absolute calibration gap = sum of n × |s − f/n| divided by 100\nGroup squared error = f(1 − s)² + (n − f)s²\nBrier loss = sum of group squared errors divided by 100",
+      "tasks": [
+        {
+          "ask": "By how many failures does the raw forecast exceed the observed total? Enter an integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "The raw forecast totals 6 + 6 + 9 = 21 failures against 3 + 9 + 6 = 18 observed.",
+          "deliverable": "Reconcile the forecast with the actual workload separately for each score group."
+        },
+        {
+          "ask": "Which group has the largest absolute raw probability gap? Enter its letter.",
+          "answer": [
+            "H"
+          ],
+          "why": "The observed rates are 0.05, 0.30 and 0.60. Their absolute differences from the raw scores are 0.05, 0.10 and 0.30.",
+          "deliverable": "Plot a reliability diagram with marker areas proportional to group sizes."
+        },
+        {
+          "ask": "What is the test-weighted mean absolute calibration gap for p? Enter percentage points to one decimal.",
+          "answer": [
+            "9.0"
+          ],
+          "why": "The weighted errors are 60 × 0.05, 30 × 0.10 and 10 × 0.30. Together they give 9/100.",
+          "deliverable": "Compute the equally weighted group gap and explain which population each weighting scheme emphasizes."
+        },
+        {
+          "ask": "What Brier loss do the raw predictions incur? Enter a fraction to four decimals.",
+          "answer": [
+            "0.1290"
+          ],
+          "why": "The group squared errors are 3.00, 6.60 and 3.30. Their sum divided by 100 is 0.1290.",
+          "deliverable": "Audit the contribution of passing tests to the raw squared error in each group."
+        },
+        {
+          "ask": "How much does the Brier loss fall when q replaces p? Enter the absolute reduction to four decimals.",
+          "answer": [
+            "0.0125"
+          ],
+          "why": "The new squared errors are 2.85, 6.30 and 2.50. The improvement is (12.90 − 11.65)/100 = 0.0125.",
+          "deliverable": "Draft a validation plan for the high-score group that accounts for its small sample size."
+        }
+      ]
+    },
+    {
+      "title": "Routing uncertain failure signatures to human review",
+      "lesson": "A classifier can assign a failure to a debug team or defer the assignment to an engineer. Coverage is the share automatically assigned. Selective risk measures mistakes among those assignments. High confidence cutoffs often lower risk and increase review work. Break results down by design family to expose weak performance hidden in pooled counts. This exercise uses empirical validation limits. A separate prospective audit would be needed to estimate how well the chosen policy transfers.",
+      "refs": [
+        9,
+        16
+      ],
+      "evidence": "Synthetic validation queue of 700 failure reports\nConfidence band       A reports/errors    B reports/errors\n[0.95,1.00]                300/3                80/2\n[0.80,0.95)                140/5                60/4\n[0.00,0.80)                 60/9                60/9\nChoose a cutoff of 0.00, 0.80 or 0.95 per family\nAutomatically assign if confidence ≥ cutoff, otherwise defer\nSelective risk = errors among automatic assignments / automatic assignments\nEach family must have risk ≤ 3% and at least one automatic assignment\nMaximize total automatic assignments, manual capacity is 200 reports",
+      "tasks": [
+        {
+          "ask": "What is the pooled selective risk at a uniform 0.80 cutoff? Enter percent to two decimals.",
+          "answer": [
+            "2.41"
+          ],
+          "why": "The upper two bands yield 3 + 5 + 2 + 4 = 14 errors over 300 + 140 + 80 + 60 = 580 assignments. That is 2.41%.",
+          "deliverable": "Compare the pooled risk with an unweighted average of the two family risks."
+        },
+        {
+          "ask": "At the same 0.80 cutoff, what risk does family B incur? Enter percent to two decimals.",
+          "answer": [
+            "4.29"
+          ],
+          "why": "B contributes 2 + 4 = 6 errors among 80 + 60 = 140 assignments. Its risk exceeds the family limit.",
+          "deliverable": "Build separate risk-versus-coverage curves for A and B using all three cutoffs."
+        },
+        {
+          "ask": "If both families use 0.95, by how many reports does the manual queue exceed capacity? Enter an integer.",
+          "answer": [
+            "120"
+          ],
+          "why": "Only 380 reports qualify for automatic assignment. The other 320 require review, exceeding capacity by 120.",
+          "deliverable": "Estimate extra review hours at six minutes per deferred report beyond capacity."
+        },
+        {
+          "ask": "Which cutoff maximizes automatic assignments for family A within its risk limit? Enter two decimals.",
+          "answer": [
+            "0.80"
+          ],
+          "why": "A at 0.00 incurs 17/500 = 3.4%. At 0.80 it incurs 8/440 = 1.82%. Raising the cutoff to 0.95 would sacrifice 140 more assignments.",
+          "deliverable": "Explain where to place a report whose confidence equals each band boundary."
+        },
+        {
+          "ask": "Under the maximum-coverage feasible policy, what is overall coverage? Enter percent to two decimals.",
+          "answer": [
+            "74.29"
+          ],
+          "why": "A can accept 440 at 0.80. B must use 0.95 because its lower cutoffs give 6/140 or 15/200 errors. The resulting 520/700 coverage leaves 180 reviews.",
+          "deliverable": "Write a fallback schedule for a day when the manual review team can handle only 150 reports without relaxing either risk limit."
+        }
+      ]
+    },
+    {
+      "title": "Replaying a scoring service before deployment",
+      "lesson": "A model can change behavior when a serving pipeline rounds probabilities or applies a different feature transform. Replay frozen requests with matching feature versions and compare both scores and downstream decisions. Small numerical discrepancies near the operating threshold can redirect a job. Shadow mode records what the candidate would have done while the incumbent still controls dispatch. Test latency separately and define what blocks promotion before looking at the results.",
+      "refs": [
+        10,
+        11
+      ],
+      "evidence": "Synthetic shadow replay, identical feature snapshot and model weights\nRequest       offline score    service score    latency ms\nR1               0.602            0.599             7\nR2               0.370            0.378             8\nR3               0.597            0.600            15\nR4               0.810            0.811             9\nR5               0.100            0.100             6\nFive more requests match exactly with latencies 5, 8, 10, 11, 30 ms\nPrioritize scores ≥ 0.600, full displayed precision\nPromotion requires maximum absolute score gap ≤ 0.005 and zero decision flips\nAlso require p90 latency ≤ 16 ms\np90 uses ascending rank ceil(0.90 × request count), starting at 1",
+      "tasks": [
+        {
+          "ask": "Which request breaches the absolute score tolerance? Enter its ID.",
+          "answer": [
+            "R2"
+          ],
+          "why": "Its gap is 0.378 − 0.370 = 0.008. The next largest gap is 0.003.",
+          "deliverable": "Trace R2 through feature extraction and scoring, listing the intermediate values you would capture."
+        },
+        {
+          "ask": "Which request gains priority in the service replay? Enter its ID.",
+          "answer": [
+            "R3"
+          ],
+          "why": "R3 rises from 0.597 to exactly 0.600. The inclusive threshold assigns it priority.",
+          "deliverable": "Design three boundary fixtures that exercise scores just below, equal to and just above 0.600."
+        },
+        {
+          "ask": "What share of all replayed requests switches priority despite staying within score tolerance? Enter integer percent.",
+          "answer": [
+            "20"
+          ],
+          "why": "R1 loses priority and R3 gains it. Both gaps are 0.003. Two of the ten requests meet both conditions.",
+          "deliverable": "Build a two-by-two table comparing offline priority with service priority and explain why the total priority count hides the issue."
+        },
+        {
+          "ask": "What is the nearest-rank p90 service latency? Enter integer milliseconds.",
+          "answer": [
+            "15"
+          ],
+          "why": "The sorted values are 5, 6, 7, 8, 8, 9, 10, 11, 15 and 30. Rank nine equals 15 ms.",
+          "deliverable": "Recompute latency at p95 and explain how the sample size constrains tail estimates."
+        },
+        {
+          "ask": "If only R2 is corrected to exact score parity with latencies unchanged, how many of the three promotion requirements still fail? Enter an integer.",
+          "answer": [
+            "1"
+          ],
+          "why": "The maximum gap falls to 0.003 and p90 stays at 15 ms. Two decision flips still violate the zero-flip requirement.",
+          "deliverable": "Write a release note naming the remaining blocker, the replay cases to retain and the dispatch path that stays active."
+        }
+      ]
+    },
+    {
+      "title": "Separating runtime drift from changes in the job mix",
+      "lesson": "An increase in mean absolute error can follow a shift toward larger designs even when performance within each size group stays constant. Inspect the empirical cumulative distribution of an ordered feature, then recompute baseline errors using current group shares. This separates a composition effect from a remaining within-group change under the stated weighting convention. A binned distance is a monitoring signal. It cannot identify the cause of the change or recover variation inside a bin.",
+      "refs": [
+        18,
+        11,
+        12
+      ],
+      "evidence": "Synthetic route runs with mature labels, 100 jobs per period\nCells in thousands    old count   new count   old MAE   new MAE\n[0,100)                   40          15          2         3\n[100,500)                 40          25          5         4\n[500,∞)                   20          60         10        14\nMAE is mean absolute runtime error in minutes\nCumulative share at a cut = fraction with cell count below that cut\nBinned KS distance = maximum absolute cumulative share gap at 100k and 500k\nOverall MAE = sum of group share × group MAE\nMix-only MAE = sum of new share × old MAE\nTotal change = (mix-only MAE − old MAE) + (new MAE − mix-only MAE)",
+      "tasks": [
+        {
+          "ask": "At which cut does the largest cumulative share gap occur? Enter the cell count in thousands as an integer.",
+          "answer": [
+            "500"
+          ],
+          "why": "At 100 thousand the gap is 40% − 15% = 25 percentage points. At 500 thousand it is 80% − 40% = 40 points.",
+          "deliverable": "Draw both cumulative step plots and mark the points visible from the grouped counts."
+        },
+        {
+          "ask": "What is the binned KS distance as a fraction to two decimals?",
+          "answer": [
+            "0.40"
+          ],
+          "why": "The maximum of the absolute cumulative differences 0.25 and 0.40 is 0.40.",
+          "deliverable": "Specify a drift alert requiring two consecutive windows above 0.30 and describe how to handle an incomplete window."
+        },
+        {
+          "ask": "What overall MAE would the new mix produce if group errors retained their old values? Enter minutes to two decimals.",
+          "answer": [
+            "7.55"
+          ],
+          "why": "Reweight the old errors to get 0.15 × 2 + 0.25 × 5 + 0.60 × 10 = 7.55 minutes.",
+          "deliverable": "Prepare a weighted error table showing the contribution of each group to the mix-only result."
+        },
+        {
+          "ask": "After accounting for the mix change, what signed increase in MAE remains? Enter minutes to two decimals.",
+          "answer": [
+            "2.30"
+          ],
+          "why": "The new MAE is 0.15 × 3 + 0.25 × 4 + 0.60 × 14 = 9.85. Subtracting 7.55 leaves 2.30 minutes.",
+          "deliverable": "Identify the group contributing the most within-group deterioration and list tool-version metadata to inspect."
+        },
+        {
+          "ask": "What fraction of the total MAE increase comes from the mix change under this convention? Enter percent to two decimals.",
+          "answer": [
+            "54.46"
+          ],
+          "why": "The old MAE is 0.40 × 2 + 0.40 × 5 + 0.20 × 10 = 4.80. The ratio is (7.55 − 4.80)/(9.85 − 4.80) = 54.46%.",
+          "deliverable": "Reverse the weighting order by applying new errors to old shares first and report how the attribution changes."
+        }
+      ]
+    },
+    {
+      "title": "Auditing the failures a regression policy would miss",
+      "lesson": "A scheduler that runs only its favorite tests can lose evidence about failures in the skipped pool. Reserve capacity for random audits with known, positive inclusion probabilities. Each audited failure represents the reciprocal of its chance of selection. Estimate population totals only after all sampled results have matured. Small audit probabilities amplify the impact of a single observation. Use the estimates to trigger further investigation and keep mandatory verification outside the selection experiment.",
+      "refs": [
+        1,
+        10,
+        11
+      ],
+      "evidence": "Synthetic candidate pool, one revision and 1,000 optional tests\nTier    eligible   selected   failures   inclusion probability π\nHigh       100        100        30               1.00\nMid        300         75         6               0.25\nLow        600         60         2               0.10\nProduction policy runs High only, Mid and Low are random audits\nWithin each audited tier, sample uniformly without replacement\nAll selected outcomes are final, all other outcomes are unknown\nEstimated tier failures = observed tier failures / π\nEstimated policy recall = High failures / estimated total failures\nTrigger a full sweep when estimated missed failures exceed 50",
+      "tasks": [
+        {
+          "ask": "Ignoring sampling weights, what failure rate appears among all selected tests? Enter percent to two decimals.",
+          "answer": [
+            "16.17"
+          ],
+          "why": "The scheduler and audits produced 30 + 6 + 2 = 38 failures in 100 + 75 + 60 = 235 executions. The raw ratio is 16.17%.",
+          "deliverable": "Contrast the representation of each tier in the logs and the candidate pool."
+        },
+        {
+          "ask": "How many eligible tests does one observed Low failure represent under the weighting rule? Enter an integer weight.",
+          "answer": [
+            "10"
+          ],
+          "why": "The inverse inclusion probability is 1/0.10 = 10. Each observed Low failure adds ten to the estimated failure total.",
+          "deliverable": "Design an audit log row containing the revision, test key, tier, selection probability and outcome timestamp."
+        },
+        {
+          "ask": "What is the estimated failure rate across the entire eligible pool? Enter percent to two decimals.",
+          "answer": [
+            "7.40"
+          ],
+          "why": "The estimated counts are 30, 6/0.25 = 24 and 2/0.10 = 20. The total of 74 divided by 1,000 gives 7.40%.",
+          "deliverable": "Reconcile the weighted counts of passing and failing tests to each tier population."
+        },
+        {
+          "ask": "What estimated recall would the High-only policy achieve? Enter percent to two decimals.",
+          "answer": [
+            "40.54"
+          ],
+          "why": "The policy captures 30 of an estimated 74 failures. Audit discoveries belong in the denominator only, giving 40.54%.",
+          "deliverable": "Write an evaluation note separating production discoveries from defects identified by the audit."
+        },
+        {
+          "ask": "At fixed sample sizes, how many Mid passes must change to failures at minimum to trigger a full sweep, holding High and Low fixed? Enter an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "Estimated misses start at 24 + 20 = 44. Each additional Mid failure adds four. One brings the estimate to 48 and two bring it to 52, above the strict limit.",
+          "deliverable": "Compare sensitivity to a corrected Low outcome and propose how to allocate extra audit slots to reduce uncertainty."
+        }
+      ]
+    }
+  ]
+}

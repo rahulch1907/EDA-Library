@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__FacingEdges__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "FacingEdges",
+  "version": "v001",
+  "path": "02_DRC/Python/FacingEdges/DRC__Python__FacingEdges__v001.zip",
+  "bytes": 4182,
+  "sha256": "59ca73bdfd0d9645aec201f7e8639752d0b4c88562558c57611a6ed22cce5622",
+  "added": "2026-12-18",
+  "description": "Two metal edges face across a positive gap. Both biases grow into it. Calculate remaining spacing deficit.",
+  "source": "EDA Library v12"
+}

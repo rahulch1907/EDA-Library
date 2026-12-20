@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__ScopedNameCount__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "ScopedNameCount",
+  "version": "v001",
+  "path": "01_LVS/Python/ScopedNameCount/LVS__Python__ScopedNameCount__v001.zip",
+  "bytes": 4123,
+  "sha256": "bc0285c40868a452496b9e9f5534dbb9c77f11881ded3bbf7a9234d385c9a12d",
+  "added": "2026-12-18",
+  "description": "Each instance owns independent local nets and shares a common set of rails. Find the canonical net deficit.",
+  "source": "EDA Library v12"
+}

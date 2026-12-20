@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__ContactTargets__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "ContactTargets",
+  "version": "v001",
+  "path": "01_LVS/Python/ContactTargets/LVS__Python__ContactTargets__v001.zip",
+  "bytes": 2755,
+  "sha256": "9ba0aab3caf3c213c13f9071a26cd58e67f5db4dac3f00e1a72dfacddb3741d4",
+  "added": "2026-12-17",
+  "description": "Report contact IDs with zero or multiple lower landings or without upper metal. Rows list ID, lower count and upper count.",
+  "source": "EDA Library v9"
+}

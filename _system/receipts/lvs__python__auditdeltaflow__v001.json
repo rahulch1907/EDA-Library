@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__AuditDeltaFlow__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "AuditDeltaFlow",
+  "version": "v001",
+  "path": "01_LVS/Python/AuditDeltaFlow/LVS__Python__AuditDeltaFlow__v001.zip",
+  "bytes": 3937,
+  "sha256": "fe9ad782ab840463e566ad131f4182654eb945241e54274534febc341b89e1d6",
+  "added": "2026-12-18",
+  "description": "Count distinct baseline passing cells absent from the current passing list. Duplicates must be ignored.",
+  "source": "EDA Library v13"
+}

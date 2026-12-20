@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__PinCollisions__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "PinCollisions",
+  "version": "v001",
+  "path": "01_LVS/Python/PinCollisions/LVS__Python__PinCollisions__v001.zip",
+  "bytes": 2731,
+  "sha256": "9b11629d06c6fc112839c7f8ddb636f45b1f2ec4664b16665b800bf5dfe64bc2",
+  "added": "2026-12-17",
+  "description": "Return unique component IDs with multiple distinct pin names. Sort the IDs.",
+  "source": "EDA Library v9"
+}

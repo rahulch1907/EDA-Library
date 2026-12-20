@@ -1,0 +1,19 @@
+AREA_0016, AREA_0002, AREA_0005, AREA_0006, AREA_0008, AREA_0003, AREA_0014, AREA_0015, AREA_0012, AREA_0009, AREA_0001, AREA_0011, AREA_0017, AREA_0013, AREA_0007, AREA_0004, AREA_0010
+
+AREA_0016 · 6892 nm² should flag
+AREA_0002 · 8262 nm² should pass
+AREA_0005 · 8263 nm² should pass
+AREA_0006 · 7634 nm² should flag
+AREA_0008 · 10107 nm² should pass
+AREA_0003 · 11166 nm² should pass
+AREA_0014 · 8261 nm² should flag
+AREA_0015 · 8263 nm² should pass
+AREA_0012 · 8262 nm² should pass
+AREA_0009 · 8261 nm² should flag
+AREA_0001 · 4987 nm² should flag
+AREA_0011 · 5264 nm² should flag
+AREA_0017 · 8262 nm² should pass
+AREA_0013 · 10103 nm² should pass
+AREA_0007 · 8262 nm² should pass
+AREA_0004 · 8261 nm² should flag
+AREA_0010 · 8263 nm² should pass

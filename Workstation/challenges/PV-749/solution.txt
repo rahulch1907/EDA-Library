@@ -1,0 +1,3 @@
+6
+
+Capacity = min(9, 6, 22) = 6. 5 waves × 119 s = 595 s.

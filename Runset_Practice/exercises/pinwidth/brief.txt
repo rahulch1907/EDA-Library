@@ -1,0 +1,8 @@
+Probe supported pin width
+
+Check the short dimension of PIN portions covered by M1. Flag values strictly below 40 nm.
+
+Hint
+Construct a clipped input for @width first. Equality must pass.
+
+At the smallest track the horizontal pin overlaps only 30 nm. The vertical pin always meets the threshold. Width and area are independent constraints.

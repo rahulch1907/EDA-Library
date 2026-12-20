@@ -1,0 +1,7 @@
+{
+  "trunk_ohm": 60,
+  "leaf_ohm": 20,
+  "near_ff": 5,
+  "far_ff": 10,
+  "target_fs": 1100
+}

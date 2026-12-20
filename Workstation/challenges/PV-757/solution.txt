@@ -1,0 +1,9 @@
+RELEASE
+
+B90 → clear
+B91 → clear
+B92 → clear
+B93 → clear
+B94 → clear
+B95 → clear
+Full case PV07 uses 500 cells. Check the failing controls after repair.

@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__UpperAxis__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "UpperAxis",
+  "version": "v001",
+  "path": "02_DRC/Python/UpperAxis/DRC__Python__UpperAxis__v001.zip",
+  "bytes": 4181,
+  "sha256": "269b5f8c734685ac05d00188013823bab8c950354178ac4545b839a59f79b086",
+  "added": "2026-12-18",
+  "description": "Opposite edges share a limit by axis. Report the largest positive shortfall.",
+  "source": "EDA Library v12"
+}

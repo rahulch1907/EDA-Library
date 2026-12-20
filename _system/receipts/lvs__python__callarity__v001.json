@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__CallArity__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "CallArity",
+  "version": "v001",
+  "path": "01_LVS/Python/CallArity/LVS__Python__CallArity__v001.zip",
+  "bytes": 2742,
+  "sha256": "335db956c3172516fed118bab143a4deaeefc096369b94270f4e812313ab4d0f",
+  "added": "2026-12-17",
+  "description": "Find subcircuit calls with a positional pin count different from the declared interface.",
+  "source": "EDA Library v7"
+}

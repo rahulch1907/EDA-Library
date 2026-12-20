@@ -1,0 +1,6 @@
+mGA, vGA, vTP
+
+vTP = Well tie via
+vGA = Gate input via
+mGA = Input landing metal
+Restore the recorded rectangles and rerun extraction. Candidate Review · control Match.

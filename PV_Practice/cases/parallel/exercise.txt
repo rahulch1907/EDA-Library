@@ -1,0 +1,5 @@
+Can two 1 µm devices replace one 2 µm device under the exercise policy? Inspect the reduction trace.
+
+Equal model, terminals, L and NF allow W to add in this simplified policy. Disable parallel reduction to see the unmatched bank.
+
+Options {"parallel": true}

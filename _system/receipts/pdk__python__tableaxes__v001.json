@@ -1,0 +1,13 @@
+{
+  "key": "PDK__Python__TableAxes__v001",
+  "area": "PDK",
+  "tool": "Python",
+  "name": "TableAxes",
+  "version": "v001",
+  "path": "05_PDK/Python/TableAxes/PDK__Python__TableAxes__v001.zip",
+  "bytes": 2780,
+  "sha256": "940b3174c768941036b329c4e0b2b69db37149dcc37569804f1fd00a7116674c",
+  "added": "2026-12-16",
+  "description": "Find non-increasing pairs on a one-dimensional slew axis in ps. The result is the one-based index of each second point.",
+  "source": "EDA Library v5"
+}

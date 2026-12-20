@@ -1,0 +1,1130 @@
+{
+  "sources": [
+    {
+      "title": "IHP · Open PDK variants and delivered views",
+      "url": "https://github.com/IHP-GmbH/IHP-Open-PDK"
+    },
+    {
+      "title": "IHP · KLayout technology, PyCells and verification views",
+      "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/analog/klayout.html"
+    },
+    {
+      "title": "IHP · SG13G2 layer and purpose assignments",
+      "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/layout_rules/02_layer_table.html"
+    },
+    {
+      "title": "KLayout · Layer mapping tables",
+      "url": "https://www.klayout.de/0.26/doc/about/layer_mapping.html"
+    },
+    {
+      "title": "KLayout · Layout database units",
+      "url": "https://www.klayout.de/doc/code/class_Layout.html"
+    },
+    {
+      "title": "Cadence Community · Technology layers and display resources",
+      "url": "https://community.cadence.com/cadence_technology_forums/f/custom-ic-design/63313/unbound-variable-red-in-ascii-technology-file"
+    },
+    {
+      "title": "Si2 · OpenAccess database and API overview",
+      "url": "https://si2.org/wp-content/uploads/2024/07/openaccess_OAOverview.pdf#page=3"
+    },
+    {
+      "title": "Cadence Community · Attaching a technology library",
+      "url": "https://community.cadence.com/cadence_technology_forums/f/custom-ic-design/30029/knowing-associated-tech-file-location/1336618"
+    },
+    {
+      "title": "IHP · MOSFET symbol parameters and simulator mapping",
+      "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/contents/device_libraries/mosfets.html"
+    },
+    {
+      "title": "IHP · SG13G2 low-voltage MOS corner selector",
+      "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/main/ihp-sg13g2/libs.tech/ngspice/models/cornerMOSlv.lib"
+    },
+    {
+      "title": "Cadence Community · CDF defaults and SKILL PCell definitions",
+      "url": "https://community.cadence.com/cadence_technology_forums/f/custom-ic-skill/65754/skill-lint-unrecognized-global-variable-error-when-referencing-cdf-default-values-in-pcdefinepcell/1407797"
+    },
+    {
+      "title": "Cadence Community · Editing limits through CDF callbacks",
+      "url": "https://community.cadence.com/cadence_technology_forums/f/custom-ic-skill/27374/change-parameters-in-pcdefinepcell-code-body"
+    },
+    {
+      "title": "Cadence Community · SKILL edits and form callback behavior",
+      "url": "https://community.cadence.com/cadence_technology_forums/f/custom-ic-skill/20861/change-model-name-parameters/1305438"
+    },
+    {
+      "title": "Cadence Community · Parameter updates for multifinger devices",
+      "url": "https://community.cadence.com/cadence_technology_forums/f/custom-ic-skill/29365/updating-pcell-parameters-through-script"
+    },
+    {
+      "title": "Cadence Community · Layout nets, figures, pins and terminals",
+      "url": "https://community.cadence.com/cadence_technology_forums/f/custom-ic-skill/25729/how-to-add-net-vdd-and-net-vss-by-using-skill/1321907"
+    },
+    {
+      "title": "Cadence Community · SKILL loading at library access",
+      "url": "https://community.cadence.com/cadence_technology_forums/f/custom-ic-skill/37668/schematic-cdf-skill-code-location-in-pdk"
+    },
+    {
+      "title": "Cadence Community · PCell supermasters and parameter variants",
+      "url": "https://community.cadence.com/cadence_technology_forums/f/custom-ic-skill/65655/modified-pcell-has-no-parameter/1407565"
+    },
+    {
+      "title": "KLayout · Instance transformations",
+      "url": "https://www.klayout.de/doc/about/transformations.html"
+    },
+    {
+      "title": "KLayout · DRC layer checks",
+      "url": "https://www.klayout.de/doc/about/drc_ref_layer.html"
+    },
+    {
+      "title": "KLayout · MOS device extraction and terminal layers",
+      "url": "https://www.klayout.de/doc/manual/lvs_device_extractors.html"
+    },
+    {
+      "title": "KLayout · Device comparison tolerances",
+      "url": "https://www.klayout.de/doc/manual/lvs_compare.html"
+    },
+    {
+      "title": "OpenROAD · RC extraction, characterization and calibration",
+      "url": "https://openroad.readthedocs.io/en/latest/main/openroad/rcx/README.html"
+    },
+    {
+      "title": "Semantic Versioning · Specification 2.0.0",
+      "url": "https://semver.org/"
+    }
+  ],
+  "modules": [
+    {
+      "title": "Turn a process brief into a PDK inventory",
+      "lesson": "Start a process design kit with an approved process revision, stack options and an explicit device list. For each device, trace its fabrication layers to a layout generator, a schematic symbol, a simulation model and an extraction rule. A common device can share files across stacks while still needing tests in each stack. The IHP repository illustrates why a process family needs separate variant documentation. The training inventory below uses fictional devices and release criteria.",
+      "evidence": "TRAINING KIT R0   layers accumulate from BASE\nBASE   DIFF POLY M1 V1 M2\nPLUS   BASE + V2 M3 CMARK\ndevice    required layers       delivered views\nN12       DIFF POLY M1          symbol layout model lvs\nR2        M2                    symbol layout model\nC23       M2 V2 M3 CMARK        symbol layout lvs\nRequired per eligible device = symbol layout model lvs\nShared files count once. Test each eligible device on each stack.",
+      "refs": [
+        0,
+        1
+      ],
+      "tasks": [
+        {
+          "ask": "How many distinct physical layers belong to PLUS after expanding BASE? Enter an integer.",
+          "answer": [
+            "8"
+          ],
+          "why": "The five BASE layers and three new layers give eight distinct names.",
+          "deliverable": "Draw the PLUS stack and distinguish conductive layers from cuts and recognition markers."
+        },
+        {
+          "ask": "Which device needs an explicit stack restriction? Enter its ID.",
+          "answer": [
+            "C23"
+          ],
+          "why": "Only C23 requires V2, M3 and CMARK, which BASE lacks.",
+          "deliverable": "Write a diagnostic for a BASE design requesting C23 and list the missing layers."
+        },
+        {
+          "ask": "How many device and stack combinations need a positive test once all views exist? Enter an integer.",
+          "answer": [
+            "5"
+          ],
+          "why": "N12 and R2 are eligible twice each. C23 adds one PLUS case.",
+          "deliverable": "Build a test matrix with a rejection test for the unsupported pairing."
+        },
+        {
+          "ask": "Which missing view blocks R2 recognition during extracted circuit comparison? Enter its inventory name.",
+          "answer": [
+            "lvs"
+          ],
+          "why": "R2 has a symbol, layout and model. Its recognition rule is the absent lvs view.",
+          "deliverable": "Specify the geometry and terminal evidence an R2 extraction fixture should provide."
+        },
+        {
+          "ask": "What percentage of distinct required device files is delivered, rounded to two decimals?",
+          "answer": [
+            "83.33"
+          ],
+          "why": "The three devices need 12 files. The delivered counts sum to 10, giving 100 × 10/12 = 83.33%.",
+          "deliverable": "Add file owners and expected revisions to the inventory and identify the two release blockers."
+        }
+      ]
+    },
+    {
+      "title": "Make a reversible stream map for geometry and text",
+      "lesson": "A stream map translates named layer and purpose pairs to numeric records. For GDSII, preserve the element kind so geometry datatypes and text types remain distinguishable. Audit the reverse path as well. Two purposes collapsed into one polygon key cannot be recovered from that key alone. IHP publishes separate Metal1 purposes for wiring, pins, fill and LVS text. Here the reference numbers follow that table, while the trial export is a deliberately faulty exercise.",
+      "evidence": "Metal1 subset   key = kind/layer/type\npurpose    reference     trial         count\ndrawing    POLY/8/0      POLY/8/0       120\npin        POLY/8/2      POLY/8/0        14\nfiller     POLY/8/22     POLY/8/22       65\ntext       TEXT/8/25     TEXT/8/2        11\nReverse decoder accepts only the reference keys.\nPOLY denotes polygon records. TEXT uses the GDS text type.",
+      "refs": [
+        2,
+        3
+      ],
+      "tasks": [
+        {
+          "ask": "Which numeric type must the trial writer assign to pin polygons? Enter one integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "The Metal1 pin purpose has reference key POLY/8/2. The trial value zero aliases wiring.",
+          "deliverable": "Draft a one-polygon pin fixture and list its expected reverse mapping."
+        },
+        {
+          "ask": "How many trial records decode as drawing polygons? Enter an integer.",
+          "answer": [
+            "134"
+          ],
+          "why": "The 120 drawing polygons and 14 pin polygons share POLY/8/0.",
+          "deliverable": "Sketch a per-purpose count comparison that detects this collision even when total counts agree."
+        },
+        {
+          "ask": "Which trial key is absent from the reverse decoder? Enter kind/layer/type.",
+          "answer": [
+            "TEXT/8/2"
+          ],
+          "why": "Only TEXT/8/2 lacks a reference entry. The same layer and type on a polygon use a different key.",
+          "deliverable": "Specify how the importer should report unmapped text with its original string and coordinates."
+        },
+        {
+          "ask": "How many individual records lose their original purpose or fail decoding? Enter an integer.",
+          "answer": [
+            "25"
+          ],
+          "why": "Fourteen pin polygons become drawing records and eleven text records are rejected.",
+          "deliverable": "Record separate counts for misclassified geometry and discarded annotations in a rejection report."
+        },
+        {
+          "ask": "Which complete key should carry a Metal1 net label through this reference map? Enter kind/layer/type.",
+          "answer": [
+            "TEXT/8/25"
+          ],
+          "why": "Metal1 text uses layer 8 with text type 25 in the reference subset.",
+          "deliverable": "Design a round trip with two adjacent named nets and check both label anchors after import."
+        }
+      ]
+    },
+    {
+      "title": "Compile technology definitions and audit display resources",
+      "lesson": "Build the technology file from named layers, internal identifiers, allowed purposes, units, a manufacturing grid and applicable constraints. Keep display resources separately versioned. A display packet controls appearance and can be unresolved even when the layer exists. Cadence’s public example separates technology display assignments from display.drf content. A database unit sets coordinate resolution. Legal drawing coordinates may require coarser increments. Validate references and dimensions before building an editor technology library.",
+      "evidence": "Teaching manifest, independent of vendor file syntax\nunits = 2000 DBU per µm    manufacturing step = 0.005 µm\nlayer       internal_id   purpose      packet\nWIRE1       40            drawing      copper\nWIRE1       40            pin          pad\nCUT12       41            drawing      cut\nWIRE2       41            drawing      cobalt\ndisplay.drf inventory = copper pad cut\nAllocate next unused ID above 41 to the later conflicting layer.\nSample left edge = 0.843 µm. Round upward to a legal edge.",
+      "refs": [
+        4,
+        5
+      ],
+      "tasks": [
+        {
+          "ask": "How many database units form one manufacturing step? Enter an integer.",
+          "answer": [
+            "10"
+          ],
+          "why": "Multiplying 0.005 µm by 2000 DBU per µm yields 10 DBU.",
+          "deliverable": "Document an integer grid check with examples one database unit either side of a legal edge."
+        },
+        {
+          "ask": "Which layer must be renumbered under the allocation rule? Enter the layer name.",
+          "answer": [
+            "WIRE2"
+          ],
+          "why": "WIRE1 uses one ID for its two purposes. CUT12 already owns 41 when WIRE2 requests it.",
+          "deliverable": "Create a duplicate-ID check that permits repeated purposes of a single layer name."
+        },
+        {
+          "ask": "What internal ID should the repaired row use? Enter the integer.",
+          "answer": [
+            "42"
+          ],
+          "why": "The first unused value above 41 is 42. Stream numbers are independent of this local assignment.",
+          "deliverable": "Write a before-and-after table proving the repair preserves external stream assignments."
+        },
+        {
+          "ask": "Which display packet is unresolved? Enter its name.",
+          "answer": [
+            "cobalt"
+          ],
+          "why": "The WIRE2 row references cobalt and the resource inventory has only copper, pad and cut.",
+          "deliverable": "Describe a display test that distinguishes an undefined packet from hidden geometry."
+        },
+        {
+          "ask": "What is the snapped sample edge in database units? Enter an integer.",
+          "answer": [
+            "1690"
+          ],
+          "why": "The raw value is 0.843 × 2000 = 1686 DBU. Rounding upward to a multiple of 10 gives 1690.",
+          "deliverable": "Compare upward and downward snapping for both sides of an enclosure and identify the conservative choice."
+        }
+      ]
+    },
+    {
+      "title": "Resolve OpenAccess library, cell and view dependencies",
+      "lesson": "OpenAccess supplies a shared design database and programming interface. Resolve a design using its library, cell and view, then check which technology database its library uses. A library name can resolve successfully while the technology attachment points at an older revision. Walk every reachable instance, retaining hierarchical paths for diagnostics and counting each distinct master separately from its placements. The following manifest models resolution in a training workspace with a single allowed technology revision.",
+      "evidence": "Training resolver, case-sensitive names\nlibrary      path                  attached technology\nWORK         /design/work          TRAIN_R3\nCORE         /kits/r3/core         TRAIN_R3\nIO           /kits/r2/io           TRAIN_R2\nROOT = WORK/top/layout\nWORK/top/layout -> A,B to CORE/amp/layout and P to IO/pad/layout\nCORE/amp/layout -> MN to CORE/n12/layout\nIO/pad/layout and CORE/n12/layout are leaves.\nAll reachable libraries require TRAIN_R3. Count ROOT as a master.",
+      "refs": [
+        6,
+        7
+      ],
+      "tasks": [
+        {
+          "ask": "What full library/cell/view name resolves at the path B/MN? Enter the triplet with slashes.",
+          "answer": [
+            "CORE/n12/layout"
+          ],
+          "why": "B selects CORE/amp/layout. Its MN instance points at CORE/n12/layout.",
+          "deliverable": "Write a hierarchy trace that carries both the instance path and the resolved master."
+        },
+        {
+          "ask": "How many instance placements occur below ROOT when expanded recursively? Enter an integer.",
+          "answer": [
+            "5"
+          ],
+          "why": "A, B and P contribute three top-level placements. Each amplifier contributes one MN.",
+          "deliverable": "Draw the expanded tree and annotate each occurrence with its owning library."
+        },
+        {
+          "ask": "How many distinct master triplets must a cache retain including ROOT? Enter an integer.",
+          "answer": [
+            "4"
+          ],
+          "why": "Top, amp, pad and n12 give four unique masters. The two amp instances share a master and its child definition.",
+          "deliverable": "Design a cache key that also detects a change of the library search path."
+        },
+        {
+          "ask": "Which top-level instance exposes a technology mismatch? Enter its instance name.",
+          "answer": [
+            "P"
+          ],
+          "why": "P resolves into IO, the only reachable library attached to TRAIN_R2.",
+          "deliverable": "Draft a preflight failure containing the offending path and both technology revisions."
+        },
+        {
+          "ask": "Which absolute mapped directory should be reviewed before substituting an approved IO release? Enter the current path.",
+          "answer": [
+            "/kits/r2/io"
+          ],
+          "why": "The IO mapping points to the older kit under /kits/r2/io. Changing only the attachment could leave revision-dependent geometry behind.",
+          "deliverable": "Plan a read-only comparison of the old and replacement pad layouts before changing the library mapping."
+        }
+      ]
+    },
+    {
+      "title": "Bind symbol terminals to a simulation wrapper",
+      "lesson": "Specify the port order and parameter meaning at each interface from symbol to simulation and extracted view. A positional subcircuit call can silently exchange two pins even when every node name is legal. In IHP’s documented MOS symbols, w describes total device width, ng counts gates and m counts repeated devices. The fictional wrapper here uses those conventions. Tie the schematic, emitted call and expected layout to a single device record.",
+      "evidence": "Synthetic symbol and SPICE interface, dimensions in µm\nsymbol NTRAIN   D=out G=bias S=tail B=vss\nsymbol values   w=3.6 ng=3 m=2 l=0.18\n.subckt NTRAIN D G S B\n* Device body omitted\n.ends NTRAIN\ntrial call   X7 out bias vss tail NTRAIN\nOne copy has ng equal fingers. Layout draws m independent copies.\nWrapper receives parameters separately in this positional pin test.",
+      "refs": [
+        8,
+        19
+      ],
+      "tasks": [
+        {
+          "ask": "Which formal terminal receives vss in the trial call? Enter a single terminal letter.",
+          "answer": [
+            "S"
+          ],
+          "why": "The third actual node is vss. The wrapper defines its third formal terminal as S.",
+          "deliverable": "Construct a positional pin table and mark both crossed bindings."
+        },
+        {
+          "ask": "What node belongs in the fourth position of a corrected call? Enter the node name.",
+          "answer": [
+            "vss"
+          ],
+          "why": "The fourth terminal is B, and the symbol connects B to vss.",
+          "deliverable": "Write the complete corrected call and propose a fixture with independently biased source and body."
+        },
+        {
+          "ask": "What width should a single layout finger have in µm? Enter a number.",
+          "answer": [
+            "1.2"
+          ],
+          "why": "The total width per copy is 3.6 µm. Dividing by three gates yields 1.2 µm per finger.",
+          "deliverable": "Sketch the active width of one finger and label the channel length on its perpendicular axis."
+        },
+        {
+          "ask": "How many physical gate stripes are required across both independent copies? Enter an integer.",
+          "answer": [
+            "6"
+          ],
+          "why": "Two copies each have three gates. The layout therefore contains six stripes.",
+          "deliverable": "Annotate an expected layer screenshot with the gate count in each copy."
+        },
+        {
+          "ask": "If a converter treats w as per-finger width, by what factor does the total drawn width exceed the intended value? Enter the ratio drawn/intended.",
+          "answer": [
+            "3"
+          ],
+          "why": "The faulty width is 3.6 × 3 × 2 = 21.6 µm, while the intended total is 3.6 × 2 = 7.2 µm. Their ratio is 3.",
+          "deliverable": "Propose a round-trip parameter test that would catch this error even if a single-finger fixture passes."
+        }
+      ]
+    },
+    {
+      "title": "Pin model sections and qualify a corner matrix",
+      "lesson": "Select a model family and its named process section explicitly. Record voltage, temperature and interconnect extraction corner separately so a nominal process selection cannot silently fix another axis. The published IHP low-voltage MOS library includes mos_tt, mos_ss and mos_ff. The matrix below uses those real names in a synthetic verification plan. Require the resolved library revision and section in every case record. Compare observed coverage with the intended combinations after rejecting invalid records.",
+      "evidence": "Training matrix for cornerMOSlv.lib, revision R18 required\nP = mos_tt mos_ss mos_ff\nV = 1.08 1.20 1.32 volts\nT = -40 27 125 °C\nRC = low high\nOmit only mos_ff at 1.32 V and 125 °C for both RC values.\nUnique observed planned tuples = 50, one record per tuple\nC14  requested=mos_ss resolved=mos_tt revision=R18\nC21  requested=mos_ff resolved=mos_ff revision=R17\nOnly C14 and C21 have binding defects.",
+      "refs": [
+        8,
+        9,
+        21
+      ],
+      "tasks": [
+        {
+          "ask": "How many combinations are in the unrestricted Cartesian product? Enter an integer.",
+          "answer": [
+            "54"
+          ],
+          "why": "Three process sections, three voltages, three temperatures and two RC values give 3 × 3 × 3 × 2 = 54.",
+          "deliverable": "Build a tuple generator that outputs one case ID for each unrestricted combination."
+        },
+        {
+          "ask": "How many tuples remain required after the documented exclusion? Enter an integer.",
+          "answer": [
+            "52"
+          ],
+          "why": "The single excluded process, voltage and temperature triple expands to two RC cases. This leaves 54 − 2 = 52.",
+          "deliverable": "Write a machine-readable exclusion with rationale, owner and an expiry check."
+        },
+        {
+          "ask": "Which exact model section should replace the observed selection in C14? Enter the section identifier.",
+          "answer": [
+            "mos_ss"
+          ],
+          "why": "C14 requests slow devices. Its observed selector is typical, so the binding needs mos_ss.",
+          "deliverable": "Draft a preflight assertion that compares the requested and expanded section names before simulation."
+        },
+        {
+          "ask": "Which case shows a revision failure with matching process names? Enter its ID.",
+          "answer": [
+            "C21"
+          ],
+          "why": "C21 resolves mos_ff as requested but records R17 instead of the required R18.",
+          "deliverable": "Specify how to capture the resolved model path and all nested include revisions for C21."
+        },
+        {
+          "ask": "What is the valid unique case coverage as a percentage of required tuples? Round to two decimals.",
+          "answer": [
+            "92.31"
+          ],
+          "why": "Removing two invalid records leaves 48 valid tuples out of 52 required. Multiplying 48/52 by 100 gives 92.31%.",
+          "deliverable": "Prepare a repair queue separating absent tuples from tuples that require replacement runs."
+        }
+      ]
+    },
+    {
+      "title": "Define a SKILL PCell with typed geometric defaults",
+      "lesson": "A parameterized cell generates a view from a small set of inputs. In public Cadence SKILL examples, pcDefinePCell identifies the library, cell, view and formal parameters. The generated body draws through pcCellView. Keep numeric defaults aligned with the Component Description Format (CDF) form and use consistent units. This original, unexecuted SKILL fragment assumes an existing training library and a valid drawing layer. A production generator also needs range checks and error handling.",
+      "evidence": "Original SKILL excerpt, unexecuted. Layout user units are µm.\npcDefinePCell(\n  list(ddGetObj(\"TrainLib\") \"bar\" \"layout\")\n  ((w \"float\" 0.24) (h \"float\" 1.25))\n  dbCreateRect(pcCellView list(\"M1\" \"drawing\")\n    list(0:0 w:h))\n)\nTraining CDF defaults in µm   w=0.25 h=1.25\nExample override   h=1.50 with w omitted and no CDF injection",
+      "refs": [
+        10,
+        11
+      ],
+      "tasks": [
+        {
+          "ask": "What library/cell/view triplet does the definition register? Enter three names separated by slashes.",
+          "answer": [
+            "TrainLib/bar/layout"
+          ],
+          "why": "The first list specifies the library returned by ddGetObj, followed by the cell and view strings.",
+          "deliverable": "Map the three source arguments to a proposed scratch-library build record."
+        },
+        {
+          "ask": "Which identifier supplies the generated cell view to the rectangle constructor? Enter the identifier.",
+          "answer": [
+            "pcCellView"
+          ],
+          "why": "The first argument to dbCreateRect is pcCellView, supplied during PCell evaluation.",
+          "deliverable": "Explain why drawing into the current editor window would make a batch evaluation fragile."
+        },
+        {
+          "ask": "What is the rectangle area in µm² when evaluated with both formal defaults? Enter the exact number.",
+          "answer": [
+            "0.3"
+          ],
+          "why": "The lower-left corner is the origin and the upper-right coordinates are 0.24 and 1.25. Their product is 0.30 µm².",
+          "deliverable": "Construct an expected bounding-box and area assertion for the default master."
+        },
+        {
+          "ask": "How many nanometers wider is the CDF default than the formal default? Enter an integer.",
+          "answer": [
+            "10"
+          ],
+          "why": "The width difference is 0.25 − 0.24 = 0.01 µm, or 10 nm.",
+          "deliverable": "Choose an authoritative source for defaults and describe when the form and PCell definitions are regenerated."
+        },
+        {
+          "ask": "What area does the example override produce in µm²? Enter the exact number.",
+          "answer": [
+            "0.36"
+          ],
+          "why": "The height becomes 1.50 µm while the omitted width retains the 0.24 µm formal default. Their product is 0.36 µm².",
+          "deliverable": "Add a regression case that compares an omitted width with an explicitly passed formal default."
+        }
+      ]
+    },
+    {
+      "title": "Normalize PCell parameters before drawing fingers",
+      "lesson": "For a multifinger device, divide the requested total width by the gate count before applying any per-finger constraint. Work in integer grid steps so repeated rounding cannot gradually change the geometry. When a request falls between possible widths, document the accepted error and expose the realized total to the caller. The SKILL workflow below uses teaching pseudocode. Both the form and batch creation path should call the same calculation and report an unsupported request before drawing.",
+      "evidence": "SKILL workflow pseudocode, all lengths in nm\ninputs W = 2440, nf = 3, grid = 5\nrequire integer nf from 1 through 8\nsteps = ceil(W / (nf × grid))\nwf = steps × grid\nrequire 300 <= wf <= 1000\nrealized = nf × wf\nreject when realized − W > 8\nceiling rounds upward to an integer",
+      "refs": [
+        8,
+        11,
+        13
+      ],
+      "tasks": [
+        {
+          "ask": "How many grid steps must each finger occupy for the original request? Enter an integer.",
+          "answer": [
+            "163"
+          ],
+          "why": "The unsnapped count is 2440/(3 × 5) = 162.666… steps. The ceiling gives 163.",
+          "deliverable": "Write a unit test around an exact multiple of nf times grid and the next nanometer above it."
+        },
+        {
+          "ask": "What is the realized total width in nm before enforcing the error limit? Enter an integer.",
+          "answer": [
+            "2445"
+          ],
+          "why": "Each finger measures 163 × 5 = 815 nm and the three fingers total 2445 nm.",
+          "deliverable": "Record the requested and realized widths as separate fields in a validation message."
+        },
+        {
+          "ask": "How much unused rounding allowance remains for the original request in nm? Enter an integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "The excess width is 2445 − 2440 = 5 nm. The 8 nm allowance leaves 3 nm.",
+          "deliverable": "Plot the rounding excess for the fifteen consecutive integer widths beginning at 2440 nm."
+        },
+        {
+          "ask": "Keeping W unchanged, what is the smallest legal gate count that meets both width limits and the rounding allowance? Enter an integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "One or two fingers exceed 1000 nm each. Three yield 815 nm and a 5 nm excess, meeting every condition.",
+          "deliverable": "Show the rejection reason for every gate count smaller than your accepted one."
+        },
+        {
+          "ask": "For W = 2431 nm and nf = 3, by how many nm does the excess exceed the permitted allowance? Enter an integer.",
+          "answer": [
+            "6"
+          ],
+          "why": "The next multiple of 15 is 2445. The excess is 14 nm, which exceeds 8 nm by 6 nm.",
+          "deliverable": "Draft a form diagnostic that suggests neighboring exact widths and requires an explicit new selection."
+        }
+      ]
+    },
+    {
+      "title": "Keep CDF layout callbacks consistent with scripted edits",
+      "lesson": "A CDF callback can give immediate feedback when a designer edits a form. Direct instance property changes through SKILL may bypass that callback. Treat the authoritative fields as inputs and recompute derived fields through a shared validator in every entry path. To avoid recursive updates, limit writes to fields that changed and keep the dependency graph acyclic. This exercise models atomic acceptance of an edit so an invalid change leaves the previous geometry intact.",
+      "evidence": "Teaching pseudocode for a layout instance form, lengths in nm\nCommitted start   wf=650 nf=2 total=1300\nvalidate(wf,nf) requires 400 <= wf <= 900 and integer 1 <= nf <= 6\nderive total = wf × nf\nEdit E1   form sets nf=4, validates, writes total\nEdit E2   raw script sets wf=750, bypasses derivation\nRepair    validate and derive once from current wf and nf\nEdit E3   form proposes nf=7, rejects the entire invalid edit\nExisting graph   wf -> total, nf -> total\nProposed extra edge   total -> wf",
+      "refs": [
+        11,
+        12,
+        13
+      ],
+      "tasks": [
+        {
+          "ask": "What value does the form commit for total after E1 in nm? Enter an integer.",
+          "answer": [
+            "2600"
+          ],
+          "why": "The unchanged width of 650 nm multiplied by four fingers gives 2600 nm.",
+          "deliverable": "Write a form test that records the displayed and stored totals immediately after the gate-count edit."
+        },
+        {
+          "ask": "By how many nm does the stored total understate the intended value just after E2? Enter an integer.",
+          "answer": [
+            "400"
+          ],
+          "why": "The raw edit implies 750 × 4 = 3000 nm. The old total remains 2600 nm, a difference of 400 nm.",
+          "deliverable": "Write a batch fixture that detects a stale derived field even when its value lies in range."
+        },
+        {
+          "ask": "Which single field should the repair overwrite? Enter its field name.",
+          "answer": [
+            "total"
+          ],
+          "why": "The authoritative wf and nf pass validation. Only the derived total disagrees with their product.",
+          "deliverable": "Specify an idempotence check that applies repair twice and counts writes on the second invocation."
+        },
+        {
+          "ask": "What committed nf survives E3? Enter one integer.",
+          "answer": [
+            "4"
+          ],
+          "why": "The proposed count of seven exceeds the maximum of six. Atomic rejection preserves the previous count of four.",
+          "deliverable": "Document the complete before-and-after state for E3 and the expected warning."
+        },
+        {
+          "ask": "If the extra edge is added, what is the length of the shortest directed cycle in edges? Enter an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "The existing wf to total dependency and new total to wf edge close a two-edge loop.",
+          "deliverable": "Redraw the dependency graph for an alternate form in which total is editable and wf is derived."
+        }
+      ]
+    },
+    {
+      "title": "Generate a multifinger active region and shared diffusions",
+      "lesson": "A layout generator can place vertical gate stripes at a fixed pitch and extend them above and below a rectangular active region. Intersections define channels. The active strips between adjacent gates are shared diffusions. Derive source and drain assignment from stripe parity and make the first terminal explicit, especially when mirroring devices. Use independent area and edge calculations to catch a loop bound error before relying on an extracted netlist. All dimensions here are illustrative.",
+      "evidence": "SKILL generator pseudocode in nm, four vertical gate stripes\nnf=4   gate length L=160   pitch P=460   end margin E=240\nactive height H=780   gate extension beyond active=90 per end\nFor i=0 through nf−1, gate left x = E + i × P\ngate right x = left x + L\nactive x range = [0, final gate right x + E]\nactive y range = [0,H]\nLabel diffusion strips left to right starting S, alternating S and D.\nIgnore contacts and implants for this geometry exercise.",
+      "refs": [
+        8,
+        10,
+        19
+      ],
+      "tasks": [
+        {
+          "ask": "Where is the last gate’s left edge in nm? Enter its x coordinate.",
+          "answer": [
+            "1620"
+          ],
+          "why": "The final index is 3. Its left coordinate is 240 + 3 × 460 = 1620 nm.",
+          "deliverable": "Make a four-row table of gate edges and check the pitch between successive rows."
+        },
+        {
+          "ask": "What is the active rectangle width in nm? Enter an integer.",
+          "answer": [
+            "2020"
+          ],
+          "why": "The final right edge is 1620 + 160 = 1780 nm. Adding the 240 nm end margin gives 2020 nm.",
+          "deliverable": "Sketch an independent width calculation using two ends, four gates and three spaces."
+        },
+        {
+          "ask": "How much gate material lies outside active across all stripes in µm²? Enter the exact number.",
+          "answer": [
+            "0.1152"
+          ],
+          "why": "Two 90 nm ends on four stripes of width 160 nm contribute 115200 nm². Dividing by 1000000 yields 0.1152 µm².",
+          "deliverable": "Build a geometry check using the gate layer minus the active layer and record the expected region count."
+        },
+        {
+          "ask": "How many separate source diffusion regions exist before metal straps? Enter an integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "Four stripes make five diffusion regions in the sequence S, D, S, D, S. Three are sources.",
+          "deliverable": "Mark the source and drain regions and draw a connection plan that keeps the two nets separate."
+        },
+        {
+          "ask": "What is the combined drain diffusion area in µm² before contacts? Enter the exact number.",
+          "answer": [
+            "0.468"
+          ],
+          "why": "Each inner drain strip measures 460 − 160 = 300 nm by 780 nm. Twice that area is 468000 nm² or 0.468 µm².",
+          "deliverable": "Compare the drain and source area totals and reconcile both with active area after excluding channels."
+        }
+      ]
+    },
+    {
+      "title": "Fit and center a PCell contact array on the manufacturing grid",
+      "lesson": "A contact generator must satisfy enclosure, cut size and spacing in both axes. Subtract the enclosure on each side before estimating capacity. Center the resulting array using grid-aligned coordinates, assigning any leftover grid step to a documented side. Always handle zero capacity explicitly. Drawing a single cut unconditionally can hide a generator error until verification. The rectangular training window below uses identical constraints in both directions and permits a single cut if it fits.",
+      "evidence": "SKILL contact-placement pseudocode, all values in nm\nwindow lower left = (0,0), dimensions X=1035 Y=755\nsquare cut c=140   edge gap s=120   enclosure e=75   grid g=5\nFor each dimension d\nn = max(0, floor((d − 2e + s)/(c + s)))\nIf n > 0 then span = n × c + (n − 1) × s\nfirst lower edge = g × floor((d − span)/(2g))\nEach subsequent lower edge adds c + s.\nReject the array when either axis has zero capacity.",
+      "refs": [
+        10,
+        18
+      ],
+      "tasks": [
+        {
+          "ask": "How many contact columns fit along X? Enter an integer.",
+          "answer": [
+            "3"
+          ],
+          "why": "The X capacity is floor((1035 − 150 + 120)/260) = floor(1005/260) = 3.",
+          "deliverable": "Show the enclosure shortfall for a fourth column in a dimensioned sketch."
+        },
+        {
+          "ask": "How many individual cuts fit in the full window? Enter an integer.",
+          "answer": [
+            "6"
+          ],
+          "why": "Y permits floor((755 − 150 + 120)/260) = 2 rows. Three columns times two rows give six cuts.",
+          "deliverable": "Produce the six lower-left coordinates and verify neighboring gaps directly."
+        },
+        {
+          "ask": "What x coordinate starts the first cut after grid snapping in nm? Enter an integer.",
+          "answer": [
+            "185"
+          ],
+          "why": "Three cuts and two gaps span 660 nm. The unused 375 nm divides into 187.5 nm per side. Snapping the left edge down yields 185 nm.",
+          "deliverable": "Compare the left and right margins with the minimum enclosure and annotate the asymmetry."
+        },
+        {
+          "ask": "What is the upper edge of the last row in nm? Enter its y coordinate.",
+          "answer": [
+            "575"
+          ],
+          "why": "Two rows span 400 nm. The first lower edge is 5 × floor(355/10) = 175 nm. The final upper edge is 175 + 400 = 575 nm.",
+          "deliverable": "Write a placement invariant that checks all four clearances after rounding."
+        },
+        {
+          "ask": "What is the smallest legal Y window in nm that permits at least one cut? Enter an integer.",
+          "answer": [
+            "290"
+          ],
+          "why": "One cut needs its 140 nm size plus two 75 nm enclosures. The resulting 290 nm already lies on the grid.",
+          "deliverable": "Create boundary cases at the minimum height and one grid step below it, including the rejection message."
+        }
+      ]
+    },
+    {
+      "title": "Create electrical terminals and pin figures in a layout PCell",
+      "lesson": "A metal rectangle alone does not establish an electrical interface in the design database. Cadence SKILL workflows create a net, associate a terminal with that net and attach a pin figure. Stream labels have their own mapping and should be checked separately from the database relationships. Audit pin figures against both terminal ownership and geometry. In this simplified fixture every named access must lie inside its metal and have a matching label anchored on the pin.",
+      "evidence": "SKILL workflow pseudocode, box coordinates in nm\ndbCreateNet -> net, dbCreateTerm -> terminal on that net\ndbCreateRect -> figure, dbCreatePin binds net, figure and terminal\nTerminal map   T_G=G   T_S=S   T_D=D\nID   net   term  pin x-range    metal x-range   label@x\nP1   G     T_G   [20,80]        [0,100]         G@50\nP2   S     T_D   [210,270]      [200,300]       S@240\nP3   D     T_D   [440,510]      [400,500]       D@490\nP4   S     T_S   [620,680]      [600,700]       S@690\nAll y tests pass. Endpoints are inclusive. Multiple accesses per terminal are allowed.",
+      "refs": [
+        14,
+        2,
+        10
+      ],
+      "tasks": [
+        {
+          "ask": "Which pin references a terminal owned by another net? Enter its ID.",
+          "answer": [
+            "P2"
+          ],
+          "why": "P2 declares S, while its referenced T_D belongs to D.",
+          "deliverable": "Describe a terminal ownership check that compares database references before inspecting label strings."
+        },
+        {
+          "ask": "Which terminal ID should P2 use while preserving its existing net? Enter the identifier.",
+          "answer": [
+            "T_S"
+          ],
+          "why": "The map assigns T_S to S. Reusing it allows P2 and P4 to serve the same terminal.",
+          "deliverable": "Sketch the corrected net-to-terminal-to-access relationships including both S figures."
+        },
+        {
+          "ask": "How far does P3 extend beyond its metal on the right in nm? Enter an integer.",
+          "answer": [
+            "10"
+          ],
+          "why": "The pin ends at 510 nm while its metal ends at 500 nm, producing a 10 nm overhang.",
+          "deliverable": "List two geometric repairs and explain how each affects the usable access width."
+        },
+        {
+          "ask": "For P4, what is the smallest leftward shift of the label that places its anchor on the pin in nm? Enter an integer.",
+          "answer": [
+            "10"
+          ],
+          "why": "The label at 690 nm reaches the inclusive pin endpoint at 680 nm after a 10 nm shift.",
+          "deliverable": "Design an anchor test for an edge point and a second point one database unit outside the pin."
+        },
+        {
+          "ask": "How many access rows satisfy ownership, containment and label checks as given? Enter an integer.",
+          "answer": [
+            "1"
+          ],
+          "why": "P1 passes all three checks. P2 has a terminal mismatch, P3 overhangs and P4 has an off-pin anchor.",
+          "deliverable": "Write a report that assigns each bad row a distinct diagnostic and records the corrected pass count."
+        }
+      ]
+    },
+    {
+      "title": "Separate PCell submasters from placed instances",
+      "lesson": "The PCell supermaster contains the generator definition. Distinct parameter combinations can produce reusable submasters, with placement and orientation carried by individual instances. A test harness should compare variants using the declared parameters and resolved defaults. Keep bookkeeping fields outside the formal geometry parameters when they have no effect on the generated view. The exercise models an initially empty variant cache and a simple cost estimate. Actual memory use depends on the implementation and the session.",
+      "evidence": "Teaching SKILL harness pseudocode, one supermaster\nkey = (wf_nm, nf, bodyTie), default bodyTie = left\nID    wf_nm   nf   bodyTie   orient   tag\nA     600     2    left      R0       x1\nB     600     2    omitted   R90      x2\nC     600     4    left      R0       x3\nD     600     2    right     R0       x4\nE     600     4    left      R180     x5\nF     900     2    right     R0       x6\nEvaluate once per new key in row order. Never evict.\nMemory estimate = 80 KiB per key + 3 KiB per placement.",
+      "refs": [
+        16,
+        10,
+        17
+      ],
+      "tasks": [
+        {
+          "ask": "Which instance is the first to reuse an earlier variant? Enter one letter.",
+          "answer": [
+            "B"
+          ],
+          "why": "B resolves its omitted bodyTie to left. Its resulting key matches A despite the rotation.",
+          "deliverable": "Document a test where the explicit and omitted default produce equal local geometry."
+        },
+        {
+          "ask": "How many distinct variant evaluations occur? Enter an integer.",
+          "answer": [
+            "4"
+          ],
+          "why": "A, C, D and F introduce distinct keys. B shares A and E shares C.",
+          "deliverable": "Make a variant-to-instance table and include the differences that force each new evaluation."
+        },
+        {
+          "ask": "What total memory does the estimate predict in KiB? Enter an integer.",
+          "answer": [
+            "338"
+          ],
+          "why": "Four variant allocations cost 320 KiB and six placement records cost 18 KiB. Together they require 338 KiB.",
+          "deliverable": "Plot estimated memory as additional rotated copies of A are placed."
+        },
+        {
+          "ask": "If the unique tag becomes a formal key component, how many extra KiB are allocated? Enter an integer.",
+          "answer": [
+            "160"
+          ],
+          "why": "Six unique tags force six keys, two more than before. Two extra variants cost 160 KiB and placement count stays fixed.",
+          "deliverable": "Identify metadata that can move to instance properties and explain how you would check geometry equivalence."
+        },
+        {
+          "ask": "For a fresh build that changes only the default bodyTie to right, which earlier or later row now shares B’s key? Enter its ID.",
+          "answer": [
+            "D"
+          ],
+          "why": "B now resolves to (600, 2, right), matching D. A remains explicitly left.",
+          "deliverable": "Write a compatibility note describing why an omitted parameter can change geometry after a default revision."
+        }
+      ]
+    },
+    {
+      "title": "Qualify SKILL loading in a fresh stream-out process",
+      "lesson": "An interactive session may have helper functions loaded from a personal startup file. A separate stream writer can expose that hidden dependency when it evaluates a new PCell variant. Cadence documents through its public community how library access can load SKILL via libInit.il. Keep helper definitions accessible to every supported evaluation process and avoid dependencies on open forms. Verify both previously evaluated and new variants in a clean environment with the release package alone.",
+      "evidence": "Synthetic SKILL dependency audit, module names are fictional\nlibInit.il loads core.il then draw.il\ncore.il provides gridSnap\ndraw.il provides makeBar and calls gridSnap and fitCuts at evaluation\ncontacts.il provides fitCuts\nPersonal startup loads contacts.il before accessing the library.\nClean writer loads only library modules and evaluates one fresh variant.\nPolicy requires providers before consumers, core.il first.\nQualification matrix = 2 hosts × 2 processes × 3 parameter tuples\nOne test per matrix entry. Clean writer failed all tuples on both hosts.\nAll other entries passed.",
+      "refs": [
+        15,
+        16,
+        12
+      ],
+      "tasks": [
+        {
+          "ask": "Which unresolved helper first distinguishes the clean writer from the interactive session? Enter its function name.",
+          "answer": [
+            "fitCuts"
+          ],
+          "why": "The library provides gridSnap and makeBar, while fitCuts arrives only through personal startup.",
+          "deliverable": "Write a dependency trace that begins at makeBar and identifies the supplying file for every call."
+        },
+        {
+          "ask": "Which file must move into the library initialization sequence? Enter its filename.",
+          "answer": [
+            "contacts.il"
+          ],
+          "why": "contacts.il defines fitCuts. Packaging it with the library removes the dependency on a user startup file.",
+          "deliverable": "Draft a release manifest entry for the helper and a missing-file diagnostic."
+        },
+        {
+          "ask": "At what one-based position should contacts.il load under the stated policy? Enter an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "core.il must stay first and draw.il consumes fitCuts. The three-file order places contacts.il second.",
+          "deliverable": "Draw the load order and specify an early check for every required function."
+        },
+        {
+          "ask": "What percentage of the original matrix passed? Enter a number.",
+          "answer": [
+            "50"
+          ],
+          "why": "There are 12 cases. Six writer entries failed across the two hosts, leaving six passing entries or 50%.",
+          "deliverable": "Create a comparison table for session type, host, resolved helper source and outcome."
+        },
+        {
+          "ask": "If the repair must be tested with both cold and warm caches for every original entry, how many evaluations are scheduled including attempts that reuse a cached variant? Enter an integer.",
+          "answer": [
+            "24"
+          ],
+          "why": "The 12 original matrix entries each receive a cold and a warm attempt, giving 24 scheduled attempts.",
+          "deliverable": "Describe how to force a genuinely fresh parameter combination and how to distinguish cache reuse from a new generator call."
+        }
+      ]
+    },
+    {
+      "title": "Audit hierarchical stream export with a geometry round trip",
+      "lesson": "Reimport a stream file into an isolated database and compare physical coordinates after resolving hierarchy, orientation and database units. For a quarter turn, transform every corner before constructing the parent bounding box. Check text anchors separately because a polygon comparison cannot detect a displaced net name. For rectangular test patterns, compute symmetric difference area as the sum of the two areas minus twice the intersection. Equivalent polygon counts alone give little assurance.",
+      "evidence": "Synthetic export audit, source coordinates in nm\nChild box lower=(100,200) upper=(400,600)\nChild label anchor=(180,350)\nParent transform (x,y) -> (2000−y,1000+x)\nImported database unit = 2 nm per DBU\nImported box in DBU   lower=(705,550) upper=(905,700)\nImported anchor in DBU = (825,590)\nCompare expected and imported rectangles in parent coordinates.\nXOR area = area A + area B − 2 × overlap area.",
+      "refs": [
+        3,
+        4,
+        17
+      ],
+      "tasks": [
+        {
+          "ask": "What is the expected parent box minimum x in nm? Enter an integer.",
+          "answer": [
+            "1400"
+          ],
+          "why": "The transformed x is smallest at the largest child y. Substituting 600 gives 2000 − 600 = 1400 nm.",
+          "deliverable": "Transform all four corners and identify which two supply the left boundary."
+        },
+        {
+          "ask": "What is the expected parent box maximum y in imported DBU? Enter an integer.",
+          "answer": [
+            "700"
+          ],
+          "why": "The largest child x is 400, so the top is at 1000 + 400 = 1400 nm. At 2 nm per DBU this is 700 DBU.",
+          "deliverable": "Write a conversion table from expected nanometers to imported integer coordinates on each axis."
+        },
+        {
+          "ask": "What signed horizontal displacement does the imported box show in nm, measured as imported minus expected? Enter a number.",
+          "answer": [
+            "10",
+            "+10"
+          ],
+          "why": "The imported left edge is 705 × 2 = 1410 nm. Subtracting the expected 1400 nm gives a positive 10 nm shift.",
+          "deliverable": "Compare both vertical edges to decide whether the anomaly is translation or a width change."
+        },
+        {
+          "ask": "What is the polygon XOR area in µm²? Enter the exact number.",
+          "answer": [
+            "0.006"
+          ],
+          "why": "Both rectangles measure 400 by 300 nm and overlap across 390 by 300 nm. The two exposed strips total 6000 nm² or 0.006 µm².",
+          "deliverable": "Draw the two residual strips and predict the XOR if the same displacement occurred along y."
+        },
+        {
+          "ask": "What is the label anchor’s Manhattan error in nm, defined as the sum of absolute coordinate differences? Enter an integer.",
+          "answer": [
+            "0"
+          ],
+          "why": "The expected anchor is (1650,1180) nm. The imported values multiplied by two match exactly, so both coordinate differences vanish.",
+          "deliverable": "Explain why translating the entire imported cell would create a new label error and propose a targeted repair."
+        }
+      ]
+    },
+    {
+      "title": "Translate a conditional design rule into boundary fixtures",
+      "lesson": "Turn a prose design rule into explicit predicates and test every boundary. A conditional spacing check needs fixtures on both sides of the width trigger and at the exact spacing limit. Separate the oracle, which records the expected result, from the implementation being tested. Otherwise the same transcription error could control both. This training rule uses parallel rectangles with full overlap along the run direction, eliminating corner-distance and projection ambiguities.",
+      "evidence": "Training rule S4, dimensions in nm on a 5 nm grid\nIf either wire width >= 400 then required gap = 240, else 160.\nFlag one marker per fixture when actual gap < required gap.\nID   width A  width B  gap   observed markers\nJ1   395      395      160   0\nJ2   400      395      235   0\nJ3   395      405      235   1\nJ4   405      395      240   0\nJ5   350      390      155   1\nJ6   395      400      160   0\nImplementation pseudocode uses max(A,B) > 400 to select 240.",
+      "refs": [
+        18,
+        1
+      ],
+      "tasks": [
+        {
+          "ask": "How many markers should the independent oracle expect across all fixtures? Enter an integer.",
+          "answer": [
+            "4"
+          ],
+          "why": "J2, J3 and J6 violate the 240 nm rule. J5 violates the 160 nm rule. J1 and J4 meet their limits.",
+          "deliverable": "Construct a truth table with effective width, required gap and expected marker count for every row."
+        },
+        {
+          "ask": "Which case first reveals the equality bug in table order? Enter the case ID.",
+          "answer": [
+            "J2"
+          ],
+          "why": "J2 reaches exactly 400 nm and its 235 nm gap is 5 nm too small. The strict comparison selects the smaller gap.",
+          "deliverable": "Write a minimal fixture containing only the failing pair and its expected error location."
+        },
+        {
+          "ask": "By how many nm is J6 short of compliance? Enter an integer.",
+          "answer": [
+            "80"
+          ],
+          "why": "The second wire reaches the 400 nm trigger, so its 160 nm gap needs an additional 80 nm to reach 240 nm.",
+          "deliverable": "Redraw J6 with the wire order exchanged and state the expected effect on the result."
+        },
+        {
+          "ask": "What percentage of required markers did the implementation detect? Enter a number.",
+          "answer": [
+            "50"
+          ],
+          "why": "Observed markers cover J3 and J5. These account for two of the four expected violations, or 50%.",
+          "deliverable": "Prepare a defect report separating missed markers from spurious markers."
+        },
+        {
+          "ask": "What is the smallest on-grid gap that passes when both wires are exactly 400 nm wide? Enter an integer in nm.",
+          "answer": [
+            "240"
+          ],
+          "why": "Equality activates the wider spacing rule. A 240 nm gap meets it and the next smaller grid point, 235 nm, fails.",
+          "deliverable": "Add three fixtures around that passing gap and a fourth fixture testing the next smaller width."
+        }
+      ]
+    },
+    {
+      "title": "Recognize MOS devices and isolate an LVS body mismatch",
+      "lesson": "Layout versus schematic verification combines geometric device recognition with net connectivity and parameter comparison. For a simple MOS extractor, derive the gate from the overlap of poly and active, then subtract poly from active to form source and drain regions. A four-terminal comparison also needs the body connection. Before reducing parallel devices, verify the model, length and all required terminal nets. Matching aggregate width can conceal an incorrect body tie. The training reducer preserves source and drain order.",
+      "evidence": "Illustrative MOS4 extraction report, lengths in µm\ngate = poly ∩ active, source/drain regions = active minus poly\nEach row has model N and length 0.16\nID    D    G     S     B       W\nQ1    out  bias  tail  vss     0.80\nQ2    out  bias  tail  vss     0.80\nQ3    out  bias  tail  guard   0.79\nSchematic target    N out bias tail vss   W=2.40 L=0.16\nCombine rows with identical model, length and ordered D G S B.\nRelative width error = 100 × abs(sum W − target W)/target W\nAccept width error <= 0.5% only after connectivity matches.",
+      "refs": [
+        19,
+        20,
+        8
+      ],
+      "tasks": [
+        {
+          "ask": "How many devices remain after permitted parallel reduction before any repairs? Enter an integer.",
+          "answer": [
+            "2"
+          ],
+          "why": "Q1 and Q2 share all four terminal nets and combine. Q3 retains a different body connection and remains separate.",
+          "deliverable": "Record the terminal tuple and effective width of each reduced device."
+        },
+        {
+          "ask": "What width in µm belongs to the reduced group tied to vss before repair? Enter the exact number.",
+          "answer": [
+            "1.6"
+          ],
+          "why": "Only Q1 and Q2 have the intended body net. Their widths add to 0.80 + 0.80 = 1.60 µm.",
+          "deliverable": "Annotate an extraction report with the individual gate regions that contributed to the vss group."
+        },
+        {
+          "ask": "Which extracted net requires investigation at the body of Q3? Enter its current name.",
+          "answer": [
+            "guard"
+          ],
+          "why": "Q3 connects its body to guard while the schematic requires vss. The other three ordered terminals match.",
+          "deliverable": "Trace a candidate body contact through well and tap geometry without shorting distinct nets in the comparison setup."
+        },
+        {
+          "ask": "After correcting Q3’s body to vss without changing geometry, what is the relative width error as a percentage, rounded to three decimals?",
+          "answer": [
+            "0.417"
+          ],
+          "why": "The merged width is 2.39 µm. The absolute difference is 0.01 µm, giving 100 × 0.01/2.40 = 0.41666…%.",
+          "deliverable": "Calculate the allowed width interval and document whether the merged value lies inside it."
+        },
+        {
+          "ask": "Keeping Q1 and Q2 fixed and all body nets corrected, what minimum Q3 width in µm meets the inclusive tolerance? Enter three decimals.",
+          "answer": [
+            "0.788"
+          ],
+          "why": "The lower total limit is 2.40 × 0.995 = 2.388 µm. Subtracting 1.60 µm leaves 0.788 µm.",
+          "deliverable": "Construct two negative fixtures, one with a matching width and wrong body and one with correct nets and insufficient width."
+        }
+      ]
+    },
+    {
+      "title": "Calibrate an interconnect extraction corner against reference patterns",
+      "lesson": "An extraction technology file relates geometry and surrounding conductors to resistance, ground capacitance and coupling capacitance. Use controlled calibration patterns to estimate coefficients and reserve independent patterns for validation. OpenRCX illustrates how wire context and extraction corners enter this process. The exercise uses a linear approximation valid only for the shown geometry class. Fit the length dependence after allowing for fixed end effects, then compare an unseen coupon against a separately supplied reference.",
+      "evidence": "Synthetic RC corner, fixed wire width W = 0.4 µm\nR = Rsheet × length/W + Rend\nCg = slope × length + Cend\nCoupled neighbor runs parallel for the full length.\nCalibration   length µm    R Ω    Cg fF\nA             20           5.6    4.5\nB             60          14.4   11.7\nValidation C  length=40 µm   reference R=10.2 Ω   Cg=8.4 fF\nC has one coupling capacitor Cc=2.6 fF to a quiet grounded neighbor.\nQuiet-load capacitance = fitted Cg + Cc\nAbsolute percentage error = 100 × abs(fit − reference)/reference.",
+      "refs": [
+        21
+      ],
+      "tasks": [
+        {
+          "ask": "What sheet resistance in Ω per square follows from the two calibration rows? Enter the exact number.",
+          "answer": [
+            "0.088"
+          ],
+          "why": "The wire gains (60 − 20)/0.4 = 100 squares. The resistance increases by 8.8 Ω, giving 0.088 Ω per square.",
+          "deliverable": "Recompute both calibration resistances using the fitted sheet term and show that their residuals agree."
+        },
+        {
+          "ask": "What fixed end resistance in Ω does the fit imply? Enter the exact number.",
+          "answer": [
+            "1.2"
+          ],
+          "why": "Coupon A has 50 squares. Subtracting 50 × 0.088 from 5.6 leaves 1.2 Ω.",
+          "deliverable": "Design a second width experiment to test whether the end correction transfers across geometry classes."
+        },
+        {
+          "ask": "What ground-capacitance slope in fF per µm follows from A and B? Enter the exact number.",
+          "answer": [
+            "0.18"
+          ],
+          "why": "The change of 7.2 fF over an additional 40 µm gives 0.18 fF per µm.",
+          "deliverable": "Derive the fixed capacitance intercept and mark it on a plot of capacitance versus length."
+        },
+        {
+          "ask": "For validation coupon C, what is the absolute percentage error of the fitted resistance? Round to two decimals.",
+          "answer": [
+            "1.96"
+          ],
+          "why": "The fitted resistance is 0.088 × 100 + 1.2 = 10 Ω. Relative to 10.2 Ω the absolute error is 100 × 0.2/10.2 = 1.96%.",
+          "deliverable": "Write separate release checks for validation error and calibration residuals so an exact fit alone cannot approve the corner."
+        },
+        {
+          "ask": "Using the fitted ground capacitance, what quiet-load capacitance in fF does C present? Enter the exact number.",
+          "answer": [
+            "10.7"
+          ],
+          "why": "The ground term is 4.5 + 0.18 × (40 − 20) = 8.1 fF. Adding the single grounded coupling contribution gives 10.7 fF.",
+          "deliverable": "Draw the explicit two-net capacitance network and document when replacing its coupling capacitor by a ground load would be inaccurate."
+        }
+      ]
+    },
+    {
+      "title": "Version the PDK interface and publish migration instructions",
+      "lesson": "Define the public interface before choosing release numbers. In this training kit it includes terminal order, parameter semantics and supported model selectors. Apply Semantic Versioning only under that declared policy. Pin each release to immutable source revisions and list the corresponding generated views. Users need a migration guide with units, a worked conversion and a reversible validation procedure. A documentation correction and a change that silently alters an existing layout carry very different compatibility risks.",
+      "evidence": "Training release policy, each proposal branches from 2.6.3\nPatch = compatible correction, minor = compatible feature, major = incompatible change\nReset all lower version components to zero when increasing a component.\nA    fix a documentation typo without interface changes\nB    add an optional symbol, keep every prior behavior\nC    redefine w from total width to width per finger, same field name\nMigrating C   old w=4.8 µm   ng=6   m=2   keep ng and m\nRelease manifest C   tech=t8   symbols=s9   generator=g9   model=m4\nCandidate guide C    tech=t8   symbols=s9   generator=g8   model=m4",
+      "refs": [
+        22,
+        0,
+        8
+      ],
+      "tasks": [
+        {
+          "ask": "What full version should proposal A receive? Enter major.minor.patch.",
+          "answer": [
+            "2.6.4"
+          ],
+          "why": "A compatible documentation correction advances the patch from 3 to 4 under the stated policy.",
+          "deliverable": "Draft a short changelog entry that identifies the corrected example and confirms unchanged device behavior."
+        },
+        {
+          "ask": "What full version should proposal B receive if released by itself? Enter major.minor.patch.",
+          "answer": [
+            "2.7.0"
+          ],
+          "why": "A backwards-compatible feature increases the minor component to 7 and resets the patch to zero.",
+          "deliverable": "Add an entry documenting the new symbol, supported devices and earliest compatible release."
+        },
+        {
+          "ask": "What full version should proposal C receive? Enter major.minor.patch.",
+          "answer": [
+            "3.0.0"
+          ],
+          "why": "Existing values would acquire a different meaning. The declared interface breaks, so the major component advances and both lower components reset.",
+          "deliverable": "Draft a migration warning with a preflight rule that catches unconverted historical designs."
+        },
+        {
+          "ask": "What numeric w in µm should the guide prescribe after converting the sample to C? Enter the exact number.",
+          "answer": [
+            "0.8"
+          ],
+          "why": "The previous total of 4.8 µm is divided by six fingers to obtain 0.8 µm per finger. Multiplicity remains separate.",
+          "deliverable": "Prove that aggregate width across both copies is invariant and define a rollback conversion."
+        },
+        {
+          "ask": "Which revision must replace the stale value in the candidate guide? Enter the revision code.",
+          "answer": [
+            "g9"
+          ],
+          "why": "The guide points to g8 while the release manifest pins generator g9. Every other listed revision agrees.",
+          "deliverable": "Write a documentation build check that compares every guide revision against the release manifest."
+        }
+      ]
+    },
+    {
+      "title": "Decide whether a PDK candidate is qualified for distribution",
+      "lesson": "A release decision needs explicit measures of coverage and correctness. Count unique test identities, require current inputs and treat documented expected failures as tests of the validator itself. A rejected illegal device can be a successful test. Track numerical accuracy separately from completion and preserve failing evidence before rerunning. This fictional acceptance plan qualifies only the listed software interfaces. Silicon performance and manufacturing authorization require their own supporting evidence and approvals.",
+      "evidence": "Training qualification plan, 100 distinct required tests at revision K7\nBucket        required    current unique results at K7\nGeometry      40          38 pass, 1 fail, 1 missing\nNegative      12          11 rejected as required, 1 accepted unexpectedly\nLVS           20          20 pass\nModels        18          17 pass, 1 missing\nRC            10          9 within limit, 1 error of 3.4% against limit 3.0%\nArchive also contains 3 duplicate passing K7 rows and 2 K6 rows for missing IDs.\nRelease requires every unique test to meet its criterion at K7.\nRerun policy repeats the whole bucket containing any failure or missing ID.\nOnly buckets satisfying every requirement may be reused.",
+      "refs": [
+        0,
+        1,
+        20,
+        21
+      ],
+      "tasks": [
+        {
+          "ask": "How many distinct required tests have a current observation, including failures? Enter an integer.",
+          "answer": [
+            "98"
+          ],
+          "why": "Geometry contributes 39 observations, Negative 12, LVS 20, Models 17 and RC 10. Their sum is 98. Duplicates and stale rows do not add coverage.",
+          "deliverable": "Design a record key and deduplication report that retain stale evidence without crediting it to K7."
+        },
+        {
+          "ask": "How many unique tests currently meet their acceptance criteria? Enter an integer.",
+          "answer": [
+            "95"
+          ],
+          "why": "The passing totals are 38 + 11 + 20 + 17 + 9 = 95. Eleven expected rejections count as successful checks.",
+          "deliverable": "Build a qualification summary separating successful negative tests, unexpected acceptances, missing observations and numerical failures."
+        },
+        {
+          "ask": "By how many percentage points does the failing RC case exceed its limit? Enter a number.",
+          "answer": [
+            "0.4"
+          ],
+          "why": "The error is 3.4% and the limit is 3.0%. Subtracting yields 0.4 percentage points.",
+          "deliverable": "Specify a diagnostic record for the failed pattern including its reference value, geometry and extraction corner."
+        },
+        {
+          "ask": "Which bucket can be reused in full under the rerun policy? Enter its name.",
+          "answer": [
+            "LVS"
+          ],
+          "why": "All 20 LVS tests pass at K7. Each other bucket contains at least one missing or failing case.",
+          "deliverable": "Write a release decision that names the reusable evidence and assigns an owner to each blocking category."
+        },
+        {
+          "ask": "After the fixes, how many test executions does the stated rerun policy require? Enter an integer.",
+          "answer": [
+            "80"
+          ],
+          "why": "Geometry, Negative, Models and RC must all repeat. Their required counts total 40 + 12 + 18 + 10 = 80.",
+          "deliverable": "Prepare an ordered rerun plan with a final coverage check and a record of how the previous approved package would be restored."
+        }
+      ]
+    }
+  ]
+}

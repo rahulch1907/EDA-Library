@@ -1,0 +1,647 @@
+{
+  "sources": [
+    {
+      "title": "Microsoft · Working across WSL file systems",
+      "url": "https://learn.microsoft.com/en-us/windows/wsl/filesystems"
+    },
+    {
+      "title": "Microsoft · Basic commands for WSL",
+      "url": "https://learn.microsoft.com/en-us/windows/wsl/basic-commands"
+    },
+    {
+      "title": "GNU · Bash reference manual",
+      "url": "https://www.gnu.org/software/bash/manual/bash.pdf"
+    },
+    {
+      "title": "Open Circuit Design · Open_PDKs reference and process variants",
+      "url": "https://www.opencircuitdesign.com/open_pdks/reference.html"
+    },
+    {
+      "title": "Open Circuit Design · Setting up an analog design flow",
+      "url": "https://opencircuitdesign.com/analog_flow/index.html"
+    },
+    {
+      "title": "SkyWater · SKY130 high-density inverter library",
+      "url": "https://skywater-pdk.readthedocs.io/en/main/contents/libraries/sky130_fd_sc_hd/cells/inv/README.html"
+    },
+    {
+      "title": "KLayout · Layout database API",
+      "url": "https://www.klayout.de/doc/code/class_Layout.html"
+    },
+    {
+      "title": "SkyWater · GDS layer assignments",
+      "url": "https://skywater-pdk.readthedocs.io/en/main/rules/layers.html"
+    },
+    {
+      "title": "GlobalFoundries · GF180MCU drawn layers",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_04_1.html"
+    },
+    {
+      "title": "IHP · SG13G2 layer table",
+      "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/layout_rules/02_layer_table.html"
+    },
+    {
+      "title": "ngspice · User manual",
+      "url": "https://ngspice.sourceforge.io/docs/ngspice-manual.pdf"
+    },
+    {
+      "title": "SkyWater · SKY130 transistor model validity ranges",
+      "url": "https://skywater-pdk.readthedocs.io/en/main/rules/device-details.html"
+    },
+    {
+      "title": "SkyWater · Primitive model corner library",
+      "url": "https://github.com/google/skywater-pdk-libs-sky130_fd_pr/blob/main/models/sky130.lib.spice"
+    },
+    {
+      "title": "FOSSi Foundation · Open_PDKs SKY130 circuit template",
+      "url": "https://github.com/fossi-foundation/open-pdks/blob/main/sky130/irsim/circuit_template.spi"
+    },
+    {
+      "title": "GlobalFoundries · GF180MCU device list for modeling and LVS",
+      "url": "https://gf180mcu-pdk.readthedocs.io/en/latest/physical_verification/design_manual/drm_15.html"
+    },
+    {
+      "title": "GF180MCU primitive library · Archived ngspice model file",
+      "url": "https://github.com/google/globalfoundries-pdk-libs-gf180mcu_fd_pr/blob/main/models/ngspice/sm141064.ngspice"
+    },
+    {
+      "title": "GF180MCU primitive library · Historical mismatch settings report",
+      "url": "https://github.com/google/globalfoundries-pdk-libs-gf180mcu_fd_pr/issues/58"
+    },
+    {
+      "title": "IHP · Installation and Verilog-A model compilation",
+      "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/install/installation.html"
+    },
+    {
+      "title": "IHP · ngspice configuration and example circuits",
+      "url": "https://ihp-open-pdk-docs.readthedocs.io/en/latest/analog/ngspice.html"
+    },
+    {
+      "title": "IHP · SG13G2 low-voltage MOS model selections",
+      "url": "https://github.com/IHP-GmbH/IHP-Open-PDK/blob/main/ihp-sg13g2/libs.tech/ngspice/models/cornerMOSlv.lib"
+    },
+    {
+      "title": "KLayout · Design rule check basics and batch execution",
+      "url": "https://www.klayout.de/doc-qt5/klayout.pdf#page=128"
+    },
+    {
+      "title": "SkyWater · SKY130 periphery design rules",
+      "url": "https://skywater-pdk.readthedocs.io/en/main/rules/periphery.html"
+    },
+    {
+      "title": "Magic · Hierarchical extraction commands",
+      "url": "https://opencircuitdesign.com/magic/commandref/extract.html"
+    },
+    {
+      "title": "Magic · ext2spice settings and output",
+      "url": "https://opencircuitdesign.com/magic/commandref/ext2spice.html"
+    },
+    {
+      "title": "Netgen · Batch schematic comparison and setup files",
+      "url": "https://opencircuitdesign.com/netgen/reference.html"
+    },
+    {
+      "title": "Magic · Batch extraction examples",
+      "url": "https://opencircuitdesign.com/magic/howto.html"
+    },
+    {
+      "title": "Netgen · Tutorial on connectivity and property mismatches",
+      "url": "https://opencircuitdesign.com/netgen/tutorial/tutorial_orig/tutorial.html"
+    },
+    {
+      "title": "KLayout · DRC runsets and input handling",
+      "url": "https://klayout.de/doc/manual/drc_runsets.html"
+    }
+  ],
+  "modules": [
+    {
+      "title": "Rebuild a WSL tool environment",
+      "lesson": "A repeatable run begins with the Linux distribution, working directory and exact executables. In PowerShell, use wsl --list --verbose to identify each distribution and its WSL version. Keep active Linux projects under the Linux home directory to reduce cross-filesystem overhead. In a fresh Bash shell, inspect executable locations with command -v and record version banners. PATH search order matters when two installations coexist. Treat path spelling as significant in the Linux filesystem.",
+      "evidence": "# Synthetic host inventory and repeated build timings\n# PowerShell output summarized as distribution | WSL version | kit\nUbuntu-22.04   2   analog-r7\nDebian         1   analog-r6\n# Ubuntu-22.04, fresh Bash, no functions or aliases\nPATH=/opt/eda/bin:/usr/bin:/bin\n/opt/eda/bin/ngspice    executable  43\n/usr/bin/ngspice        executable  41\n/home/lee/chip          seconds  18  20  22\n/mnt/c/Users/lee/chip   seconds  34  38  39\n# required binaries and command -v results\nmagic=found  netgen=missing  klayout=found  ngspice=found",
+      "refs": [
+        0,
+        1,
+        2
+      ],
+      "tasks": [
+        {
+          "ask": "Which distribution would you pass to wsl -d for the analog-r7 environment? Enter the distribution name.",
+          "answer": [
+            "Ubuntu-22.04"
+          ],
+          "why": "The Ubuntu-22.04 row pairs the requested kit with WSL 2.",
+          "deliverable": "Record the output of wsl --list --verbose and pair it with the Linux release from /etc/os-release."
+        },
+        {
+          "ask": "What absolute path will command -v ngspice return in this Bash shell? Enter one path.",
+          "answer": [
+            "/opt/eda/bin/ngspice"
+          ],
+          "why": "Bash reaches /opt/eda/bin first and finds an executable there.",
+          "deliverable": "Capture type -a ngspice and the version banner of every listed installation."
+        },
+        {
+          "ask": "If a launcher replaces PATH with /usr/bin:/bin, which ngspice major version will it run? Enter an integer.",
+          "answer": [
+            "41"
+          ],
+          "why": "The replacement omits /opt/eda/bin. Version 41 is the first remaining executable.",
+          "deliverable": "Run both simulator paths on one resistor divider and compare the captured version headers."
+        },
+        {
+          "ask": "How many seconds does the Linux home directory save per build using the two medians? Enter an integer in seconds.",
+          "answer": [
+            "18"
+          ],
+          "why": "The median times are 38 and 20 seconds. Their difference is 18 seconds.",
+          "deliverable": "Time three identical clean builds on each filesystem and document how you reset generated files between runs."
+        },
+        {
+          "ask": "Which required command blocks an automated LVS comparison here? Enter the executable name.",
+          "answer": [
+            "netgen"
+          ],
+          "why": "The executable check reports netgen as missing from this shell.",
+          "deliverable": "Write a preflight loop over the four commands and save its exit status after deliberately hiding one executable in a test shell."
+        }
+      ]
+    },
+    {
+      "title": "Trace SKY130 views to one installed variant",
+      "lesson": "An Open_PDKs installation groups tool setup under libs.tech and reference libraries under libs.ref. A cell can have an abstract LEF view for placement, GDS polygons for stream assembly and a SPICE representation for circuits. Resolve symbolic links before accepting the kit. Record the node field from .config/nodeinfo.json and the actual installed revision. Directory order under libs.ref varies across builds, so discover views in the selected installation. Check that the same cell exists in every required view.",
+      "evidence": "# Illustrative Open_PDKs audit, library-first layout\nPDK_ROOT=/opt/pdk\nPDK=sky130A\n.config/nodeinfo.json  node=sky130A\nlibs.tech/magic/sky130A.magicrc           target=sky130A\nlibs.tech/netgen/sky130A_setup.tcl        target=sky130B\nlibs.tech/ngspice/sky130.lib.spice        target=sky130A\n# Under libs.ref/sky130_fd_sc_hd, sampled cell presence\ncell                       lef   gds   spice\nsky130_fd_sc_hd__inv_1     yes   yes   yes\nsky130_fd_sc_hd__inv_2     yes   no    yes\nsky130_fd_sc_hd__inv_4     yes   yes   no",
+      "refs": [
+        3,
+        4,
+        5,
+        13
+      ],
+      "tasks": [
+        {
+          "ask": "What absolute path should the shell build for the Magic startup file from the selected root and variant? Enter the full path.",
+          "answer": [
+            "/opt/pdk/sky130A/libs.tech/magic/sky130A.magicrc"
+          ],
+          "why": "The variant directory sits between PDK_ROOT and the relative Magic path.",
+          "deliverable": "Print the expanded Magic startup path, verify readability with test -r and record its resolved target."
+        },
+        {
+          "ask": "Which setup file resolves to a different node than the manifest? Enter its basename.",
+          "answer": [
+            "sky130A_setup.tcl"
+          ],
+          "why": "The Netgen setup is named for A but resolves to variant B.",
+          "deliverable": "Use readlink -f on each tool input and annotate any link that leaves the chosen installation."
+        },
+        {
+          "ask": "Which inverter can pass a check requiring all three views? Enter its full cell name.",
+          "answer": [
+            "sky130_fd_sc_hd__inv_1"
+          ],
+          "why": "Only the drive-one row has three present views.",
+          "deliverable": "Locate the matching MACRO, GDS cell and .subckt declarations for one inverter in your installed kit."
+        },
+        {
+          "ask": "Which listed inverter lacks the polygon view needed for stream assembly? Enter its full cell name.",
+          "answer": [
+            "sky130_fd_sc_hd__inv_2"
+          ],
+          "why": "The drive-two inverter has an abstract and a circuit, but its GDS column is empty.",
+          "deliverable": "Open the library GDS in KLayout and compare its cell names with the LEF macro list."
+        },
+        {
+          "ask": "How many of the nine audited cell-view combinations are present? Enter an integer.",
+          "answer": [
+            "7"
+          ],
+          "why": "The three cells provide 3, 2 and 2 views respectively.",
+          "deliverable": "Build a CSV of missing cell-view pairs and add a failing test for any required pair absent from the installation."
+        }
+      ]
+    },
+    {
+      "title": "Read GDS layer purposes and database units in KLayout",
+      "lesson": "A GDS polygon carries a layer and datatype. Text uses a text type. A display color alone cannot establish purpose. In KLayout, read the file into a Layout and call find_layer with the published pair to test whether that layer exists. Its internal index is local to the layout. Multiply integer-coordinate differences by layout.dbu to obtain micrometers. Measure area using the square of that conversion. Use each process map independently when comparing designs.",
+      "evidence": "# Published GDS pairs with synthetic object counts from three separate files\nkit        role              pair    count\nSKY130     met1 drawing      68/20      37\nSKY130     met1 pin          68/16       8\nSKY130     via drawing       68/44       6\nGF180MCU   Metal1 drawing    34/0       42\nGF180MCU   Metal1 dummy      34/4       14\nGF180MCU   Metal1 label      34/10       5\nSG13G2     Metal1 drawing     8/0       19\nSG13G2     Metal1 text        8/25       3\n# One SG13G2 drawing rectangle, integer coordinates\ndbu_um=0.001   x0=400   y0=800   x1=2400   y1=1060",
+      "refs": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "tasks": [
+        {
+          "ask": "For the SKY130 conductor polygons, which pair should a met1 drawing filter use? Enter layer/datatype.",
+          "answer": [
+            "68/20"
+          ],
+          "why": "The pin and via records share layer 68 with the conductor. Datatype 20 selects the drawing purpose.",
+          "deliverable": "Use layout.find_layer(68, 20) on a SKY130 GDS and log the resulting internal index alongside its LayerInfo."
+        },
+        {
+          "ask": "How many extra objects enter a GF180MCU drawing count if a script accepts every listed layer 34 object? Enter an integer.",
+          "answer": [
+            "19"
+          ],
+          "why": "Counting all purposes adds 14 dummy objects and 5 labels to the 42 drawing objects.",
+          "deliverable": "Implement a count grouped by layer and purpose, keeping text counts separate from polygon counts."
+        },
+        {
+          "ask": "Which SG13G2 pair should a reviewer inspect for Metal1 net text used by LVS? Enter layer/texttype.",
+          "answer": [
+            "8/25"
+          ],
+          "why": "IHP assigns text to type 25 on layer 8. Drawing geometry uses datatype 0.",
+          "deliverable": "Locate a net name in KLayout and document its text type and anchor location relative to the routing shape."
+        },
+        {
+          "ask": "What is the shorter side of the SG13G2 rectangle in nanometers? Enter an integer.",
+          "answer": [
+            "260"
+          ],
+          "why": "The y span is 1060 − 800 = 260 database units. Each unit equals 1 nm.",
+          "deliverable": "Measure the short edge with a KLayout ruler and reconcile the reading with the raw box coordinates."
+        },
+        {
+          "ask": "What area does the SG13G2 rectangle occupy? Enter a number in square micrometers rounded to two decimals.",
+          "answer": [
+            "0.52"
+          ],
+          "why": "The sides are 2000 × 0.001 = 2 µm and 260 × 0.001 = 0.26 µm. Their product is 0.52 µm².",
+          "deliverable": "Write a KLayout calculation for polygon area in square micrometers and test it on the same rectangle stored at two database resolutions."
+        }
+      ]
+    },
+    {
+      "title": "Qualify a SKY130 ngspice DC sweep",
+      "lesson": "A SPICE .lib line chooses a named section from a model file. The SKY130 primitive here uses an X instance that calls a subcircuit with drain, gate, source and body in order. Verify dimension conventions against the installed wrapper. This example uses bare micrometer parameters. For equally spaced inclusive endpoints, sample count equals one plus the span divided by the step. Check all terminal biases against the model ranges before interpreting current. Model validity alone cannot establish device reliability.",
+      "evidence": "* SKY130 training deck, illustrative mount and biases\n.lib /opt/pdk/sky130A/libs.tech/ngspice/sky130.lib.spice tt\nVD drain 0 1.2\nVG gate  0 0\nVS src   0 0.2\nXQ drain gate src 0 sky130_fd_pr__nfet_01v8 W=1.2 L=0.15 nf=1\n.temp 27\n.dc VG 0.2 1.8 0.05\n.print dc i(VD)\n* Published model ranges in V, VGS 0..1.95, VDS 0..1.95, VBS -1.95..0.3\n* Synthetic last-row observation, i(VD)=-240u\n.end",
+      "refs": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "tasks": [
+        {
+          "ask": "Which subcircuit identifier must resolve for XQ? Enter the full model name.",
+          "answer": [
+            "sky130_fd_pr__nfet_01v8"
+          ],
+          "why": "The name follows the four node arguments and precedes the parameter assignments.",
+          "deliverable": "Trace the tt section through the installed include tree and transcribe just the terminal order of the resolved wrapper."
+        },
+        {
+          "ask": "How many output rows should this DC sweep produce if it finishes? Enter an integer.",
+          "answer": [
+            "33"
+          ],
+          "why": "The 1.6 V span contains 32 intervals of 0.05 V. Both endpoints contribute samples.",
+          "deliverable": "Save the deck as sweep.cir, run ngspice -b -o sweep.log sweep.cir and compare the first and last printed gate voltages."
+        },
+        {
+          "ask": "At the upper endpoint, what margin remains to the published maximum VGS? Enter volts rounded to two decimals.",
+          "answer": [
+            "0.35"
+          ],
+          "why": "The source sits at 0.2 V, so VGS reaches 1.8 − 0.2 = 1.6 V. Subtracting that value from 1.95 V leaves 0.35 V.",
+          "deliverable": "Add a derived VGS column and highlight any endpoint that leaves the documented interval in a deliberately altered sweep."
+        },
+        {
+          "ask": "What is the signed body-to-source voltage throughout the sweep? Enter volts rounded to one decimal.",
+          "answer": [
+            "-0.2"
+          ],
+          "why": "The fourth node is ground and VS biases the third node at 0.2 V. Body minus source gives −0.2 V.",
+          "deliverable": "Compare the original run with a body tied to src in a separate simulation and tabulate the change in drain current at one fixed gate bias."
+        },
+        {
+          "ask": "Using the synthetic final row, what positive power does VD deliver to the circuit? Enter an integer in microwatts.",
+          "answer": [
+            "288"
+          ],
+          "why": "SPICE reports current into the positive voltage-source terminal. Delivered power is −1.2 V × (−240 µA) = 288 µW.",
+          "deliverable": "Write a power-balance table with signed source powers for VD, VG and VS and compare the sum with device dissipation."
+        }
+      ]
+    },
+    {
+      "title": "Separate GF180MCU stack choices from model corners",
+      "lesson": "Open_PDKs variants C and D both have five metal layers, with different top-metal thicknesses. A process corner selects device models independently of the routing stack. For the historical GF180MCU package shown here, first include design.ngspice and then select a section of sm141064.ngspice. Confirm the actual filenames and effective statistical switches in your revision. A typical device section can coexist with random mismatch, so compare repeated measurements under controlled settings before establishing a deterministic baseline.",
+      "evidence": "* Published Open_PDKs variants and an illustrative project\n* gf180mcuC  metals=5  top_um=0.90\n* gf180mcuD  metals=5  top_um=1.10\n* Project requirement  metals=5  top_um=1.10  device=3.3V NMOS outside DNWELL\n* Archived package convention, stale candidate lines\n.include /opt/pdk/gf180mcuC/libs.tech/ngspice/design.ngspice\n.lib /opt/pdk/gf180mcuC/libs.tech/ngspice/sm141064.ngspice typical\n* Device catalog  nfet_03v3=3.3V NMOS  pfet_03v3=3.3V PMOS\n* Simulated repeatability exercise, synthetic input offset in microvolts\n* run   sw_stat_global  sw_stat_mismatch    offset1   offset2   offset3\n* R1           0                 1              42       -16        34\n* R2           0                 0               3         3         3",
+      "refs": [
+        3,
+        10,
+        14,
+        15,
+        16
+      ],
+      "tasks": [
+        {
+          "ask": "Which installed variant should replace the stale kit in both model paths to meet the stack requirement? Enter the full variant name.",
+          "answer": [
+            "gf180mcuD"
+          ],
+          "why": "Both stacks have five metals, but only D specifies 1.10 µm top metal.",
+          "deliverable": "Build the two corrected paths from PDK_ROOT and PDK and check that each file actually exists in your revision before use."
+        },
+        {
+          "ask": "Which SPICE section name in this package requests the nominal transistor corner? Enter the exact section token.",
+          "answer": [
+            "typical"
+          ],
+          "why": "The last argument of .lib selects the named section. The separate .include reads shared parameters.",
+          "deliverable": "List the available .lib sections in your installed model file and identify the nominal transistor section in the journal."
+        },
+        {
+          "ask": "Which catalog identifier matches the requested transistor polarity and voltage class? Enter the exact model identifier.",
+          "answer": [
+            "nfet_03v3"
+          ],
+          "why": "The catalog assigns nfet_03v3 to the 3.3 V NMOS outside the deep N-well.",
+          "deliverable": "Find the device in the GF180MCU model and LVS tables and record how the device name changes for deep-well layout recognition."
+        },
+        {
+          "ask": "What is the peak-to-peak input offset across R1 repetitions? Enter an integer in microvolts.",
+          "answer": [
+            "58"
+          ],
+          "why": "The extrema are +42 and −16 µV. Their difference is 58 µV.",
+          "deliverable": "Save a repeatability plot with three or more runs, each labeled by seed, section, temperature and effective switch values."
+        },
+        {
+          "ask": "Which single switch changed between the two repeatability experiments? Enter its full parameter name.",
+          "answer": [
+            "sw_stat_mismatch"
+          ],
+          "why": "The global switch stays at zero. The mismatch switch changes from one to zero. Three equal readings alone cannot prove all randomness is disabled.",
+          "deliverable": "Set up one nominal local testbench and a second mismatch testbench. Keep shared PDK files untouched and compare the generated parameter blocks."
+        }
+      ]
+    },
+    {
+      "title": "Diagnose IHP SG13G2 model loading",
+      "lesson": "IHP distributes Verilog-A sources for compact models. The documented OpenVAF build produces OSDI binaries that an OSDI-enabled ngspice must load before evaluating the corresponding model cards. Check the selected repository revision and submodules, the generated files and the active initialization commands separately. A readable corner library confirms only the text input. In this training setup, a local .spiceinit loads the binaries. Running ngspice with -n skips that file and can strand an otherwise valid model selection.",
+      "evidence": "* Synthetic audit of a pinned IHP checkout and a MOS test fragment\n* PDK_ROOT=/home/lee/IHP-Open-PDK   PDK=ihp-sg13g2\n* Build from libs.tech/verilog-a using source openvaf-compile-va.sh\n* libs.tech/ngspice/osdi/  binaries=present   simulator_OSDI=yes\n* Only loader is project .spiceinit\n.lib /home/lee/IHP-Open-PDK/ihp-sg13g2/libs.tech/ngspice/models/cornerMOSlv.lib mos_tt\nVDS d 0 0.8\nVGS g 0 0.55\nXM d g 0 0 sg13_lv_nmos W=1.5u L=0.15u ng=1 m=1\n* A  ngspice -n -b nmos.cir   init=skipped   model=unresolved\n* B  ngspice -b nmos.cir      init=read      model=loaded\n* B  synthetic i(VDS)=-36u",
+      "refs": [
+        10,
+        17,
+        18,
+        19
+      ],
+      "tasks": [
+        {
+          "ask": "From which full directory should the documented OpenVAF build script be sourced in this checkout? Enter the absolute path without a trailing slash.",
+          "answer": [
+            "/home/lee/IHP-Open-PDK/ihp-sg13g2/libs.tech/verilog-a"
+          ],
+          "why": "Append the variant name and the documented Verilog-A directory to PDK_ROOT.",
+          "deliverable": "Record git rev-parse HEAD and git submodule status --recursive for a local IHP checkout alongside the OpenVAF version."
+        },
+        {
+          "ask": "Which .lib section selects the shown nominal low-voltage MOS corner? Enter the section token.",
+          "answer": [
+            "mos_tt"
+          ],
+          "why": "The file selects the low-voltage MOS family and the second argument chooses mos_tt.",
+          "deliverable": "Compare the section names in cornerMOSlv.lib with the available mismatch sections and write down the exact pair used for the nominal run."
+        },
+        {
+          "ask": "Which command-line option in A should be removed to restore the only model loader while preserving batch mode? Enter the short flag including its dash.",
+          "answer": [
+            "-n"
+          ],
+          "why": "The -n flag skips the initialization file. Both launches use -b, so batch mode remains enabled.",
+          "deliverable": "Capture startup logs with and without the flag in a disposable project directory and find the first difference in model registration."
+        },
+        {
+          "ask": "What geometric width-to-length ratio does XM specify? Enter a dimensionless integer.",
+          "answer": [
+            "10"
+          ],
+          "why": "Both dimensions carry the same micro prefix. Dividing 1.5 by 0.15 gives 10.",
+          "deliverable": "Generate an SG13G2 MOS netlist from a schematic and verify its unit suffixes, gate count and multiplier against the intended geometry."
+        },
+        {
+          "ask": "For run B, what is the magnitude of drain current divided by drawn width? Enter an integer in microamps per micrometer.",
+          "answer": [
+            "24"
+          ],
+          "why": "The supply branch magnitude is 36 µA. With one instance and one gate, 36 divided by 1.5 gives 24 µA/µm.",
+          "deliverable": "Extend the MOS fragment with an operating-point analysis, print the VDS branch current and report the measured value separately from the synthetic observation."
+        }
+      ]
+    },
+    {
+      "title": "Test a KLayout rule script against boundary geometry",
+      "lesson": "Use a deliberately small layout to test that a design rule check reads the intended layer, reports a known defect and accepts a boundary case. SKY130 rules m1.1 and m1.2 give basic metal-one width and spacing minima of 0.140 µm. The KLayout script below uses floating-point distances in micrometers. Compare the expected edges with the marker database after running it. This two-rule exercise omits context-dependent spacing, area, density and other checks required for a full review.",
+      "evidence": "# Local file bars.drc, run with klayout -b -r bars.drc\nsource(\"bars.gds\")\nreport(\"Training bars\", \"bars.lyrdb\")\nm1 = input(68, 20)\nm1.width(0.140).output(\"M1_W\", \"Narrow bar\")\nm1.space(0.140).output(\"M1_S\", \"Small gap\")\n# Synthetic bars.gds, each rectangle spans y=0..2000 nm\n# ID   x_left_nm   x_right_nm\n# A        0          120\n# B      270          410\n# C      540          720",
+      "refs": [
+        7,
+        20,
+        21,
+        27
+      ],
+      "tasks": [
+        {
+          "ask": "Which original bar triggers M1_W? Enter its single-letter ID.",
+          "answer": [
+            "A"
+          ],
+          "why": "Widths are 120, 140 and 180 nm. Only the first width is strictly below 140 nm.",
+          "deliverable": "Create the three rectangles on 68/20 in KLayout, export bars.gds and annotate the narrow edge pair in the report viewer."
+        },
+        {
+          "ask": "How far below the minimum is the original B-to-C gap? Enter an integer in nanometers.",
+          "answer": [
+            "10"
+          ],
+          "why": "The facing edges are 540 − 410 = 130 nm apart. The rule requires 140 nm.",
+          "deliverable": "Shift C by the minimum correction and document which marker category disappears on rerun."
+        },
+        {
+          "ask": "Keeping A's left edge fixed, what right-edge x coordinate just satisfies the width rule? Enter an integer in nanometers.",
+          "answer": [
+            "140"
+          ],
+          "why": "A spans from zero to the new right edge, so the coordinate equals the required width.",
+          "deliverable": "Apply only this width repair in a copy of the original file and record the resulting nearest-neighbor spacing."
+        },
+        {
+          "ask": "With A spanning 0 to 140 nm and C starting at 540 nm, what maximum width can B have while maintaining both minimum gaps? Enter an integer in nanometers.",
+          "answer": [
+            "120"
+          ],
+          "why": "The open interval is 400 nm wide. Reserving 140 nm on each side leaves 120 nm, too little for a legal B.",
+          "deliverable": "Draw a revised arrangement that preserves a 140 nm B and both minimum gaps. Record the smallest feasible left coordinate for C."
+        },
+        {
+          "ask": "Which file contains the marker categories after the batch run? Enter its basename including the extension.",
+          "answer": [
+            "bars.lyrdb"
+          ],
+          "why": "The second argument of report names the marker database. The source line names the input layout.",
+          "deliverable": "Run the script once on a clean control layout and once on the defect fixture. Save separately named reports to catch stale results."
+        }
+      ]
+    },
+    {
+      "title": "Export separate LVS and capacitance views with Magic",
+      "lesson": "A Magic extraction produces intermediate .ext files for layout cells. Use extract all after a layout change to refresh the hierarchy. The ext2spice lvs preset adjusts export settings, including infinite parasitic thresholds. A separate export command writes the comparison netlist. Lowering the capacitance threshold for a second export retains parasitic capacitors. Inspect the resulting circuit before simulation. A capacitance export by itself establishes neither distributed wire resistance nor complete coupling behavior for every switching pattern.",
+      "evidence": "# Synthetic project, BUF has named ports and a verified sky130A startup file\n# magic -dnull -noconsole -rcfile /opt/pdk/sky130A/libs.tech/magic/sky130A.magicrc < extract.tcl\n# extract.tcl\nload BUF\nextract all\next2spice lvs\next2spice -o BUF.lvs.spice\next2spice cthresh 0\next2spice -o BUF.cap.spice\nquit -noprompt\n# Illustrative parasitics in BUF.cap.spice, values in fF\n# OUT-to-GND=8.0   OUT-to-quiet_SHIELD=2.5   IN-to-GND=4.0",
+      "refs": [
+        4,
+        22,
+        23,
+        25
+      ],
+      "tasks": [
+        {
+          "ask": "Which two-word Tcl command forces a fresh hierarchy extraction even when timestamps appear current? Enter the command.",
+          "answer": [
+            "extract all"
+          ],
+          "why": "The all option bypasses incremental extraction for the root and child cell definitions.",
+          "deliverable": "Modify a child cell in a test layout and compare the .ext modification times after incremental and full extractions."
+        },
+        {
+          "ask": "Immediately after ext2spice lvs, before the first -o command, how many new SPICE files has this script written? Enter an integer.",
+          "answer": [
+            "0"
+          ],
+          "why": "The preset changes settings. Only the later conversion calls produce SPICE outputs.",
+          "deliverable": "Stop a copy of the script immediately after the preset and capture the list of new files in a fresh run directory."
+        },
+        {
+          "ask": "Which file should be paired with the schematic for a comparison that excludes incidental parasitic capacitors? Enter the exact basename.",
+          "answer": [
+            "BUF.lvs.spice"
+          ],
+          "why": "The first conversion uses the infinite capacitance threshold set by the LVS preset.",
+          "deliverable": "Compare the .subckt port order and transistor count of the LVS export with the schematic before running Netgen."
+        },
+        {
+          "ask": "What capacitance threshold is in effect for the second conversion? Enter an integer in femtofarads.",
+          "answer": [
+            "0"
+          ],
+          "why": "The cthresh command overrides the earlier setting immediately before BUF.cap.spice is written.",
+          "deliverable": "Generate another export at 3 fF and compare its capacitor statements with the zero-threshold export."
+        },
+        {
+          "ask": "If SHIELD remains at a fixed potential while OUT switches, how much listed parasitic capacitance loads OUT? Enter femtofarads rounded to one decimal.",
+          "answer": [
+            "10.5"
+          ],
+          "why": "Both capacitors incident on OUT see the output swing, giving 8.0 + 2.5 = 10.5 fF. The input-only capacitor is separate.",
+          "deliverable": "Run the capacitance view with a quiet shield and with an in-phase driven shield. Compare output charge over one transition."
+        }
+      ]
+    },
+    {
+      "title": "Triage Netgen connectivity and property errors",
+      "lesson": "Netgen compares extracted and schematic circuits using a process setup file that governs device matching and property handling. Pass explicit file and cell pairs when each netlist wraps its design in a subcircuit. Start with terminal connectivity, including wells and substrate ties. Then compare dimensions under the same units and reduction assumptions. Review the detailed report for both topology and properties. A completed process or matching device count alone does little to establish equivalence.",
+      "evidence": "# Illustrative SKY130 comparison, each file defines .subckt INV A Y VDD VSS\n# Training assumptions  D G S B order, W and L in um, allowed width error 2%\nnetgen -batch lvs \"INV.lvs.spice INV\" \"INV.sch.spice INV\" /opt/pdk/sky130A/libs.tech/netgen/sky130A_setup.tcl inv.log\n# INV.sch.spice fragment\nXN Y A VSS VSS sky130_fd_pr__nfet_01v8 W=1.00 L=0.15\nXP Y A VDD VDD sky130_fd_pr__pfet_01v8 W=2.00 L=0.15\n# INV.lvs.spice fragment\nX4 Y A VSS VSS sky130_fd_pr__nfet_01v8 W=1.10 L=0.15\nX7 Y A VDD VSS sky130_fd_pr__pfet_01v8 W=2.00 L=0.15",
+      "refs": [
+        4,
+        11,
+        24,
+        26
+      ],
+      "tasks": [
+        {
+          "ask": "Which file and cell pair selects the extracted design for Netgen? Enter the filename and cell separated by one space, without quotes.",
+          "answer": [
+            "INV.lvs.spice INV"
+          ],
+          "why": "The first quoted argument identifies both the layout netlist and the INV subcircuit inside it.",
+          "deliverable": "Document the exact top-level .subckt declarations in both files and capture the two fully qualified paths used by the comparison."
+        },
+        {
+          "ask": "Which extracted instance has a body connection that conflicts with its schematic counterpart? Enter one instance name.",
+          "answer": [
+            "X7"
+          ],
+          "why": "X7 corresponds to XP by model and functional connections. Its fourth terminal is VSS while XP uses VDD.",
+          "deliverable": "Trace the well contact and supply label for this device in Magic and mark the first point where the extracted path diverges."
+        },
+        {
+          "ask": "Which net must reach the PMOS bulk to implement the schematic? Enter the net name.",
+          "answer": [
+            "VDD"
+          ],
+          "why": "The schematic PMOS connects both source and body to VDD. The layout must reproduce that well connection.",
+          "deliverable": "Correct the well connection in a practice layout, re-extract and compare the changed terminal list before addressing device sizes."
+        },
+        {
+          "ask": "What is the absolute NMOS width error relative to the schematic width? Enter a whole percentage without the percent sign.",
+          "answer": [
+            "10"
+          ],
+          "why": "The absolute difference is 0.10 µm. Dividing by 1.00 µm and multiplying by 100 gives 10 percent.",
+          "deliverable": "Inspect the channel geometry and record whether a finger count, device merge or drawn width explains the mismatch."
+        },
+        {
+          "ask": "Under the exercise tolerance, what is the largest acceptable extracted NMOS width? Enter micrometers rounded to two decimals.",
+          "answer": [
+            "1.02"
+          ],
+          "why": "The upper limit is 1.00 × 1.02 = 1.02 µm. The stated tolerance applies only to this exercise.",
+          "deliverable": "Re-run the comparison after repairing both defects and archive the final connectivity verdict and property summary with the setup revision."
+        }
+      ]
+    },
+    {
+      "title": "Gate a reproducible corner regression",
+      "lesson": "Build a run matrix whose keys include the design revision, PDK revision, model section, supply, temperature and circuit view. Capture executable versions, generated decks, simulator logs and measured values in separate directories. For an inverter, high-to-low delay is the falling output crossing time minus the rising input crossing time at the chosen threshold. Reject stale results and missing measurements before computing summaries. A valid measurement can still fail a timing budget, so track completeness and timing independently.",
+      "evidence": "* Synthetic SKY130 regression, design d7, PDK kit4, VDD=1.80 V, T=27 C\n* Required sections tt ss ff, views sch cap, max cap delay 55 ps\n.measure tran tphl TRIG v(a) VAL=0.90 RISE=1 TARG v(y) VAL=0.90 FALL=1\n* id   rev  kit    section  view  exit  trig_ps  targ_ps\n* A    d7   kit4   tt       sch     0     510      540\n* B    d7   kit4   tt       cap     0     510      546\n* C    d7   kit4   ss       sch     0     515      563\n* D    d7   kit4   ss       cap     0     515      574\n* E    d7   kit4   ff       sch     0     505      527\n* F    d7   kit4   ff       cap     0     505      missing\n* G    d6   kit4   ff       cap     0     505      533",
+      "refs": [
+        10,
+        12,
+        13
+      ],
+      "tasks": [
+        {
+          "ask": "How many required d7 matrix entries have both crossings and a zero exit code? Enter an integer.",
+          "answer": [
+            "5"
+          ],
+          "why": "Three model sections times two views gives six required entries. F lacks a target and G belongs to an older design revision.",
+          "deliverable": "Write a local checker that builds the expected section-view pairs before reading any results and prints the missing keys."
+        },
+        {
+          "ask": "Which current run must be repeated because the process exited cleanly but the delay cannot be computed? Enter the row ID.",
+          "answer": [
+            "F"
+          ],
+          "why": "Run F has an input trigger and no falling target. The older ff result cannot replace it.",
+          "deliverable": "Inspect a missing-crossing waveform for polarity, threshold and simulation stop time. Save the diagnosed reason alongside the original log."
+        },
+        {
+          "ask": "How much does the capacitance view increase tt delay relative to the schematic? Enter a whole percentage without the percent sign.",
+          "answer": [
+            "20"
+          ],
+          "why": "The matched delays are 36 and 30 ps. The relative increase is (36 − 30) / 30 × 100 = 20 percent.",
+          "deliverable": "Produce a table of matched schematic and capacitance delays with a blank percentage whenever either side is missing."
+        },
+        {
+          "ask": "By how many picoseconds does the measured ss capacitance delay exceed the budget? Enter an integer.",
+          "answer": [
+            "4"
+          ],
+          "why": "The crossing difference is 574 − 515 = 59 ps. Subtracting the 55 ps limit gives 4 ps.",
+          "deliverable": "Rerun the slow case with a smaller transient maximum step and compare the change in measured delay with the overrun."
+        },
+        {
+          "ask": "For the ss cap row, what is the latest target crossing that would meet the stated budget with its trigger unchanged? Enter an integer in picoseconds.",
+          "answer": [
+            "570"
+          ],
+          "why": "Adding the 55 ps delay allowance to the 515 ps trigger gives 570 ps.",
+          "deliverable": "Bundle the matrix manifest, version banners, testbench, logs and validation summary. Replay one case from a clean WSL directory and compare its crossings."
+        }
+      ]
+    }
+  ]
+}

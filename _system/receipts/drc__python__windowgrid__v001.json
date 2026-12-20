@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__WindowGrid__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "WindowGrid",
+  "version": "v001",
+  "path": "02_DRC/Python/WindowGrid/DRC__Python__WindowGrid__v001.zip",
+  "bytes": 4287,
+  "sha256": "a3fd9074853dfec7c6c265cd7467b8c466f04e2411b37d5f1bd514f720161ece",
+  "added": "2026-12-18",
+  "description": "Only fully contained square windows count. Start at zero on each axis. Return total positions minus positions scanned.",
+  "source": "EDA Library v12"
+}

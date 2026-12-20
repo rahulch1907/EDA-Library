@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__PortPermutation__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "PortPermutation",
+  "version": "v001",
+  "path": "01_LVS/Python/PortPermutation/LVS__Python__PortPermutation__v001.zip",
+  "bytes": 4170,
+  "sha256": "893fe0ecac8a68cebb0556f15d5a14597c3d6976cffcc5beda78b057b6b76201",
+  "added": "2026-12-18",
+  "description": "Each known pairwise swap moves two positions. Return the number of mismatches beyond the known swaps and other explained positions.",
+  "source": "EDA Library v12"
+}

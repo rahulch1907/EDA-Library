@@ -1,0 +1,11 @@
+Inspect a split body tie
+
+Try to combine both 400 nm branches. Inspect the fourth terminal if they remain separate.
+
+W convention · total
+
+Hint
+Read B in the extracted M2 card.
+
+Explanation
+The body of M2 is tied to VDD. A total of 800 nm cannot compensate for this connection. A legal merge is possible only after restoring VSS.

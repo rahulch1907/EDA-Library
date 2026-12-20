@@ -1,0 +1,13 @@
+{
+  "key": "REL__Python__ViaSharing__v001",
+  "area": "REL",
+  "tool": "Python",
+  "name": "ViaSharing",
+  "version": "v001",
+  "path": "04_ESD_EMIR/Python/ViaSharing/REL__Python__ViaSharing__v001.zip",
+  "bytes": 2682,
+  "sha256": "fe5d5b174f17f31bd2380ebc13cfffb42b9551b7d0851c4254f01c59430b3f73",
+  "added": "2026-12-16",
+  "description": "Compare cut currents in \u00b5A to a per-cut limit.",
+  "source": "EDA Library v3"
+}

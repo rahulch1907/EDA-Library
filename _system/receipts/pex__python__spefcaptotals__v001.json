@@ -1,0 +1,13 @@
+{
+  "key": "PEX__Python__SpefCapTotals__v001",
+  "area": "PEX",
+  "tool": "Python",
+  "name": "SpefCapTotals",
+  "version": "v001",
+  "path": "03_PEX/Python/SpefCapTotals/PEX__Python__SpefCapTotals__v001.zip",
+  "bytes": 2028,
+  "sha256": "b694bf78e28cf8983333a51710d6b492790dd0eba9e3167a90cc8492536a3044",
+  "added": "2026-12-16",
+  "description": "Read declared D_NET capacitances and rank nets in femtofarads after unit conversion.",
+  "source": "EDA Library v2"
+}

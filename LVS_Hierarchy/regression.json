@@ -1,0 +1,62 @@
+[
+  {
+    "folder": "01-input",
+    "flat": "Mismatch",
+    "box": ""
+  },
+  {
+    "folder": "02-outputs",
+    "flat": "Mismatch",
+    "box": ""
+  },
+  {
+    "folder": "03-supply",
+    "flat": "Mismatch",
+    "box": ""
+  },
+  {
+    "folder": "04-order",
+    "flat": "Mismatch",
+    "box": ""
+  },
+  {
+    "folder": "05-internal",
+    "flat": "Mismatch",
+    "box": ""
+  },
+  {
+    "folder": "06-drive",
+    "flat": "Mismatch",
+    "box": ""
+  },
+  {
+    "folder": "07-bulk",
+    "flat": "Mismatch",
+    "box": "INV"
+  },
+  {
+    "folder": "08-hidden",
+    "flat": "Mismatch",
+    "box": "BUF"
+  },
+  {
+    "folder": "09-missing",
+    "flat": "Mismatch",
+    "box": ""
+  },
+  {
+    "folder": "10-load",
+    "flat": "Mismatch",
+    "box": ""
+  },
+  {
+    "folder": "11-rename",
+    "flat": "Match",
+    "box": ""
+  },
+  {
+    "folder": "12-final",
+    "flat": "Mismatch",
+    "box": ""
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__ProjectedSpace__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "ProjectedSpace",
+  "version": "v001",
+  "path": "02_DRC/Python/ProjectedSpace/DRC__Python__ProjectedSpace__v001.zip",
+  "bytes": 2769,
+  "sha256": "46ade63ce434ca7a805039bef4460fb2cf26800290ec5f7d44c2c2618875d436",
+  "added": "2026-12-17",
+  "description": "List gaps below the rule with positive facing projection. Each row gives ID, gap and projection in nm.",
+  "source": "EDA Library v8"
+}

@@ -1,0 +1,8 @@
+Flag unsupported via area
+
+Mark VIA1 area missing either M1 or M2 coverage.
+
+Hint
+Subtract valid double-metal coverage from the cut.
+
+If one plate is absent, the cut is unsupported. In the edge-touch case the boundary has no area.

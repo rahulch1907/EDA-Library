@@ -1,0 +1,3 @@
+3
+
+Capacity = min(6, 3, 36) = 3. 19 waves × 109 s = 2071 s.

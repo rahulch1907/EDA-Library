@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__AliasBudget__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "AliasBudget",
+  "version": "v001",
+  "path": "01_LVS/Python/AliasBudget/LVS__Python__AliasBudget__v001.zip",
+  "bytes": 4064,
+  "sha256": "698d4a05736e6b67a0e3d48c4305f2b23985d432786697b107433de2a35f9b2a",
+  "added": "2026-12-18",
+  "description": "Each approved alias independently contracts two names. Return expected canonical net count minus observed canonical count.",
+  "source": "EDA Library v12"
+}

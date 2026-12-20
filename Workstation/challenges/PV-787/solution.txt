@@ -1,0 +1,13 @@
+RELEASE
+
+B540 → clear
+B541 → clear
+B542 → clear
+B543 → clear
+B544 → clear
+B545 → clear
+B546 → clear
+B547 → clear
+B548 → clear
+B549 → clear
+Full case PV37 uses 650 cells. Check the failing controls after repair.

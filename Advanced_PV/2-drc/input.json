@@ -1,0 +1,410 @@
+{
+  "schema": "pv-project/1",
+  "project": 2,
+  "set": 1,
+  "title": "Qualify a two-mask route",
+  "task": "Read rectangular conductors as ID, net, x, y, width, height, low voltage and high voltage. Compute the largest possible absolute voltage difference between each pair of distinct nets. Use high instead of base when that difference exceeds voltage. Distances are Euclidean in nm. Count distinct pairs strictly below the applicable gap. Separately connect every pair closer than mask and test whether that graph is bipartite. Return the violation count and YES or NO for two-mask feasibility.",
+  "format": {
+    "violations": "number",
+    "twoMasks": "YES or NO"
+  },
+  "deliverable": "Supply an odd cycle as evidence and a revised placement that clears both checks.",
+  "cases": [
+    {
+      "id": "RUN_01",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 171 0 100 80 0 1.8\nC REF 85 194 100 80 0.5 0.7\nD VSS 281 234 100 80 0 0",
+        "base": 82,
+        "high": 104,
+        "voltage": 1,
+        "mask": 131,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_02",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 208 0 100 80 0 1.8\nC REF 104 137 100 80 0.5 0.7\nD VSS 318 177 100 80 0 0",
+        "base": 54,
+        "high": 121,
+        "voltage": 1,
+        "mask": 152,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_03",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 164 0 100 80 0 1.8\nC REF 82 191 100 80 0.5 0.7\nD VSS 274 231 100 80 0 0",
+        "base": 65,
+        "high": 123,
+        "voltage": 1,
+        "mask": 88,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_04",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 220 0 100 80 0 1.8\nC REF 110 138 100 80 0.5 0.7\nD VSS 330 178 100 80 0 0",
+        "base": 76,
+        "high": 136,
+        "voltage": 1,
+        "mask": 94,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_05",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 190 0 100 80 0 1.8\nC REF 95 156 100 80 0.5 0.7\nD VSS 300 196 100 80 0 0",
+        "base": 80,
+        "high": 100,
+        "voltage": 1,
+        "mask": 132,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_06",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 162 0 100 80 0 1.8\nC REF 81 137 100 80 0.5 0.7\nD VSS 272 177 100 80 0 0",
+        "base": 75,
+        "high": 118,
+        "voltage": 1,
+        "mask": 100,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_07",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 164 0 100 80 0 1.8\nC REF 82 153 100 80 0.5 0.7\nD VSS 274 193 100 80 0 0",
+        "base": 70,
+        "high": 114,
+        "voltage": 1,
+        "mask": 131,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_08",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 182 0 100 80 0 1.8\nC REF 91 186 100 80 0.5 0.7\nD VSS 292 226 100 80 0 0",
+        "base": 66,
+        "high": 130,
+        "voltage": 1,
+        "mask": 121,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_09",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 234 0 100 80 0 1.8\nC REF 117 187 100 80 0.5 0.7\nD VSS 344 227 100 80 0 0",
+        "base": 62,
+        "high": 119,
+        "voltage": 1,
+        "mask": 120,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_10",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 207 0 100 80 0 1.8\nC REF 103 149 100 80 0.5 0.7\nD VSS 317 189 100 80 0 0",
+        "base": 84,
+        "high": 141,
+        "voltage": 1,
+        "mask": 145,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_11",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 223 0 100 80 0 1.8\nC REF 111 166 100 80 0.5 0.7\nD VSS 333 206 100 80 0 0",
+        "base": 76,
+        "high": 101,
+        "voltage": 1,
+        "mask": 151,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_12",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 188 0 100 80 0 1.8\nC REF 94 157 100 80 0.5 0.7\nD VSS 298 197 100 80 0 0",
+        "base": 57,
+        "high": 118,
+        "voltage": 1,
+        "mask": 151,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_13",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 231 0 100 80 0 1.8\nC REF 115 190 100 80 0.5 0.7\nD VSS 341 230 100 80 0 0",
+        "base": 65,
+        "high": 113,
+        "voltage": 1,
+        "mask": 127,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_14",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 184 0 100 80 0 1.8\nC REF 92 192 100 80 0.5 0.7\nD VSS 294 232 100 80 0 0",
+        "base": 58,
+        "high": 105,
+        "voltage": 1,
+        "mask": 90,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_15",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 176 0 100 80 0 1.8\nC REF 88 181 100 80 0.5 0.7\nD VSS 286 221 100 80 0 0",
+        "base": 82,
+        "high": 132,
+        "voltage": 1,
+        "mask": 96,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_16",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 160 0 100 80 0 1.8\nC REF 80 142 100 80 0.5 0.7\nD VSS 270 182 100 80 0 0",
+        "base": 69,
+        "high": 131,
+        "voltage": 1,
+        "mask": 152,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_17",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 231 0 100 80 0 1.8\nC REF 115 146 100 80 0.5 0.7\nD VSS 341 186 100 80 0 0",
+        "base": 57,
+        "high": 103,
+        "voltage": 1,
+        "mask": 108,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_18",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 219 0 100 80 0 1.8\nC REF 109 181 100 80 0.5 0.7\nD VSS 329 221 100 80 0 0",
+        "base": 84,
+        "high": 121,
+        "voltage": 1,
+        "mask": 141,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_19",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 208 0 100 80 0 1.8\nC REF 104 176 100 80 0.5 0.7\nD VSS 318 216 100 80 0 0",
+        "base": 83,
+        "high": 109,
+        "voltage": 1,
+        "mask": 86,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_20",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 237 0 100 80 0 1.8\nC REF 118 201 100 80 0.5 0.7\nD VSS 347 241 100 80 0 0",
+        "base": 54,
+        "high": 141,
+        "voltage": 1,
+        "mask": 105,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_21",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 216 0 100 80 0 1.8\nC REF 108 168 100 80 0.5 0.7\nD VSS 326 208 100 80 0 0",
+        "base": 81,
+        "high": 124,
+        "voltage": 1,
+        "mask": 132,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_22",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 165 0 100 80 0 1.8\nC REF 82 200 100 80 0.5 0.7\nD VSS 275 240 100 80 0 0",
+        "base": 65,
+        "high": 110,
+        "voltage": 1,
+        "mask": 149,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_23",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 212 0 100 80 0 1.8\nC REF 106 160 100 80 0.5 0.7\nD VSS 322 200 100 80 0 0",
+        "base": 79,
+        "high": 101,
+        "voltage": 1,
+        "mask": 97,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_24",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 196 0 100 80 0 1.8\nC REF 98 150 100 80 0.5 0.7\nD VSS 306 190 100 80 0 0",
+        "base": 50,
+        "high": 141,
+        "voltage": 1,
+        "mask": 103,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_25",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 209 0 100 80 0 1.8\nC REF 104 201 100 80 0.5 0.7\nD VSS 319 241 100 80 0 0",
+        "base": 70,
+        "high": 139,
+        "voltage": 1,
+        "mask": 105,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_26",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 160 0 100 80 0 1.8\nC REF 80 176 100 80 0.5 0.7\nD VSS 270 216 100 80 0 0",
+        "base": 83,
+        "high": 132,
+        "voltage": 1,
+        "mask": 143,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_27",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 172 0 100 80 0 1.8\nC REF 86 164 100 80 0.5 0.7\nD VSS 282 204 100 80 0 0",
+        "base": 81,
+        "high": 144,
+        "voltage": 1,
+        "mask": 95,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_28",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 207 0 100 80 0 1.8\nC REF 103 135 100 80 0.5 0.7\nD VSS 317 175 100 80 0 0",
+        "base": 66,
+        "high": 104,
+        "voltage": 1,
+        "mask": 156,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_29",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 175 0 100 80 0 1.8\nC REF 87 159 100 80 0.5 0.7\nD VSS 285 199 100 80 0 0",
+        "base": 57,
+        "high": 138,
+        "voltage": 1,
+        "mask": 100,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_30",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 164 0 100 80 0 1.8\nC REF 82 170 100 80 0.5 0.7\nD VSS 274 210 100 80 0 0",
+        "base": 67,
+        "high": 123,
+        "voltage": 1,
+        "mask": 118,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_31",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 217 0 100 80 0 1.8\nC REF 108 185 100 80 0.5 0.7\nD VSS 327 225 100 80 0 0",
+        "base": 83,
+        "high": 122,
+        "voltage": 1,
+        "mask": 88,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_32",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 207 0 100 80 0 1.8\nC REF 103 189 100 80 0.5 0.7\nD VSS 317 229 100 80 0 0",
+        "base": 81,
+        "high": 118,
+        "voltage": 1,
+        "mask": 87,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_33",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 203 0 100 80 0 1.8\nC REF 101 143 100 80 0.5 0.7\nD VSS 313 183 100 80 0 0",
+        "base": 78,
+        "high": 120,
+        "voltage": 1,
+        "mask": 139,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_34",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 168 0 100 80 0 1.8\nC REF 84 180 100 80 0.5 0.7\nD VSS 278 220 100 80 0 0",
+        "base": 74,
+        "high": 135,
+        "voltage": 1,
+        "mask": 151,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_35",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 165 0 100 80 0 1.8\nC REF 82 153 100 80 0.5 0.7\nD VSS 275 193 100 80 0 0",
+        "base": 80,
+        "high": 117,
+        "voltage": 1,
+        "mask": 138,
+        "metric": "Radial"
+      }
+    },
+    {
+      "id": "RUN_36",
+      "input": {
+        "shapes": "A OUT 0 0 100 80 0 0.8\nB IN 176 0 100 80 0 1.8\nC REF 88 186 100 80 0.5 0.7\nD VSS 286 226 100 80 0 0",
+        "base": 53,
+        "high": 101,
+        "voltage": 1,
+        "mask": 104,
+        "metric": "Radial"
+      }
+    }
+  ]
+}

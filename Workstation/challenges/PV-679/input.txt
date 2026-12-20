@@ -1,0 +1,16 @@
+cell,state,ms
+U880,FAIL,14
+U881,PASS,0
+U882,FAIL,8
+U883,PASS,11
+U884,PASS,15
+U885,FAIL,1
+U886,PASS,5
+U887,PASS,7
+U888,FAIL,6
+U889,PASS,9
+U890,PASS,2
+U880,FAIL,14
+
+Faulty Python expression
+sum(r[2] for r in rows)

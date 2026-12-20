@@ -1,0 +1,15 @@
+B677, B679, B681, B684
+
+B675 → clear
+B676 → clear
+B677 → hold
+B678 → clear
+B679 → hold
+B680 → clear
+B681 → hold
+B682 → clear
+B683 → clear
+B684 → hold
+B685 → clear
+B686 → clear
+Full case PV46 uses 700 cells. Check the failing controls after repair.

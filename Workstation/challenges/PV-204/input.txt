@@ -1,0 +1,4 @@
+* Teaching convention: W per finger, all values in nm
+M_REF D G S B NMOS W=790 L=66 NF=5 M=1
+M_EXT D G S B NMOS W=3954 L=68 NF=1 M=1
+* Absolute total W tolerance 6, L tolerance 0

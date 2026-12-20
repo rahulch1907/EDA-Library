@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__ParallelRun__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "ParallelRun",
+  "version": "v001",
+  "path": "02_DRC/Python/ParallelRun/DRC__Python__ParallelRun__v001.zip",
+  "bytes": 4405,
+  "sha256": "452683c85dcbce4fc275265ffbaeb937f509b5e80de5ab90a42ec385e9d39ed2",
+  "added": "2026-12-18",
+  "description": "Choose wide spacing when the shared projection reaches the threshold, otherwise tight spacing. Return the deficit.",
+  "source": "EDA Library v12"
+}

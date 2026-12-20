@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__PinTextLayer__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "PinTextLayer",
+  "version": "v001",
+  "path": "01_LVS/Python/PinTextLayer/LVS__Python__PinTextLayer__v001.zip",
+  "bytes": 2738,
+  "sha256": "8c59d5b970b59ca999b587b1380838cb7abfe95f70e678e4ac6b95a0e3b37d01",
+  "added": "2026-12-16",
+  "description": "Compare each label layer and texttype to the expected pair.",
+  "source": "EDA Library v3"
+}

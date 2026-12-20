@@ -1,0 +1,13 @@
+{
+  "key": "PD__Python__PlacementBudget__v001",
+  "area": "PD",
+  "tool": "Python",
+  "name": "PlacementBudget",
+  "version": "v001",
+  "path": "08_Physical_Design/Python/PlacementBudget/PD__Python__PlacementBudget__v001.zip",
+  "bytes": 2855,
+  "sha256": "eca19ac2b45ca9c03e9f64064cf48b9d0a78568325d3290fe28962506232a1f0",
+  "added": "2026-12-17",
+  "description": "Return remaining permitted cell area in square micrometres. Exclude fixed blockages before applying the allowed utilization percentage.",
+  "source": "EDA Library v6"
+}

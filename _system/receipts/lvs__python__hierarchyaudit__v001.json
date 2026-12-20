@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__HierarchyAudit__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "HierarchyAudit",
+  "version": "v001",
+  "path": "01_LVS/Python/HierarchyAudit/LVS__Python__HierarchyAudit__v001.zip",
+  "bytes": 2528,
+  "sha256": "0763a9c5fb1969358896356eb8b6a82529f2bdd7f7f2b0292851c841dd225c60",
+  "added": "2026-12-16",
+  "description": "Catch undefined children, wrong instance pin counts and recursive subcircuits before LVS.",
+  "source": "EDA Library v2"
+}

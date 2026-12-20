@@ -1,0 +1,13 @@
+{
+  "key": "PEX__Python__SpefDelta__v001",
+  "area": "PEX",
+  "tool": "Python",
+  "name": "SpefDelta",
+  "version": "v001",
+  "path": "03_PEX/Python/SpefDelta/PEX__Python__SpefDelta__v001.zip",
+  "bytes": 2859,
+  "sha256": "2c537e40b00a9e8658660711b1926490b1d02c439500d1eae6132eb808466499",
+  "added": "2026-12-16",
+  "description": "Use aligned D_NET exports normalized to net, baseline aF and trial aF.",
+  "source": "EDA Library v3"
+}

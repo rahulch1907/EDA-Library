@@ -1,0 +1,3 @@
+2
+
+Capacity = min(2, 7, 4) = 2. 18 waves × 98 s = 1764 s.

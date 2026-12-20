@@ -1,0 +1,5 @@
+Size a regression batch
+What is the minimum wall time in seconds, assuming identical jobs, no overhead and simultaneous starts?
+
+Hint
+Apply all three resource limits. Round RAM capacity down and job waves up.

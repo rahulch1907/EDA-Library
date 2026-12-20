@@ -1,0 +1,13 @@
+{
+  "key": "REL__Python__PulseRms__v001",
+  "area": "REL",
+  "tool": "Python",
+  "name": "PulseRms",
+  "version": "v001",
+  "path": "04_ESD_EMIR/Python/PulseRms/REL__Python__PulseRms__v001.zip",
+  "bytes": 2713,
+  "sha256": "1278be74f7e71b23c785973cbd8dfa7f75a48d6136f4d1acf92cdeed50eb07c3",
+  "added": "2026-12-16",
+  "description": "Find floor RMS for equally spaced \u00b5A samples over a full cycle.",
+  "source": "EDA Library v3"
+}

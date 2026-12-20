@@ -1,0 +1,35 @@
+library (I13_tt) {
+  time_unit : "1ns";
+  capacitive_load_unit (1, pf);
+  cell (I13_INV) {
+    pin (A) {
+      direction : input;
+      capacitance : 0.002;
+    }
+    pin (Y) {
+      direction : input;
+      function : "!A";
+      timing () { related_pin : "A"; timing_sense : negative_unate; }
+    }
+    pg_pin (VP) { pg_type : primary_power; }
+    pg_pin (VN) { pg_type : primary_ground; }
+  }
+  cell (I13_NAND2) {
+    pin (A) {
+      direction : input;
+      capacitance : 0.002;
+    }
+    pin (B) {
+      direction : input;
+      capacitance : 0.002;
+    }
+    pin (Y) {
+      direction : output;
+      function : "!(A & B)";
+      timing () { related_pin : "A"; timing_sense : negative_unate; }
+      timing () { related_pin : "B"; timing_sense : negative_unate; }
+    }
+    pg_pin (VP) { pg_type : primary_power; }
+    pg_pin (VN) { pg_type : primary_ground; }
+  }
+}

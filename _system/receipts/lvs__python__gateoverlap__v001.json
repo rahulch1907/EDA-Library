@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__GateOverlap__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "GateOverlap",
+  "version": "v001",
+  "path": "01_LVS/Python/GateOverlap/LVS__Python__GateOverlap__v001.zip",
+  "bytes": 2752,
+  "sha256": "565fcd450272d42330de95f7236ce270979bba2bb143a49dd6c2e828dfd10565",
+  "added": "2026-12-17",
+  "description": "Compute the positive area shared by ACTIVE and POLY in square nm. Each rectangle uses x1 y1 x2 y2.",
+  "source": "EDA Library v8"
+}

@@ -1,0 +1,6 @@
+Synthetic training excerpt · IC Validator (ICV)
+LVS status: NOT COMPARED
+Warning: black box applied to PAD_A
+Port mismatch at X2.OUT
+Open net OUT at INV.MP.D
+DRC rule VIA1.E.2 violations: 3

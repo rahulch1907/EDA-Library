@@ -1,0 +1,15 @@
+B736, B737, B739, B743, B744, B745
+
+B735 → clear
+B736 → hold
+B737 → hold
+B738 → clear
+B739 → hold
+B740 → clear
+B741 → clear
+B742 → clear
+B743 → hold
+B744 → hold
+B745 → hold
+B746 → clear
+Full case PV50 uses 700 cells. Check the failing controls after repair.

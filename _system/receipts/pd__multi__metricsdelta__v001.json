@@ -1,0 +1,13 @@
+{
+  "key": "PD__Multi__MetricsDelta__v001",
+  "area": "PD",
+  "tool": "Multi",
+  "name": "MetricsDelta",
+  "version": "v001",
+  "path": "08_Physical_Design/Multi/MetricsDelta/PD__Multi__MetricsDelta__v001.zip",
+  "bytes": 2068,
+  "sha256": "e69872fd097f89b6fc4d8a0156b0a80ab4c7dc7c17cec519c7f5a5bca9bfa31a",
+  "added": "2026-12-16",
+  "description": "Compare two flat flow metric dictionaries while preserving missing and zero baselines.",
+  "source": "EDA Library v2"
+}

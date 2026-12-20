@@ -1,0 +1,8 @@
+Audit PMOS channel length
+
+Derive gates in PIMP and NWELL. Flag those with a short side below 100 nm.
+
+Hint
+Inspect the three-finger cell. Qualify the device type before measuring.
+
+All channels in these cells are taller than their drawn length. Measuring POLY alone could include routing. This exercise uses geometry, not an electrical model.

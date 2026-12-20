@@ -1,0 +1,17 @@
+{
+  "project": "density",
+  "summary": "5 rectangles · limit 50%",
+  "flags": 1,
+  "evidence": [
+    [
+      "Underfill",
+      "0,0,100,100",
+      "4500 / 10000 nm² · 45.000%"
+    ],
+    [
+      "OK",
+      "100,0,200,100",
+      "5000 / 10000 nm² · 50.000%"
+    ]
+  ]
+}

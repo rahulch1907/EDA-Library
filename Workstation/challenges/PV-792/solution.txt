@@ -1,0 +1,15 @@
+B615, B618, B619, B620, B624, B625
+
+B615 → hold
+B616 → clear
+B617 → clear
+B618 → hold
+B619 → hold
+B620 → hold
+B621 → clear
+B622 → clear
+B623 → clear
+B624 → hold
+B625 → hold
+B626 → clear
+Full case PV42 uses 700 cells. Check the failing controls after repair.

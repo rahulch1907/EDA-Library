@@ -1,0 +1,15 @@
+case	expected
+01-parallel	Match
+02-copies	Match
+03-perfinger	Match
+04-total	Match
+05-reverse	Match
+06-direction	Mismatch
+07-bulk	Mismatch
+08-length	Mismatch
+09-model	Mismatch
+10-series	Match
+11-tap	Mismatch
+12-allow	Match
+13-over	Mismatch
+14-final	Match

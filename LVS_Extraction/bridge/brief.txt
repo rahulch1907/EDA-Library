@@ -1,0 +1,7 @@
+Separate the output from A
+
+Identify the conductor that shorts input and output. Preserve both drains.
+
+Trace A along M2 and look for a narrow vertical strap near the left edge.
+
+A bridge on M2 joins A and Y without a via. Breaking a transistor contact would add a second fault.

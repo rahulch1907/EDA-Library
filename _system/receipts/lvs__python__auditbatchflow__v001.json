@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__AuditBatchFlow__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "AuditBatchFlow",
+  "version": "v001",
+  "path": "01_LVS/Python/AuditBatchFlow/LVS__Python__AuditBatchFlow__v001.zip",
+  "bytes": 3956,
+  "sha256": "c22e3aaa40bf03fd630cf0071d905a13504ec5f52a7f6a8e30d7ab58da02508f",
+  "added": "2026-12-18",
+  "description": "Each row contains process exit code and comparison status. Count jobs without both exit 0 and MATCH.",
+  "source": "EDA Library v13"
+}

@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__PropertyBand__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "PropertyBand",
+  "version": "v001",
+  "path": "01_LVS/Python/PropertyBand/LVS__Python__PropertyBand__v001.zip",
+  "bytes": 2866,
+  "sha256": "e69b781002d2f3a36a3780efc41c6978548aad5dc191580089d8c4a34592c7f5",
+  "added": "2026-12-17",
+  "description": "Find devices outside a reference-relative percentage limit. Each row gives name, expected width and observed width in nm.",
+  "source": "EDA Library v7"
+}

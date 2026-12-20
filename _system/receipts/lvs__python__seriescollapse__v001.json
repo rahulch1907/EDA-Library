@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__SeriesCollapse__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "SeriesCollapse",
+  "version": "v001",
+  "path": "01_LVS/Python/SeriesCollapse/LVS__Python__SeriesCollapse__v001.zip",
+  "bytes": 2762,
+  "sha256": "798a0ba7404975fba5fede50466b7267968d9b6e9c309d9f8e88da8480b09b74",
+  "added": "2026-12-16",
+  "description": "Sum a preordered linear chain in ohms only if all intermediate nodes have degree two.",
+  "source": "EDA Library v3"
+}

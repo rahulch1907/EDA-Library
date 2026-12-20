@@ -1,0 +1,14 @@
+case,owner,scope,observation,physical_owner,units
+dirty,LANE/MDRV,all,"MVSD extension faces RET while schematic drain is OUT","drain stripe D0",um
+dirty,BANK/XM,all,"NB via V13 lands on RET strap while XP via V12 lands on NB","V13 at local x=22 y=9",um
+dirty,LANE/RSET,all,"P+ gap=10.20 and width=1 at 200 ohm per square. Ignore end terms.","implant gap RZ",um
+dirty,LANE/XAD/XVAR/DWS,all,"anode SUB cathode OUT","well island IW7",local
+dirty,LANE/DRED,all,"anode SUB cathode OUT","well island IW7",local
+dirty,SENSE/DGUARD,top,"anode SUB cathode HV","guard island IG1",top
+dirty,SENSE/MEDGE,top,"outer gate contact G9 lands on CLK","edge row F9",top
+fixed,LANE/MDRV,all,"MVSD faces OUT","drain stripe D0",um
+fixed,BANK/XM,all,"NB via V13 lands on NB strap","V13 at local x=22 y=9",um
+fixed,LANE/RSET,all,"P+ gap=10.05 and width=1 at 200 ohm per square. Ignore end terms.","implant gap RZ",um
+fixed,LANE/XAD/XVAR/DWS,all,"anode SUB cathode OUT","well island IW7",local
+fixed,SENSE/DGUARD,top,"anode SUB cathode HV","guard island IG1",top
+fixed,SENSE/MEDGE,top,"outer gate contact G9 lands on RET","edge row F9",top

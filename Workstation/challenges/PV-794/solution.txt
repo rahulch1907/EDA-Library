@@ -1,0 +1,15 @@
+B649, B650, B652, B653, B655
+
+B645 → clear
+B646 → clear
+B647 → clear
+B648 → clear
+B649 → hold
+B650 → hold
+B651 → clear
+B652 → hold
+B653 → hold
+B654 → clear
+B655 → hold
+B656 → clear
+Full case PV44 uses 700 cells. Check the failing controls after repair.

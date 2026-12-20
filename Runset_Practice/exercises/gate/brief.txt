@@ -1,0 +1,8 @@
+Extract transistor gates
+
+Keep only the area where POLY crosses ACTIVE. Write the result to OUT.
+
+Hint
+Union also keeps the wiring and exposed diffusion. Look for the operation that requires both layers.
+
+A shared edge has zero area. It cannot create a channel in this model. Inspect the Edge touch cell to test that condition.

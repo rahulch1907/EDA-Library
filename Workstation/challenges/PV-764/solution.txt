@@ -1,0 +1,11 @@
+B200, B201
+
+B195 → clear
+B196 → clear
+B197 → clear
+B198 → clear
+B199 → clear
+B200 → hold
+B201 → hold
+B202 → clear
+Full case PV14 uses 550 cells. Check the failing controls after repair.

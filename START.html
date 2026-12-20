@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rahul • EDA automation archive</title>
+<style>
+*{box-sizing:border-box} :root{--bg:#f6f7f6;--paper:white;--ink:#132e34;--muted:#536971;--rule:#dce4e4;--green:#006855;--blue:#204b7a;--mint:#e2f3ec}
+body{background:var(--bg);color:var(--ink);font:15px/1.48 "Segoe UI",Arial,sans-serif;margin:0}
+button,input,select{font:inherit;color:inherit}button,a{cursor:pointer}a{color:var(--green);text-underline-offset:3px}button{border:0;background:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #40bba8;outline-offset:2px}
+header{background:#102e34;color:white}.top,.main{max-width:1360px;margin:auto;padding:0 4.3%}.top{display:flex;gap:14px;align-items:center;min-height:74px}
+.logo{width:35px;height:35px;flex:none}.identity{font-size:17px;font-weight:650;letter-spacing:.1px}.top small{color:#b6d3d0;font-size:13px;margin-left:auto}.lamp{color:#80dcbc}
+nav{display:flex;gap:6px;margin-left:25px}nav button{padding:9px 14px;border-radius:6px;font-weight:550;color:#d3e6e6;font-size:14px}nav button.selected,nav button:hover{background:#285055;color:#fff}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3.2vw,42px);line-height:1.17;letter-spacing:-1.3px;font-weight:650}h2{font-size:22px;letter-spacing:-.5px}h3{font-size:17px}
+.main{padding-bottom:40px}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin:35px 0 26px;flex-wrap:wrap}
+.summary{color:var(--muted);margin-top:8px}.actions{display:flex;gap:9px;flex-wrap:wrap}.action,.alt{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 17px;font-weight:600;font-size:14px;border-radius:7px;text-decoration:none}.action{background:var(--green);color:white}.action:hover{background:#074e40}.alt{background:white;border:1px solid #c9d7d6;color:#244a50}.alt:hover{background:#eef5f4}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:28px}.side{min-width:0}.caps,.small{font-size:12px;font-weight:650;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.caps{margin:7px 9px 13px}.side button{width:100%;text-align:left;display:flex;align-items:center;gap:7px;padding:8px 10px;font-size:14px;border-radius:6px;margin-bottom:1px}.side button strong{font-weight:500}.side button span{margin-left:auto;font-size:13px;color:var(--muted)}
+.side button:hover{background:#e9eeed}.side button.active{background:#dbeee7;color:var(--green)}.side button.active strong{font-weight:700}.side svg{width:18px;flex:none}.side hr{border:0;border-top:1px solid var(--rule);margin:10px 0}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:16px}.box,select,input{min-width:0;background:white;border:1px solid #cbd9d7;border-radius:7px}
+input,select{padding:10px 12px} .box{flex:1;display:flex;gap:9px;align-items:center;padding-left:13px}.box input{width:100%;padding-left:0;border:none}.box svg{width:19px;color:var(--muted)}
+.heading{display:flex;align-items:baseline;justify-content:space-between;margin:20px 1px 11px;gap:10px}.heading small{color:var(--muted)}
+.panel,.cards article,details{background:white;border:1px solid var(--rule);border-radius:11px;overflow:hidden}
+.row,.hdr{display:grid;grid-template-columns:minmax(0,1fr) 85px 70px 75px;gap:12px;align-items:center;padding:15px 18px}
+.row+.row{border-top:1px solid var(--rule)}.hdr{background:#eaf0ef;padding-top:10px;padding-bottom:10px;color:var(--muted);font-size:12px;font-weight:650;letter-spacing:.5px}
+.row:hover{background:#fcfdfc}.row p{font-size:13px;color:#4e6369;margin-top:4px;max-width:70ch}.filename{font-size:16px;font-weight:650;overflow-wrap:anywhere;text-align:left;padding:0}.filename:hover{text-decoration:underline;text-underline-offset:3px}
+.mini{font:12.5px Consolas,monospace;color:#435960}.tag{display:inline-block;border-radius:4px;padding:3px 7px;background:#edf1f7;color:#35597e;font-size:11px;font-weight:700;letter-spacing:.4px;margin-right:8px;vertical-align:2px}
+.tag.LVS,.tag.DRC,.tag.PEX{color:#00675a;background:#e0f3ea}.tag.RTL,.tag.PD,.tag.STA{color:#584a84;background:#eeebf9}.tag.ENV,.tag.UTIL{background:#f8edd9;color:#865012}
+.row .alt{font-size:13px;padding:7px 10px;color:var(--green)}.row small{display:block;color:#697b81;margin-top:5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:15px}.cards article,.pad{padding:23px}.cards h3{margin:9px 0}.cards p,.pad p{font-size:15px;line-height:1.65;color:#46616b}
+details{margin:14px 0;padding:18px 22px}summary{font-weight:650;font-size:16px;cursor:pointer}details p,details li{margin:8px 0;color:#415d65}
+code,.code,pre{font:13px/1.6 Consolas,"Courier New",monospace;overflow-wrap:anywhere;white-space:pre-wrap}pre,.code{color:#164e48;background:#eef4f2;border-radius:6px;padding:12px;margin:12px 0}dialog{width:min(640px,94vw);border:1px solid var(--rule);border-radius:12px;padding:25px;color:var(--ink)}dialog::backdrop{background:#0a272e88}dialog h2{overflow-wrap:anywhere;margin-bottom:11px}.close{float:right;font-size:24px;border-radius:6px;padding:0 10px}.close:hover{background:var(--mint)}dialog p{margin:10px 0;color:var(--muted)}dialog label{font-size:14px;display:flex;flex-direction:column;gap:5px}.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+#nameOut{min-height:48px;color:var(--green)}.foot{margin-top:25px;border-top:1px solid var(--rule);padding:15px 0;font-size:13px;display:flex;flex-wrap:wrap;gap:10px 21px;color:var(--muted)}
+[hidden]{display:none!important}.empty{padding:35px}.empty p{margin:10px 0;color:var(--muted)}.empty button{margin-top:12px}
+@media(max-width:900px){.layout{grid-template-columns:1fr;gap:10px}.side{display:flex;overflow-x:auto;gap:5px}.side .caps,.side hr{display:none}.side button{white-space:nowrap;width:auto;border:1px solid var(--rule);background:white;padding:7px 12px}.side svg{display:none}.top small{display:none}nav{margin-left:auto}}
+@media(max-width:600px){.top{gap:8px;flex-wrap:wrap;padding-top:12px;padding-bottom:8px}.identity{font-size:16px}nav{width:100%;margin-left:0}.hero{margin-top:24px}.bar{flex-wrap:wrap}.box{min-width:100%}select{flex:1}.hdr{display:none}.row{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:15px}.row>div:first-child{grid-column:1/-1}.row .size{display:none}.form{grid-template-columns:1fr}.main{padding-left:4%;padding-right:4%}.actions .action,.actions .alt{padding:9px 13px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+<svg class="logo" viewBox="0 0 36 36" fill="none" stroke="#92e2cd" stroke-width="2" aria-hidden="true"><rect x="5" y="5" width="26" height="26" rx="5"/><path d="M11 1v4m7-4v4m7-4v4M11 31v4m7-4v4m7-4v4M1 11h4m-4 7h4m-4 7h4m26-14h4m-4 7h4m-4 7h4M11 24V13h8v5h6v7"/><circle cx="11" cy="24" r="2" fill="#92e2cd"/><circle cx="25" cy="25" r="2" fill="#92e2cd"/></svg>
+<div class="identity">Rahul’s EDA archive</div>
+<nav><button id="browse" class="selected">Packages</button><button id="guide">Storage guide</button></nav>
+<small><span class="lamp">●</span> &nbsp;Local files only</small></div></header>
+<main class="main">
+<noscript>Please open _system/Catalog.csv or enable JavaScript to browse the archive.</noscript>
+<div id="warning" hidden class="pad">Catalog missing. Extract the full folder together, then open START.html.</div>
+<div id="packages">
+<div class="hero"><div><h1>Automation library</h1><p class="summary" id="stats"></p></div><div class="actions"><a href="00_Inbox/" class="alt">Open inbox ↗</a><button class="action" id="make">Create a filename</button></div></div>
+<div class="layout">
+<aside class="side" id="groups"><div class="caps">Browse by area</div></aside>
+<section><div class="bar"><div class="box">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg>
+<input aria-label="Search archive" type="search" id="find" placeholder="Search packages, tools or filenames"></div><select id="tool" aria-label="Filter by tool"><option value="">All tools</option></select>
+<select id="sort" aria-label="Sort"><option value="area">By area</option><option value="name">By name</option><option value="date">Newest first</option><option value="size">Largest first</option></select></div>
+<div class="heading"><h2 id="section">All packages</h2><small id="count" aria-live="polite"></small></div>
+<div class="panel"><div class="hdr"><span>PACKAGE / TOOL</span><span>VERSION</span><span>SIZE</span><span>DETAILS</span></div><div id="files"></div></div>
+</section>
+</div></div>
+<div id="help" hidden>
+<div class="hero"><div><h1>What goes where</h1><p class="summary">Keep one catalog of originals and a small set of active working copies.</p></div><button class="action" id="example">Create a filename</button></div>
+<div class="cards">
+<article><div class="small">2 TB HDD</div><h3>Originals and history</h3><p>Keep this extracted folder together on your external HDD. The inbox accepts new downloads. The organiser files each version by area, tool and package. You can browse without starting Ubuntu.</p></article>
+<article><div class="small">128 GB USB · Ubuntu-USB</div><h3>Tools and active work</h3><p>Leave WSL and the installed EDA tools where they are. Copy only the project in use into <code>~/EDA_Automation/work</code>. Budget for unpacked data and build outputs. Keep about 20 GiB free on the physical drive.</p></article>
+<article><div class="small">Separate storage</div><h3>Recovery copy</h3><p>Keep another copy of your personal code and catalog on a different physical device or approved private backup. Preserve the existing WSL recovery image separately. A second folder on this HDD shares its failure risk.</p></article></div>
+<details open><summary>Save the next package</summary><ol><li>Keep the supplied filename, for example <code>LVS__Calibre__ReportParser__v001.zip</code>. Place the file directly in <b>00_Inbox</b>.</li><li>Double-click <b>Organize.cmd</b> in Explorer. Check the proposed paths, then press <b>Y</b> to copy. A Windows Python installation or the existing Ubuntu-USB environment is required for this step.</li><li>Reopen this page. The new item appears under its area. Use <b>Verify.cmd</b> to compare stored packages against their recorded SHA-256 hashes. Keep originals until you verify a second copy.</li></ol></details>
+<details><summary>Use a package later</summary><p>Click Details on a package to see the folder, file, hash and optional checkout command. Copy it into a new working folder before editing. Extract each ZIP in its own folder. The archive does not install tools or run the packaged code.</p><p>Use MINE for revised personal files and RUN for selected reports. For multiple related files, keep their original layout inside a ZIP. PackSources can help with small source directories. Review the selected files before saving.</p></details>
+<details><summary>Understand the status messages</summary><p><b>PLAN</b> shows a proposed destination. <b>ADDED</b> means the copy matched the source. <b>SAME</b> means the version and bytes already match. <b>CONFLICT</b> means review the existing file and use a new version for changed content. <b>SKIP</b> leaves the file unfiled.</p><p>Check <b>README.txt</b> for manual import, verification and interrupted-copy recovery. The packages are personal and educational examples. Keep proprietary work and licensed material in authorised storage.</p></details>
+</div>
+<div class="foot"><span>Rahul • Personal EDA automation</span><a href="_system/Catalog.csv" download>Catalog CSV</a><a href="README.txt">Setup and recovery</a><a href="FUTURE_PACKAGES.txt">Instructions for future packages</a></div>
+</main>
+<dialog id="details"><button class="close" aria-label="Close" onclick="this.parentNode.close()">×</button><div id="info"></div></dialog>
+<dialog id="namer"><button class="close" aria-label="Close" onclick="this.parentNode.close()">×</button><h2>Package filename</h2>
+<p>Use this name for a real file with the matching format. This helper only generates text.</p>
+<div class="form">
+<label>Area<select id="area"></select></label><label>Tool or platform<input id="platform" maxlength="26" value="Calibre"></label>
+<label>Package name<input id="slug" maxlength="49" value="ReportParser"></label>
+<label>Version number<input id="version" type="number" min="1" max="99999" value="1"></label>
+<label>File type<select id="ext"></select></label></div>
+<pre id="nameOut"></pre><p id="route"></p><button class="action" id="copyName">Copy filename</button>
+</dialog>
+<script src="_system/catalog.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+if(!window.ARCHIVE){$('warning').hidden=false;throw Error('Missing catalog')}
+const {groups,rows,exts}=window.ARCHIVE;
+const fmt=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KiB':n<1073741824?(n/1048576).toFixed(1)+' MiB':(n/1073741824).toFixed(2)+' GiB';
+const pretty=s=>s.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/([A-Z])([A-Z][a-z])/g,'$1 $2').replace(/-/g,' ');
+function put(parent,tag,text,cls=''){const el=document.createElement(tag);el.textContent=text;el.className=cls;parent.append(el);return el}
+function option(id,txt,val){$(id).add(new Option(txt,val))}
+function link(parent,txt,url,cls){const a=put(parent,'a',txt,cls);a.href='./'+url;return a}
+function help(mode){$('help').hidden=!mode;$('packages').hidden=mode;$('guide').classList.toggle('selected',mode);$('browse').classList.toggle('selected',!mode)}
+$('guide').onclick=()=>help(true);$('browse').onclick=()=>help(false);
+let filter='';
+$('stats').textContent=rows.length+' packages   ·   '+Object.keys(groups).length+' storage areas   ·   '+fmt(rows.reduce((n,x)=>n+x.bytes,0))+' of packaged files';
+const icon='<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M3 19V5h7l2 3h9v11H3ZM3 10h18"/></svg>';
+function selectArea(key,title,n){
+ const b=put($('groups'),'button',''); b.dataset.key=key;b.innerHTML=icon;
+ put(b,'strong',title);put(b,'span',String(n));b.onclick=()=>{filter=key;$('tool').value='';$('find').value='';render()};
+}
+selectArea('','All packages',rows.length);put($('groups'),'hr','');
+for(const [key,data] of Object.entries(groups)){selectArea(key,data[1],rows.filter(r=>r.area===key).length);option('area',key+' • '+data[1],key)}
+for(const t of [...new Set(rows.map(r=>r.tool))].sort())option('tool',t,t);
+for(const t of exts)option('ext','.'+t,t);
+$('ext').value='zip';
+function show(r){
+ const el=$('info');el.replaceChildren();
+ put(el,'div',r.area+' / '+r.tool+' / '+r.version,'caps');put(el,'h2',pretty(r.name));put(el,'p',r.description);
+ put(el,'div','Relative path','small');put(el,'pre',r.path);
+ const buttons=put(el,'div','','actions');link(buttons,'Save a copy',r.path,'action').download=r.path.split('/').pop();link(buttons,'View folder ↗',r.path.slice(0,r.path.lastIndexOf('/')+1),'alt');
+ put(el,'p','Source: '+r.source+'  ·  Added '+r.added+'  ·  '+fmt(r.bytes));
+ const det=put(el,'details','');put(det,'summary','SHA-256 and optional checkout');put(det,'pre',r.sha256);
+ put(det,'p','Optional, from a PowerShell window opened in the archive folder with Ubuntu-USB connected. This copies one package to your WSL home after a space check.');
+ put(det,'pre','wsl.exe -d Ubuntu-USB --exec python3 -I -B _system/organize.py checkout '+r.key);
+ put(det,'p','If W: is unavailable inside Ubuntu, review actual Windows drive space and copy manually. Allow extra space for extraction.');
+ $('details').showModal()
+}
+function render(){
+ const q=$('find').value.toLowerCase().trim().split(/\s+/);
+ let found=rows.filter(r=>(!filter||r.area===filter)&&(!$('tool').value||r.tool===$('tool').value)&&q.every(t=>[r.path,r.description,r.source,pretty(r.name),groups[r.area][1]].join(' ').toLowerCase().includes(t)));
+ if($('sort').value==='name')found.sort((a,b)=>a.name.localeCompare(b.name));
+ if($('sort').value==='date')found.sort((a,b)=>b.added.localeCompare(a.added));
+ if($('sort').value==='size')found.sort((a,b)=>b.bytes-a.bytes);
+ for(const b of $('groups').querySelectorAll('button'))b.classList.toggle('active',b.dataset.key===filter);
+ $('section').textContent=filter?groups[filter][1]:'All packages';$('count').textContent=found.length+' of '+rows.length;
+ $('files').replaceChildren();
+ if(!found.length){
+ const e=put($('files'),'div','','empty');put(e,'h3',filter&&!rows.some(r=>r.area===filter)?'Ready for your first package':'No matching packages');
+ put(e,'p',filter?groups[filter][2]+'. Folder: '+groups[filter][0]:'Try a different tool or clear the search.');
+ put(e,'button','Show all packages','alt').onclick=()=>$('groups').querySelector('button').click()
+ }
+ for(const r of found){
+ const line=put($('files'),'div','','row');const title=put(line,'div','');
+ put(title,'span',r.area,'tag '+r.area);
+ put(title,'button',pretty(r.name),'filename').onclick=()=>show(r);
+ put(title,'p',r.description);put(title,'small',r.tool+'  /  '+r.path.split('.').pop().toUpperCase());
+ put(line,'div',r.version,'mini');put(line,'div',fmt(r.bytes),'mini size');put(line,'button','Details','alt').onclick=()=>show(r)
+ }
+}
+for(const id of ['find','tool','sort'])$(id).addEventListener('input',render);
+function name(){
+ const area=$('area').value,t=$('platform').value.trim(),s=$('slug').value.trim(),v=Number($('version').value),e=$('ext').value;
+ const ok=[t,s].every(x=>/^[A-Za-z0-9][A-Za-z0-9-]*$/.test(x)&&!/^(CON|PRN|NUL|AUX|COM[0-9]|LPT[0-9])$/i.test(x))&&Number.isInteger(v)&&v>=1&&v<=99999;
+ const key=[area,t,s,'v'+String(v).padStart(3,'0')].join('__');
+ const exists=rows.some(r=>r.key.toLowerCase()===key.toLowerCase());
+ $('nameOut').textContent=ok?key+'.'+e:'Use letters, digits or hyphens. Start with a letter or digit. Choose version 1 to 99999.';
+ $('route').textContent=!ok?'':exists?'This version exists. Use the next version for changed files.':'Destination: '+[groups[area][0],t,s].join(' / ');
+ $('copyName').disabled=!ok;$('copyName').textContent='Copy filename';
+}
+$('make').onclick=$('example').onclick=()=>{$('area').value=filter||'LVS';name();$('namer').showModal()};
+$('namer').addEventListener('input',name);
+$('copyName').onclick=async()=>{try{await navigator.clipboard.writeText($('nameOut').textContent);$('copyName').textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('nameOut'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('copyName').textContent='Press Ctrl+C'}};
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+25
+
+3 × (6 × 1 + 1) + 4 = 25. A matching total alone cannot prove connectivity.

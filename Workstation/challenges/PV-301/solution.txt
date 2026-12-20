@@ -1,0 +1,3 @@
+24
+
+2 × (2 × 5 + 1) + 2 = 24. A matching total alone cannot prove connectivity.

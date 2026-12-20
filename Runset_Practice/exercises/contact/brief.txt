@@ -1,0 +1,8 @@
+Find floating contact area
+
+Return the part of CONT with neither POLY nor ACTIVE underneath.
+
+Hint
+Form a union of the two valid landing layers first.
+
+An uncovered sliver is meaningful. This check reports uncovered area, while an enclosure check tests the entire cut against a margin.

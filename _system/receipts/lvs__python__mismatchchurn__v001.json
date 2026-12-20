@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__MismatchChurn__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "MismatchChurn",
+  "version": "v001",
+  "path": "01_LVS/Python/MismatchChurn/LVS__Python__MismatchChurn__v001.zip",
+  "bytes": 4085,
+  "sha256": "2f29a94cd36117b7a97a7e8e1da3d06b0b45b1f18ad08098cb5ea83d59cd2263",
+  "added": "2026-12-18",
+  "description": "Count unapproved new findings after matching stable baseline witnesses. Approved new findings are distinct from retained ones.",
+  "source": "EDA Library v12"
+}

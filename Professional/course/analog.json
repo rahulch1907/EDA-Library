@@ -1,0 +1,595 @@
+{
+  "sources": [
+    {
+      "title": "MIT OpenCourseWare • 6.012 Lecture 17, Linear Amplifier Basics and Biasing",
+      "url": "https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2009/e99a2858fa78c976288c042e10b9a06c_MIT6_012F09_lec17.pdf"
+    },
+    {
+      "title": "University of Toronto • Differential Amplifiers",
+      "url": "https://www.eecg.toronto.edu/~johns/ece331/lecture_notes/08_diffAmps.pdf"
+    },
+    {
+      "title": "Analog Devices • Basic Linear Design, Chapter 1, The Op Amp",
+      "url": "https://www.analog.com/media/en/training-seminars/design-handbooks/Basic-Linear-Design/Chapter1.pdf"
+    },
+    {
+      "title": "Texas Instruments • Full Power Bandwidth and Op Amp Distortion",
+      "url": "https://www.ti.com/lit/an/sdaa309/sdaa309.pdf"
+    },
+    {
+      "title": "Harvey Mudd College • Lecture 22, References",
+      "url": "https://pages.hmc.edu/mspencer/e151/fa17/notes/22.pdf"
+    },
+    {
+      "title": "Analog Devices • How to Choose a Voltage Reference",
+      "url": "https://www.analog.com/en/resources/technical-articles/how-to-choose-a-voltage-reference.html"
+    },
+    {
+      "title": "Analog Devices • How to Successfully Apply Low-Dropout Regulators",
+      "url": "https://www.analog.com/en/resources/analog-dialogue/articles/applying-low-dropout-regulators.html"
+    },
+    {
+      "title": "Texas Instruments • Driving a SAR ADC directly without a front-end buffer circuit",
+      "url": "https://www.ti.com/lit/pdf/sbaa256"
+    },
+    {
+      "title": "Analog Devices • How ADC Errors Affect System Performance",
+      "url": "https://www.analog.com/en/resources/technical-articles/2022/07/16/07/19/the-abcs-of-analog-to-digital-converters-how-adc-errors-affect-system-performance.html"
+    },
+    {
+      "title": "Analog Devices • MT-086, Fundamentals of Phase Locked Loops (PLLs)",
+      "url": "https://www.analog.com/media/en/training-seminars/tutorials/mt-086.pdf"
+    },
+    {
+      "title": "Texas Instruments • Time-Domain Jitter Measurement Considerations for Low-Noise Oscillators",
+      "url": "https://www.ti.com/lit/an/snaa285/snaa285.pdf"
+    },
+    {
+      "title": "Cadence • Addressing Common Spectre EMIR Problems",
+      "url": "https://community.cadence.com/cadence_blogs_8/b/cic/posts/spectre-tech-tips-addressing-common-spectre-emir-problems"
+    },
+    {
+      "title": "Karlsruhe Institute of Technology • Silicon Academy SPEF reference",
+      "url": "https://teaching.dcn.itec.kit.edu/silicon-academy/en/reference/spef"
+    },
+    {
+      "title": "Harvey Mudd College • CMOS VLSI Design, Lecture 14, Wires",
+      "url": "https://pages.hmc.edu/harris/cmosvlsi/4e/lect/lect14.pdf"
+    },
+    {
+      "title": "Cadence • How to Perform EMIR Analysis in ADE Using Spectre APS?",
+      "url": "https://community.cadence.com/cadence_blogs_8/b/cic/posts/using-spectre-aps-for-analysing-emir"
+    },
+    {
+      "title": "Cadence • Voltus-Fi, Faithful Custom and Analog EMIR and Power Analysis",
+      "url": "https://community.cadence.com/cadence_blogs_8/b/breakfast-bytes/posts/voltus-fi"
+    },
+    {
+      "title": "Siemens • Ensuring robust ESD protection in IC designs",
+      "url": "https://static.sw.cdn.siemens.com/siemens-disw-assets/public/7DIHlzdyisPXTGVhxB34YX/en-US/82031-SW-Siemens-Ensuring-robust-ESD-protection-C1-10-17.pdf"
+    },
+    {
+      "title": "Siemens • Electrical Overstress Detection and Debugging",
+      "url": "https://blogs.sw.siemens.com/calibre/2015/09/29/electrical-overstress-detection-and-debugging/"
+    },
+    {
+      "title": "Siemens • Safeguarding IC reliability with Calibre PERC’s latch-up guard ring check",
+      "url": "https://blogs.sw.siemens.com/calibre/2025/09/23/safeguarding-ic-reliability-calibre-percs-latch-up-guard-ring-check/"
+    }
+  ],
+  "modules": [
+    {
+      "title": "Current mirror accuracy and headroom",
+      "lesson": "A matched NMOS mirror sets its ideal current ratio by the ratio of effective W/L values. Real output current varies with drain voltage. Sweep the output with fixed reference current, then compute signed error as 100 × (Iout / Itarget − 1). Define compliance using an accuracy band over the required swing. Check local saturation headroom VDS − VDSAT separately because a device can satisfy that condition while the mirror misses its accuracy target. Estimate output resistance from a finite difference ΔV/ΔI in saturation.",
+      "evidence": "Synthetic DC sweep  TT  27 C  sources grounded\nIref=20 uA  (W/L)ref=8  (W/L)out=24\nAllowed error +/-1.0% through Vout=0.90 V\nVout_V   Iout_uA   VDSATout_V\n0.12     54.00     0.15\n0.18     59.10     0.15\n0.24     59.52     0.15\n0.60     60.12     0.15\n0.90     60.42     0.15",
+      "refs": [
+        0
+      ],
+      "tasks": [
+        {
+          "ask": "What is the ideal output current? Enter a whole number in µA.",
+          "answer": [
+            "60"
+          ],
+          "why": "The output aspect ratio is three times the reference value, giving 3 × 20 = 60 µA.",
+          "deliverable": "Sketch the diode-connected reference device and output transistor with dimensions that implement this ratio at equal channel length."
+        },
+        {
+          "ask": "At Vout = 0.12 V, what is the signed saturation headroom? Enter an integer in mV.",
+          "answer": [
+            "-30"
+          ],
+          "why": "With the source grounded, VDS is 0.12 V. Subtracting 0.15 V gives −30 mV.",
+          "deliverable": "Mark the drain and source probes on the schematic and repeat the calculation for a 10 mV source rise with VDSAT fixed."
+        },
+        {
+          "ask": "What is the signed current error at 0.18 V? Enter percent to one decimal place without the percent sign.",
+          "answer": [
+            "-1.5"
+          ],
+          "why": "The current is 0.90 µA low relative to 60 µA, giving −1.5% even with positive headroom.",
+          "deliverable": "Make a two-column pass table comparing the saturation and accuracy tests across the sweep."
+        },
+        {
+          "ask": "What is the lowest sampled Vout from which every remaining sample meets the accuracy band? Enter volts to two decimal places.",
+          "answer": [
+            "0.24"
+          ],
+          "why": "The allowed interval is 59.4 to 60.6 µA. The row at 0.24 V starts the uninterrupted passing sequence.",
+          "deliverable": "Design a finer sweep to bracket the compliance boundary to within 5 mV and specify the stopping rule."
+        },
+        {
+          "ask": "Between 0.60 and 0.90 V, what output resistance does the finite difference give? Enter a whole number in kΩ.",
+          "answer": [
+            "1000"
+          ],
+          "why": "The ratio is 0.30 V / 0.30 µA = 1 MΩ.",
+          "deliverable": "Plot the last two samples with a fitted slope and estimate the current change for a 50 mV supply disturbance coupled directly to the drain."
+        }
+      ]
+    },
+    {
+      "title": "Differential pair offset and common-mode range",
+      "lesson": "Drive a differential pair with Vp = VCM + vd/2 and Vn = VCM − vd/2. This keeps common mode fixed as the differential stimulus changes. Record branch currents and form ΔI = Ip − In. The slope of ΔI versus vd is the differential transconductance. Here the input offset is the signed vd required to null ΔI. Interpolate only near the crossing and verify that each device retains headroom. Separate systematic shifts after extraction from random mismatch by repeating matched simulation seeds.",
+      "evidence": "Illustrative mismatch seed 41  VCM=750 mV\nvd_mV   Ip_uA    In_uA\n-2      48.5     51.5\n 0      49.5     50.5\n 2      50.5     49.5\nVCM sweep at vd=0    margins in mV\nVCM_mV   tail    input_min    load_min\n450       -8       191          75\n600       47       109          72\n750       98        63          70\n900      152        14          64\nRequired margin on every device >=20 mV",
+      "refs": [
+        1
+      ],
+      "tasks": [
+        {
+          "ask": "At the positive 2 mV differential stimulus, what voltage belongs on Vn? Enter a whole number in mV.",
+          "answer": [
+            "749"
+          ],
+          "why": "Subtract half the differential voltage from the 750 mV common mode, giving 749 mV.",
+          "deliverable": "Write paired gate-voltage expressions and tabulate both gate values for all three stimuli."
+        },
+        {
+          "ask": "At zero differential drive, what is Ip − In? Enter a signed integer in µA.",
+          "answer": [
+            "-1"
+          ],
+          "why": "The difference is 49.5 − 50.5 = −1 µA.",
+          "deliverable": "Plot both branch currents and add their sum as a check on tail-current conservation."
+        },
+        {
+          "ask": "What differential transconductance follows from the two outer sweep rows? Enter a number in mS to one decimal place.",
+          "answer": [
+            "1.0"
+          ],
+          "why": "ΔI changes from −3 to +1 µA over 4 mV. The ratio 1 µA/mV is 1 mS.",
+          "deliverable": "Compute each branch slope separately and reconcile their signs with the differential slope."
+        },
+        {
+          "ask": "Assuming linear interpolation, which signed vd nulls the branch-current difference? Enter an integer in mV.",
+          "answer": [
+            "1",
+            "+1"
+          ],
+          "why": "The difference runs from −1 µA at 0 mV to +1 µA at 2 mV, so the null is at +1 mV.",
+          "deliverable": "Create a paired schematic and extracted offset log with seed, VCM, crossing bracket and offset shift."
+        },
+        {
+          "ask": "Which device group limits the upper common-mode range at 900 mV? Enter its exact margin column name.",
+          "answer": [
+            "input_min"
+          ],
+          "why": "The weakest input has only 14 mV of margin. The tail and load both exceed the 20 mV requirement.",
+          "deliverable": "Bracket the upper VCM boundary and propose two extra bias points that would narrow the passing range."
+        }
+      ]
+    },
+    {
+      "title": "OTA loop stability and large-signal slew",
+      "lesson": "An operational transconductance amplifier (OTA) delivers current in response to differential input voltage. For a unity feedback bench, measure the return ratio while preserving bias and output loading. With the sign convention below, phase margin at a single 0 dB crossover is 180° plus the unwrapped phase. Compare the schematic (SCH) with parasitic extraction (PEX) corners. Then use a large step to check the current budget. A constant net charging current limits the rising slope to I/C, and the smaller discharge current can dominate falling-edge settling.",
+      "evidence": "Synthetic unity buffer  one crossover per run\nLoop phase starts near 0 degrees at low frequency\nrun       f0dB_MHz   phase_deg   Ctotal_pF\nSCH         12         -112        4\nPEX_TYP     10         -121        5\nPEX_MAX      8         -132        6\nLimits   f0dB >= 8 MHz    margin >= 55 degrees\nPEX_MAX output current plateaus at +30 / -18 uA\nMeasured falling ramp spans 0.90 to 0.30 V\nAllowed time for that ramp <=180 ns",
+      "refs": [
+        2,
+        3
+      ],
+      "tasks": [
+        {
+          "ask": "What phase margin does PEX_TYP have? Enter a whole number of degrees.",
+          "answer": [
+            "59"
+          ],
+          "why": "Add −121° to 180° at the 10 MHz crossover to get 59°.",
+          "deliverable": "Draw the loop injection point and label the DC path that maintains the OTA operating point during the measurement."
+        },
+        {
+          "ask": "Which run meets the crossover requirement while missing the phase margin requirement? Enter the run ID.",
+          "answer": [
+            "PEX_MAX"
+          ],
+          "why": "The 8 MHz crossover meets the inclusive floor, but 180° − 132° gives only 48°.",
+          "deliverable": "Sketch all three crossover points on a Bode diagram and mark the maximum permitted phase lag."
+        },
+        {
+          "ask": "How much does crossover frequency decrease from SCH to PEX_MAX relative to SCH? Enter a positive percent to one decimal place, without a percent sign.",
+          "answer": [
+            "33.3"
+          ],
+          "why": "From 12 MHz down to 8 MHz, the loss is 4/12 of the original frequency, or 33.3%.",
+          "deliverable": "Plan a capacitance-only extraction rerun with matched external load and record which pole you expect to move."
+        },
+        {
+          "ask": "Using the positive current plateau, what rising slew rate can PEX_MAX sustain? Enter a whole number in V/µs.",
+          "answer": [
+            "5"
+          ],
+          "why": "A 30 µA net source charging 6 pF raises the output at 5 V/µs.",
+          "deliverable": "Define two interior voltage thresholds for measuring positive slew away from the start and end of a step."
+        },
+        {
+          "ask": "Assume constant discharge current over the measured PEX_MAX ramp. By how much does its duration exceed the time limit? Enter a whole number in ns.",
+          "answer": [
+            "20"
+          ],
+          "why": "The discharge slope magnitude is 18/6 = 3 V/µs. The 0.60 V swing takes 200 ns, exceeding 180 ns by 20 ns.",
+          "deliverable": "Calculate the sink current needed to meet the ramp limit and add a separate small-signal settling check to the bench."
+        }
+      ]
+    },
+    {
+      "title": "Bandgap trim, drift and cold start",
+      "lesson": "A bandgap reference combines a falling base-emitter voltage with a scaled voltage proportional to absolute temperature. For Vref = VBE + KΔVBE, choose K to cancel the first derivative near the trim point. Curvature can leave a significant drift over temperature. Estimate box drift as 10⁶ × (Vmax − Vmin)/(Vnom × ΔT), using the specified nominal voltage. Check startup separately with the bias network initially discharged. A valid DC solution alone gives little information about which operating point a slow supply ramp will reach.",
+      "evidence": "Illustrative bandgap  Vnom=1200 mV\nAt 25 C    dVBE/dT=-1.80 mV/C   d(deltaVBE)/dT=0.15 mV/C\nAt 25 C    VBE=661.2 mV   deltaVBE=45.0 mV\nFine trim after summation  +0.30 mV per signed step\nUntrimmed sweep at K=12\ntemp_C    -40       25       85       125\nVref_mV  1198.8   1201.2   1200.1   1199.2\nCold start, 100 us after ramp ends    pass 1188..1212 mV\nrun    ramp_us     Vref_mV    Ibias_uA\nS1        1          1199       8.0\nS2      100          1198       7.9\nS3     1000            13       0.02",
+      "refs": [
+        4,
+        5
+      ],
+      "tasks": [
+        {
+          "ask": "Which dimensionless K cancels the local temperature slope? Enter an integer.",
+          "answer": [
+            "12"
+          ],
+          "why": "Solve −1.80 + 0.15K = 0 to obtain K = 12.",
+          "deliverable": "Draw the two temperature-dependent voltage components and annotate their weighted slopes at the trim point."
+        },
+        {
+          "ask": "At K = 12, how much of the 25 °C output comes from the scaled ΔVBE term? Enter a whole number in mV.",
+          "answer": [
+            "540"
+          ],
+          "why": "The proportional contribution is 12 × 45.0 = 540 mV.",
+          "deliverable": "Derive the effect of a 0.1% gain error in the proportional branch on the room-temperature output."
+        },
+        {
+          "ask": "Which signed fine-trim step count centers the 25 °C reading at nominal with K = 12? Enter an integer.",
+          "answer": [
+            "-4"
+          ],
+          "why": "The untrimmed output is 1.2 mV high. The correction is −1.2 / 0.30 = −4 steps.",
+          "deliverable": "Build a table of residual error at all four temperatures after applying that single fixed code."
+        },
+        {
+          "ask": "What box drift does the sampled untrimmed sweep imply? Enter ppm/°C to two decimal places.",
+          "answer": [
+            "12.12"
+          ],
+          "why": "The span is 2.4 mV over 165 °C. Dividing by 1200 × 165 and multiplying by one million gives 12.12 ppm/°C.",
+          "deliverable": "Plot the sampled curve and choose two additional temperatures that could reveal a larger interior peak."
+        },
+        {
+          "ask": "Which startup run misses its voltage window and shows near-zero bias? Enter its run ID.",
+          "answer": [
+            "S3"
+          ],
+          "why": "At the slowest ramp, 13 mV and 0.02 µA flag an unresolved startup failure at the deadline.",
+          "deliverable": "Specify a longer transient with initial conditions, ramp shape and startup-device current probes to distinguish delayed startup from a persistent low-current state."
+        }
+      ]
+    },
+    {
+      "title": "LDO post-layout load-step waveforms",
+      "lesson": "Probe both regulator and load ends of the extracted supply route, using the same ground reference. A low-dropout regulator (LDO) can recover at its local pin while the remote load still sees an IR drop. Compare identical schematic and post-layout stimuli. Measure undershoot from each trace’s own pre-step baseline, then check recovery relative to the loaded final voltage. Require every remaining sample to stay inside the band. Coarse samples bound what you can claim about the true peak and settling time.",
+      "evidence": "Synthetic load step starts at 0 ns, final DC by 800 ns\nShared ground, PEX route carries all steady load current\nt_ns    I_mA   SCH_mV   PEX_pin_mV   PEX_load_mV\n-20       4     1200      1200         1199.6\n 10     104     1170      1164         1153.6\n 40     104     1160      1150         1139.6\n100     104     1194      1197         1186.6\n160     104     1202      1208         1197.6\n240     104     1200      1203         1192.6\n400     104     1200      1199         1188.6\n800     104     1200      1200         1189.6\nRemote limits   minimum 1145 mV   recovery band +/-5 mV",
+      "refs": [
+        6,
+        11
+      ],
+      "tasks": [
+        {
+          "ask": "How large is the sampled post-layout undershoot at the load relative to its pre-step value? Enter a positive integer in mV.",
+          "answer": [
+            "60"
+          ],
+          "why": "The remote trace falls from 1199.6 mV to a sampled minimum of 1139.6 mV.",
+          "deliverable": "Overlay both extracted traces and label the pre-step reference, sampled minimum and loaded DC level."
+        },
+        {
+          "ask": "How much larger is the remote PEX undershoot than the SCH undershoot, using each trace’s own baseline? Enter an integer in mV.",
+          "answer": [
+            "20"
+          ],
+          "why": "The schematic drops 40 mV while the extracted load drops 60 mV. Their difference is 20 mV.",
+          "deliverable": "Split the excess undershoot into a local regulator change and an incremental route drop at the minimum."
+        },
+        {
+          "ask": "What is the signed minimum-voltage margin at the extracted load, defined as observed minimum minus limit? Enter mV to one decimal place.",
+          "answer": [
+            "-5.4"
+          ],
+          "why": "At 40 ns the remote sample is 1139.6 mV. Subtracting 1145 mV gives −5.4 mV.",
+          "deliverable": "Write a waveform assertion using the remote node and specify a maximum time step near the droop."
+        },
+        {
+          "ask": "At what first sample time does PEX_load enter the recovery band around its final value and stay there through the record? Enter a whole number in ns.",
+          "answer": [
+            "240"
+          ],
+          "why": "The band is 1184.6 through 1194.6 mV. The 100 ns sample is followed by an excursion at 160 ns, while all samples from 240 ns stay inside.",
+          "deliverable": "Implement a backward scan of the samples for the last out-of-band point and report the interval bracketing recovery."
+        },
+        {
+          "ask": "What DC route resistance explains the 800 ns difference between PEX_pin and PEX_load? Enter a whole number in mΩ.",
+          "answer": [
+            "100"
+          ],
+          "why": "At 104 mA the route loses 10.4 mV. Dividing gives 0.10 Ω, or 100 mΩ.",
+          "deliverable": "Test the inferred route resistance against the pre-step sample and estimate the allowable resistance at 40 ns if local pin voltage stays fixed."
+        }
+      ]
+    },
+    {
+      "title": "SAR ADC acquisition and code widths",
+      "lesson": "A successive approximation register (SAR) ADC must settle its sample capacitor before conversion. In a single-pole model, the residual after a full-scale step is 2^N exp(−t/RC) in least significant bits (LSB), with one LSB equal to span divided by 2^N. A half-LSB target requires t ≥ (N + 1) ln(2) RC. Test static linearity separately using a slow ramp and extended acquisition. For transition voltage T[k] into code k, compute DNL[k] = (T[k+1] − T[k])/LSB − 1. A zero-width code is missing.",
+      "evidence": "Synthetic 12-bit SAR  span=2.048 V\nFull-span acquisition test   t_acq=17 ns\nTotal series R=1.0 kOhm   C_SCH=1.6 pF   C_PEX=2.0 pF\nStatic PEX ramp   t_acq=200 ns   exact thresholds\nk       T[k]_mV\n2047     1023.50\n2048     1024.00\n2049     1024.75\n2050     1024.75\n2051     1025.50",
+      "refs": [
+        7,
+        8
+      ],
+      "tasks": [
+        {
+          "ask": "How large is one ideal LSB? Enter a whole number in µV.",
+          "answer": [
+            "500"
+          ],
+          "why": "Divide 2.048 V by 4096 codes to get 0.0005 V per code.",
+          "deliverable": "Convert the transition table from millivolts to ideal LSB units and mark the midscale threshold."
+        },
+        {
+          "ask": "For the extracted input, what minimum acquisition duration achieves half-LSB settling after a full-span step? Enter ns to two decimal places.",
+          "answer": [
+            "18.02"
+          ],
+          "why": "The extracted time constant is 2 ns. Multiplying by 13 ln(2) gives 18.0218 ns.",
+          "deliverable": "Prepare a settling comparison for the schematic and extracted capacitances with the 17 ns aperture drawn on both curves."
+        },
+        {
+          "ask": "At the actual 17 ns aperture, how much residual error remains after a full-span step with C_PEX? Enter its magnitude in LSB to two decimal places.",
+          "answer": [
+            "0.83"
+          ],
+          "why": "The normalized residual is 4096 × exp(−17/2), approximately 0.8334 LSB.",
+          "deliverable": "Find the largest permissible total input resistance at 17 ns and compare it with the nominal source plus switch resistance."
+        },
+        {
+          "ask": "For code 2048, what signed differential nonlinearity follows from the extended ramp? Enter LSB to one decimal place.",
+          "answer": [
+            "0.5",
+            "+0.5"
+          ],
+          "why": "The width is 0.75 mV, or 1.5 ideal LSB. Subtracting one gives +0.5 LSB.",
+          "deliverable": "Plot DNL for each fully bounded code and mark widths that exceed the ideal step."
+        },
+        {
+          "ask": "Which output code has zero width on the extended ramp? Enter the decimal code number.",
+          "answer": [
+            "2049"
+          ],
+          "why": "T[2049] and T[2050] coincide at 1024.75 mV. There is no input interval for code 2049 in this model.",
+          "deliverable": "Plan a slow bidirectional ramp with finer steps near the repeated threshold and a histogram to confirm whether the code appears."
+        }
+      ]
+    },
+    {
+      "title": "PLL acquisition, lock qualification and jitter",
+      "lesson": "In an integer-N phase-locked loop (PLL), the locked oscillator frequency is N times the phase detector reference. Apply the output divider before comparing against the observed clock. Compute signed frequency error as 10⁶ × (fmeas/ftarget − 1) ppm. During acquisition, require consecutive windows meeting both phase and frequency bounds, restarting the count after a miss. Once locked, form consecutive rising-edge intervals. For this short diagnostic record, calculate RMS period jitter as the population standard deviation of those intervals. Longer captures are needed to characterize tails.",
+      "evidence": "Synthetic integer-N loop  detector reference=25 MHz\nFeedback N=80   output divider=2 after oscillator\nRequire 3 consecutive windows with |error|<=60 ppm\nand |detector phase|<=3 deg. Report third window end.\nend_us    output_MHz   phase_deg\n  2        999.920       5\n  4       1000.040       2\n  6       1000.020       4\n  8        999.970       2\n 10       1000.010       1\n 12       1000.000       1\nLater output rising edges, relative ps   0  998  2000  2997  4000",
+      "refs": [
+        9,
+        10
+      ],
+      "tasks": [
+        {
+          "ask": "What is the target frequency at the divided output? Enter a whole number in MHz.",
+          "answer": [
+            "1000"
+          ],
+          "why": "The oscillator target is 25 × 80 = 2000 MHz. The output divider halves it.",
+          "deliverable": "Draw the feedback and output dividers on separate branches and label the expected period at each probe."
+        },
+        {
+          "ask": "At the 2 µs window end, what is the signed output frequency error? Enter an integer in ppm.",
+          "answer": [
+            "-80"
+          ],
+          "why": "The observed frequency is 0.080 MHz low relative to 1000 MHz. Multiplying the fractional difference by one million gives −80 ppm.",
+          "deliverable": "Convert the specified ppm bound to upper and lower frequency thresholds in MHz and mark them on the acquisition trace."
+        },
+        {
+          "ask": "Which window ends with frequency in bounds but detector phase outside its limit? Enter the end time as a whole number in µs.",
+          "answer": [
+            "6"
+          ],
+          "why": "At 6 µs the frequency error is +20 ppm and the phase error is 4°, above the 3° bound.",
+          "deliverable": "Create a window-by-window log with separate phase and frequency flags, then identify any premature lock caused by frequency-only detection."
+        },
+        {
+          "ask": "At what window end may the monitor first assert qualified lock? Enter a whole number in µs.",
+          "answer": [
+            "12"
+          ],
+          "why": "The phase excursion at 6 µs resets the earlier count. The valid run ends its third window at 12 µs after passing at 8 and 10 µs.",
+          "deliverable": "Write a lock counter with a reset-on-miss branch and test a trace with one more phase excursion immediately before qualification."
+        },
+        {
+          "ask": "What RMS period jitter follows from the later rising edges, using the population divisor? Enter ps to two decimal places.",
+          "answer": [
+            "2.55"
+          ],
+          "why": "The periods are 998, 1002, 997 and 1003 ps, with mean 1000 ps. The square root of (4 + 4 + 9 + 9)/4 is 2.55 ps.",
+          "deliverable": "Compute cycle-to-cycle differences from the same edges and design a longer jitter capture with a stated threshold and time resolution."
+        }
+      ]
+    },
+    {
+      "title": "Reconciling DSPF and SPEF after extraction",
+      "lesson": "After parasitic extraction (PEX), map internal nodes before comparing a Detailed Standard Parasitic Format (DSPF) circuit against a Standard Parasitic Exchange Format (SPEF) report. Check units, extraction corner, coupling reduction and device ownership. Compare individual branches, counting a shared capacitor once per physical pair. A correct total alone can conceal a grounded coupling branch. For a floating sample node and an ideal clock step, estimate the kick by charge conservation, ΔVhold = ΔVclk × Ccouple/(Cground + Ccouple). Include the device capacitance once.",
+      "evidence": "Synthetic DSPF then SPEF   HX = HOLD:1   CLK rises 900 mV\nExtra device load from HX to ground=18 fF   R in ohms\nR1 HOLD HX 8\nC1 HX 0 8f\nC2 HX CLK 4f\n*C_UNIT 1 PF\n*D_NET HOLD 0.012\n*CAP\n1 HOLD:1 0.012\n*RES\n1 HOLD HOLD:1 8\n*END",
+      "refs": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "tasks": [
+        {
+          "ask": "What parasitic capacitance does the SPEF *D_NET total represent? Enter a whole number in fF.",
+          "answer": [
+            "12"
+          ],
+          "why": "The declared unit is 1 pF. A value of 0.012 pF corresponds to 12 fF.",
+          "deliverable": "Record the capacitance conversion alongside the two DSPF capacitor values and reconcile the reported totals."
+        },
+        {
+          "ask": "Which DSPF element connects the mapped internal sample node to the clock? Enter the element ID.",
+          "answer": [
+            "C2"
+          ],
+          "why": "C2 connects HX to CLK. C1 terminates at ground.",
+          "deliverable": "Draw the extracted circuit with both names on the internal node and distinguish the separately modeled device capacitor."
+        },
+        {
+          "ask": "How much more capacitance is listed directly to ground in the SPEF excerpt than in DSPF, excluding the device? Enter a whole number in fF.",
+          "answer": [
+            "4"
+          ],
+          "why": "The single-node SPEF entry places 12 fF to ground, whereas DSPF places 8 fF there. The 4 fF difference matches the missing coupling branch.",
+          "deliverable": "Write a branch comparison keyed by unordered endpoint pairs and flag each branch that changes type or value."
+        },
+        {
+          "ask": "With HOLD and HX floating together, what positive voltage step does the rising clock induce in the DSPF model? Enter an integer in mV.",
+          "answer": [
+            "120"
+          ],
+          "why": "The ground capacitance is 8 + 18 = 26 fF. The step transfers 900 × 4/(26 + 4) = 120 mV.",
+          "deliverable": "Design an isolated clock-toggle transient with a high-impedance hold phase and compare the two models at the same sampling instant."
+        },
+        {
+          "ask": "If CLK is fixed at AC ground and HOLD is driven by an ideal source, what time constant does R1 see in DSPF? Enter an integer in fs.",
+          "answer": [
+            "240"
+          ],
+          "why": "Both parasitic capacitors and the device load contribute 30 fF. Multiplying by 8 Ω gives 240 fs.",
+          "deliverable": "Estimate the new time constant with 1 kΩ source resistance and state why a quiet-clock RC comparison can miss a feedthrough error."
+        }
+      ]
+    },
+    {
+      "title": "EMIR on a pulsed analog supply",
+      "lesson": "Electromigration and IR drop analysis (EMIR) combines extracted conductor geometry with currents from operating scenarios. For a repeating unidirectional pulse, average current is the time-weighted mean, and RMS current is the square root of the time-weighted mean square. Check each metric against its own rule. The example normalizes metal current by drawn width and checks peak via current per cut. Calculate rail loss with the full resistive path. Actual signoff requires process rules for temperature, duty cycle, geometry and current sharing.",
+      "evidence": "Illustrative ADC rail at 105 C   repeating 100 ns cycle\ninterval_ns   current_mA\n 0 to 25          28\n25 to 100          4\nDC path     M4 trunk 0.55 ohm    via array 0.25 ohm\nM4 width=2.00 um   width grid=0.01 um\nTwo parallel cuts carry 60% and 40% of array current\nPractice limits at 105 C\nM4 average <=5.5 mA/um   RMS <=7.0 mA/um\nM4 peak <=15 mA/um       cut peak <=15 mA\nPeak resistive loss <=20 mV   ignore L and C",
+      "refs": [
+        14,
+        15
+      ],
+      "tasks": [
+        {
+          "ask": "What is the cycle-average current in the trunk? Enter an integer in mA.",
+          "answer": [
+            "10"
+          ],
+          "why": "The average is 0.25 × 28 + 0.75 × 4 = 10 mA.",
+          "deliverable": "Build a two-row charge budget in pC and reconcile the total charge with the average current."
+        },
+        {
+          "ask": "What RMS current per unit width does the M4 trunk carry? Enter mA/µm to two decimal places.",
+          "answer": [
+            "7.21"
+          ],
+          "why": "The mean square is 0.25 × 28² + 0.75 × 4² = 208 mA². Its square root divided by 2 µm is 7.21 mA/µm.",
+          "deliverable": "Tabulate utilization for the average, RMS and peak metal limits and identify which metric controls the initial width."
+        },
+        {
+          "ask": "Holding the current waveform fixed, what minimum M4 width satisfies all three metal limits? Round upward to the specified grid and enter µm to two decimal places.",
+          "answer": [
+            "2.07"
+          ],
+          "why": "Average, RMS and peak require widths of at least 10/5.5, √208/7 and 28/15 µm. The largest is about 2.0603 µm, so the next grid value is 2.07 µm.",
+          "deliverable": "Propose a width change and list the extraction and current checks needed after changing the route."
+        },
+        {
+          "ask": "How far above its peak rule is the heavier via cut? Enter the positive excess in mA to one decimal place.",
+          "answer": [
+            "1.8"
+          ],
+          "why": "The heavier cut carries 0.60 × 28 = 16.8 mA. That exceeds the 15 mA limit by 1.8 mA.",
+          "deliverable": "Compare ideal equal sharing with the reported split and sketch a more symmetrical via landing for a rerun."
+        },
+        {
+          "ask": "At the original geometry, how much does the peak resistive drop exceed its budget? Enter a positive number in mV to one decimal place.",
+          "answer": [
+            "2.4"
+          ],
+          "why": "The full path has 0.80 Ω resistance, including the array equivalent. Its 28 mA loss is 22.4 mV, or 2.4 mV above budget.",
+          "deliverable": "Calculate a maximum permissible trunk resistance with the via array fixed. Compare the width it requires with the EM target, assuming resistance scales inversely with width."
+        }
+      ]
+    },
+    {
+      "title": "ERC and PERC for mixed-voltage interfaces",
+      "lesson": "Electrical rule checking (ERC) tests connectivity and device conditions. Programmable electrical rule checking (PERC) can combine those checks with power states, topology and extracted geometry. Review electrical overstress (EOS) using terminal differences in every legal state. For electrostatic discharge (ESD), trace the intended polarity to an approved clamp and return, then verify interconnect resistance. Latch-up screening also depends on substrate and well contacts, guard-ring continuity and the correct bias net. The practice limits below illustrate separate checks. Real qualification requires the applicable foundry deck and stress tests.",
+      "evidence": "Synthetic interface review  illustrative limits only\nM7 limit |VGS| <=1.20 V in both sustained states\nstate        gate_V    source_V\nRUN           1.55       0.55\nCORE_OFF      1.55       0.00\nPositive ESD requires approved clamp to AVSS and wire R <=1.00 ohm\npad     wire_segments_ohm    clamp     return\nAIN     0.30  0.45  0.40     CL_A      AVSS\nREF     0.10  0.20  0.25     CL_D      DVSS\nApproved CL_A and CL_D    AVSS and DVSS isolated\nP+ ring must close on AVSS    max substrate tap distance=15 um\nRING7  net=AVSS  gap=0.8 um  farthest_tap=19 um",
+      "refs": [
+        16,
+        17,
+        18
+      ],
+      "tasks": [
+        {
+          "ask": "Which sustained power state violates the M7 gate-to-source limit? Enter the state ID.",
+          "answer": [
+            "CORE_OFF"
+          ],
+          "why": "RUN gives 1.00 V across gate and source. CORE_OFF leaves the gate at 1.55 V while the source is at ground.",
+          "deliverable": "Extend the state table with an input-low case and list additional terminal differences to probe across power sequencing."
+        },
+        {
+          "ask": "How far does the worst sustained |VGS| exceed the EOS limit? Enter a positive integer in mV.",
+          "answer": [
+            "350"
+          ],
+          "why": "The worst magnitude is 1.55 V, exceeding 1.20 V by 0.35 V.",
+          "deliverable": "Draw an isolation strategy and describe when it must engage relative to loss of the core rail."
+        },
+        {
+          "ask": "What minimum reduction in series wire resistance brings the AIN path to the inclusive ESD limit? Enter a whole number in mΩ.",
+          "answer": [
+            "150"
+          ],
+          "why": "The three segments add to 1.15 Ω. Removing 0.15 Ω brings the sum to the allowed 1.00 Ω.",
+          "deliverable": "Rank the wire segments by resistance and propose a geometry change with a target reduction for the largest segment."
+        },
+        {
+          "ask": "Which pad meets the series resistance limit but lacks the required ESD return? Enter its pad name.",
+          "answer": [
+            "REF"
+          ],
+          "why": "The REF path sums to 0.55 Ω but terminates on isolated DVSS. An approved clamp alone cannot establish a path to AVSS.",
+          "deliverable": "Trace positive and negative discharge paths on a domain sketch, marking any polarity for which evidence is missing."
+        },
+        {
+          "ask": "After closing the RING7 gap without moving taps, by how much would the farthest tap still exceed the latch-up distance limit? Enter an integer in µm.",
+          "answer": [
+            "4"
+          ],
+          "why": "The 19 µm distance remains 4 µm above the 15 µm rule. Ring continuity and tap proximity require separate verification.",
+          "deliverable": "Prepare a layout review checklist covering the repaired ring, contact ties, farthest active-to-tap distance and rerun evidence for each violation."
+        }
+      ]
+    }
+  ]
+}

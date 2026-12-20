@@ -1,0 +1,13 @@
+{
+  "key": "DRC__Python__OffsetBudget__v001",
+  "area": "DRC",
+  "tool": "Python",
+  "name": "OffsetBudget",
+  "version": "v001",
+  "path": "02_DRC/Python/OffsetBudget/DRC__Python__OffsetBudget__v001.zip",
+  "bytes": 4144,
+  "sha256": "0766d026c71af36c730551a11e3de8f1221fda23318dcba8447a484357897bd4",
+  "added": "2026-12-18",
+  "description": "The cut shifts right inside fixed metal. Compute the new worst enclosure deficit.",
+  "source": "EDA Library v12"
+}

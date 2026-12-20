@@ -1,0 +1,13 @@
+{
+  "key": "LVS__Python__ViaContinuity__v001",
+  "area": "LVS",
+  "tool": "Python",
+  "name": "ViaContinuity",
+  "version": "v001",
+  "path": "01_LVS/Python/ViaContinuity/LVS__Python__ViaContinuity__v001.zip",
+  "bytes": 2744,
+  "sha256": "8fbd338b1c63c0914fe33cc112f7fbe0f725780f0f3fe23bebdf499e3e9169a2",
+  "added": "2026-12-17",
+  "description": "List cuts with zero overlap area on at least one required plate. Input areas are square nm.",
+  "source": "EDA Library v8"
+}

@@ -1,0 +1,11 @@
+Avoid counting NF twice
+
+Here W already covers all fingers of one copy. Compare two segmentation styles.
+
+W convention · total
+
+Hint
+Both W fields already read 1200 nm.
+
+Explanation
+For total W, folding only resets NF. Multiplying by NF again would create a false size discrepancy. This exercise permits comparing total width without requiring identical segmentation.

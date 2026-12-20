@@ -1,0 +1,7 @@
+cTN, spine, vLower, vUpper
+
+vUpper = Upper output via
+vLower = Lower output via
+cTN = Substrate contact
+spine = Output trunk
+Restore the recorded rectangles and rerun extraction. Candidate Review · control Match.
